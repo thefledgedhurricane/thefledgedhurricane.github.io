@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  /* Lenis drives scrolling; let it own the behaviour. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply font-sans text-[17px] leading-[1.6];
+  }
+
+  ::selection {
+    @apply bg-navy-900 text-paper;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.navy.500');
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-sans font-medium text-ink-900;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-6 sm:px-10 lg:px-16;
+  }
+
+  /* Rows separated by a hairline: the structural device used across the site. */
+  .ledger > * + * {
+    @apply border-t border-ink-200;
+  }
+  .on-dark .ledger > * + * {
+    @apply border-navy-700;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .link {
+    @apply underline decoration-ink-300 decoration-1 underline-offset-[5px] transition-colors hover:decoration-navy-700;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-[15px] font-medium transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-navy-900 text-paper hover:bg-navy-700;
+  }
+  .btn-light {
+    @apply btn bg-paper text-navy-900 hover:bg-navy-100;
+  }
+  .btn-quiet {
+    @apply btn border border-ink-300 text-ink-900 hover:border-ink-900;
+  }
+
+  .field {
+    @apply w-full border-0 border-b border-navy-600 bg-transparent px-0 py-3 text-[17px] text-paper placeholder:text-navy-300 focus:border-paper focus:outline-none focus:ring-0;
+  }
+
+  /* Masked line reveal used by <Reveal>. */
+  .reveal-line {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Until JS runs, reveal targets stay visible; JS hides them only if motion is allowed. */
+.js-motion [data-reveal] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] {
+    visibility: visible;
+  }
+}
+
+/* Code blocks: light text on navy. */
+pre[class*='language-'],
+code[class*='language-'] {
+  @apply font-mono text-[14px] leading-relaxed;
+  color: #e6ebf2;
+}
+.token.comment,
+.token.prolog {
+  color: #8aa0bd;
+  font-style: italic;
+}
+.token.keyword,
+.token.boolean,
+.token.important {
+  color: #9cc0f0;
+}
+.token.string,
+.token.char,
+.token.attr-value {
+  color: #b9d6b0;
+}
+.token.number,
+.token.constant {
+  color: #f0c08a;
+}
+.token.function,
+.token.class-name {
+  color: #ffffff;
+  font-weight: 600;
+}
+.token.operator,
+.token.punctuation {
+  color: #a9b6c8;
+}
+
+/* Intro curtain: only shown when the inline head script flags a first visit. */
+.intro-panel {
+  display: none;
+}
+html.intro .intro-panel {
+  display: flex;
+}
+
+/* Underline that draws in from the left on hover, and leaves to the right. */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.76, 0, 0.24, 1), color 0.3s;
+  padding-bottom: 2px;
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+/* Lists wrapped in <Rows> draw their top rule from the left. Without JS --rule stays 1. */
+@property --rule {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.rule-draw {
+  border-top-color: transparent !important;
+  background-image: linear-gradient(var(--rule-color, currentColor), var(--rule-color, currentColor));
+  background-repeat: no-repeat;
+  background-size: calc(var(--rule) * 100%) 1px;
+  background-position: 0 0;
+}

@@ -1,0 +1,45 @@
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import { Schibsted_Grotesk } from 'next/font/google';
+import SmoothScroll from '@/components/motion/SmoothScroll';
+import PageTransition from '@/components/motion/PageTransition';
+import CursorLabel from '@/components/motion/CursorLabel';
+import GridOverlay from '@/components/GridOverlay';
+import Scramble from '@/components/motion/Scramble';
+import Magnetic from '@/components/motion/Magnetic';
+import { person } from '@/lib/profile';
+import './globals.css';
+
+const sans = Schibsted_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.URL ?? 'https://annaki.netlify.app'),
+  title: { default: `${person.name}, docteur en IA et réalité virtuelle`, template: `%s | ${person.name}` },
+  description: person.pitch,
+  icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
+  openGraph: { type: 'website', locale: 'fr_FR', title: person.name, description: person.pitch },
+};
+
+// Runs before first paint: enables motion styles, and the intro curtain on a first visit to the home page.
+const boot = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches&&location.search.indexOf('motion')<0&&!sessionStorage.getItem('force-motion'))return;d.classList.add('js-motion');if(location.pathname==='/'&&!sessionStorage.getItem('intro-seen'))d.classList.add('intro');}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" className={sans.variable} suppressHydrationWarning>
+            <body>
+        <Script id="boot" strategy="beforeInteractive">{boot}</Script>
+        <SmoothScroll />
+        <PageTransition />
+        <CursorLabel />
+        <GridOverlay />
+        <Scramble />
+        <Magnetic />
+        {children}
+      </body>
+    </html>
+  );
+}
