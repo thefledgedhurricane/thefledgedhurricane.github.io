@@ -20,7 +20,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL ?? 'https://iannaki.netlify.app'),
   title: { default: `${person.name}, docteur en IA et réalité virtuelle`, template: `%s | ${person.name}` },
   description: person.pitch,
-  icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/site.webmanifest',
   openGraph: { type: 'website', locale: 'fr_FR', title: person.name, description: person.pitch },
 };
 

@@ -11,6 +11,12 @@ Site statique Next.js (export), prêt pour Netlify.
 - `content/courses/*.json` : les cours, leçons, quiz et exercices
 - `public/notebooks/` : notebooks ouverts dans Colab (le chemin Colab est défini dans `src/lib/courses.ts`)
 
+## Icône du site
+
+Le monogramme « IA. » (tuile bleu nuit du site) est dessiné en formes vectorielles par
+`scripts/make_favicon.mjs`, qui écrit `favicon.svg`, `favicon.ico`, les PNG et `site.webmanifest`
+dans `public/` : `node scripts/make_favicon.mjs`.
+
 ## Netlify
 
 `netlify.toml` fixe la commande (`npm run build`) et le dossier publié (`out`).
