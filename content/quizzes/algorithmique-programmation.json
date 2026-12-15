@@ -1,0 +1,1710 @@
+{
+ "s01-resoudre-un-probleme": [
+  {
+   "id": "s01-resoudre-un-probleme-q1",
+   "question": "Qu’est-ce qu’un algorithme ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un ordinateur très rapide"
+    },
+    {
+     "id": "B",
+     "text": "Une suite finie et ordonnée d’instructions qui résout un problème"
+    },
+    {
+     "id": "C",
+     "text": "Une formule mathématique"
+    },
+    {
+     "id": "D",
+     "text": "Un programme écrit en Python"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un algorithme est indépendant du langage : c’est la méthode, le programme en est une écriture."
+  },
+  {
+   "id": "s01-resoudre-un-probleme-q2",
+   "question": "Après x ← 3 ; y ← x ; x ← 5, que vaut y ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "8"
+    },
+    {
+     "id": "B",
+     "text": "On ne peut pas savoir"
+    },
+    {
+     "id": "C",
+     "text": "5"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "y reçoit une copie de la valeur de x au moment de l’affectation. Changer x ensuite ne modifie pas y."
+  },
+  {
+   "id": "s01-resoudre-un-probleme-q3",
+   "question": "Après a ← 2 ; b ← a + 1 ; a ← b × 2, que vaut a ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "4"
+    },
+    {
+     "id": "C",
+     "text": "6"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "b vaut 3, puis a reçoit 3 × 2 = 6."
+  },
+  {
+   "id": "s01-resoudre-un-probleme-q4",
+   "question": "Dans quel ordre la méthode de résolution aborde-t-elle un problème ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Coder, puis comprendre"
+    },
+    {
+     "id": "B",
+     "text": "Tester d’abord, puis écrire"
+    },
+    {
+     "id": "C",
+     "text": "Écrire directement en Python"
+    },
+    {
+     "id": "D",
+     "text": "Comprendre le problème, identifier entrées et sorties, décomposer, écrire, tester"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On commence toujours par comprendre et décomposer ; le code vient après."
+  },
+  {
+   "id": "s01-resoudre-un-probleme-q5",
+   "question": "Pour la moyenne de trois notes, quelles sont les entrées ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre 3"
+    },
+    {
+     "id": "B",
+     "text": "Aucune"
+    },
+    {
+     "id": "C",
+     "text": "La moyenne"
+    },
+    {
+     "id": "D",
+     "text": "Les trois notes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les entrées sont les données fournies (les trois notes) ; la moyenne est la sortie."
+  }
+ ],
+ "s02-donnees-et-instructions": [
+  {
+   "id": "s02-donnees-et-instructions-q1",
+   "question": "Que vaut 17 div 5 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "3,4"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "div est la division entière : 17 = 5 × 3 + 2."
+  },
+  {
+   "id": "s02-donnees-et-instructions-q2",
+   "question": "Que vaut 17 mod 5 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3,4"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "2"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "mod est le reste de la division entière : 17 = 5 × 3 + 2."
+  },
+  {
+   "id": "s02-donnees-et-instructions-q3",
+   "question": "135 minutes, en heures et minutes, c’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 h 15"
+    },
+    {
+     "id": "B",
+     "text": "1 h 35"
+    },
+    {
+     "id": "C",
+     "text": "2 h 35"
+    },
+    {
+     "id": "D",
+     "text": "1 h 15"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "135 div 60 = 2 et 135 mod 60 = 15."
+  },
+  {
+   "id": "s02-donnees-et-instructions-q4",
+   "question": "Quel nom de variable est valide ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "note-moyenne"
+    },
+    {
+     "id": "B",
+     "text": "2notes"
+    },
+    {
+     "id": "C",
+     "text": "note moyenne"
+    },
+    {
+     "id": "D",
+     "text": "note_moyenne"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un nom commence par une lettre et ne contient ni espace ni tiret."
+  },
+  {
+   "id": "s02-donnees-et-instructions-q5",
+   "question": "En Python, quel opérateur donne le reste de la division entière ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "/"
+    },
+    {
+     "id": "B",
+     "text": "//"
+    },
+    {
+     "id": "C",
+     "text": "%"
+    },
+    {
+     "id": "D",
+     "text": "**"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "% est le modulo ; // est la division entière."
+  }
+ ],
+ "s03-conditions": [
+  {
+   "id": "s03-conditions-q1",
+   "question": "Que vaut (5 > 3) ET (2 > 4) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5"
+    },
+    {
+     "id": "B",
+     "text": "Vrai"
+    },
+    {
+     "id": "C",
+     "text": "Erreur"
+    },
+    {
+     "id": "D",
+     "text": "Faux"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "ET n’est vrai que si les deux conditions le sont."
+  },
+  {
+   "id": "s03-conditions-q2",
+   "question": "Que vaut NON (x > 10) quand x = 10 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "Faux"
+    },
+    {
+     "id": "C",
+     "text": "Indéfini"
+    },
+    {
+     "id": "D",
+     "text": "Vrai"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "x > 10 est faux, donc sa négation est vraie."
+  },
+  {
+   "id": "s03-conditions-q3",
+   "question": "Pour tester « note comprise entre 10 et 12 inclus », on écrit…",
+   "options": [
+    {
+     "id": "A",
+     "text": "note ≥ 10 OU note ≤ 12"
+    },
+    {
+     "id": "B",
+     "text": "note = 10 ET note = 12"
+    },
+    {
+     "id": "C",
+     "text": "10 ≤ note ≥ 12"
+    },
+    {
+     "id": "D",
+     "text": "note ≥ 10 ET note ≤ 12"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faut que les deux bornes soient respectées en même temps : ET."
+  },
+  {
+   "id": "s03-conditions-q4",
+   "question": "Pourquoi tester les cas limites (frontières) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que les erreurs se cachent souvent sur les bornes (≥ ou >)"
+    },
+    {
+     "id": "B",
+     "text": "Ce n’est pas utile"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Pour réduire le nombre de tests"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Confondre ≥ et > ne se voit que pour la valeur exacte de la frontière."
+  },
+  {
+   "id": "s03-conditions-q5",
+   "question": "En Python, qu’indique le bloc exécuté par un if ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’indentation"
+    },
+    {
+     "id": "B",
+     "text": "Les accolades"
+    },
+    {
+     "id": "C",
+     "text": "Le point-virgule"
+    },
+    {
+     "id": "D",
+     "text": "Le mot fin"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "En Python, l’indentation fait partie de la syntaxe."
+  }
+ ],
+ "s04-boucle-tantque": [
+  {
+   "id": "s04-boucle-tantque-q1",
+   "question": "Quels sont les trois organes d’une boucle Tant que ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Si, Alors, Sinon"
+    },
+    {
+     "id": "B",
+     "text": "Initialisation, condition, mise à jour"
+    },
+    {
+     "id": "C",
+     "text": "Entrée, calcul, sortie"
+    },
+    {
+     "id": "D",
+     "text": "Début, milieu, fin"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sans mise à jour de la variable testée, la boucle ne s’arrête jamais."
+  },
+  {
+   "id": "s04-boucle-tantque-q2",
+   "question": "i ← 1 ; s ← 0 ; Tant que i ≤ 4 : s ← s + i ; i ← i + 1. Que vaut s à la fin ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "4"
+    },
+    {
+     "id": "C",
+     "text": "15"
+    },
+    {
+     "id": "D",
+     "text": "10"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "s = 1 + 2 + 3 + 4 = 10."
+  },
+  {
+   "id": "s04-boucle-tantque-q3",
+   "question": "Combien de tours fait la boucle i ← 0 ; Tant que i < 5 : i ← i + 2 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "Infini"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "i prend les valeurs 0, 2, 4 dans la boucle, puis 6 arrête la boucle : 3 tours."
+  },
+  {
+   "id": "s04-boucle-tantque-q4",
+   "question": "Que se passe-t-il si on oublie i ← i + 1 dans la boucle précédente ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La boucle ne s’exécute pas"
+    },
+    {
+     "id": "B",
+     "text": "Une erreur de syntaxe"
+    },
+    {
+     "id": "C",
+     "text": "Une boucle infinie"
+    },
+    {
+     "id": "D",
+     "text": "Rien de spécial"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La condition reste vraie pour toujours."
+  },
+  {
+   "id": "s04-boucle-tantque-q5",
+   "question": "Une boucle avec sentinelle s’arrête…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand l’utilisateur saisit une valeur spéciale convenue"
+    },
+    {
+     "id": "B",
+     "text": "Après 10 tours"
+    },
+    {
+     "id": "C",
+     "text": "Au premier tour"
+    },
+    {
+     "id": "D",
+     "text": "Jamais"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La sentinelle est une valeur réservée (par exemple −1) qui signale la fin de la saisie."
+  }
+ ],
+ "s05-boucles-pour-et-classiques": [
+  {
+   "id": "s05-boucles-pour-et-classiques-q1",
+   "question": "Combien de valeurs produit range(2, 8) en Python ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "7"
+    },
+    {
+     "id": "B",
+     "text": "8"
+    },
+    {
+     "id": "C",
+     "text": "6"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "2, 3, 4, 5, 6, 7 : la borne de fin est exclue."
+  },
+  {
+   "id": "s05-boucles-pour-et-classiques-q2",
+   "question": "Deux boucles Pour imbriquées de 3 et 4 tours exécutent le corps intérieur…",
+   "options": [
+    {
+     "id": "A",
+     "text": "12 fois"
+    },
+    {
+     "id": "B",
+     "text": "3 fois"
+    },
+    {
+     "id": "C",
+     "text": "7 fois"
+    },
+    {
+     "id": "D",
+     "text": "4 fois"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "3 × 4 = 12."
+  },
+  {
+   "id": "s05-boucles-pour-et-classiques-q3",
+   "question": "Quelle boucle s’exécute au moins une fois ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Répéter … Jusqu’à"
+    },
+    {
+     "id": "B",
+     "text": "Tant que"
+    },
+    {
+     "id": "C",
+     "text": "Aucune"
+    },
+    {
+     "id": "D",
+     "text": "Pour"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La condition de Répéter … Jusqu’à est testée après le corps."
+  },
+  {
+   "id": "s05-boucles-pour-et-classiques-q4",
+   "question": "PGCD(48, 18) avec l’algorithme d’Euclide vaut…",
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "6"
+    },
+    {
+     "id": "C",
+     "text": "2"
+    },
+    {
+     "id": "D",
+     "text": "9"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0 : PGCD = 6."
+  },
+  {
+   "id": "s05-boucles-pour-et-classiques-q5",
+   "question": "Pour savoir si n est premier, il suffit de tester les diviseurs jusqu’à…",
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "√n"
+    },
+    {
+     "id": "C",
+     "text": "n"
+    },
+    {
+     "id": "D",
+     "text": "n/2"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Si n = a × b avec a ≤ b, alors a ≤ √n."
+  }
+ ],
+ "s06-procedures-et-fonctions": [
+  {
+   "id": "s06-procedures-et-fonctions-q1",
+   "question": "Quelle est la différence entre une fonction et une procédure ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une fonction renvoie une valeur, une procédure non"
+    },
+    {
+     "id": "B",
+     "text": "Une procédure est plus rapide"
+    },
+    {
+     "id": "C",
+     "text": "Une fonction n’a pas de paramètres"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La fonction renvoie un résultat utilisable dans une expression."
+  },
+  {
+   "id": "s06-procedures-et-fonctions-q2",
+   "question": "def f(x): x = x + 1. Après a = 5 ; f(a), que vaut a ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "5"
+    },
+    {
+     "id": "C",
+     "text": "Erreur"
+    },
+    {
+     "id": "D",
+     "text": "None"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le paramètre x est une boîte propre à l’appel : modifier x ne change pas a."
+  },
+  {
+   "id": "s06-procedures-et-fonctions-q3",
+   "question": "Que renvoie une fonction Python sans instruction return ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "Une chaîne vide"
+    },
+    {
+     "id": "D",
+     "text": "None"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sans return, Python renvoie None."
+  },
+  {
+   "id": "s06-procedures-et-fonctions-q4",
+   "question": "Qu’appelle-t-on le contrat d’une fonction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Son temps d’exécution"
+    },
+    {
+     "id": "B",
+     "text": "Son nombre de lignes"
+    },
+    {
+     "id": "C",
+     "text": "Sa licence"
+    },
+    {
+     "id": "D",
+     "text": "Ce qu’elle attend en entrée et ce qu’elle garantit en sortie"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Préconditions et postconditions : ce que l’appelant doit fournir, ce que la fonction promet."
+  },
+  {
+   "id": "s06-procedures-et-fonctions-q5",
+   "question": "Pourquoi découper un programme en fonctions ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour qu’il soit plus rapide"
+    },
+    {
+     "id": "B",
+     "text": "Pour réutiliser, tester et lire chaque morceau séparément"
+    },
+    {
+     "id": "C",
+     "text": "C’est obligatoire en Python"
+    },
+    {
+     "id": "D",
+     "text": "Pour le rendre plus long"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque fonction a un nom et un rôle, et se teste à part."
+  }
+ ],
+ "s07-recursivite-et-complexite": [
+  {
+   "id": "s07-recursivite-et-complexite-q1",
+   "question": "Que doit toujours contenir une fonction récursive ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une boucle"
+    },
+    {
+     "id": "B",
+     "text": "Un print"
+    },
+    {
+     "id": "C",
+     "text": "Un cas de base qui arrête les appels"
+    },
+    {
+     "id": "D",
+     "text": "Deux paramètres"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans cas de base, les appels s’empilent jusqu’au débordement de la pile."
+  },
+  {
+   "id": "s07-recursivite-et-complexite-q2",
+   "question": "fact(n) = n × fact(n − 1) avec fact(0) = 1. Que vaut fact(4) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "120"
+    },
+    {
+     "id": "C",
+     "text": "16"
+    },
+    {
+     "id": "D",
+     "text": "24"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "4 × 3 × 2 × 1 = 24."
+  },
+  {
+   "id": "s07-recursivite-et-complexite-q3",
+   "question": "Pourquoi Fibonacci récursif naïf est-il lent ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il utilise des boucles"
+    },
+    {
+     "id": "B",
+     "text": "Python est lent"
+    },
+    {
+     "id": "C",
+     "text": "Il recalcule de nombreuses fois les mêmes valeurs"
+    },
+    {
+     "id": "D",
+     "text": "Il manque de mémoire"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’arbre des appels croît de façon exponentielle."
+  },
+  {
+   "id": "s07-recursivite-et-complexite-q4",
+   "question": "Combien de questions faut-il au plus pour deviner un nombre entre 1 et 100 par dichotomie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "100"
+    },
+    {
+     "id": "B",
+     "text": "7"
+    },
+    {
+     "id": "C",
+     "text": "10"
+    },
+    {
+     "id": "D",
+     "text": "50"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On divise par deux à chaque question : 2⁷ = 128 ≥ 100."
+  },
+  {
+   "id": "s07-recursivite-et-complexite-q5",
+   "question": "Une boucle double sur n éléments a une complexité…",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(log n)"
+    },
+    {
+     "id": "B",
+     "text": "O(1)"
+    },
+    {
+     "id": "C",
+     "text": "O(n)"
+    },
+    {
+     "id": "D",
+     "text": "O(n²)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "n tours de la boucle extérieure, n tours intérieurs chacun : n²."
+  }
+ ],
+ "s08-premiers-pas-en-c": [
+  {
+   "id": "s08-premiers-pas-en-c-q1",
+   "question": "Que produit le compilateur C ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Du Python"
+    },
+    {
+     "id": "B",
+     "text": "Une page web"
+    },
+    {
+     "id": "C",
+     "text": "Un fichier texte"
+    },
+    {
+     "id": "D",
+     "text": "Un exécutable en langage machine"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le C est compilé : le source devient un exécutable."
+  },
+  {
+   "id": "s08-premiers-pas-en-c-q2",
+   "question": "En C, que vaut 7 / 2 quand 7 et 2 sont des int ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Erreur"
+    },
+    {
+     "id": "B",
+     "text": "3,5"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La division de deux entiers est entière en C."
+  },
+  {
+   "id": "s08-premiers-pas-en-c-q3",
+   "question": "Pourquoi écrit-on scanf(\"%d\", &n) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "scanf a besoin de l’adresse de n pour y écrire"
+    },
+    {
+     "id": "B",
+     "text": "Pour déclarer n"
+    },
+    {
+     "id": "C",
+     "text": "Par convention"
+    },
+    {
+     "id": "D",
+     "text": "Pour afficher n"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "& donne l’adresse de la variable : scanf peut la remplir."
+  },
+  {
+   "id": "s08-premiers-pas-en-c-q4",
+   "question": "Quel format printf affiche un double ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "%d"
+    },
+    {
+     "id": "B",
+     "text": "%lf ou %f"
+    },
+    {
+     "id": "C",
+     "text": "%s"
+    },
+    {
+     "id": "D",
+     "text": "%c"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "%d est pour les entiers, %f pour les réels."
+  },
+  {
+   "id": "s08-premiers-pas-en-c-q5",
+   "question": "Une erreur détectée par le compilateur est une erreur…",
+   "options": [
+    {
+     "id": "A",
+     "text": "De logique"
+    },
+    {
+     "id": "B",
+     "text": "D’exécution"
+    },
+    {
+     "id": "C",
+     "text": "Réseau"
+    },
+    {
+     "id": "D",
+     "text": "De syntaxe"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les erreurs d’exécution et de logique n’apparaissent qu’en faisant tourner le programme."
+  }
+ ],
+ "s09-c-operateurs-conditions-boucles": [
+  {
+   "id": "s09-c-operateurs-conditions-boucles-q1",
+   "question": "Après int i = 5; int j = i++;, que valent i et j ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "i = 6, j = 5"
+    },
+    {
+     "id": "B",
+     "text": "i = 5, j = 6"
+    },
+    {
+     "id": "C",
+     "text": "i = 6, j = 6"
+    },
+    {
+     "id": "D",
+     "text": "i = 5, j = 5"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "i++ renvoie l’ancienne valeur puis incrémente."
+  },
+  {
+   "id": "s09-c-operateurs-conditions-boucles-q2",
+   "question": "Que se passe-t-il dans un switch si on oublie break ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le switch s’arrête"
+    },
+    {
+     "id": "B",
+     "text": "Erreur de compilation"
+    },
+    {
+     "id": "C",
+     "text": "Rien"
+    },
+    {
+     "id": "D",
+     "text": "L’exécution continue dans les cas suivants"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est le « fall-through » : les cas suivants s’exécutent aussi."
+  },
+  {
+   "id": "s09-c-operateurs-conditions-boucles-q3",
+   "question": "if (x = 0) en C…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Teste si x vaut 0"
+    },
+    {
+     "id": "B",
+     "text": "Affiche 0"
+    },
+    {
+     "id": "C",
+     "text": "Ne compile pas"
+    },
+    {
+     "id": "D",
+     "text": "Affecte 0 à x et la condition est fausse"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "= affecte ; il faut == pour comparer."
+  },
+  {
+   "id": "s09-c-operateurs-conditions-boucles-q4",
+   "question": "Quelle boucle C convient pour redemander une saisie jusqu’à ce qu’elle soit valide ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "switch"
+    },
+    {
+     "id": "B",
+     "text": "while"
+    },
+    {
+     "id": "C",
+     "text": "for"
+    },
+    {
+     "id": "D",
+     "text": "do … while"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le corps s’exécute au moins une fois, puis on teste."
+  },
+  {
+   "id": "s09-c-operateurs-conditions-boucles-q5",
+   "question": "for (i = 0; i < 3; i++) printf(\"%d\", i); affiche…",
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "012"
+    },
+    {
+     "id": "C",
+     "text": "123"
+    },
+    {
+     "id": "D",
+     "text": "0123"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "i vaut 0, 1, 2."
+  }
+ ],
+ "s10-c-fonctions-et-modularite": [
+  {
+   "id": "s10-c-fonctions-et-modularite-q1",
+   "question": "Pourquoi une fonction echanger(int a, int b) n’échange-t-elle rien chez l’appelant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle est mal écrite"
+    },
+    {
+     "id": "B",
+     "text": "Il manque return"
+    },
+    {
+     "id": "C",
+     "text": "Le C n’a pas de fonctions"
+    },
+    {
+     "id": "D",
+     "text": "Les paramètres sont passés par valeur : ce sont des copies"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faudrait passer des adresses (pointeurs)."
+  },
+  {
+   "id": "s10-c-fonctions-et-modularite-q2",
+   "question": "À quoi sert un prototype de fonction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À la tester"
+    },
+    {
+     "id": "B",
+     "text": "À la documenter"
+    },
+    {
+     "id": "C",
+     "text": "À la déclarer avant son utilisation"
+    },
+    {
+     "id": "D",
+     "text": "À l’exécuter plus vite"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le compilateur connaît ainsi sa signature avant de la rencontrer."
+  },
+  {
+   "id": "s10-c-fonctions-et-modularite-q3",
+   "question": "Que contient un fichier .h ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les tests"
+    },
+    {
+     "id": "B",
+     "text": "Le code des fonctions"
+    },
+    {
+     "id": "C",
+     "text": "Les déclarations (prototypes, constantes)"
+    },
+    {
+     "id": "D",
+     "text": "Le main"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le .c contient les définitions ; le .h, ce que les autres fichiers doivent connaître."
+  },
+  {
+   "id": "s10-c-fonctions-et-modularite-q4",
+   "question": "factorielle(20) dans un int sur 32 bits donne…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un débordement, résultat faux"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur de compilation"
+    },
+    {
+     "id": "D",
+     "text": "Le bon résultat"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "20! dépasse largement 2³¹ − 1."
+  },
+  {
+   "id": "s10-c-fonctions-et-modularite-q5",
+   "question": "À quoi servent les gardes d’inclusion (#ifndef … #define) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À cacher le code"
+    },
+    {
+     "id": "B",
+     "text": "À déboguer"
+    },
+    {
+     "id": "C",
+     "text": "À accélérer le programme"
+    },
+    {
+     "id": "D",
+     "text": "À éviter d’inclure deux fois le même en-tête"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sans elles, une double inclusion provoque des redéfinitions."
+  }
+ ],
+ "s11-python-bases-et-conditions": [
+  {
+   "id": "s11-python-bases-et-conditions-q1",
+   "question": "Python est un langage…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Uniquement web"
+    },
+    {
+     "id": "B",
+     "text": "Interprété (compilé en bytecode puis exécuté)"
+    },
+    {
+     "id": "C",
+     "text": "Compilé en code machine"
+    },
+    {
+     "id": "D",
+     "text": "Assembleur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "CPython compile le source en bytecode exécuté par une machine virtuelle."
+  },
+  {
+   "id": "s11-python-bases-et-conditions-q2",
+   "question": "Que vaut 7 // 2 en Python ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "3,5"
+    },
+    {
+     "id": "C",
+     "text": "Erreur"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "// est la division entière."
+  },
+  {
+   "id": "s11-python-bases-et-conditions-q3",
+   "question": "Que vaut 7 / 2 en Python 3 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "3.5"
+    },
+    {
+     "id": "D",
+     "text": "Erreur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "/ donne toujours un réel en Python 3."
+  },
+  {
+   "id": "s11-python-bases-et-conditions-q4",
+   "question": "Quel mot-clé Python correspond à « Sinon Si » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "elsif"
+    },
+    {
+     "id": "B",
+     "text": "elseif"
+    },
+    {
+     "id": "C",
+     "text": "elif"
+    },
+    {
+     "id": "D",
+     "text": "else if"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "elif enchaîne les cas."
+  },
+  {
+   "id": "s11-python-bases-et-conditions-q5",
+   "question": "type(\"12\") renvoie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "int"
+    },
+    {
+     "id": "B",
+     "text": "bool"
+    },
+    {
+     "id": "C",
+     "text": "float"
+    },
+    {
+     "id": "D",
+     "text": "str"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les guillemets font une chaîne de caractères."
+  }
+ ],
+ "s12-python-iterations-et-generateurs": [
+  {
+   "id": "s12-python-iterations-et-generateurs-q1",
+   "question": "for x in [3, 1, 2]: parcourt…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien"
+    },
+    {
+     "id": "B",
+     "text": "Les valeurs 3, 1, 2"
+    },
+    {
+     "id": "C",
+     "text": "Les indices 0, 1, 2"
+    },
+    {
+     "id": "D",
+     "text": "Les valeurs triées"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "for parcourt directement les éléments de la séquence."
+  },
+  {
+   "id": "s12-python-iterations-et-generateurs-q2",
+   "question": "Que fait continue dans une boucle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Passe directement au tour suivant"
+    },
+    {
+     "id": "B",
+     "text": "Arrête la boucle"
+    },
+    {
+     "id": "C",
+     "text": "Recommence la boucle"
+    },
+    {
+     "id": "D",
+     "text": "Sort de la fonction"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "break arrête la boucle ; return sort de la fonction."
+  },
+  {
+   "id": "s12-python-iterations-et-generateurs-q3",
+   "question": "Pourquoi dit-on que range est « paresseux » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il trie"
+    },
+    {
+     "id": "B",
+     "text": "Il produit les valeurs à la demande, sans construire de liste"
+    },
+    {
+     "id": "C",
+     "text": "Il ignore la dernière valeur"
+    },
+    {
+     "id": "D",
+     "text": "Il est lent"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "range(10**9) ne crée pas un milliard de nombres en mémoire."
+  },
+  {
+   "id": "s12-python-iterations-et-generateurs-q4",
+   "question": "Quel mot-clé fait d’une fonction un générateur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "return"
+    },
+    {
+     "id": "B",
+     "text": "async"
+    },
+    {
+     "id": "C",
+     "text": "yield"
+    },
+    {
+     "id": "D",
+     "text": "gen"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "yield met la fonction en pause et produit une valeur."
+  },
+  {
+   "id": "s12-python-iterations-et-generateurs-q5",
+   "question": "list(x * x for x in range(4)) vaut…",
+   "options": [
+    {
+     "id": "A",
+     "text": "[0, 1, 2, 3]"
+    },
+    {
+     "id": "B",
+     "text": "[1, 4, 9, 16]"
+    },
+    {
+     "id": "C",
+     "text": "[0, 2, 4, 6]"
+    },
+    {
+     "id": "D",
+     "text": "[0, 1, 4, 9]"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "x prend 0, 1, 2, 3."
+  }
+ ],
+ "s13-atelier-de-synthese": [
+  {
+   "id": "s13-atelier-de-synthese-q1",
+   "question": "Par quoi commence-t-on un mini-projet ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Écrire tout le code d’un coup"
+    },
+    {
+     "id": "B",
+     "text": "Choisir les couleurs"
+    },
+    {
+     "id": "C",
+     "text": "Tester"
+    },
+    {
+     "id": "D",
+     "text": "Décomposer le problème en fonctions avec leur contrat"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La décomposition guide l’écriture et les tests."
+  },
+  {
+   "id": "s13-atelier-de-synthese-q2",
+   "question": "Que doit préciser la fiche de contrat d’une fonction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ses entrées, sa sortie et les cas limites"
+    },
+    {
+     "id": "B",
+     "text": "Son nombre de lignes"
+    },
+    {
+     "id": "C",
+     "text": "Son auteur"
+    },
+    {
+     "id": "D",
+     "text": "Sa vitesse"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le contrat dit quoi, pas comment."
+  },
+  {
+   "id": "s13-atelier-de-synthese-q3",
+   "question": "À quoi sert une revue croisée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À faire relire son code pour trouver erreurs et cas oubliés"
+    },
+    {
+     "id": "B",
+     "text": "À copier"
+    },
+    {
+     "id": "C",
+     "text": "À rien"
+    },
+    {
+     "id": "D",
+     "text": "À noter l’autre groupe"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un regard extérieur repère vite ce que l’auteur ne voit plus."
+  },
+  {
+   "id": "s13-atelier-de-synthese-q4",
+   "question": "Une fonction de devinette doit gérer une saisie non numérique. C’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un cas limite"
+    },
+    {
+     "id": "B",
+     "text": "Inutile"
+    },
+    {
+     "id": "C",
+     "text": "Une option"
+    },
+    {
+     "id": "D",
+     "text": "Un bug du langage"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les entrées invalides font partie des cas limites."
+  },
+  {
+   "id": "s13-atelier-de-synthese-q5",
+   "question": "Pourquoi tester chaque fonction séparément ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est plus long"
+    },
+    {
+     "id": "B",
+     "text": "Pour gagner de la mémoire"
+    },
+    {
+     "id": "C",
+     "text": "Ce n’est pas utile"
+    },
+    {
+     "id": "D",
+     "text": "Pour localiser une erreur rapidement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un bug se trouve plus vite dans une petite fonction testée seule."
+  }
+ ],
+ "s14-revision-et-bilan": [
+  {
+   "id": "s14-revision-et-bilan-q1",
+   "question": "Quelle erreur est la plus fréquente avec / en C ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oublier que la division d’entiers est entière"
+    },
+    {
+     "id": "B",
+     "text": "Diviser par 2"
+    },
+    {
+     "id": "C",
+     "text": "Utiliser des doubles"
+    },
+    {
+     "id": "D",
+     "text": "Écrire 2.0"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "7 / 2 vaut 3 si les deux opérandes sont entiers."
+  },
+  {
+   "id": "s14-revision-et-bilan-q2",
+   "question": "Qu’est-ce qui change entre l’algorithme, le C et le Python ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’idée de la solution"
+    },
+    {
+     "id": "B",
+     "text": "Le résultat"
+    },
+    {
+     "id": "C",
+     "text": "Tout"
+    },
+    {
+     "id": "D",
+     "text": "L’écriture (la syntaxe)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La méthode reste la même ; seule la syntaxe change."
+  },
+  {
+   "id": "s14-revision-et-bilan-q3",
+   "question": "Pour comprendre un programme qui ne marche pas, la première chose à faire est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tout réécrire"
+    },
+    {
+     "id": "B",
+     "text": "Le tracer à la main sur un petit exemple"
+    },
+    {
+     "id": "C",
+     "text": "Changer de langage"
+    },
+    {
+     "id": "D",
+     "text": "Ajouter des boucles"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le tableau de trace montre où les valeurs divergent de l’attendu."
+  },
+  {
+   "id": "s14-revision-et-bilan-q4",
+   "question": "Après x = 2 ; y = x ; x = x + 3 (Python), que vaut y ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "None"
+    },
+    {
+     "id": "C",
+     "text": "5"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les entiers sont copiés par valeur : y garde 2."
+  },
+  {
+   "id": "s14-revision-et-bilan-q5",
+   "question": "Quelle boucle choisir quand on connaît le nombre de tours ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tant que"
+    },
+    {
+     "id": "B",
+     "text": "Répéter"
+    },
+    {
+     "id": "C",
+     "text": "Pour"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Pour (for) exprime directement un nombre de tours connu."
+  }
+ ]
+}

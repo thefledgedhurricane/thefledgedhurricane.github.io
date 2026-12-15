@@ -17,7 +17,7 @@ const sans = Schibsted_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.URL ?? 'https://annaki.netlify.app'),
+  metadataBase: new URL(process.env.URL ?? 'https://iannaki.netlify.app'),
   title: { default: `${person.name}, docteur en IA et réalité virtuelle`, template: `%s | ${person.name}` },
   description: person.pitch,
   icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },

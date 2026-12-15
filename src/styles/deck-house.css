@@ -1,0 +1,485 @@
+/*
+ * The deck components, re-dressed for the site: graphite text, one navy, hairlines,
+ * square corners. Colour keeps its teaching meaning (definition, example, warning,
+ * key point, tip) but in muted inks. Loaded after deck-base.css.
+ */
+
+.lx {
+  --ink: #15171b;
+  --ink-2: #41454c;
+  --ink-3: #7a7f88;
+  --line: #cfd1d5;
+  --line-2: #e3e4e6;
+  --canvas: #f2f5f8;
+  --surface: #ffffff;
+  --blue: #1c3a66;
+  --blue-d: #0e2547;
+  --blue-t: #eef2f7;
+  --blue-ink: #132e55;
+  --green: #1e6b47;
+  --green-t: #ebf4ef;
+  --amber: #7d5310;
+  --amber-t: #f8f2e6;
+  --amber-f: #c98a12;
+  --red: #a23b2e;
+  --red-t: #f8edeb;
+  --violet: #4b3f8f;
+  --violet-t: #f0eef8;
+  --code-bg: #07142a;
+  --code-ink: #e6ebf2;
+  --font: var(--font-sans), system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --shadow: none;
+  --shadow-s: none;
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.lx .s-body {
+  gap: 22px;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.lx .lead {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Lists */
+.lx ul.l > li::before {
+  width: 6px;
+  height: 6px;
+  top: 0.68em;
+  border-radius: 0;
+  background: var(--blue);
+}
+
+/* Inline labels */
+.lx .chip {
+  height: auto;
+  padding: 3px 9px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lx .chip.lg {
+  height: auto;
+  min-width: 2rem;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* Callouts: a tinted panel with a rule on the left, the icon kept as a small glyph. */
+.lx .co {
+  grid-template-columns: 22px 1fr;
+  gap: 6px 14px;
+  padding: 18px 22px 20px;
+  border-radius: 0;
+  border-left: 2px solid var(--blue);
+}
+.lx .co.tight {
+  padding: 14px 20px 16px;
+}
+.lx .co .ic,
+.lx .co.ex .ic,
+.lx .co.warn .ic,
+.lx .co.key .ic,
+.lx .co.tip .ic,
+.lx .co.plain .ic {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 18px;
+}
+.lx .co .tt {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.lx .co .bd,
+.lx .co.tight .bd {
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.lx .co.ex { border-left-color: var(--green); }
+.lx .co.ex .ic { color: var(--green); }
+.lx .co.warn { border-left-color: var(--red); }
+.lx .co.warn .ic { color: var(--red); }
+.lx .co.key { border-left-color: var(--amber-f); }
+.lx .co.key .ic { color: var(--amber); }
+.lx .co.tip { border-left-color: var(--violet); }
+.lx .co.tip .ic { color: var(--violet); }
+.lx .co.plain { border-left-color: var(--ink-3); }
+.lx .co.plain .ic { color: var(--ink-2); }
+.lx .co,
+.lx .co .bd,
+.lx .stack > *,
+.lx .cols > * {
+  min-width: 0;
+}
+.lx .co .bd {
+  overflow-wrap: break-word;
+}
+.lx code.i {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--canvas);
+  border-radius: 2px;
+  padding: 1px 5px;
+}
+.lx .co code.i,
+.lx .slab code.i {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.lx .slab,
+.lx .post,
+.lx .qbox,
+.lx .cap-box,
+.lx .eq,
+.lx .tl .ev,
+.lx .kc .k,
+.lx .anat .ab,
+.lx .corr .ans,
+.lx .flow .stp .st-v {
+  border-radius: 0;
+  box-shadow: none;
+}
+.lx .post {
+  border: 1px solid var(--line-2);
+}
+
+/* Tables: a ledger, hairlines only. */
+.lx .tw {
+  overflow-x: auto;
+  flex: none;
+}
+.lx .tw .tbl,
+.lx .stack > .tw .tbl {
+  height: auto;
+}
+.lx .tbl {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--ink);
+  font-size: 15.5px;
+}
+.lx .tbl th {
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.lx .tbl td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--line-2);
+}
+.lx .tbl td:first-child {
+  font-weight: 600;
+}
+.lx .tbl.dense td,
+.lx .tbl.dense th {
+  padding: 8px 12px;
+}
+.lx .tbl.xdense td,
+.lx .tbl.xdense th {
+  padding: 5px 12px;
+}
+.lx .tbl.trace td {
+  font-size: 14px;
+}
+
+/* Code */
+.lx .code {
+  --code-fs: 14px;
+  border-radius: 3px;
+  line-height: 1.5; /* the line highlights are measured in this unit */
+}
+.lx .code.sm { --code-fs: 13.5px; }
+.lx .code.xs { --code-fs: 13px; }
+.lx .code .bar {
+  background: #0b1e3b;
+  color: #8199bc;
+  font-size: 12.5px;
+  padding: 7px 16px;
+}
+.lx .code pre {
+  overflow-x: auto;
+  padding: 14px 18px;
+}
+.lx .code .out {
+  font-size: 13px;
+  background: #0b1e3b;
+}
+.lx .puz .pl .nb {
+  border-radius: 2px;
+}
+.lx .puz .pl code {
+  border-radius: 2px;
+  font-size: 13.5px;
+  overflow-x: auto;
+}
+.lx .vars span {
+  border-radius: 2px;
+  font-size: 13.5px;
+}
+
+/* Steps, timelines, cards */
+.lx .steps .st .no,
+.lx .corr .st .no,
+.lx .anat .ab .no {
+  border-radius: 50%;
+  font-weight: 600;
+}
+.lx .steps .st h4,
+.lx .tl .ev h4,
+.lx .kc .k .t,
+.lx .slab h4,
+.lx .post h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lx .steps .st h4 { font-size: 18px; }
+.lx .steps .st p { font-size: 15.5px; }
+.lx .tl .ev .y { font-weight: 600; font-size: 26px; }
+.lx .kc .k {
+  border-top-width: 2px;
+}
+.lx .kc .k .t { font-size: 17px; }
+.lx .kc .k p { font-size: 15px; }
+.lx .kc .k .eg { border-radius: 2px; font-size: 12.5px; }
+.lx .anat .ab { font-size: 14px; padding: 8px 12px; }
+.lx .anat .lns { font-size: 12px; }
+.lx .anat .ab .no { font-size: 12px; }
+.lx .eq { font-size: 24px; font-weight: 500; }
+.lx .eq {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.lx .exos .ex {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 0;
+}
+.lx .exos .ex .no {
+  height: 34px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.lx .exos .ex h4 {
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.lx .eq.m math { font-size: 26px; }
+.lx .eq.m.sm math { font-size: 22px; }
+.lx .eq.m.xs math { font-size: 19px; }
+.lx .qbox,
+.lx .corr .ans,
+.lx .cap-box { font-size: 16px; }
+.lx .corr .st { font-size: 16px; }
+
+/* Figures: scale with the column instead of filling a fixed slide height. */
+.lx svg.fig,
+.lx .mm {
+  height: auto;
+  max-height: 560px;
+}
+.lx svg.fig text { font-weight: 500; }
+
+/* Captions that played one after another now read as a sequence. */
+.lx .capx {
+  gap: 0;
+}
+.lx .capx > * {
+  grid-area: auto;
+}
+.lx .cap-box {
+  min-height: 0;
+  background: none;
+  padding: 9px 0 9px 18px;
+  border-left: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.lx .capx > :first-child .cap-box,
+.lx .capx > .cap-box:first-child {
+  border-left-color: var(--blue);
+}
+.lx .cap-box .fr {
+  background: var(--canvas);
+  border-radius: 2px;
+  font-size: 13.5px;
+}
+
+/* Grids collapse on narrow screens. */
+@media (max-width: 899px) {
+  /* Slides also set ad hoc grids inline; on a phone every multi-column grid becomes one column. */
+  .lx .cols,
+  .lx .il,
+  .lx .mx,
+  .lx [style*='1fr 1fr'],
+  .lx [style*='repeat(2,'],
+  .lx [style*='repeat(3,'] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .lx [style*='repeat(4,'],
+  .lx [style*='repeat(5,'],
+  .lx [style*='repeat(6,'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .lx .kc .k .t {
+    flex-wrap: wrap;
+  }
+  .lx .kc .k .t > span:not(.ic) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .lx p math,
+  .lx li math {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+  .lx .steps,
+  .lx .kc,
+  .lx .tl {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .lx .steps .st::before,
+  .lx .tl::before {
+    display: none;
+  }
+  .lx .flow {
+    flex-wrap: wrap;
+  }
+  .lx .il .it {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .lx .il .it > :nth-child(3) {
+    grid-column: 2;
+  }
+  .lx .il .it .ic {
+    width: 40px;
+    height: 40px;
+  }
+  .lx .chip {
+    white-space: normal;
+  }
+  .lx .cm {
+    grid-template-columns: 90px repeat(2, 1fr);
+  }
+}
+
+/* Answers kept for after you try. */
+.lx-reveal {
+  border-top: 1px solid var(--line);
+}
+.lx-reveal > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--blue-ink);
+}
+.lx-reveal > summary::-webkit-details-marker {
+  display: none;
+}
+.lx-reveal > summary::before {
+  content: '+';
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.lx-reveal[open] > summary::before {
+  transform: rotate(45deg);
+}
+.lx-reveal-bd {
+  padding-bottom: 6px;
+}
+
+/*
+ * Step-by-step animations, as in the slides.
+ * Without the player (no JS, reduced motion, or "Tout afficher") the page shows the final
+ * state: frames that only lived for some steps are hidden, captions read as a list.
+ */
+.lx .rv[data-until]:not(.on),
+.lx .hlband:not(.on) {
+  display: none;
+}
+.lx .capx > .rv[data-until]:not(.on) {
+  display: block;
+}
+.lx .code pre {
+  position: relative;
+}
+.lx .hlband {
+  border-radius: 2px;
+}
+
+.lx.lx-play .rv {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lx.lx-play .rv.on {
+  opacity: 1;
+  transform: none;
+}
+.lx.lx-play svg .rv,
+.lx.lx-play tr.rv,
+.lx.lx-play td.rv,
+.lx.lx-play th.rv,
+.lx.lx-play .capx > .rv,
+.lx.lx-play .hlband {
+  transform: none;
+}
+.lx.lx-play svg .rv {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lx.lx-play svg .rv.dr {
+  opacity: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lx.lx-play svg .rv.dr.on {
+  stroke-dashoffset: 0;
+}
+.lx.lx-play .rv[data-until]:not(.on) {
+  display: revert;
+}
+.lx.lx-play .hlband:not(.on) {
+  display: block;
+}
+.lx .rv.sw:not(.on),
+.lx.lx-play .rv.sw:not(.on) {
+  display: none;
+}
+/* One caption at a time, in the same place, like on the slide. */
+.lx.lx-play .capx > * {
+  grid-area: 1 / 1;
+}
+.lx.lx-play .capx .cap-box {
+  border-left-color: var(--blue);
+}
+.lx .dpg td {
+  transition: background 0.35s, color 0.35s;
+}

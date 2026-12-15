@@ -1,0 +1,1832 @@
+{
+ "s01-introduction-poo": [
+  {
+   "id": "s01-introduction-poo-q1",
+   "question": "Qu’est-ce qu’une classe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un fichier Java"
+    },
+    {
+     "id": "B",
+     "text": "Le modèle (moule) à partir duquel on crée des objets"
+    },
+    {
+     "id": "C",
+     "text": "Un objet particulier"
+    },
+    {
+     "id": "D",
+     "text": "Une variable"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les objets sont des instances de la classe."
+  },
+  {
+   "id": "s01-introduction-poo-q2",
+   "question": "Les trois caractéristiques d’un objet sont…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Public, privé, protégé"
+    },
+    {
+     "id": "B",
+     "text": "État, comportement, identité"
+    },
+    {
+     "id": "C",
+     "text": "Classe, méthode, attribut"
+    },
+    {
+     "id": "D",
+     "text": "Nom, type, taille"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Deux objets de même état restent deux objets distincts : ils ont chacun leur identité."
+  },
+  {
+   "id": "s01-introduction-poo-q3",
+   "question": "Etudiant a = new Etudiant(); Etudiant b = a; b.nom = \"Sara\"; que vaut a.nom ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\"Sara\""
+    },
+    {
+     "id": "B",
+     "text": "L’ancien nom"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur"
+    },
+    {
+     "id": "D",
+     "text": "null"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "a et b désignent le même objet : une seule instance, deux références."
+  },
+  {
+   "id": "s01-introduction-poo-q4",
+   "question": "Quels sont les quatre piliers de la POO ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Abstraction, encapsulation, héritage, polymorphisme"
+    },
+    {
+     "id": "B",
+     "text": "Compiler, exécuter, tester, livrer"
+    },
+    {
+     "id": "C",
+     "text": "Classe, objet, méthode, attribut"
+    },
+    {
+     "id": "D",
+     "text": "Java, C++, Python, C#"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Ce sont les quatre notions qui organisent tout le cours."
+  },
+  {
+   "id": "s01-introduction-poo-q5",
+   "question": "Quelle limite du procédural la POO corrige-t-elle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Données et traitements séparés, que tout le programme peut modifier"
+    },
+    {
+     "id": "B",
+     "text": "Les boucles"
+    },
+    {
+     "id": "C",
+     "text": "Les fonctions"
+    },
+    {
+     "id": "D",
+     "text": "La vitesse"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’objet réunit données et traitements et protège son état."
+  }
+ ],
+ "s02-classes-objets-encapsulation": [
+  {
+   "id": "s02-classes-objets-encapsulation-q1",
+   "question": "Pourquoi déclarer un attribut private ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour le rendre constant"
+    },
+    {
+     "id": "B",
+     "text": "Pour l’accélérer"
+    },
+    {
+     "id": "C",
+     "text": "Pour le cacher dans l’interface graphique"
+    },
+    {
+     "id": "D",
+     "text": "Pour que seules les méthodes de la classe puissent le modifier"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est l’encapsulation : la classe contrôle son état."
+  },
+  {
+   "id": "s02-classes-objets-encapsulation-q2",
+   "question": "Où placer la règle « le solde ne doit pas devenir négatif » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans la méthode retirer de la classe"
+    },
+    {
+     "id": "B",
+     "text": "Dans un commentaire"
+    },
+    {
+     "id": "C",
+     "text": "Partout où on retire"
+    },
+    {
+     "id": "D",
+     "text": "Dans main"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une règle placée dans la classe s’applique à tous les appelants."
+  },
+  {
+   "id": "s02-classes-objets-encapsulation-q3",
+   "question": "Quand le constructeur s’exécute-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Jamais automatiquement"
+    },
+    {
+     "id": "B",
+     "text": "À chaque new"
+    },
+    {
+     "id": "C",
+     "text": "Au chargement du programme"
+    },
+    {
+     "id": "D",
+     "text": "Au premier appel de méthode"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il initialise l’objet à sa création."
+  },
+  {
+   "id": "s02-classes-objets-encapsulation-q4",
+   "question": "Un attribut static est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Constant"
+    },
+    {
+     "id": "B",
+     "text": "Inaccessible"
+    },
+    {
+     "id": "C",
+     "text": "Partagé par toutes les instances de la classe"
+    },
+    {
+     "id": "D",
+     "text": "Privé"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il appartient à la classe, pas à chaque objet."
+  },
+  {
+   "id": "s02-classes-objets-encapsulation-q5",
+   "question": "À quoi sert toString() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À copier l’objet"
+    },
+    {
+     "id": "B",
+     "text": "À donner une représentation lisible de l’objet"
+    },
+    {
+     "id": "C",
+     "text": "À convertir en nombre"
+    },
+    {
+     "id": "D",
+     "text": "À comparer deux objets"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "println(obj) appelle toString()."
+  }
+ ],
+ "s03-associations-agregations-compositions": [
+  {
+   "id": "s03-associations-agregations-compositions-q1",
+   "question": "Une maison et ses pièces : les pièces disparaissent avec la maison. C’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un héritage"
+    },
+    {
+     "id": "B",
+     "text": "Une agrégation"
+    },
+    {
+     "id": "C",
+     "text": "Une composition"
+    },
+    {
+     "id": "D",
+     "text": "Une association"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Composition : le tout possède ses parties et contrôle leur durée de vie."
+  },
+  {
+   "id": "s03-associations-agregations-compositions-q2",
+   "question": "Un département et ses enseignants, qui existent sans lui. C’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un héritage"
+    },
+    {
+     "id": "B",
+     "text": "Une agrégation"
+    },
+    {
+     "id": "C",
+     "text": "Une interface"
+    },
+    {
+     "id": "D",
+     "text": "Une composition"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Agrégation : les parties survivent au tout."
+  },
+  {
+   "id": "s03-associations-agregations-compositions-q3",
+   "question": "Comment traduit-on une association en Java ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par un attribut qui référence l’autre objet"
+    },
+    {
+     "id": "B",
+     "text": "Par static"
+    },
+    {
+     "id": "C",
+     "text": "Par extends"
+    },
+    {
+     "id": "D",
+     "text": "Par une interface"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un enseignant garde une référence vers son module, par exemple."
+  },
+  {
+   "id": "s03-associations-agregations-compositions-q4",
+   "question": "La cardinalité 1..* signifie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Exactement un"
+    },
+    {
+     "id": "B",
+     "text": "Zéro ou un"
+    },
+    {
+     "id": "C",
+     "text": "Au moins un"
+    },
+    {
+     "id": "D",
+     "text": "Aucun"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Au moins un, sans maximum."
+  },
+  {
+   "id": "s03-associations-agregations-compositions-q5",
+   "question": "En composition, qui crée les parties ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le tout, dans son constructeur"
+    },
+    {
+     "id": "B",
+     "text": "Les parties elles-mêmes"
+    },
+    {
+     "id": "C",
+     "text": "Le main"
+    },
+    {
+     "id": "D",
+     "text": "Personne"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le tout crée ses parties et ne les partage pas."
+  }
+ ],
+ "s04-collections-java-integrite-referentielle": [
+  {
+   "id": "s04-collections-java-integrite-referentielle-q1",
+   "question": "Quelle collection retrouve une valeur par sa clé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "HashSet"
+    },
+    {
+     "id": "B",
+     "text": "Tableau"
+    },
+    {
+     "id": "C",
+     "text": "ArrayList"
+    },
+    {
+     "id": "D",
+     "text": "HashMap"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une Map associe clé et valeur."
+  },
+  {
+   "id": "s04-collections-java-integrite-referentielle-q2",
+   "question": "Pourquoi écrit-on List<Integer> et non List<int> ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par habitude"
+    },
+    {
+     "id": "B",
+     "text": "int est plus lent"
+    },
+    {
+     "id": "C",
+     "text": "C’est équivalent"
+    },
+    {
+     "id": "D",
+     "text": "Les génériques n’acceptent que des types objets"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Integer est la classe enveloppe de int."
+  },
+  {
+   "id": "s04-collections-java-integrite-referentielle-q3",
+   "question": "Pour utiliser des objets comme clés d’une HashMap, il faut redéfinir…",
+   "options": [
+    {
+     "id": "A",
+     "text": "equals et hashCode"
+    },
+    {
+     "id": "B",
+     "text": "clone"
+    },
+    {
+     "id": "C",
+     "text": "compareTo"
+    },
+    {
+     "id": "D",
+     "text": "toString"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Deux objets « égaux » doivent avoir le même hashCode."
+  },
+  {
+   "id": "s04-collections-java-integrite-referentielle-q4",
+   "question": "Quelle collection interdit les doublons ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "List"
+    },
+    {
+     "id": "B",
+     "text": "ArrayList"
+    },
+    {
+     "id": "C",
+     "text": "Map (valeurs)"
+    },
+    {
+     "id": "D",
+     "text": "Set"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un Set contient chaque élément au plus une fois."
+  },
+  {
+   "id": "s04-collections-java-integrite-referentielle-q5",
+   "question": "Qu’est-ce qu’une référence orpheline ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une variable non initialisée"
+    },
+    {
+     "id": "B",
+     "text": "Une méthode statique"
+    },
+    {
+     "id": "C",
+     "text": "Un objet qui pointe encore vers un objet supprimé du système"
+    },
+    {
+     "id": "D",
+     "text": "Une classe sans parent"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’intégrité référentielle exige de mettre à jour les deux côtés d’une relation."
+  }
+ ],
+ "s05-heritage": [
+  {
+   "id": "s05-heritage-q1",
+   "question": "Quel test valide un héritage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "« a un »"
+    },
+    {
+     "id": "B",
+     "text": "« utilise un »"
+    },
+    {
+     "id": "C",
+     "text": "« crée un »"
+    },
+    {
+     "id": "D",
+     "text": "« est un »"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un Etudiant est une Personne : l’héritage convient."
+  },
+  {
+   "id": "s05-heritage-q2",
+   "question": "Dans quel ordre s’exécutent les constructeurs de A (parent) et B (enfant) lors de new B() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A puis B"
+    },
+    {
+     "id": "B",
+     "text": "Seulement A"
+    },
+    {
+     "id": "C",
+     "text": "B puis A"
+    },
+    {
+     "id": "D",
+     "text": "Seulement B"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On construit par le haut : super() d’abord."
+  },
+  {
+   "id": "s05-heritage-q3",
+   "question": "Redéfinir une méthode, c’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ajouter un paramètre"
+    },
+    {
+     "id": "B",
+     "text": "La rendre privée"
+    },
+    {
+     "id": "C",
+     "text": "Réécrire dans la sous-classe une méthode de même signature"
+    },
+    {
+     "id": "D",
+     "text": "Lui donner un autre nom"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Ajouter un paramètre, c’est surcharger."
+  },
+  {
+   "id": "s05-heritage-q4",
+   "question": "Une classe déclarée final…",
+   "options": [
+    {
+     "id": "A",
+     "text": "N’a pas de méthodes"
+    },
+    {
+     "id": "B",
+     "text": "Ne peut pas être héritée"
+    },
+    {
+     "id": "C",
+     "text": "Ne peut pas être instanciée"
+    },
+    {
+     "id": "D",
+     "text": "Est abstraite"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "final empêche l’héritage (ou la redéfinition pour une méthode)."
+  },
+  {
+   "id": "s05-heritage-q5",
+   "question": "De quelle classe héritent toutes les classes Java ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Object"
+    },
+    {
+     "id": "B",
+     "text": "System"
+    },
+    {
+     "id": "C",
+     "text": "Class"
+    },
+    {
+     "id": "D",
+     "text": "Main"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Object est la racine de la hiérarchie."
+  }
+ ],
+ "s06-polymorphisme-abstraites-interfaces": [
+  {
+   "id": "s06-polymorphisme-abstraites-interfaces-q1",
+   "question": "Personne p = new Etudiant(); p.afficher(); quelle méthode s’exécute ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Celle d’Etudiant si elle est redéfinie"
+    },
+    {
+     "id": "B",
+     "text": "Aucune"
+    },
+    {
+     "id": "C",
+     "text": "Celle de Personne"
+    },
+    {
+     "id": "D",
+     "text": "Les deux"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Liaison dynamique : c’est le type réel de l’objet qui décide."
+  },
+  {
+   "id": "s06-polymorphisme-abstraites-interfaces-q2",
+   "question": "Une classe abstraite…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Peut être instanciée"
+    },
+    {
+     "id": "B",
+     "text": "N’a pas d’attributs"
+    },
+    {
+     "id": "C",
+     "text": "Ne peut pas être instanciée"
+    },
+    {
+     "id": "D",
+     "text": "Est une interface"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Elle sert de parent incomplet."
+  },
+  {
+   "id": "s06-polymorphisme-abstraites-interfaces-q3",
+   "question": "Combien d’interfaces une classe Java peut-elle implémenter ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une seule"
+    },
+    {
+     "id": "B",
+     "text": "Plusieurs"
+    },
+    {
+     "id": "C",
+     "text": "Deux au plus"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une seule classe parente, mais plusieurs interfaces."
+  },
+  {
+   "id": "s06-polymorphisme-abstraites-interfaces-q4",
+   "question": "À quoi sert instanceof ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À créer un objet"
+    },
+    {
+     "id": "B",
+     "text": "À hériter"
+    },
+    {
+     "id": "C",
+     "text": "À tester le type réel d’un objet avant un cast"
+    },
+    {
+     "id": "D",
+     "text": "À comparer deux valeurs"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On vérifie avant de faire un downcasting."
+  },
+  {
+   "id": "s06-polymorphisme-abstraites-interfaces-q5",
+   "question": "Pour trier des objets avec Collections.sort, la classe implémente…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Runnable"
+    },
+    {
+     "id": "B",
+     "text": "Serializable"
+    },
+    {
+     "id": "C",
+     "text": "Comparable"
+    },
+    {
+     "id": "D",
+     "text": "Cloneable"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "compareTo définit l’ordre naturel."
+  }
+ ],
+ "s07-exceptions": [
+  {
+   "id": "s07-exceptions-q1",
+   "question": "Quand le bloc finally s’exécute-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seulement en cas d’erreur"
+    },
+    {
+     "id": "B",
+     "text": "Jamais si return"
+    },
+    {
+     "id": "C",
+     "text": "Seulement sans erreur"
+    },
+    {
+     "id": "D",
+     "text": "Toujours"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Même après un return ou une exception."
+  },
+  {
+   "id": "s07-exceptions-q2",
+   "question": "Que se passe-t-il si une exception n’est attrapée nulle part ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle remonte la pile d’appels et arrête le programme"
+    },
+    {
+     "id": "B",
+     "text": "Elle devient un warning"
+    },
+    {
+     "id": "C",
+     "text": "Rien"
+    },
+    {
+     "id": "D",
+     "text": "Elle est ignorée"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La trace affichée montre le chemin de propagation."
+  },
+  {
+   "id": "s07-exceptions-q3",
+   "question": "Quelle est la différence entre throw et throws ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "throw lève une exception, throws la déclare dans la signature"
+    },
+    {
+     "id": "B",
+     "text": "Aucune"
+    },
+    {
+     "id": "C",
+     "text": "throws lève, throw déclare"
+    },
+    {
+     "id": "D",
+     "text": "throw est pour C++"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "throws prévient l’appelant qu’il devra gérer l’exception."
+  },
+  {
+   "id": "s07-exceptions-q4",
+   "question": "Pour créer sa propre exception vérifiée, on hérite de…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Object"
+    },
+    {
+     "id": "B",
+     "text": "Exception"
+    },
+    {
+     "id": "C",
+     "text": "Throwable directement"
+    },
+    {
+     "id": "D",
+     "text": "Error"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "RuntimeException donnerait une exception non vérifiée."
+  },
+  {
+   "id": "s07-exceptions-q5",
+   "question": "Pourquoi éviter catch (Exception e) {} vide ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est interdit"
+    },
+    {
+     "id": "B",
+     "text": "Ça ne compile pas"
+    },
+    {
+     "id": "C",
+     "text": "C’est lent"
+    },
+    {
+     "id": "D",
+     "text": "L’erreur est avalée en silence et devient introuvable"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faut traiter, journaliser ou relancer."
+  }
+ ],
+ "s08-cpp-memoire-raii": [
+  {
+   "id": "s08-cpp-memoire-raii-q1",
+   "question": "Où vit un objet créé avec new en C++ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le registre"
+    },
+    {
+     "id": "B",
+     "text": "Sur le tas"
+    },
+    {
+     "id": "C",
+     "text": "Sur la pile"
+    },
+    {
+     "id": "D",
+     "text": "Dans le fichier"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il faut le libérer avec delete, ou le confier à un pointeur intelligent."
+  },
+  {
+   "id": "s08-cpp-memoire-raii-q2",
+   "question": "Quand le destructeur d’un objet local s’exécute-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Au prochain new"
+    },
+    {
+     "id": "B",
+     "text": "Jamais"
+    },
+    {
+     "id": "C",
+     "text": "À la fin de sa portée"
+    },
+    {
+     "id": "D",
+     "text": "Quand le ramasse-miettes passe"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est ce qui rend le RAII fiable."
+  },
+  {
+   "id": "s08-cpp-memoire-raii-q3",
+   "question": "Le principe RAII signifie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un ramasse-miettes"
+    },
+    {
+     "id": "B",
+     "text": "Une ressource = un objet dont le destructeur la libère"
+    },
+    {
+     "id": "C",
+     "text": "Tout allouer sur le tas"
+    },
+    {
+     "id": "D",
+     "text": "Ne jamais utiliser new"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Acquérir dans le constructeur, libérer dans le destructeur."
+  },
+  {
+   "id": "s08-cpp-memoire-raii-q4",
+   "question": "Pourquoi un destructeur de classe de base doit-il être virtual ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour que delete via un pointeur de base appelle aussi le destructeur dérivé"
+    },
+    {
+     "id": "B",
+     "text": "Pour l’héritage multiple"
+    },
+    {
+     "id": "C",
+     "text": "C’est obligatoire pour compiler"
+    },
+    {
+     "id": "D",
+     "text": "Pour aller plus vite"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sans virtual, la partie dérivée n’est pas détruite."
+  },
+  {
+   "id": "s08-cpp-memoire-raii-q5",
+   "question": "Quel pointeur intelligent possède seul son objet ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "weak_ptr"
+    },
+    {
+     "id": "B",
+     "text": "unique_ptr"
+    },
+    {
+     "id": "C",
+     "text": "auto"
+    },
+    {
+     "id": "D",
+     "text": "shared_ptr"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "unique_ptr ne se copie pas, il se déplace."
+  }
+ ],
+ "s09-python-objets": [
+  {
+   "id": "s09-python-objets-q1",
+   "question": "Que représente self dans une méthode Python ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le parent"
+    },
+    {
+     "id": "B",
+     "text": "L’objet sur lequel la méthode est appelée"
+    },
+    {
+     "id": "C",
+     "text": "Le module"
+    },
+    {
+     "id": "D",
+     "text": "La classe"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est l’équivalent explicite de this."
+  },
+  {
+   "id": "s09-python-objets-q2",
+   "question": "Un attribut nommé _solde est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Constant"
+    },
+    {
+     "id": "B",
+     "text": "Privé, inaccessible"
+    },
+    {
+     "id": "C",
+     "text": "Statique"
+    },
+    {
+     "id": "D",
+     "text": "Privé par convention seulement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Python ne l’interdit pas : le soulignement signale l’intention."
+  },
+  {
+   "id": "s09-python-objets-q3",
+   "question": "Quelle méthode spéciale définit l’opérateur + ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "__sum__"
+    },
+    {
+     "id": "B",
+     "text": "__radd__ seulement"
+    },
+    {
+     "id": "C",
+     "text": "__plus__"
+    },
+    {
+     "id": "D",
+     "text": "__add__"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "p1 + p2 appelle p1.__add__(p2)."
+  },
+  {
+   "id": "s09-python-objets-q4",
+   "question": "Que décrit le MRO ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les exceptions"
+    },
+    {
+     "id": "B",
+     "text": "Les modules importés"
+    },
+    {
+     "id": "C",
+     "text": "L’ordre de recherche des méthodes dans l’héritage multiple"
+    },
+    {
+     "id": "D",
+     "text": "La mémoire utilisée"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "super() suit cet ordre."
+  },
+  {
+   "id": "s09-python-objets-q5",
+   "question": "Le duck typing signifie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Typage statique strict"
+    },
+    {
+     "id": "B",
+     "text": "Les types sont vérifiés à la compilation"
+    },
+    {
+     "id": "C",
+     "text": "Un objet convient s’il possède les méthodes utilisées"
+    },
+    {
+     "id": "D",
+     "text": "Tout hérite de Duck"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "« Si ça cancane comme un canard… »"
+  }
+ ],
+ "s10-multithreading": [
+  {
+   "id": "s10-multithreading-q1",
+   "question": "Pour lancer un thread Java, on appelle…",
+   "options": [
+    {
+     "id": "A",
+     "text": "go()"
+    },
+    {
+     "id": "B",
+     "text": "execute()"
+    },
+    {
+     "id": "C",
+     "text": "run()"
+    },
+    {
+     "id": "D",
+     "text": "start()"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "run() exécute le code dans le thread courant, sans parallélisme."
+  },
+  {
+   "id": "s10-multithreading-q2",
+   "question": "Qu’est-ce qu’une race condition ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un résultat qui dépend de l’ordre d’exécution de threads concurrents"
+    },
+    {
+     "id": "B",
+     "text": "Un thread plus rapide"
+    },
+    {
+     "id": "C",
+     "text": "Un deadlock"
+    },
+    {
+     "id": "D",
+     "text": "Une exception"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le test et l’action ne sont pas atomiques."
+  },
+  {
+   "id": "s10-multithreading-q3",
+   "question": "Que garantit synchronized ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un seul thread à la fois dans la section critique"
+    },
+    {
+     "id": "B",
+     "text": "L’absence d’exceptions"
+    },
+    {
+     "id": "C",
+     "text": "L’ordre de démarrage"
+    },
+    {
+     "id": "D",
+     "text": "La vitesse"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le verrou de l’objet protège la section."
+  },
+  {
+   "id": "s10-multithreading-q4",
+   "question": "Un deadlock survient quand…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La mémoire est pleine"
+    },
+    {
+     "id": "B",
+     "text": "On oublie start()"
+    },
+    {
+     "id": "C",
+     "text": "Un thread finit"
+    },
+    {
+     "id": "D",
+     "text": "Deux threads s’attendent mutuellement pour des verrous"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Prendre les verrous toujours dans le même ordre l’évite."
+  },
+  {
+   "id": "s10-multithreading-q5",
+   "question": "À quoi sert un ExecutorService ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À réutiliser un pool de threads pour des tâches"
+    },
+    {
+     "id": "B",
+     "text": "À créer un thread par tâche"
+    },
+    {
+     "id": "C",
+     "text": "À synchroniser"
+    },
+    {
+     "id": "D",
+     "text": "À arrêter Java"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Créer des milliers de threads coûte cher."
+  }
+ ],
+ "s11-gui-mvc-projet": [
+  {
+   "id": "s11-gui-mvc-projet-q1",
+   "question": "Dans MVC, qui contient les données et les règles métier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le main"
+    },
+    {
+     "id": "B",
+     "text": "Le modèle"
+    },
+    {
+     "id": "C",
+     "text": "La vue"
+    },
+    {
+     "id": "D",
+     "text": "Le contrôleur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le modèle ne connaît pas l’interface."
+  },
+  {
+   "id": "s11-gui-mvc-projet-q2",
+   "question": "Pourquoi ne pas faire un long calcul dans un listener Swing ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est interdit"
+    },
+    {
+     "id": "B",
+     "text": "Swing plante"
+    },
+    {
+     "id": "C",
+     "text": "Le calcul est faux"
+    },
+    {
+     "id": "D",
+     "text": "Cela bloque le fil des événements : l’interface se fige"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On délègue le travail à un autre thread (SwingWorker)."
+  },
+  {
+   "id": "s11-gui-mvc-projet-q3",
+   "question": "Qui réagit au clic et met à jour le modèle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La vue"
+    },
+    {
+     "id": "B",
+     "text": "La base de données"
+    },
+    {
+     "id": "C",
+     "text": "Le modèle"
+    },
+    {
+     "id": "D",
+     "text": "Le contrôleur"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le contrôleur traduit les actions de l’utilisateur."
+  },
+  {
+   "id": "s11-gui-mvc-projet-q4",
+   "question": "À quoi sert un gestionnaire de disposition (layout) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À gérer les clics"
+    },
+    {
+     "id": "B",
+     "text": "À placer les composants automatiquement"
+    },
+    {
+     "id": "C",
+     "text": "À dessiner"
+    },
+    {
+     "id": "D",
+     "text": "À stocker les données"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "BorderLayout, GridLayout, FlowLayout…"
+  },
+  {
+   "id": "s11-gui-mvc-projet-q5",
+   "question": "Quel bénéfice apporte la séparation MVC ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Changer l’interface sans toucher au modèle, tester le modèle seul"
+    },
+    {
+     "id": "B",
+     "text": "Moins de classes"
+    },
+    {
+     "id": "C",
+     "text": "Plus de vitesse"
+    },
+    {
+     "id": "D",
+     "text": "Aucun"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Chaque rôle évolue indépendamment."
+  }
+ ],
+ "s12-jdbc-dao": [
+  {
+   "id": "s12-jdbc-dao-q1",
+   "question": "Pourquoi utiliser PreparedStatement plutôt que concaténer des chaînes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour se protéger de l’injection SQL"
+    },
+    {
+     "id": "B",
+     "text": "C’est plus court"
+    },
+    {
+     "id": "C",
+     "text": "C’est obligatoire"
+    },
+    {
+     "id": "D",
+     "text": "Pour aller plus vite uniquement"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les paramètres ne sont jamais interprétés comme du SQL."
+  },
+  {
+   "id": "s12-jdbc-dao-q2",
+   "question": "Que renvoie executeQuery pour un SELECT ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un entier"
+    },
+    {
+     "id": "B",
+     "text": "Un ResultSet"
+    },
+    {
+     "id": "C",
+     "text": "Une liste"
+    },
+    {
+     "id": "D",
+     "text": "Rien"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On le parcourt avec next()."
+  },
+  {
+   "id": "s12-jdbc-dao-q3",
+   "question": "Une transaction garantit que…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La base est en mémoire"
+    },
+    {
+     "id": "B",
+     "text": "Les requêtes sont rapides"
+    },
+    {
+     "id": "C",
+     "text": "Un groupe d’opérations réussit entièrement ou pas du tout"
+    },
+    {
+     "id": "D",
+     "text": "Les mots de passe sont chiffrés"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "commit ou rollback."
+  },
+  {
+   "id": "s12-jdbc-dao-q4",
+   "question": "Le contrôleur, avec le patron DAO, connaît…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La structure des tables"
+    },
+    {
+     "id": "B",
+     "text": "La connexion JDBC"
+    },
+    {
+     "id": "C",
+     "text": "Seulement l’interface DAO"
+    },
+    {
+     "id": "D",
+     "text": "Le SQL"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On peut changer de base sans toucher au contrôleur."
+  },
+  {
+   "id": "s12-jdbc-dao-q5",
+   "question": "Que faut-il faire des connexions JDBC après usage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien"
+    },
+    {
+     "id": "B",
+     "text": "Les sérialiser"
+    },
+    {
+     "id": "C",
+     "text": "Les garder ouvertes"
+    },
+    {
+     "id": "D",
+     "text": "Les fermer (try-with-resources)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une connexion non fermée finit par épuiser le serveur."
+  }
+ ],
+ "s13-atelier-conception-projet": [
+  {
+   "id": "s13-atelier-conception-projet-q1",
+   "question": "Dans un énoncé, les noms suggèrent souvent…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des classes ou attributs"
+    },
+    {
+     "id": "B",
+     "text": "Des méthodes"
+    },
+    {
+     "id": "C",
+     "text": "Des tests"
+    },
+    {
+     "id": "D",
+     "text": "Des boucles"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les verbes suggèrent les méthodes."
+  },
+  {
+   "id": "s13-atelier-conception-projet-q2",
+   "question": "Que vérifie un test JUnit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le réseau"
+    },
+    {
+     "id": "B",
+     "text": "Le style"
+    },
+    {
+     "id": "C",
+     "text": "Qu’une méthode produit le résultat attendu"
+    },
+    {
+     "id": "D",
+     "text": "La vitesse"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "assertEquals(attendu, obtenu)."
+  },
+  {
+   "id": "s13-atelier-conception-projet-q3",
+   "question": "Pourquoi une architecture en couches ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour le rapport"
+    },
+    {
+     "id": "B",
+     "text": "Pour Git"
+    },
+    {
+     "id": "C",
+     "text": "Pour séparer présentation, métier et accès aux données"
+    },
+    {
+     "id": "D",
+     "text": "Pour multiplier les fichiers"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque couche ne dépend que de celle du dessous."
+  },
+  {
+   "id": "s13-atelier-conception-projet-q4",
+   "question": "Avec Git, deux personnes travaillent sans s’écraser grâce…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Au rapport"
+    },
+    {
+     "id": "B",
+     "text": "Aux branches et aux fusions"
+    },
+    {
+     "id": "C",
+     "text": "Aux e-mails"
+    },
+    {
+     "id": "D",
+     "text": "À la clé USB"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chacun travaille sur sa branche puis fusionne."
+  },
+  {
+   "id": "s13-atelier-conception-projet-q5",
+   "question": "Quel élément ne doit pas manquer dans un rapport technique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le diagramme de classes et les choix de conception"
+    },
+    {
+     "id": "B",
+     "text": "La liste des bugs cachés"
+    },
+    {
+     "id": "C",
+     "text": "Le code complet imprimé"
+    },
+    {
+     "id": "D",
+     "text": "Les mots de passe"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le rapport explique et justifie la conception."
+  }
+ ],
+ "s14-finalisation-integration": [
+  {
+   "id": "s14-finalisation-integration-q1",
+   "question": "Avant de livrer, pourquoi tester sur une autre machine ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour la vitesse"
+    },
+    {
+     "id": "B",
+     "text": "Pour détecter les dépendances et chemins propres à son poste"
+    },
+    {
+     "id": "C",
+     "text": "Pour Git"
+    },
+    {
+     "id": "D",
+     "text": "C’est inutile"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un chemin absolu ou une bibliothèque manquante n’apparaît que là."
+  },
+  {
+   "id": "s14-finalisation-integration-q2",
+   "question": "Que faire d’une saisie invalide de l’utilisateur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La valider, rattraper l’erreur et expliquer"
+    },
+    {
+     "id": "B",
+     "text": "Laisser planter"
+    },
+    {
+     "id": "C",
+     "text": "L’ignorer"
+    },
+    {
+     "id": "D",
+     "text": "Redémarrer"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Valider, rattraper, expliquer."
+  },
+  {
+   "id": "s14-finalisation-integration-q3",
+   "question": "Une liste vide passée au calcul de moyenne est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Impossible"
+    },
+    {
+     "id": "B",
+     "text": "Sans conséquence"
+    },
+    {
+     "id": "C",
+     "text": "Un cas limite à traiter"
+    },
+    {
+     "id": "D",
+     "text": "Une erreur de Java"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Diviser par zéro guette."
+  },
+  {
+   "id": "s14-finalisation-integration-q4",
+   "question": "Que doit contenir le livrable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Code, instructions de lancement, rapport"
+    },
+    {
+     "id": "B",
+     "text": "Le code seulement"
+    },
+    {
+     "id": "C",
+     "text": "Le dossier .git uniquement"
+    },
+    {
+     "id": "D",
+     "text": "Une vidéo"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Quelqu’un d’autre doit pouvoir lancer le projet."
+  },
+  {
+   "id": "s14-finalisation-integration-q5",
+   "question": "Prédire la sortie d’un programme oblige à…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Deviner"
+    },
+    {
+     "id": "B",
+     "text": "Suivre l’exécution pas à pas (types, références, appels)"
+    },
+    {
+     "id": "C",
+     "text": "Le réécrire"
+    },
+    {
+     "id": "D",
+     "text": "Le compiler"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est l’exercice de trace."
+  }
+ ],
+ "s15-livraison-et-bilan": [
+  {
+   "id": "s15-livraison-et-bilan-q1",
+   "question": "Surcharge ou redéfinition : même nom, paramètres différents, même classe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Héritage"
+    },
+    {
+     "id": "B",
+     "text": "Polymorphisme dynamique"
+    },
+    {
+     "id": "C",
+     "text": "Surcharge"
+    },
+    {
+     "id": "D",
+     "text": "Redéfinition"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La surcharge se résout à la compilation."
+  },
+  {
+   "id": "s15-livraison-et-bilan-q2",
+   "question": "== entre deux objets Java compare…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Leur hashCode"
+    },
+    {
+     "id": "B",
+     "text": "Leur contenu"
+    },
+    {
+     "id": "C",
+     "text": "Leurs références"
+    },
+    {
+     "id": "D",
+     "text": "Leur toString"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Pour comparer le contenu, on utilise equals."
+  },
+  {
+   "id": "s15-livraison-et-bilan-q3",
+   "question": "Quel langage libère automatiquement la mémoire par ramasse-miettes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucun"
+    },
+    {
+     "id": "B",
+     "text": "C"
+    },
+    {
+     "id": "C",
+     "text": "Java"
+    },
+    {
+     "id": "D",
+     "text": "C++"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "En C++, ce sont les destructeurs et le RAII."
+  },
+  {
+   "id": "s15-livraison-et-bilan-q4",
+   "question": "Une interface Java peut-elle être instanciée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Non"
+    },
+    {
+     "id": "B",
+     "text": "Seulement si elle est publique"
+    },
+    {
+     "id": "C",
+     "text": "Oui"
+    },
+    {
+     "id": "D",
+     "text": "Avec new uniquement"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On instancie une classe qui l’implémente."
+  },
+  {
+   "id": "s15-livraison-et-bilan-q5",
+   "question": "La méthode pour aborder un exercice « prédire la sortie » est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Compiler"
+    },
+    {
+     "id": "B",
+     "text": "Lire la dernière ligne"
+    },
+    {
+     "id": "C",
+     "text": "Tracer l’état des objets et des références à chaque instruction"
+    },
+    {
+     "id": "D",
+     "text": "Chercher sur internet"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un tableau de trace évite les pièges de références partagées."
+  }
+ ]
+}

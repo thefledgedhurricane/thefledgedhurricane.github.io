@@ -7,10 +7,14 @@ export default function Quiz({
   questions,
   passed,
   onPass,
+  heading = 'Quiz',
+  passMessage = 'Quiz validé : la leçon suivante est ouverte.',
 }: {
   questions: QuizQuestion[];
   passed: boolean;
   onPass: (score: number) => void;
+  heading?: string;
+  passMessage?: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
@@ -27,7 +31,7 @@ export default function Quiz({
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="text-3xl lg:text-4xl">Quiz</h2>
+        <h2 className="text-3xl lg:text-4xl">{heading}</h2>
         <p className="text-[15px] text-ink-600">
           {questions.length} question{questions.length > 1 ? 's' : ''}, {PASS_MARK} % pour valider
         </p>
@@ -90,7 +94,7 @@ export default function Quiz({
           <>
             <p className="num text-3xl text-navy-900">{score} %</p>
             <p className="text-ink-700">
-              {score >= PASS_MARK ? 'Quiz validé : la leçon suivante est ouverte.' : `Il faut ${PASS_MARK} %. Relisez les explications puis réessayez.`}
+              {score >= PASS_MARK ? passMessage : `Il faut ${PASS_MARK} %. Relisez les explications puis réessayez.`}
             </p>
             <button
               type="button"

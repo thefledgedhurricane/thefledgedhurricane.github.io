@@ -1,0 +1,1710 @@
+{
+ "s01-introduction-ia": [
+  {
+   "id": "s01-introduction-ia-q1",
+   "question": "Que mesure le test de Turing ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La vitesse d’un ordinateur"
+    },
+    {
+     "id": "B",
+     "text": "La capacité d’une machine à passer pour un humain en conversation"
+    },
+    {
+     "id": "C",
+     "text": "La mémoire"
+    },
+    {
+     "id": "D",
+     "text": "La rationalité d’un agent"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est l’approche « agir comme un humain »."
+  },
+  {
+   "id": "s01-introduction-ia-q2",
+   "question": "Dans le cadre PEAS, que désigne le E ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Entrée"
+    },
+    {
+     "id": "B",
+     "text": "Efficacité"
+    },
+    {
+     "id": "C",
+     "text": "Erreur"
+    },
+    {
+     "id": "D",
+     "text": "Environnement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Performance, Environnement, Actionneurs, Capteurs."
+  },
+  {
+   "id": "s01-introduction-ia-q3",
+   "question": "Un agent rationnel est un agent qui…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pense comme un humain"
+    },
+    {
+     "id": "B",
+     "text": "Connaît tout son environnement"
+    },
+    {
+     "id": "C",
+     "text": "Choisit l’action qui maximise sa mesure de performance attendue"
+    },
+    {
+     "id": "D",
+     "text": "Ne se trompe jamais"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Rationnel ne veut pas dire omniscient."
+  },
+  {
+   "id": "s01-introduction-ia-q4",
+   "question": "L’« effet IA » désigne…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un hiver de l’IA"
+    },
+    {
+     "id": "B",
+     "text": "La vitesse des GPU"
+    },
+    {
+     "id": "C",
+     "text": "La peur de l’IA"
+    },
+    {
+     "id": "D",
+     "text": "Le fait qu’une tâche résolue cesse d’être considérée comme de l’IA"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La frontière de ce qu’on appelle IA recule."
+  },
+  {
+   "id": "s01-introduction-ia-q5",
+   "question": "Un environnement où l’agent voit tout l’état est dit…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Continu"
+    },
+    {
+     "id": "B",
+     "text": "Multi-agent"
+    },
+    {
+     "id": "C",
+     "text": "Entièrement observable"
+    },
+    {
+     "id": "D",
+     "text": "Stochastique"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sinon, il est partiellement observable."
+  }
+ ],
+ "s02-representation-recherche-aveugle": [
+  {
+   "id": "s02-representation-recherche-aveugle-q1",
+   "question": "Quels éléments définissent un problème de recherche ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un graphe orienté seulement"
+    },
+    {
+     "id": "B",
+     "text": "État initial, actions, test de but, coût"
+    },
+    {
+     "id": "C",
+     "text": "Un réseau de neurones"
+    },
+    {
+     "id": "D",
+     "text": "Une base de données"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est la modélisation en espace d’états."
+  },
+  {
+   "id": "s02-representation-recherche-aveugle-q2",
+   "question": "Quelle structure utilise la recherche en largeur (BFS) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un arbre binaire"
+    },
+    {
+     "id": "B",
+     "text": "Une pile"
+    },
+    {
+     "id": "C",
+     "text": "Un tas"
+    },
+    {
+     "id": "D",
+     "text": "Une file"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Premier entré, premier sorti : niveau par niveau."
+  },
+  {
+   "id": "s02-representation-recherche-aveugle-q3",
+   "question": "BFS trouve toujours…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le plus long chemin"
+    },
+    {
+     "id": "B",
+     "text": "Le chemin avec le moins d’actions"
+    },
+    {
+     "id": "C",
+     "text": "Aucun chemin"
+    },
+    {
+     "id": "D",
+     "text": "Le chemin le moins coûteux"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Optimal si toutes les actions ont le même coût."
+  },
+  {
+   "id": "s02-representation-recherche-aveugle-q4",
+   "question": "Pourquoi garder un ensemble des états déjà visités ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ce n’est pas utile"
+    },
+    {
+     "id": "B",
+     "text": "Pour trier"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter de boucler et de réexplorer"
+    },
+    {
+     "id": "D",
+     "text": "Pour l’affichage"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans lui, un graphe avec cycles fait tourner la recherche sans fin."
+  },
+  {
+   "id": "s02-representation-recherche-aveugle-q5",
+   "question": "La profondeur d’abord (DFS) consomme peu de mémoire mais…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ne trouve jamais de solution"
+    },
+    {
+     "id": "B",
+     "text": "Est toujours optimale"
+    },
+    {
+     "id": "C",
+     "text": "Peut s’enfoncer sans fin et n’est pas optimale"
+    },
+    {
+     "id": "D",
+     "text": "Utilise une file"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "D’où la profondeur limitée et l’approfondissement itératif."
+  }
+ ],
+ "s03-recherche-informee": [
+  {
+   "id": "s03-recherche-informee-q1",
+   "question": "Dans A*, f(n) vaut…",
+   "options": [
+    {
+     "id": "A",
+     "text": "g(n) × h(n)"
+    },
+    {
+     "id": "B",
+     "text": "g(n) + h(n)"
+    },
+    {
+     "id": "C",
+     "text": "g(n)"
+    },
+    {
+     "id": "D",
+     "text": "h(n)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Coût réel déjà payé plus estimation du coût restant."
+  },
+  {
+   "id": "s03-recherche-informee-q2",
+   "question": "Une heuristique admissible…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vaut toujours 0"
+    },
+    {
+     "id": "B",
+     "text": "Ne surestime jamais le coût restant"
+    },
+    {
+     "id": "C",
+     "text": "Surestime toujours"
+    },
+    {
+     "id": "D",
+     "text": "Est exacte"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est la condition pour qu’A* (version arbre) soit optimale."
+  },
+  {
+   "id": "s03-recherche-informee-q3",
+   "question": "La recherche gloutonne choisit le nœud de plus petit…",
+   "options": [
+    {
+     "id": "A",
+     "text": "g(n)"
+    },
+    {
+     "id": "B",
+     "text": "f(n)"
+    },
+    {
+     "id": "C",
+     "text": "profondeur"
+    },
+    {
+     "id": "D",
+     "text": "h(n)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle ignore le coût déjà payé et n’est pas optimale."
+  },
+  {
+   "id": "s03-recherche-informee-q4",
+   "question": "Pour le taquin, la distance de Manhattan h₂ est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Égale à h₁"
+    },
+    {
+     "id": "B",
+     "text": "Plus informée que h₁ (h₂ ≥ h₁)"
+    },
+    {
+     "id": "C",
+     "text": "Moins informée que h₁"
+    },
+    {
+     "id": "D",
+     "text": "Non admissible"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Elle domine h₁ : A* développe moins de nœuds."
+  },
+  {
+   "id": "s03-recherche-informee-q5",
+   "question": "Avec h(n) = 0 partout, A* se comporte comme…",
+   "options": [
+    {
+     "id": "A",
+     "text": "DFS"
+    },
+    {
+     "id": "B",
+     "text": "La gloutonne"
+    },
+    {
+     "id": "C",
+     "text": "La recherche à coût uniforme"
+    },
+    {
+     "id": "D",
+     "text": "Minimax"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "f = g : on développe par coût croissant."
+  }
+ ],
+ "s04-programmation-dynamique": [
+  {
+   "id": "s04-programmation-dynamique-q1",
+   "question": "Quels sont les deux ingrédients de la programmation dynamique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sous-structure optimale et sous-problèmes qui se répètent"
+    },
+    {
+     "id": "B",
+     "text": "Récursion et tri"
+    },
+    {
+     "id": "C",
+     "text": "Pile et file"
+    },
+    {
+     "id": "D",
+     "text": "Boucles et conditions"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sans chevauchement, diviser pour régner suffit."
+  },
+  {
+   "id": "s04-programmation-dynamique-q2",
+   "question": "La version top-down de la programmation dynamique utilise…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La récursion avec mémoïsation"
+    },
+    {
+     "id": "B",
+     "text": "L’aléatoire"
+    },
+    {
+     "id": "C",
+     "text": "Un tableau rempli de bas en haut"
+    },
+    {
+     "id": "D",
+     "text": "Une file de priorité"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On mémorise chaque résultat déjà calculé."
+  },
+  {
+   "id": "s04-programmation-dynamique-q3",
+   "question": "Fibonacci par programmation dynamique a une complexité…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Linéaire O(n)"
+    },
+    {
+     "id": "B",
+     "text": "O(log n) seulement"
+    },
+    {
+     "id": "C",
+     "text": "Exponentielle"
+    },
+    {
+     "id": "D",
+     "text": "O(n²)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Chaque valeur est calculée une fois."
+  },
+  {
+   "id": "s04-programmation-dynamique-q4",
+   "question": "Dans le sac à dos 0/1, chaque objet peut être…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pris en partie"
+    },
+    {
+     "id": "B",
+     "text": "Pris plusieurs fois"
+    },
+    {
+     "id": "C",
+     "text": "Coupé en deux"
+    },
+    {
+     "id": "D",
+     "text": "Pris ou laissé, en entier"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La version fractionnaire se résout par un algorithme glouton."
+  },
+  {
+   "id": "s04-programmation-dynamique-q5",
+   "question": "La case T[i][w] du sac à dos contient…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La capacité restante"
+    },
+    {
+     "id": "B",
+     "text": "Le poids de l’objet i"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre d’objets"
+    },
+    {
+     "id": "D",
+     "text": "La meilleure valeur avec les i premiers objets et une capacité w"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "T[i][w] = max(T[i−1][w], vᵢ + T[i−1][w − pᵢ])."
+  }
+ ],
+ "s05-jeux-minimax": [
+  {
+   "id": "s05-jeux-minimax-q1",
+   "question": "Minimax suppose que l’adversaire…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Fait des erreurs"
+    },
+    {
+     "id": "B",
+     "text": "Joue de façon optimale"
+    },
+    {
+     "id": "C",
+     "text": "Joue au hasard"
+    },
+    {
+     "id": "D",
+     "text": "Ne joue pas"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Face à un adversaire faible, minimax reste sûr mais peut être trop prudent."
+  },
+  {
+   "id": "s05-jeux-minimax-q2",
+   "question": "La valeur d’un nœud MIN est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La moyenne"
+    },
+    {
+     "id": "B",
+     "text": "Toujours 0"
+    },
+    {
+     "id": "C",
+     "text": "Le maximum de ses enfants"
+    },
+    {
+     "id": "D",
+     "text": "Le minimum de ses enfants"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "MIN choisit le coup le plus défavorable à MAX."
+  },
+  {
+   "id": "s05-jeux-minimax-q3",
+   "question": "Quelle est la complexité en temps de minimax ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "O(b^m)"
+    },
+    {
+     "id": "B",
+     "text": "O(b·m)"
+    },
+    {
+     "id": "C",
+     "text": "O(m)"
+    },
+    {
+     "id": "D",
+     "text": "O(b)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "b coups possibles, profondeur m : tout l’arbre est exploré."
+  },
+  {
+   "id": "s05-jeux-minimax-q4",
+   "question": "Quand l’arbre est trop grand, on…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Abandonne"
+    },
+    {
+     "id": "B",
+     "text": "Augmente b"
+    },
+    {
+     "id": "C",
+     "text": "Coupe à une profondeur fixe et évalue les positions"
+    },
+    {
+     "id": "D",
+     "text": "Joue au hasard"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La fonction d’évaluation estime la valeur des positions non terminales."
+  },
+  {
+   "id": "s05-jeux-minimax-q5",
+   "question": "Au morpion, avec un jeu parfait des deux côtés, le résultat est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Victoire de O"
+    },
+    {
+     "id": "B",
+     "text": "Match nul"
+    },
+    {
+     "id": "C",
+     "text": "Imprévisible"
+    },
+    {
+     "id": "D",
+     "text": "Victoire de X"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Minimax le confirme en explorant tout l’arbre."
+  }
+ ],
+ "s06-jeux-alpha-beta": [
+  {
+   "id": "s06-jeux-alpha-beta-q1",
+   "question": "L’élagage alpha-bêta change-t-il la valeur calculée par minimax ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, elle est approchée"
+    },
+    {
+     "id": "B",
+     "text": "Oui, elle est meilleure"
+    },
+    {
+     "id": "C",
+     "text": "Seulement au morpion"
+    },
+    {
+     "id": "D",
+     "text": "Non, la valeur est identique"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il évite seulement d’explorer des branches inutiles."
+  },
+  {
+   "id": "s06-jeux-alpha-beta-q2",
+   "question": "α représente…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de nœuds"
+    },
+    {
+     "id": "B",
+     "text": "La profondeur"
+    },
+    {
+     "id": "C",
+     "text": "La meilleure pour MIN"
+    },
+    {
+     "id": "D",
+     "text": "La meilleure valeur garantie pour MAX jusqu’ici"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "β est la meilleure valeur garantie pour MIN."
+  },
+  {
+   "id": "s06-jeux-alpha-beta-q3",
+   "question": "On coupe une branche quand…",
+   "options": [
+    {
+     "id": "A",
+     "text": "α ≥ β"
+    },
+    {
+     "id": "B",
+     "text": "α = 0"
+    },
+    {
+     "id": "C",
+     "text": "β = 0"
+    },
+    {
+     "id": "D",
+     "text": "α < β"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le joueur adverse ne laissera jamais la partie arriver là."
+  },
+  {
+   "id": "s06-jeux-alpha-beta-q4",
+   "question": "Avec un ordre des coups parfait, alpha-bêta explore environ…",
+   "options": [
+    {
+     "id": "A",
+     "text": "b^m nœuds"
+    },
+    {
+     "id": "B",
+     "text": "m nœuds"
+    },
+    {
+     "id": "C",
+     "text": "b^(m/2) nœuds"
+    },
+    {
+     "id": "D",
+     "text": "b nœuds"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On peut chercher deux fois plus profond pour le même coût."
+  },
+  {
+   "id": "s06-jeux-alpha-beta-q5",
+   "question": "Comment obtenir un bon ordre des coups ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par ordre alphabétique"
+    },
+    {
+     "id": "B",
+     "text": "Les pires d’abord"
+    },
+    {
+     "id": "C",
+     "text": "Au hasard"
+    },
+    {
+     "id": "D",
+     "text": "Essayer d’abord les coups jugés prometteurs (captures, coups tueurs…)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’approfondissement itératif fournit aussi un bon ordre."
+  }
+ ],
+ "s08-aa-regression": [
+  {
+   "id": "s08-aa-regression-q1",
+   "question": "Prédire le prix d’un appartement est un problème de…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Renforcement"
+    },
+    {
+     "id": "B",
+     "text": "Clustering"
+    },
+    {
+     "id": "C",
+     "text": "Régression"
+    },
+    {
+     "id": "D",
+     "text": "Classification"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La sortie est un nombre continu."
+  },
+  {
+   "id": "s08-aa-regression-q2",
+   "question": "Que minimise la méthode des moindres carrés ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de points"
+    },
+    {
+     "id": "B",
+     "text": "La somme des carrés des résidus"
+    },
+    {
+     "id": "C",
+     "text": "La somme des résidus"
+    },
+    {
+     "id": "D",
+     "text": "La pente"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’erreur quadratique moyenne (MSE)."
+  },
+  {
+   "id": "s08-aa-regression-q3",
+   "question": "Un R² de 1 signifie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il y a une erreur"
+    },
+    {
+     "id": "B",
+     "text": "La pente vaut 1"
+    },
+    {
+     "id": "C",
+     "text": "Le modèle est inutile"
+    },
+    {
+     "id": "D",
+     "text": "Le modèle explique toute la variance des données"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "R² = 0 : le modèle ne fait pas mieux que la moyenne."
+  },
+  {
+   "id": "s08-aa-regression-q4",
+   "question": "Pourquoi séparer les données en entraînement et test ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "B",
+     "text": "Pour avoir plus de données"
+    },
+    {
+     "id": "C",
+     "text": "Pour évaluer le modèle sur des données qu’il n’a jamais vues"
+    },
+    {
+     "id": "D",
+     "text": "C’est obligatoire en Python"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sinon on mesure la mémoire, pas la généralisation."
+  },
+  {
+   "id": "s08-aa-regression-q5",
+   "question": "La pente de la droite des moindres carrés vaut…",
+   "options": [
+    {
+     "id": "A",
+     "text": "cov(x, y) / var(x)"
+    },
+    {
+     "id": "B",
+     "text": "cov(x, y)"
+    },
+    {
+     "id": "C",
+     "text": "var(x) / cov(x, y)"
+    },
+    {
+     "id": "D",
+     "text": "ȳ / x̄"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Et l’ordonnée à l’origine vaut ȳ − a·x̄."
+  }
+ ],
+ "regression-approfondie": [
+  {
+   "id": "regression-approfondie-q1",
+   "question": "L’équation normale donne w =",
+   "options": [
+    {
+     "id": "A",
+     "text": "X⁻¹ y"
+    },
+    {
+     "id": "B",
+     "text": "XᵀY"
+    },
+    {
+     "id": "C",
+     "text": "Xᵀ X y"
+    },
+    {
+     "id": "D",
+     "text": "(XᵀX)⁻¹ Xᵀ y"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle annule le gradient de la MSE."
+  },
+  {
+   "id": "regression-approfondie-q2",
+   "question": "Pourquoi standardiser les variables avant une descente de gradient ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour réduire le nombre de variables"
+    },
+    {
+     "id": "B",
+     "text": "Pour changer le résultat"
+    },
+    {
+     "id": "C",
+     "text": "Pour que les courbes de niveau soient plus rondes et la descente plus rapide"
+    },
+    {
+     "id": "D",
+     "text": "C’est inutile"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Des échelles très différentes allongent les contours et font zigzaguer la descente."
+  },
+  {
+   "id": "regression-approfondie-q3",
+   "question": "Un taux d’apprentissage trop grand provoque…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une convergence lente"
+    },
+    {
+     "id": "B",
+     "text": "Des oscillations, voire une divergence"
+    },
+    {
+     "id": "C",
+     "text": "Rien"
+    },
+    {
+     "id": "D",
+     "text": "Un modèle plus simple"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Trop petit : convergence lente."
+  },
+  {
+   "id": "regression-approfondie-q4",
+   "question": "Erreur d’entraînement très basse, erreur de validation haute : c’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Du sur-apprentissage"
+    },
+    {
+     "id": "B",
+     "text": "Du sous-apprentissage"
+    },
+    {
+     "id": "C",
+     "text": "Un bon modèle"
+    },
+    {
+     "id": "D",
+     "text": "Une fuite de données"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le modèle a mémorisé le bruit (forte variance)."
+  },
+  {
+   "id": "regression-approfondie-q5",
+   "question": "Quelle régularisation peut mettre des coefficients exactement à zéro ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lasso (L1)"
+    },
+    {
+     "id": "B",
+     "text": "Aucune"
+    },
+    {
+     "id": "C",
+     "text": "La standardisation"
+    },
+    {
+     "id": "D",
+     "text": "Ridge (L2)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La boule L1 a des coins sur les axes."
+  }
+ ],
+ "classification-regression-logistique": [
+  {
+   "id": "classification-regression-logistique-q1",
+   "question": "La sigmoïde σ(z) prend ses valeurs…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Entre 0 et 1"
+    },
+    {
+     "id": "B",
+     "text": "Dans {0, 1}"
+    },
+    {
+     "id": "C",
+     "text": "Dans ℝ"
+    },
+    {
+     "id": "D",
+     "text": "Entre −1 et 1"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "D’où son interprétation comme une probabilité."
+  },
+  {
+   "id": "classification-regression-logistique-q2",
+   "question": "La frontière de décision d’une régression logistique (seuil 0,5) est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toujours verticale"
+    },
+    {
+     "id": "B",
+     "text": "L’ensemble des points où z = 0"
+    },
+    {
+     "id": "C",
+     "text": "Une courbe en S"
+    },
+    {
+     "id": "D",
+     "text": "Inexistante"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "z = 0 donne σ(z) = 0,5 : c’est un hyperplan."
+  },
+  {
+   "id": "classification-regression-logistique-q3",
+   "question": "Quelle perte minimise-t-on pour la régression logistique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La distance DTW"
+    },
+    {
+     "id": "B",
+     "text": "L’entropie croisée"
+    },
+    {
+     "id": "C",
+     "text": "Le R²"
+    },
+    {
+     "id": "D",
+     "text": "La MSE"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Elle est convexe avec la sigmoïde, contrairement à la MSE."
+  },
+  {
+   "id": "classification-regression-logistique-q4",
+   "question": "Avec z = −4 + 0,8·h, à partir de combien d’heures prédit-on la réussite ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "6"
+    },
+    {
+     "id": "C",
+     "text": "0,8"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "z = 0 ⇔ h = 4 / 0,8 = 5."
+  },
+  {
+   "id": "classification-regression-logistique-q5",
+   "question": "La softmax transforme K scores en…",
+   "options": [
+    {
+     "id": "A",
+     "text": "K distances"
+    },
+    {
+     "id": "B",
+     "text": "K valeurs entre −1 et 1"
+    },
+    {
+     "id": "C",
+     "text": "K probabilités positives de somme 1"
+    },
+    {
+     "id": "D",
+     "text": "Une seule classe"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On prédit la classe de plus grande probabilité."
+  }
+ ],
+ "s09-aa-svm-knn-arbres": [
+  {
+   "id": "s09-aa-svm-knn-arbres-q1",
+   "question": "Avec k = 1, le classifieur KNN…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Colle aux données et peut sur-apprendre"
+    },
+    {
+     "id": "B",
+     "text": "Sous-apprend"
+    },
+    {
+     "id": "C",
+     "text": "Ignore les données"
+    },
+    {
+     "id": "D",
+     "text": "Est linéaire"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un k plus grand lisse la frontière."
+  },
+  {
+   "id": "s09-aa-svm-knn-arbres-q2",
+   "question": "Pourquoi mettre les variables à l’échelle avant KNN ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour la vitesse"
+    },
+    {
+     "id": "B",
+     "text": "Une variable à grande échelle dominerait la distance"
+    },
+    {
+     "id": "C",
+     "text": "C’est inutile"
+    },
+    {
+     "id": "D",
+     "text": "Pour la lisibilité"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La distance euclidienne additionne des écarts de variables différentes."
+  },
+  {
+   "id": "s09-aa-svm-knn-arbres-q3",
+   "question": "Un arbre de décision choisit chaque question pour…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aller vite"
+    },
+    {
+     "id": "B",
+     "text": "Équilibrer les feuilles"
+    },
+    {
+     "id": "C",
+     "text": "Maximiser la profondeur"
+    },
+    {
+     "id": "D",
+     "text": "Réduire le plus l’impureté (Gini, entropie)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les nœuds enfants doivent être plus purs que le parent."
+  },
+  {
+   "id": "s09-aa-svm-knn-arbres-q4",
+   "question": "Le SVM cherche la frontière…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Passant par l’origine"
+    },
+    {
+     "id": "B",
+     "text": "La plus courbe"
+    },
+    {
+     "id": "C",
+     "text": "De plus grande marge"
+    },
+    {
+     "id": "D",
+     "text": "La plus proche des points"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Seuls les vecteurs de support la déterminent."
+  },
+  {
+   "id": "s09-aa-svm-knn-arbres-q5",
+   "question": "Le paramètre C d’un SVM à marge souple contrôle…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le compromis entre marge large et erreurs d’entraînement"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre de classes"
+    },
+    {
+     "id": "C",
+     "text": "La dimension"
+    },
+    {
+     "id": "D",
+     "text": "Le noyau"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Grand C : peu d’erreurs tolérées, risque de sur-apprentissage."
+  }
+ ],
+ "classification-bayes-ensembles": [
+  {
+   "id": "classification-bayes-ensembles-q1",
+   "question": "Maladie à 1 %, test sensible à 99 %, 5 % de faux positifs : P(malade | test +) vaut environ…",
+   "options": [
+    {
+     "id": "A",
+     "text": "17 %"
+    },
+    {
+     "id": "B",
+     "text": "99 %"
+    },
+    {
+     "id": "C",
+     "text": "50 %"
+    },
+    {
+     "id": "D",
+     "text": "1 %"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sur 10 000 personnes : 99 vrais positifs pour 495 faux positifs."
+  },
+  {
+   "id": "classification-bayes-ensembles-q2",
+   "question": "L’hypothèse « naïve » de Bayes naïf est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il n’y a pas de bruit"
+    },
+    {
+     "id": "B",
+     "text": "Les données sont gaussiennes"
+    },
+    {
+     "id": "C",
+     "text": "Les variables sont indépendantes sachant la classe"
+    },
+    {
+     "id": "D",
+     "text": "Les classes sont équiprobables"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Fausse en général, mais le classement reste souvent bon."
+  },
+  {
+   "id": "classification-bayes-ensembles-q3",
+   "question": "À quoi sert le lissage de Laplace ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À éviter qu’un mot jamais vu annule toute la probabilité"
+    },
+    {
+     "id": "B",
+     "text": "À normaliser les données"
+    },
+    {
+     "id": "C",
+     "text": "À réduire les classes"
+    },
+    {
+     "id": "D",
+     "text": "À accélérer"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On ajoute 1 à chaque compte."
+  },
+  {
+   "id": "classification-bayes-ensembles-q4",
+   "question": "Une forêt aléatoire réduit surtout…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le biais"
+    },
+    {
+     "id": "B",
+     "text": "La variance"
+    },
+    {
+     "id": "C",
+     "text": "Le temps d’entraînement"
+    },
+    {
+     "id": "D",
+     "text": "Le nombre de variables"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La moyenne d’arbres décorrélés est plus stable qu’un arbre seul."
+  },
+  {
+   "id": "classification-bayes-ensembles-q5",
+   "question": "Dans AdaBoost, après un tour, les points mal classés…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Gardent leur poids"
+    },
+    {
+     "id": "B",
+     "text": "Voient leur poids augmenter"
+    },
+    {
+     "id": "C",
+     "text": "Changent de classe"
+    },
+    {
+     "id": "D",
+     "text": "Sont retirés"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le modèle suivant se concentre sur eux."
+  }
+ ],
+ "s11-evaluation-modeles": [
+  {
+   "id": "s11-evaluation-modeles-q1",
+   "question": "Le rappel mesure…",
+   "options": [
+    {
+     "id": "A",
+     "text": "La part de prédictions positives correctes"
+    },
+    {
+     "id": "B",
+     "text": "L’exactitude globale"
+    },
+    {
+     "id": "C",
+     "text": "La part des vrais positifs retrouvés"
+    },
+    {
+     "id": "D",
+     "text": "La vitesse"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Rappel = VP / (VP + FN)."
+  },
+  {
+   "id": "s11-evaluation-modeles-q2",
+   "question": "La précision mesure…",
+   "options": [
+    {
+     "id": "A",
+     "text": "VP / (VP + FN)"
+    },
+    {
+     "id": "B",
+     "text": "VP / (VP + FP)"
+    },
+    {
+     "id": "C",
+     "text": "FP / total"
+    },
+    {
+     "id": "D",
+     "text": "(VP + VN) / total"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Parmi les cas prédits positifs, combien le sont vraiment."
+  },
+  {
+   "id": "s11-evaluation-modeles-q3",
+   "question": "Une AUC de 0,5 signifie…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un modèle parfait"
+    },
+    {
+     "id": "B",
+     "text": "Un modèle inversé"
+    },
+    {
+     "id": "C",
+     "text": "50 % d’exactitude exactement"
+    },
+    {
+     "id": "D",
+     "text": "Un modèle qui ne fait pas mieux que le hasard"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’AUC parfaite vaut 1."
+  },
+  {
+   "id": "s11-evaluation-modeles-q4",
+   "question": "Standardiser avec la moyenne calculée sur toutes les données avant de séparer train et test, c’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Obligatoire"
+    },
+    {
+     "id": "B",
+     "text": "Sans effet"
+    },
+    {
+     "id": "C",
+     "text": "Recommandé"
+    },
+    {
+     "id": "D",
+     "text": "Une fuite de données"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le test influence l’entraînement : l’évaluation devient trop optimiste."
+  },
+  {
+   "id": "s11-evaluation-modeles-q5",
+   "question": "La validation croisée à k plis sert à…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Choisir k du KNN uniquement"
+    },
+    {
+     "id": "B",
+     "text": "Augmenter les données"
+    },
+    {
+     "id": "C",
+     "text": "Entraîner plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Estimer la performance de façon plus stable qu’un seul découpage"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Chaque pli sert de test une fois."
+  }
+ ],
+ "s10-aa-non-supervise": [
+  {
+   "id": "s10-aa-non-supervise-q1",
+   "question": "k-means alterne deux étapes. Lesquelles ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tri et fusion"
+    },
+    {
+     "id": "B",
+     "text": "Division et conquête"
+    },
+    {
+     "id": "C",
+     "text": "Gradient et pénalité"
+    },
+    {
+     "id": "D",
+     "text": "Affectation aux centres et recalcul des centres"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Jusqu’à ce que les affectations ne changent plus."
+  },
+  {
+   "id": "s10-aa-non-supervise-q2",
+   "question": "La méthode du coude sert à…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Initialiser les centres"
+    },
+    {
+     "id": "B",
+     "text": "Normaliser"
+    },
+    {
+     "id": "C",
+     "text": "Choisir k"
+    },
+    {
+     "id": "D",
+     "text": "Détecter les anomalies"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On cherche où l’inertie cesse de baisser fortement."
+  },
+  {
+   "id": "s10-aa-non-supervise-q3",
+   "question": "La première composante principale de l’ACP est la direction…",
+   "options": [
+    {
+     "id": "A",
+     "text": "De plus grande variance"
+    },
+    {
+     "id": "B",
+     "text": "Aléatoire"
+    },
+    {
+     "id": "C",
+     "text": "Des axes d’origine"
+    },
+    {
+     "id": "D",
+     "text": "De plus petite variance"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les suivantes sont orthogonales et de variance décroissante."
+  },
+  {
+   "id": "s10-aa-non-supervise-q4",
+   "question": "k-means fonctionne mal quand les groupes…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sont allongés ou de formes complexes"
+    },
+    {
+     "id": "B",
+     "text": "Sont nombreux"
+    },
+    {
+     "id": "C",
+     "text": "Sont bien séparés"
+    },
+    {
+     "id": "D",
+     "text": "Sont ronds et de même taille"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il découpe l’espace en régions convexes autour des centres."
+  },
+  {
+   "id": "s10-aa-non-supervise-q5",
+   "question": "Un coefficient de silhouette proche de 1 indique…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un point mal classé"
+    },
+    {
+     "id": "B",
+     "text": "Un point bien au centre de son groupe"
+    },
+    {
+     "id": "C",
+     "text": "Une anomalie"
+    },
+    {
+     "id": "D",
+     "text": "Un point à la frontière"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Proche de 0 : frontière ; négatif : probablement mal affecté."
+  }
+ ],
+ "non-supervise-representations": [
+  {
+   "id": "non-supervise-representations-q1",
+   "question": "Comment obtient-on k groupes à partir d’un dendrogramme ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On relance l’algorithme"
+    },
+    {
+     "id": "B",
+     "text": "On prend les k premières feuilles"
+    },
+    {
+     "id": "C",
+     "text": "C’est impossible"
+    },
+    {
+     "id": "D",
+     "text": "On coupe l’arbre à une hauteur"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Pas besoin de fixer k avant le calcul."
+  },
+  {
+   "id": "non-supervise-representations-q2",
+   "question": "Dans DBSCAN, un point de bruit est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un point frontière"
+    },
+    {
+     "id": "B",
+     "text": "Un point ni cœur ni voisin d’un point cœur"
+    },
+    {
+     "id": "C",
+     "text": "Le centre d’un groupe"
+    },
+    {
+     "id": "D",
+     "text": "Un point cœur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "DBSCAN intègre ainsi la détection d’anomalies."
+  },
+  {
+   "id": "non-supervise-representations-q3",
+   "question": "L’étape E de l’algorithme EM calcule…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les moyennes"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre de composantes"
+    },
+    {
+     "id": "C",
+     "text": "Le gradient"
+    },
+    {
+     "id": "D",
+     "text": "Les responsabilités (probabilités d’appartenance) de chaque point"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’étape M ré-estime ensuite les paramètres avec ces poids."
+  },
+  {
+   "id": "non-supervise-representations-q4",
+   "question": "Un auto-encodeur apprend…",
+   "options": [
+    {
+     "id": "A",
+     "text": "À classer avec des étiquettes"
+    },
+    {
+     "id": "B",
+     "text": "À reconstruire son entrée en passant par un code compact"
+    },
+    {
+     "id": "C",
+     "text": "À trier des données"
+    },
+    {
+     "id": "D",
+     "text": "À prédire le futur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le code z forme l’espace latent."
+  },
+  {
+   "id": "non-supervise-representations-q5",
+   "question": "Pourquoi utiliser DTW pour comparer deux séries temporelles ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour normaliser"
+    },
+    {
+     "id": "B",
+     "text": "C’est plus rapide qu’euclidien"
+    },
+    {
+     "id": "C",
+     "text": "Pour réduire la dimension"
+    },
+    {
+     "id": "D",
+     "text": "Pour tolérer les décalages et étirements dans le temps"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’alignement absorbe le décalage entre deux courbes de même forme."
+  }
+ ]
+}

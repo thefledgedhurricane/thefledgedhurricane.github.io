@@ -5,22 +5,69 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CourseLessons from '@/components/lms/CourseLessons';
 import { courses, getCourse, levelLabel, difficultyLabel } from '@/lib/courses';
+import { deckCourses, getDeckCourse, deckLevelLabel, sectionCount, correctionCount, type DeckCourse } from '@/lib/decks';
+import DeckCourseSessions from '@/components/lms/DeckCourse';
 
 type Params = { params: Promise<{ course: string }> };
 
 export function generateStaticParams() {
-  return courses.map((c) => ({ course: c.id }));
+  return [...deckCourses, ...courses].map((c) => ({ course: c.id }));
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const course = getCourse((await params).course);
+  const id = (await params).course;
+  const course = getDeckCourse(id) ?? getCourse(id);
   return course ? { title: course.title, description: course.description } : {};
 }
 
+function DeckCoursePage({ course }: { course: DeckCourse }) {
+  const stats = [
+    { k: 'Niveau', v: deckLevelLabel[course.level] },
+    { k: 'Durée', v: `${course.sessions.length * course.hoursPerSession} h` },
+    { k: 'Séances', v: course.sessions.length },
+    { k: 'Sections', v: sectionCount(course) },
+    { k: 'Corrigés', v: correctionCount(course) },
+  ];
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="page py-16 lg:py-24">
+          <Link href="/enseignement/" className="text-[14px] text-ink-600 hover:text-navy-900">
+            Tous les cours
+          </Link>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-[15px] text-ink-600">Cours complet, séance par séance</p>
+              <h1 className="mt-4 text-5xl leading-[1.02] lg:text-7xl">{course.title}</h1>
+              <p className="mt-8 max-w-measure text-lg text-ink-700">{course.description}</p>
+            </div>
+            <dl className="num grid h-fit grid-cols-2 gap-x-10 gap-y-6 border-t border-steel-400 pt-6 sm:grid-cols-3 lg:col-span-4 lg:col-start-9 lg:mt-4 lg:grid-cols-2">
+              {stats.map((s, i) => (
+                <div key={s.k} className={i >= 2 ? 'lg:last:col-span-2' : ''}>
+                  <dt className="text-[13px] text-ink-600">{s.k}</dt>
+                  <dd className="mt-1 text-xl text-navy-900">{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        <section className="page pb-24">
+          <DeckCourseSessions course={course} />
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 export default async function CoursePage({ params }: Params) {
-  const course = getCourse((await params).course);
+  const id = (await params).course;
+  const deck = getDeckCourse(id);
+  if (deck) return <DeckCoursePage course={deck} />;
+  const course = getCourse(id);
   if (!course) notFound();
 
   return (

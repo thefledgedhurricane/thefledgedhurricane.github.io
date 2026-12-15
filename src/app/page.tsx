@@ -14,6 +14,7 @@ import ParticleWorld from '@/components/world/ParticleWorld';
 import PublicationsRecord from '@/components/PublicationsRecord';
 import { person, experience, education, publications, totalCitations, hIndex } from '@/lib/profile';
 import { courses, levelLabel, totalLessons } from '@/lib/courses';
+import { deckCourses, deckLevelLabel, totalSessions } from '@/lib/decks';
 
 export default function Home() {
   return (
@@ -39,7 +40,7 @@ export default function Home() {
                   { k: 'Publications', v: publications.length },
                   { k: 'Citations', v: totalCitations },
                   { k: 'Indice h', v: hIndex },
-                  { k: 'Leçons en ligne', v: totalLessons() },
+                  { k: 'Séances et leçons en ligne', v: totalLessons() + totalSessions() },
                 ].map((s) => (
                   <div key={s.k} className="border-t border-ink-200 pt-3">
                     <CountUp value={s.v} className="text-[clamp(1.8rem,2.6vw,2.6rem)] font-medium leading-none tracking-[-0.04em] text-navy-900" />
@@ -144,8 +145,8 @@ export default function Home() {
                 Enseignement
               </Reveal>
               <p className="mt-8 max-w-sm text-navy-200">
-                Sept cours en accès libre, écrits pour mes étudiants. Chaque leçon se termine par un quiz : 70 % de bonnes
-                réponses ouvrent la leçon suivante.
+                Dix cours en accès libre, écrits pour mes étudiants : trois cours complets,
+                séance par séance, et sept parcours guidés avec quiz.
               </p>
               <Link href="/enseignement/" data-magnetic className="btn-light mt-10">
                 Ouvrir les cours
@@ -153,6 +154,23 @@ export default function Home() {
               <div data-world="network" data-world-tone="light" aria-hidden className="mt-16 hidden h-[220px] w-full lg:block" />
             </div>
             <Rows as="ul" className="ledger border-y border-navy-700 [--rule-color:#132E55] lg:col-span-7 lg:col-start-6">
+              {deckCourses.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/enseignement/${c.id}/`}
+                    data-cursor="Ouvrir le cours"
+                    data-title={c.title}
+                    className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8"
+                  >
+                    <span className="text-[clamp(1.2rem,1.8vw,1.6rem)] font-medium tracking-[-0.02em] text-paper transition-transform duration-500 ease-house group-hover:translate-x-2">
+                      {c.title}
+                    </span>
+                    <span className="num text-[14px] text-navy-300">
+                      {deckLevelLabel[c.level]}, {c.sessions.length} séances
+                    </span>
+                  </Link>
+                </li>
+              ))}
               {courses.map((c) => (
                 <li key={c.id}>
                   <Link

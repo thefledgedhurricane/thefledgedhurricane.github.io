@@ -14,5 +14,53 @@ Site statique Next.js (export), prêt pour Netlify.
 ## Netlify
 
 `netlify.toml` fixe la commande (`npm run build`) et le dossier publié (`out`).
+
+Le déploiement passe par GitHub Actions (`.github/workflows/deploy.yml`) : à chaque push sur `main`,
+le site est construit une fois (vérification des types, `next build`), puis publié sur GitHub Pages
+(branche `gh-pages`) et sur Netlify (https://iannaki.netlify.app). Les pull requests sont seulement
+construites. Le déploiement Netlify demande deux secrets du dépôt : `NETLIFY_AUTH_TOKEN` (jeton
+personnel Netlify) et `NETLIFY_SITE_ID` (identifiant du site, dans Site configuration).
 Le formulaire de contact passe par Netlify Forms (`public/__forms.html`) ; les messages arrivent dans
 l'onglet Forms du site Netlify, où l'on peut activer une notification par e-mail.
+
+## Cours complets
+
+Les trois cours complets (algorithmique et programmation, intelligence artificielle, programmation
+orientée objet) sont importés depuis les dossiers d’enseignement, sans la marque de l’établissement :
+
+```
+python scripts/import_decks.py "E:/Projects/Teaching/Courses 2026-2027"
+```
+
+Le script lit `1_Cours/index.html` et les diapositives `Sxx_*.html` de chaque dossier, écrit des copies
+rebaptisées dans `public/cours/<cours>/` et la description du cours dans `content/decks/<cours>.json`.
+Il s’arrête si une mention de l’établissement subsiste. Les dossiers source ne sont jamais modifiés.
+
+Chaque séance devient aussi une page de lecture : `scripts/deck_lessons.py` découpe les diapositives en
+parties, sections, questions interactives (votes) et corrigés repliés, avec les notes de l’enseignant, et
+écrit `content/decks/<cours>/<séance>.json`. Les styles des composants sont extraits des diapositives dans
+`src/styles/deck-base.css` (généré) et ajustés au site dans `src/styles/deck-house.css`. Les diapositives
+d’origine restent accessibles par le bouton « Mode présentation ». Les animations des diapositives sont
+conservées : chaque section animée se rejoue sur la page (lecture automatique, pas à pas, « Tout afficher »).
+
+Les devoirs surveillés, contrôles continus et examens restent en classe : l’import retire les diapositives
+et les phrases qui les annoncent ou les préparent.
+
+Certaines séances sont écrites pour le site, sans diapositives : les scripts de `scripts/authored/`
+(boîte à outils commune dans `kit.py`, figures et calculs faits par le script) écrivent
+`content/authored/<cours>/<séance>.json`, que l’import insère à sa place dans le cours :
+
+```
+cd scripts/authored
+python ia_regression_approfondie.py
+python ia_classification_logistique.py
+python ia_bayes_ensembles.py
+python ia_non_supervise_representations.py
+```
+
+Chaque séance se termine par un quiz de cinq questions (70 % pour la valider), écrit dans
+`scripts/quizzes/<cours>.py` et compilé dans `content/quizzes/<cours>.json` :
+
+```
+python scripts/quizzes/build.py
+```
