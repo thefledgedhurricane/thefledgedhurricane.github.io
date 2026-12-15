@@ -1,7 +1,9 @@
 name: Build and deploy
 
-# Every push to main builds the static site once, then publishes the same files to
-# GitHub Pages (gh-pages branch) and to Netlify. Pull requests only build.
+# Every push to main builds and type-checks the static site, then publishes it to
+# GitHub Pages (gh-pages branch). Netlify builds the same commit through its own Git
+# integration; with the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets set, this
+# workflow deploys the files it built to Netlify instead. Pull requests only build.
 
 on:
   push:
@@ -26,9 +28,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -45,7 +47,7 @@ jobs:
       - name: Serve _next/ as-is on GitHub Pages
         run: touch out/.nojekyll
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: out
@@ -59,7 +61,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: out
@@ -84,24 +86,24 @@ jobs:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: netlify.toml
           sparse-checkout-cone-mode: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: out
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Deploy the built files to production
         run: |
           if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
-            echo "::error::Add the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID repository secrets to deploy to Netlify."
-            exit 1
+            echo "::notice::No Netlify secrets: Netlify deploys this commit through its Git integration."
+            exit 0
           fi
           npx --yes netlify-cli deploy --dir=out --prod --message "GitHub Actions, commit ${GITHUB_SHA::7}"

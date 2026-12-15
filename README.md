@@ -16,10 +16,11 @@ Site statique Next.js (export), prêt pour Netlify.
 `netlify.toml` fixe la commande (`npm run build`) et le dossier publié (`out`).
 
 Le déploiement passe par GitHub Actions (`.github/workflows/deploy.yml`) : à chaque push sur `main`,
-le site est construit une fois (vérification des types, `next build`), puis publié sur GitHub Pages
-(branche `gh-pages`) et sur Netlify (https://iannaki.netlify.app). Les pull requests sont seulement
-construites. Le déploiement Netlify demande deux secrets du dépôt : `NETLIFY_AUTH_TOKEN` (jeton
-personnel Netlify) et `NETLIFY_SITE_ID` (identifiant du site, dans Site configuration).
+le site est construit (vérification des types, `next build`) puis publié sur GitHub Pages (branche
+`gh-pages`). Netlify (https://iannaki.netlify.app) construit le même commit par son intégration Git.
+Pour que ce soit plutôt GitHub Actions qui publie sur Netlify, ajouter les secrets du dépôt
+`NETLIFY_AUTH_TOKEN` et `NETLIFY_SITE_ID`, puis désactiver les builds automatiques côté Netlify.
+Les pull requests sont seulement construites.
 Le formulaire de contact passe par Netlify Forms (`public/__forms.html`) ; les messages arrivent dans
 l'onglet Forms du site Netlify, où l'on peut activer une notification par e-mail.
 
