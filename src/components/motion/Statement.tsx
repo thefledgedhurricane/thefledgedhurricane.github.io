@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react';
 import { getGsap, prefersReducedMotion } from './gsap';
 
-const lines = ['Intelligence artificielle', 'Réalité virtuelle', 'Développement avancé'];
+const lines = ['Apprentissage non supervisé', 'Espaces latents', 'Séries temporelles'];
 
 const statement =
-  'Je conçois des modèles d’intelligence artificielle qui lisent le mouvement humain dans des environnements virtuels, et j’apprends à mes étudiants à construire les leurs, de l’algorithme jusqu’au déploiement.';
+  'J’apprends aux machines à trouver, sans étiquettes, la structure cachée des séries temporelles, en les projetant dans des espaces latents où les données semblables se rassemblent. Et j’apprends à mes étudiants à construire les leurs, de l’algorithme jusqu’au déploiement.';
 
 /**
  * Three disciplines slide past each other as you scroll, then a one-sentence statement
@@ -49,7 +49,9 @@ export default function Statement() {
   }, []);
 
   return (
-    <section aria-label="Domaines" className="overflow-hidden border-t border-ink-200 py-24 lg:py-36">
+    <section aria-label="Domaines" className="relative overflow-hidden border-t border-ink-200 py-24 lg:py-36">
+      {/* The same series, now sorted into three groups by the particle world (desktop) */}
+      <div data-world="sorted" data-world-tint="1" data-world-opacity="0.8" aria-hidden className="pointer-events-none absolute inset-x-[4%] top-[6%] hidden h-[50%] lg:block" />
       <div ref={band} aria-hidden className="select-none">
         {lines.map((l, i) => (
           <div
@@ -63,7 +65,7 @@ export default function Statement() {
           </div>
         ))}
       </div>
-      <p className="sr-only">Intelligence artificielle, réalité virtuelle, développement avancé.</p>
+      <p className="sr-only">Apprentissage non supervisé, espaces latents, séries temporelles.</p>
       <div className="page mt-20 grid grid-cols-12 gap-6 lg:mt-28">
         <p
           ref={text}

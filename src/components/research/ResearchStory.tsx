@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: 'Laisser les données se regrouper',
-    body: 'Des modèles de clustering et d’apprentissage profond séparent les profils de navigation, et distinguent les sujets sains des patients atteints de troubles vestibulaires ou de la mémoire spatiale.',
+    body: 'Le clustering de séries temporelles regroupe les trajectoires sans étiquettes. Les groupes obtenus séparent les profils de navigation et distinguent les sujets sains des patients atteints de troubles vestibulaires ou de la mémoire spatiale.',
   },
 ];
 
@@ -61,7 +61,7 @@ export default function ResearchStory() {
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden lg:flex-row">
         <div className="page relative z-10 flex flex-1 flex-col justify-start pt-2 lg:w-[38%] lg:max-w-none lg:flex-none lg:justify-center lg:pr-0 lg:pt-0">
           <h2 id="recherche-titre" className="text-[15px] font-normal tracking-normal text-ink-600">
-            Recherche
+            Recherche, un terrain d’application
           </h2>
           <div className="mt-3 h-px w-full bg-ink-200 lg:mt-6">
             <div ref={rail} className="h-px w-full origin-left scale-x-0 bg-navy-900" />

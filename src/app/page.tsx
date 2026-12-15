@@ -10,7 +10,9 @@ import Rows from '@/components/motion/Rows';
 import CountUp from '@/components/motion/CountUp';
 import Statement from '@/components/motion/Statement';
 import ResearchStory from '@/components/research/ResearchStory';
-import { person, experience, education, publications, totalCitations, talks } from '@/lib/profile';
+import ParticleWorld from '@/components/world/ParticleWorld';
+import PublicationsRecord from '@/components/PublicationsRecord';
+import { person, experience, education, publications, totalCitations, hIndex } from '@/lib/profile';
 import { courses, levelLabel, totalLessons } from '@/lib/courses';
 
 export default function Home() {
@@ -18,9 +20,12 @@ export default function Home() {
     <>
       <Intro />
       <Header overlay />
+      <ParticleWorld />
       <main id="contenu">
         {/* ——— Hero ——— */}
-        <section className="page flex min-h-[100svh] flex-col justify-start gap-10 pb-10 pt-24 lg:justify-between lg:gap-12 lg:pb-12 lg:pt-28">
+        <section className="page relative flex min-h-[100svh] flex-col justify-start gap-10 pb-10 pt-24 lg:justify-between lg:gap-12 lg:pb-12 lg:pt-28">
+          {/* Raw, unlabelled time series drawn by the particle world (desktop) */}
+          <div data-world="series" aria-hidden className="pointer-events-none absolute left-[45%] right-[28.5%] top-[14%] hidden h-[30%] lg:block" />
           <div className="grid grid-cols-12 gap-x-6 gap-y-10">
             <div className="col-span-12 sm:col-span-7 lg:col-span-5">
               <Reveal as="p" onLoad className="text-[15px] text-ink-600">
@@ -29,19 +34,20 @@ export default function Home() {
               <Reveal as="p" onLoad delay={0.15} className="mt-6 max-w-measure text-[clamp(1.15rem,1.5vw,1.35rem)] leading-snug tracking-[-0.01em] text-ink-900">
                 {person.pitch}
               </Reveal>
+              <dl className="num mt-10 grid grid-cols-4 gap-5">
+                {[
+                  { k: 'Publications', v: publications.length },
+                  { k: 'Citations', v: totalCitations },
+                  { k: 'Indice h', v: hIndex },
+                  { k: 'Leçons en ligne', v: totalLessons() },
+                ].map((s) => (
+                  <div key={s.k} className="border-t border-ink-200 pt-3">
+                    <CountUp value={s.v} className="text-[clamp(1.8rem,2.6vw,2.6rem)] font-medium leading-none tracking-[-0.04em] text-navy-900" />
+                    <dt className="mt-1 text-[13px] text-ink-500">{s.k}</dt>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <dl className="num col-span-12 grid grid-cols-3 gap-6 self-end sm:col-span-5 sm:grid-cols-1 sm:gap-5 lg:col-span-2 lg:col-start-7">
-              {[
-                { k: 'Publications indexées', v: publications.length },
-                { k: 'Citations', v: totalCitations },
-                { k: 'Leçons en ligne', v: totalLessons() },
-              ].map((s) => (
-                <div key={s.k} className="border-t border-ink-200 pt-3">
-                  <CountUp value={s.v} className="text-[clamp(1.8rem,2.6vw,2.6rem)] font-medium leading-none tracking-[-0.04em] text-navy-900" />
-                  <dt className="mt-1 text-[13px] text-ink-500">{s.k}</dt>
-                </div>
-              ))}
-            </dl>
             <ImageReveal
               src="/portrait-academique.jpg"
               alt="Portrait d’Ihababdelbasset Annaki"
@@ -55,48 +61,40 @@ export default function Home() {
 
         <Statement />
 
-        <ResearchStory />
+        <div className="relative">
+          <div data-world="none" className="hidden" />
+          <ResearchStory />
+        </div>
 
         {/* ——— Publications ——— */}
         <section id="publications" className="scroll-mt-4 border-t border-ink-200 py-24 lg:py-36">
           <div className="page">
             <div className="grid grid-cols-12 gap-6">
-              <Reveal as="h2" className="col-span-12 text-[clamp(2.5rem,6vw,5.5rem)] lg:col-span-6">
-                Publications
-              </Reveal>
-              <p className="col-span-12 self-end text-ink-600 lg:col-span-4 lg:col-start-9">
-                Dix travaux indexés dans Scopus entre 2021 et 2025, sur le clustering de séries temporelles et l’analyse
-                de la navigation humaine en réalité virtuelle.
-              </p>
+              <div className="col-span-12 lg:col-span-5">
+                <Reveal as="h2" className="text-[clamp(2.5rem,6vw,5.5rem)]">
+                  Publications
+                </Reveal>
+                <p className="mt-8 max-w-md text-ink-600">
+                  Treize publications entre 2021 et 2026. Le cœur : apprentissage de représentations et clustering de
+                  séries temporelles, appliqués à la navigation humaine en réalité virtuelle. Plus récemment : apprentissage par
+                  renforcement et IA appliquée à l’entreprise.
+                </p>
+              </div>
+              {/* The sorted series land in a latent space as three clusters (desktop) */}
+              <figure className="col-span-7 col-start-6 hidden lg:block">
+                <div data-world="clusters" data-world-tint="1" aria-hidden className="h-[340px] w-full" />
+                <figcaption className="mt-2 text-center text-[12px] text-ink-500">
+                  Illustration : un espace latent où trois groupes apparaissent sans étiquettes
+                </figcaption>
+              </figure>
             </div>
-            <Rows className="ledger mt-16 border-y border-ink-900 [--rule-color:#15171B]">
-              {publications.map((p) => (
-                <li key={p.doi}>
-                  <a
-                    href={`https://doi.org/${p.doi}`}
-                    data-cursor={p.citations > 0 ? `Lire l’article, ${p.citations} citation${p.citations > 1 ? "s" : ""}` : "Lire l’article"}
-                    className="group grid grid-cols-12 gap-x-6 gap-y-1 py-6 transition-colors hover:bg-ink-50"
-                  >
-                    <span className="num col-span-2 text-[15px] text-ink-500 lg:col-span-1">{p.year}</span>
-                    <span className="col-span-10 text-[clamp(1.05rem,1.5vw,1.3rem)] font-medium leading-snug tracking-[-0.015em] text-ink-900 transition-colors group-hover:text-navy-700 lg:col-span-7">
-                      {p.title}
-                    </span>
-                    <span className="col-span-10 col-start-3 text-[14px] text-ink-600 lg:col-span-3 lg:col-start-auto">
-                      {p.kind === 'Article' ? 'Article, ' : ''}
-                      {p.venue}
-                    </span>
-                    <span className="num col-span-10 col-start-3 text-[14px] text-ink-600 lg:col-span-1 lg:col-start-auto lg:text-right">
-                      {p.citations > 0 ? `${p.citations} cit.` : ''}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </Rows>
+            <PublicationsRecord />
           </div>
         </section>
 
         {/* ——— Career ——— */}
         <section id="parcours" className="scroll-mt-4 bg-ink-50 py-24 lg:py-36">
+          <div data-world="none" className="hidden" />
           <div className="page">
             <Reveal as="h2" className="text-[clamp(2.5rem,6vw,5.5rem)]">
               Parcours
@@ -133,19 +131,6 @@ export default function Home() {
                     </li>
                   ))}
                 </Rows>
-
-                <h3 className="mt-16 text-[15px] font-normal tracking-normal text-ink-600">Interventions</h3>
-                <Rows className="ledger mt-4 border-t border-ink-900 [--rule-color:#15171B]">
-                  {talks.map((t) => (
-                    <li key={t.title} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4 text-[15px]">
-                      <span className="num text-ink-500">{t.date}</span>
-                      <span>
-                        <span className="text-ink-900">{t.title}</span>
-                        <span className="text-ink-600">, {t.place}</span>
-                      </span>
-                    </li>
-                  ))}
-                </Rows>
               </div>
             </div>
           </div>
@@ -165,6 +150,7 @@ export default function Home() {
               <Link href="/enseignement/" data-magnetic className="btn-light mt-10">
                 Ouvrir les cours
               </Link>
+              <div data-world="network" data-world-tone="light" aria-hidden className="mt-16 hidden h-[220px] w-full lg:block" />
             </div>
             <Rows as="ul" className="ledger border-y border-navy-700 [--rule-color:#132E55] lg:col-span-7 lg:col-start-6">
               {courses.map((c) => (
@@ -199,6 +185,7 @@ export default function Home() {
                 Collaboration de recherche, mission de conseil en IA ou intervention : décrivez votre projet en quelques
                 lignes.
               </p>
+              <div data-world="field" data-world-tone="light" data-world-opacity="0.45" aria-hidden className="mt-16 hidden h-[200px] w-full lg:block" />
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <ContactForm />

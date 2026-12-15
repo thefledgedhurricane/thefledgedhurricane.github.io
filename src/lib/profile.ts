@@ -7,7 +7,7 @@ export const person = {
   title: 'Docteur en intelligence artificielle et réalité virtuelle',
   role: "Maître de conférences en intelligence artificielle et développement avancé, ESEF, Université Mohammed Premier, Oujda",
   pitch:
-    "Je modélise la manière dont les humains se déplacent dans l'espace, à partir de données de réalité virtuelle, pour aider au diagnostic des troubles cognitifs et vestibulaires. J'enseigne l'algorithmique, la data science et l'IA aux futurs ingénieurs et enseignants.",
+    "Je développe des méthodes d'apprentissage de représentations pour les séries temporelles : un espace latent où, sans étiquettes, les données semblables se rassemblent et les motifs cachés apparaissent. Appliquées notamment à la navigation humaine en réalité virtuelle.",
   location: 'Oujda, Maroc',
   github: 'https://github.com/thefledgedhurricane',
 };
@@ -37,7 +37,7 @@ export const experience: Role[] = [
     period: 'Depuis janv. 2020',
     place: 'Oujda',
     summary:
-      "Apprentissage profond sur séries temporelles, clustering non supervisé et réalité virtuelle appliqués à l'analyse du comportement de navigation.",
+      "Apprentissage de représentations et clustering non supervisé sur séries temporelles, appliqués à l'analyse du comportement de navigation en réalité virtuelle.",
     current: true,
   },
   {
@@ -93,20 +93,59 @@ export type Publication = {
   title: string;
   venue: string;
   kind: 'Article' | 'Conférence';
-  doi: string;
+  /** Missing for papers whose DOI is not known yet: they link to a Google Scholar search instead. */
+  doi?: string;
   citations: number;
   authors: string;
+  topic: Topic;
 };
+
+/** Research themes, in their fixed colour order (validated for colour-blind separation). */
+export const topics = [
+  { id: 'clustering', label: 'Clustering et analyse de trajectoires', color: '#2F5BEA' },
+  { id: 'deep', label: 'Apprentissage profond sur séries temporelles', color: '#0F8F7E' },
+  { id: 'rl', label: 'Apprentissage par renforcement', color: '#C98A12' },
+  { id: 'business', label: 'IA appliquée à l’entreprise', color: '#C2416B' },
+] as const;
+export type Topic = (typeof topics)[number]['id'];
 
 export const publications: Publication[] = [
   {
+    year: 2026,
+    title: 'Synergizing HR Analytics and Employer Branding: A Conceptual AI Framework for Sustainable Engineering Competitiveness',
+    venue: 'International Conference on Artificial Intelligence for Sustainable…, 2026',
+    kind: 'Conférence',
+    citations: 0,
+    authors: 'Annaki I., Moussafir K.',
+    topic: 'business',
+  },
+  {
     year: 2025,
+    title: 'Choosing the Arena: A Systematic Review of Simulators for Deep Reinforcement Learning in Mobile Robot Navigation',
+    venue: 'International Journal of Advanced Computer Science and Applications, vol. 16(12)',
+    kind: 'Article',
+    citations: 2,
+    authors: 'Haja Z., Kelmoua L., Annaki I., Berrich J., Bouchentouf T.',
+    topic: 'rl',
+  },
+  {
+    year: 2025,
+    title: 'AI-Driven Marketing Co-Creation in Esports: A Digital Economy Perspective',
+    venue: 'International Conference on Digital Technologies and Applications (ICDTA)',
+    kind: 'Conférence',
+    citations: 0,
+    authors: 'Moussafir K., Annaki I.',
+    topic: 'business',
+  },
+  {
+    year: 2024,
     title: 'Computational Analysis of Human Locomotor Patterns in Virtual Carpet Paradigm™ Using Ant Colony Algorithm',
     venue: 'Lecture Notes in Networks and Systems, vol. 1397',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-90921-4_40',
     citations: 0,
     authors: 'Annaki I., Rahmoune M.',
+    topic: 'clustering',
   },
   {
     year: 2024,
@@ -114,8 +153,9 @@ export const publications: Publication[] = [
     venue: 'International Journal of Advanced Computer Science and Applications, vol. 15(1)',
     kind: 'Article',
     doi: '10.14569/IJACSA.2024.01501118',
-    citations: 7,
+    citations: 32,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M.',
+    topic: 'deep',
   },
   {
     year: 2023,
@@ -125,6 +165,7 @@ export const publications: Publication[] = [
     doi: '10.1007/978-3-031-29860-8_96',
     citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Rahmoun N., Zaoui M., Castilla A., Berthoz A., Cohen B.',
+    topic: 'clustering',
   },
   {
     year: 2023,
@@ -134,15 +175,17 @@ export const publications: Publication[] = [
     doi: '10.1007/978-3-031-29860-8_98',
     citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
+    topic: 'clustering',
   },
   {
-    year: 2023,
+    year: 2022,
     title: 'Computational Analysis of Human Navigation Trajectories in the VR Magic Carpet™ Using K-Means',
     venue: 'Lecture Notes in Electrical Engineering, vol. 954',
     kind: 'Conférence',
     doi: '10.1007/978-981-19-6223-3_9',
-    citations: 1,
+    citations: 2,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M.',
+    topic: 'clustering',
   },
   {
     year: 2023,
@@ -150,8 +193,9 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 668',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-29857-8_6',
-    citations: 0,
+    citations: 2,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
+    topic: 'deep',
   },
   {
     year: 2023,
@@ -161,6 +205,7 @@ export const publications: Publication[] = [
     doi: '10.1007/978-3-031-29860-8_94',
     citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
+    topic: 'deep',
   },
   {
     year: 2022,
@@ -168,8 +213,9 @@ export const publications: Publication[] = [
     venue: 'E3S Web of Conferences, vol. 351',
     kind: 'Conférence',
     doi: '10.1051/e3sconf/202235101042',
-    citations: 31,
+    citations: 8,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
+    topic: 'clustering',
   },
   {
     year: 2022,
@@ -177,8 +223,9 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 455',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-02447-4_20',
-    citations: 10,
+    citations: 9,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
+    topic: 'clustering',
   },
   {
     year: 2021,
@@ -186,18 +233,17 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 211',
     kind: 'Conférence',
     doi: '10.1007/978-3-030-73882-2_22',
-    citations: 9,
+    citations: 10,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
+    topic: 'clustering',
   },
 ];
 
+// Sorted newest first; citation counts and h-index from Google Scholar (Dec. 2026).
+publications.sort((a, b) => b.year - a.year);
+
 export const totalCitations = publications.reduce((sum, p) => sum + p.citations, 0);
+export const hIndex = 4;
 
-export type Talk = { date: string; title: string; place: string };
-
-export const talks: Talk[] = [
-  { date: 'Mai 2024', title: 'La réalité virtuelle en neuropsychologie, séminaire de recherche', place: 'Université Mohammed Premier, Oujda' },
-  { date: 'Janv. 2023', title: 'ICDTA 2023, Digital Technologies and Applications', place: 'Fès' },
-  { date: 'Avr. 2022', title: 'ICOA 2022, Optimization and Applications', place: 'Oujda' },
-  { date: 'Janv. 2021', title: 'ICDTA 2021, Digital Technologies and Applications', place: 'Fès' },
-];
+export const publicationUrl = (p: Publication) =>
+  p.doi ? `https://doi.org/${p.doi}` : `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${p.title}"`)}`;
