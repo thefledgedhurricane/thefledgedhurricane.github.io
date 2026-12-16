@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/0c8-wbgz6r7vu.css","style"]
+:HL["/_next/static/media/ded494f396ddea9f-s.p.3j3x29wbycqkn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"course","t":"d","k":"algorithmique","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"enseignement","h":262240,"c":"$Q2"}]]
+0:{"b":"Q0tJ425ZtSVOe0i9Abc9Z","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
