@@ -24,8 +24,11 @@ sur `main`, GitHub Actions (`.github/workflows/deploy.yml`) vérifie les types, 
 et publie `out/` sur la branche `gh-pages`. Les pull requests sont seulement construites.
 
 Netlify ne déploie plus : `netlify.toml` contient `ignore = "exit 0"`, qui annule chaque build lancé
-par l'intégration Git de Netlify. Le formulaire de contact (`public/__forms.html`) reposait sur
-Netlify Forms et ne reçoit plus de messages sur GitHub Pages.
+par l'intégration Git de Netlify.
+
+Le formulaire de contact n'envoie rien lui-même : il ouvre la messagerie du visiteur avec l'objet et
+le message remplis (lien `mailto:`). L'adresse et les liens LinkedIn et GitHub sont dans
+`src/components/ContactForm.tsx`.
 
 ## Cours complets
 

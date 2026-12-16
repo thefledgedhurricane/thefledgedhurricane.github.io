@@ -2,58 +2,32 @@
 
 import { useState } from 'react';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+export const CONTACT_EMAIL = 'ihababdelbasset.annaki@gmail.com';
 
-/** Submits to Netlify Forms. The static twin of this form lives in public/__forms.html. */
+const PROFILES = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ihababdelbasset-annaki/' },
+  { name: 'GitHub', href: 'https://github.com/thefledgedhurricane' },
+];
+
+/**
+ * The site is static (GitHub Pages), so nothing is sent from here: the form opens the
+ * visitor's mail app with the subject and message filled in. The address stays visible
+ * for anyone without a mail app.
+ */
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>('idle');
+  const [opened, setOpened] = useState(false);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    setStatus('sending');
-    const data = new FormData(form);
-    try {
-      const res = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
-  }
-
-  if (status === 'sent') {
-    return (
-      <div role="status" className="border-t border-steel-300 pt-8">
-        <p className="text-3xl text-paper">Message envoyé.</p>
-        <p className="mt-3 text-navy-200">Je vous réponds en général sous quelques jours.</p>
-      </div>
-    );
+    const data = new FormData(e.currentTarget);
+    const subject = String(data.get('subject') ?? '');
+    const body = String(data.get('message') ?? '');
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
   }
 
   return (
-    <form name="contact" method="POST" onSubmit={onSubmit} className="grid gap-5">
-      <input type="hidden" name="form-name" value="contact" />
-      <p className="hidden">
-        <label>
-          Ne pas remplir : <input name="bot-field" />
-        </label>
-      </p>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-2 text-[14px] text-navy-200">
-          Nom
-          <input name="name" required minLength={2} autoComplete="name" className="field" />
-        </label>
-        <label className="grid gap-2 text-[14px] text-navy-200">
-          E-mail
-          <input name="email" type="email" required autoComplete="email" className="field" />
-        </label>
-      </div>
+    <form onSubmit={onSubmit} className="grid gap-5">
       <label className="grid gap-2 text-[14px] text-navy-200">
         Objet
         <select name="subject" className="field" defaultValue="Collaboration de recherche">
@@ -68,15 +42,30 @@ export default function ContactForm() {
         <textarea name="message" required minLength={10} rows={5} className="field resize-y" />
       </label>
       <div className="flex flex-wrap items-center gap-6 pt-2">
-        <button type="submit" data-magnetic className="btn-light" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Envoi…' : 'Envoyer le message'}
+        <button type="submit" data-magnetic className="btn-light">
+          Écrire le message
         </button>
-        {status === 'error' && (
-          <p role="alert" className="text-[14px] text-steel-200">
-            Le message n’est pas parti. Vérifiez votre connexion puis réessayez.
-          </p>
-        )}
+        <p className="text-[14px] text-navy-200">
+          ou directement à{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-paper underline decoration-navy-400 underline-offset-[5px] hover:decoration-paper">
+            {CONTACT_EMAIL}
+          </a>
+        </p>
       </div>
+      <ul className="flex flex-wrap gap-x-8 gap-y-2 border-t border-navy-700 pt-5 text-[15px]">
+        {PROFILES.map((p) => (
+          <li key={p.name}>
+            <a href={p.href} target="_blank" rel="noopener me" className="text-paper underline decoration-navy-400 underline-offset-[5px] hover:decoration-paper">
+              {p.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {opened && (
+        <p role="status" className="text-[14px] text-navy-200">
+          Votre messagerie s’ouvre avec le message prêt à envoyer. Rien ne s’ouvre ? Copiez l’adresse ci-dessus.
+        </p>
+      )}
     </form>
   );
 }
