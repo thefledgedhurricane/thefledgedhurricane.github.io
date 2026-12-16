@@ -2,6 +2,7 @@ import algorithmique from '../../content/decks/algorithmique-programmation.json'
 import ia from '../../content/decks/intelligence-artificielle.json';
 import poo from '../../content/decks/programmation-orientee-objet.json';
 import xr from '../../content/decks/realite-etendue.json';
+import devPro from '../../content/decks/developpement-logiciel-professionnel.json';
 
 /**
  * Full courses taught session by session (slide decks and authored web sessions).
@@ -33,7 +34,7 @@ export type DeckCourse = {
   sessions: Session[];
 };
 
-export const deckCourses = [algorithmique, ia, poo, xr] as DeckCourse[];
+export const deckCourses = [algorithmique, ia, poo, devPro, xr] as DeckCourse[];
 
 export function getDeckCourse(id: string) {
   return deckCourses.find((c) => c.id === id);

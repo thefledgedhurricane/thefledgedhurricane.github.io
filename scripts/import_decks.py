@@ -96,6 +96,33 @@ COURSES = [
                                            "Méthode, livraison du projet, bilan et révision comparative"),
         },
     },
+    {
+        "folder": "SUP351 - Developpement_avance_des_applications",
+        "code": "SUP351",
+        "source_title": "Développement avancé des applications",
+        "id": "developpement-logiciel-professionnel",
+        "title": "Développement logiciel professionnel",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "description": "Les pratiques qui font passer du code qui marche au logiciel qu’une équipe peut faire vivre : "
+        "Git et GitHub, code propre, architecture et API, tests, sécurité, CI/CD et Docker, l’IA comme outil, "
+        "la conduite de projet agile, la documentation et la maintenance.",
+        # The degree-project session and the in-class demo day belong to the school year.
+        "skip": {"s10-preparer-son-pfe", "s12-demo-entretiens-bilan"},
+        # Classroom logistics: room exercises, the dated calendar, grading, team forming, demo day.
+        "drop_slides": {
+            "Placez-vous dans la salle", "Le calendrier : 12 jeudis", "Évaluation (proposition)",
+            "Les règles du jeu", "Atelier : formez vos équipes", "Pitch éclair : 1 minute par équipe",
+            "La démo du 07/01 : la check-list",
+        },
+        # Session numbers and progress bars count the sessions published online.
+        "recount": True,
+        "retitle": {
+            "s01-seance-inaugurale": ("s01-devenir-developpeur-professionnel",
+                                      "Devenir un développeur professionnel",
+                                      "Les profils IT, le plan du cours, le travail en équipe et le projet fil rouge"),
+        },
+    },
 ]
 
 DATA_URI = re.compile(r"data:[a-z/+0-9.-]+;base64,[A-Za-z0-9+/=]+")
@@ -134,7 +161,20 @@ def rebrand(s: str, c: dict) -> str:
     code, src, title = c["code"], c["source_title"], c["title"]
 
     # Logo → a plain monogram.
-    s = re.sub(r'<img alt="Logo de l’ESEF Oujda" src="\x00\d+\x00">', '<span class="mono">IA</span>', s)
+    s = re.sub(r'<img alt="Logo[^"]*(?:ESEF|SupMTI)[^"]*" src="\x00\d+\x00">', '<span class="mono">IA</span>', s)
+    # SupMTI decks: affiliation lines and footers.
+    s = s.replace("Enseignant-chercheur · Professeur vacataire<br>SupMTI Oujda",
+                  "Enseignant-chercheur<br>Intelligence artificielle et développement avancé")
+    s = re.sub(r"ANNAK(</?[^>]*>)*I, SupMTI Oujda", lambda m: "ANNAK" + (m.group(1) or "") + "I", s)
+    s = s.replace(" · SupMTI Oujda", "").replace(", SupMTI Oujda", "")
+    # Profile examples: a student headline names the school.
+    s = s.replace("Étudiant à SupMTI Oujda", "Étudiant en informatique").replace("Étudiant à SupMTI", "Étudiant en informatique")
+    s = s.replace(" à SupMTI Oujda", "").replace(" à SupMTI", "")
+    # Sample e-mail addresses on the school's domain.
+    s = s.replace("@esef.ma", "@exemple.ma").replace("@supmti.ma", "@exemple.ma")
+    # Sample project named after the school (README example).
+    s = s.replace("l'ESEF Oujda", "l'université").replace("Notes ESEF", "Notes Université")
+    s = s.replace("notes-esef", "notes-universite")
     s = s.replace("Maître de conférences<br>ESEF Oujda — Université Mohammed Premier",
                   "Maître de conférences<br>Intelligence artificielle et développement avancé")
     s = s.replace("Maître de conférences · ESEF Oujda", "Maître de conférences")
@@ -159,18 +199,24 @@ def rebrand(s: str, c: dict) -> str:
     s = s.replace(f"{code} en ", "Le cours en ")
     s = re.sub(rf"\b([Mm])odule {code}\b", lambda m: "Cours" if m.group(1) == "M" else "cours", s)
     # Cover card: classroom logistics (date, room) mean nothing online.
-    s = re.sub(r"(Séance \d+) · (?:lundi|mardi|mercredi|jeudi|vendredi|samedi) \d+ [^<\d]+ \d{4}", r"\1", s)
+    s = re.sub(r"(Séance \d+(?:/\d+)?) · (?:lundi|mardi|mercredi|jeudi|vendredi|samedi) \d+ [^<\d]+ \d{4}"
+               r"(?: · \d+h\d* – \d+h\d*)?", r"\1", s)
+    s = re.sub(r" · 20\d\d-20\d\d", "", s)  # school year
     s = re.sub(r"Salle [^<]*", "Diapositives interactives, notes incluses", s)
     # PDF buttons: the PDFs are not published (the deck's own Print button remains).
     s = re.sub(r'\s*<a class="pill-btn[^"]*" href="[^"]+\.pdf"[^>]*>[\s\S]*?</a>', "", s)
-    # Palette.
+    # Palette. SupMTI decks are green: their accent and tinted canvas move to the site's navy too.
     s = re.sub(r"#0866FF", "#1F4E8C", s, flags=re.I)
+    for green, navy in (("#0A9F55", "#1F4E8C"), ("#077A41", "#0B1E3B"), ("#07703C", "#1F4E8C"),
+                        ("#E3F6EC", "#E9EEF5"), ("#EEF4F0", "#EEF1F6"), ("#0F1D17", "#0E1A2B")):
+        s = re.sub(green, navy, s, flags=re.I)
     s = s.replace("</head>", THEME + "\n</head>", 1)
 
     visible = re.sub(r"/\*[\s\S]*?\*/", "", s)  # CSS/JS comments are not shown
-    leftover = re.findall(rf"(?i:esef)|Mohammed Premier|\b{code}\b", visible)
+    brand = rf"(?i:esef|supmti)|Mohammed Premier|\b{code}\b"
+    leftover = re.findall(brand, visible)
     if leftover:
-        ctx = [visible[max(0, m.start() - 80):m.end() + 40] for m in re.finditer(rf"ESEF|Mohammed Premier|\b{code}\b", visible)]
+        ctx = [visible[max(0, m.start() - 80):m.end() + 40] for m in re.finditer(brand, visible)]
         raise SystemExit(f"Branding left in a deck: {ctx}")
     return restore(s, store)
 
@@ -198,6 +244,25 @@ def parse_index(path: Path):
     return rows
 
 
+def recount(deck: str, n: int, total: int, skipped: list) -> str:
+    """Number a session among the sessions published: "Séance 11/12" becomes "Séance 10/10" when
+    S10 and S12 are skipped, and the progress bar loses the ticks of the skipped sessions."""
+    new_n, new_total = n - sum(1 for k in skipped if k < n), total - len(skipped)
+    deck = deck.replace(f"Séance {n}/{total}", f"Séance {new_n}/{new_total}")
+    # Recap slides give the next class date ("Prochaine séance · 29/10").
+    deck = re.sub(r"((?:Prochaine|Dernière) séance) · \d{2}/\d{2}", r"\1", deck)
+    if new_n != n:
+        deck = re.sub(rf"\bSéance {n}\b", f"Séance {new_n}", deck)
+
+    def ticks(m):
+        marks = re.findall(r"<i[^>]*></i>", m.group(1))
+        if len(marks) != total:
+            return m.group(0)
+        return '<span class="seg">' + "".join(t for k, t in enumerate(marks, 1) if k not in skipped) + "</span>"
+
+    return re.sub(r'<span class="seg">((?:<i[^>]*></i>)+)</span>', ticks, deck)
+
+
 def main(src_root: str):
     src_root = Path(src_root)
     OUT_JSON.mkdir(parents=True, exist_ok=True)
@@ -211,17 +276,25 @@ def main(src_root: str):
                 old.unlink()  # sessions that were renamed or dropped must not linger
         folder = src_root / c["folder"] / "1_Cours"
         found = {}
-        for row in parse_index(folder / "index.html"):
+        rows = parse_index(folder / "index.html")
+        skipped = [int(re.match(r"S(\d+)", r["file"]).group(1)) for r in rows
+                   if slugify(Path(r["file"]).stem) in c.get("skip", ())]
+        for row in rows:
             slug = slugify(Path(row["file"]).stem)
             if slug in c.get("skip", ()):
                 continue
             raw = (folder / row["file"]).read_text(encoding="utf-8")
             new_slug, new_title, new_summary = c.get("retitle", {}).get(slug, (None, None, None))
             deck = drop_exam_slides(rebrand(raw, c))
+            if c.get("drop_slides"):
+                deck = re.sub(r'<section class="slide[^"]*"[^>]*?\sdata-title="([^"]*)"[^>]*>[\s\S]*?</section>',
+                              lambda m: "" if html.unescape(m.group(1)) in c["drop_slides"] else m.group(0), deck)
+            if c.get("recount"):
+                deck = recount(deck, int(re.match(r"S(\d+)", row["file"]).group(1)), len(rows), skipped)
             if new_title:
                 deck = deck.replace(row["title"], new_title)
             slug = new_slug or slug
-            (out / f"{slug}.html").write_text(deck, encoding="utf-8")
+            (out / f"{slug}.html").write_text(deck, encoding="utf-8", newline="\n")
             light = DATA_URI.sub("", deck)
             all_decks.append(light)
             found[slug] = {
@@ -260,10 +333,10 @@ def main(src_root: str):
             })
         meta = {k: c[k] for k in ("id", "title", "level", "description", "hoursPerSession")}
         meta["sessions"] = sessions
-        (OUT_JSON / f"{c['id']}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        (OUT_JSON / f"{c['id']}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
         print(f"{c['id']}: {len(sessions)} séances, {sum(x['slides'] for x in sessions)} diapositives")
     CSS_OUT.write_text("/* Generated by scripts/import_decks.py from the decks' own styles. Do not edit. */\n"
-                       + deck_css(all_decks), encoding="utf-8")
+                       + deck_css(all_decks), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

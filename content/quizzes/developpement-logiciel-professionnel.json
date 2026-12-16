@@ -1,0 +1,1222 @@
+{
+ "s01-devenir-developpeur-professionnel": [
+  {
+   "id": "s01-devenir-developpeur-professionnel-q1",
+   "question": "Qu’est-ce qui distingue d’abord un code professionnel d’un code d’étudiant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est écrit pour être lu, testé et maintenu par d’autres"
+    },
+    {
+     "id": "B",
+     "text": "Il n’a pas de commentaires"
+    },
+    {
+     "id": "C",
+     "text": "Il est plus long"
+    },
+    {
+     "id": "D",
+     "text": "Il utilise le langage le plus récent"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un code professionnel vit dans une équipe : d’autres doivent pouvoir le lire, le tester et le faire évoluer."
+  },
+  {
+   "id": "s01-devenir-developpeur-professionnel-q2",
+   "question": "Que décrit le « profil en T » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une expertise profonde sur un domaine et une culture large des métiers voisins"
+    },
+    {
+     "id": "B",
+     "text": "Un développeur qui travaille seul"
+    },
+    {
+     "id": "C",
+     "text": "Un plan de carrière en deux étapes"
+    },
+    {
+     "id": "D",
+     "text": "Un développeur qui ne fait que du back-end"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La barre verticale est la spécialité ; la barre horizontale, la culture qui permet de travailler avec les autres métiers."
+  },
+  {
+   "id": "s01-devenir-developpeur-professionnel-q3",
+   "question": "Quel est le but principal d’un projet fil rouge ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Produire une application parfaite"
+    },
+    {
+     "id": "B",
+     "text": "Appliquer la méthode de développement professionnelle, de bout en bout"
+    },
+    {
+     "id": "C",
+     "text": "Gagner un concours"
+    },
+    {
+     "id": "D",
+     "text": "Utiliser le plus de technologies possible"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un petit projet abouti vaut mieux qu’un gros projet inachevé : on y apprend la méthode."
+  },
+  {
+   "id": "s01-devenir-developpeur-professionnel-q4",
+   "question": "Qu’est-ce qu’un livrable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une idée de projet"
+    },
+    {
+     "id": "B",
+     "text": "Un message sur une messagerie"
+    },
+    {
+     "id": "C",
+     "text": "Ce que l’équipe montre et rend : code, README, démonstration"
+    },
+    {
+     "id": "D",
+     "text": "Le nom de l’équipe"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un livrable se vérifie : on peut l’ouvrir, le lancer, le présenter."
+  },
+  {
+   "id": "s01-devenir-developpeur-professionnel-q5",
+   "question": "Pourquoi un portfolio de projets compte-t-il pour un recruteur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il montre des réalisations visibles : dépôt, README, captures"
+    },
+    {
+     "id": "B",
+     "text": "Il n’a aucune importance"
+    },
+    {
+     "id": "C",
+     "text": "Il remplace le diplôme"
+    },
+    {
+     "id": "D",
+     "text": "Il prouve que l’on connaît tous les langages"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un recruteur croit ce qu’il voit : un projet propre et documenté vaut mieux qu’une liste de mots-clés."
+  }
+ ],
+ "s02-git-et-github": [
+  {
+   "id": "s02-git-et-github-q1",
+   "question": "Quelle commande enregistre un instantané dans l’historique local ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "git clone"
+    },
+    {
+     "id": "B",
+     "text": "git commit"
+    },
+    {
+     "id": "C",
+     "text": "git add"
+    },
+    {
+     "id": "D",
+     "text": "git push"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "git add prépare, git commit enregistre en local, git push envoie au dépôt distant."
+  },
+  {
+   "id": "s02-git-et-github-q2",
+   "question": "À quoi sert l’index (zone de préparation) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À annuler un commit"
+    },
+    {
+     "id": "B",
+     "text": "À stocker les mots de passe"
+    },
+    {
+     "id": "C",
+     "text": "À héberger le dépôt sur GitHub"
+    },
+    {
+     "id": "D",
+     "text": "À choisir ce qui entrera dans le prochain commit"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "git add place les modifications choisies dans l’index ; le commit enregistre l’index."
+  },
+  {
+   "id": "s02-git-et-github-q3",
+   "question": "Quelle est la bonne pratique pour une nouvelle fonctionnalité en équipe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Attendre la fin du projet pour tout fusionner"
+    },
+    {
+     "id": "B",
+     "text": "Pousser directement sur main"
+    },
+    {
+     "id": "C",
+     "text": "Créer une branche, puis ouvrir une pull request relue"
+    },
+    {
+     "id": "D",
+     "text": "Envoyer les fichiers par e-mail"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une branche par tâche et une revue avant d’entrer dans main : main reste stable."
+  },
+  {
+   "id": "s02-git-et-github-q4",
+   "question": "Vous avez poussé par erreur une clé secrète sur GitHub. Que faire en premier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Supprimer le fichier et refaire un commit"
+    },
+    {
+     "id": "B",
+     "text": "Rendre le dépôt privé et continuer"
+    },
+    {
+     "id": "C",
+     "text": "Révoquer la clé et en créer une nouvelle"
+    },
+    {
+     "id": "D",
+     "text": "Rien, personne ne regarde"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La clé reste dans l’historique et des robots la cherchent : seule la révocation la neutralise."
+  },
+  {
+   "id": "s02-git-et-github-q5",
+   "question": "Que doit contenir le fichier .gitignore ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les messages de commit"
+    },
+    {
+     "id": "B",
+     "text": "La liste des contributeurs"
+    },
+    {
+     "id": "C",
+     "text": "Le code source principal"
+    },
+    {
+     "id": "D",
+     "text": "Les fichiers à ne jamais suivre : secrets, dépendances, builds"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": ".env, node_modules/ ou les dossiers de build n’ont rien à faire dans l’historique."
+  }
+ ],
+ "s03-code-propre": [
+  {
+   "id": "s03-code-propre-q1",
+   "question": "Quel est le meilleur nom pour une fonction qui dit si un utilisateur peut se connecter ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "peutSeConnecter(utilisateur)"
+    },
+    {
+     "id": "B",
+     "text": "check(u)"
+    },
+    {
+     "id": "C",
+     "text": "fct1(u)"
+    },
+    {
+     "id": "D",
+     "text": "utilisateurOk"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un verbe et un objet clairs, un paramètre lisible : le lecteur n’a rien à deviner."
+  },
+  {
+   "id": "s03-code-propre-q2",
+   "question": "Un collègue écrit if (age > 17). Quelle amélioration proposer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Écrire if (age > 17 == true)"
+    },
+    {
+     "id": "B",
+     "text": "Utiliser une constante nommée, par exemple AGE_MAJORITE"
+    },
+    {
+     "id": "C",
+     "text": "Ajouter un commentaire « age > 17 »"
+    },
+    {
+     "id": "D",
+     "text": "Rien, c’est clair"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un nombre magique devient une constante nommée : on comprend la règle et on la change à un seul endroit."
+  },
+  {
+   "id": "s03-code-propre-q3",
+   "question": "Que signifie DRY ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Écrire le moins de tests possible"
+    },
+    {
+     "id": "B",
+     "text": "Une règle doit être écrite à un seul endroit"
+    },
+    {
+     "id": "C",
+     "text": "Ne jamais commenter son code"
+    },
+    {
+     "id": "D",
+     "text": "Supprimer le code mort"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Don’t Repeat Yourself : la même règle copiée à trois endroits finit par diverger."
+  },
+  {
+   "id": "s03-code-propre-q4",
+   "question": "Pourquoi refactoriser par petits pas avec des tests ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour augmenter le nombre de lignes"
+    },
+    {
+     "id": "B",
+     "text": "Parce que les outils l’exigent"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite à court terme"
+    },
+    {
+     "id": "D",
+     "text": "Pour vérifier à chaque pas que le comportement n’a pas changé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Refactoriser, c’est changer la structure sans changer le comportement : les tests en sont le filet."
+  },
+  {
+   "id": "s03-code-propre-q5",
+   "question": "Quel commentaire de revue de code est le plus utile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "« Ce nom est flou : jours_restants serait plus clair que d. »"
+    },
+    {
+     "id": "B",
+     "text": "Aucun commentaire, on valide"
+    },
+    {
+     "id": "C",
+     "text": "« Je l’aurais fait autrement. »"
+    },
+    {
+     "id": "D",
+     "text": "« C’est nul. »"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un bon commentaire est courtois, précis et propose une piste."
+  }
+ ],
+ "s04-architecture-et-api": [
+  {
+   "id": "s04-architecture-et-api-q1",
+   "question": "Un client envoie POST /api/livres avec des données valides. Quel code renvoyer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "200 OK"
+    },
+    {
+     "id": "B",
+     "text": "201 Created"
+    },
+    {
+     "id": "C",
+     "text": "500 Internal Server Error"
+    },
+    {
+     "id": "D",
+     "text": "404 Not Found"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "201 : la ressource a été créée ; son adresse va souvent dans l’en-tête Location."
+  },
+  {
+   "id": "s04-architecture-et-api-q2",
+   "question": "Dans quelle couche placer la règle « un livre indisponible ne peut pas être emprunté » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’interface (route ou écran)"
+    },
+    {
+     "id": "B",
+     "text": "L’accès aux données (SQL)"
+    },
+    {
+     "id": "C",
+     "text": "N’importe laquelle"
+    },
+    {
+     "id": "D",
+     "text": "La logique métier (service)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une règle de l’application vit dans la logique métier : elle ne dépend ni de l’écran ni de la base."
+  },
+  {
+   "id": "s04-architecture-et-api-q3",
+   "question": "Quelle URL respecte les conventions REST pour l’étudiant numéro 42 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "/api/etudiant_42"
+    },
+    {
+     "id": "B",
+     "text": "/api/supprimerEtudiant/42"
+    },
+    {
+     "id": "C",
+     "text": "/api/etudiants/42"
+    },
+    {
+     "id": "D",
+     "text": "/api/getEtudiant?id=42"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un nom au pluriel pour la ressource ; l’action est portée par le verbe HTTP."
+  },
+  {
+   "id": "s04-architecture-et-api-q4",
+   "question": "À quoi sert un ADR (Architecture Decision Record) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À lister les bugs"
+    },
+    {
+     "id": "B",
+     "text": "À documenter les tests"
+    },
+    {
+     "id": "C",
+     "text": "À décrire l’interface graphique"
+    },
+    {
+     "id": "D",
+     "text": "À garder une trace écrite d’une décision et de ses raisons"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Dans six mois, personne ne se souviendra pourquoi : l’ADR le dit."
+  },
+  {
+   "id": "s04-architecture-et-api-q5",
+   "question": "Quand choisir les microservices plutôt qu’un monolithe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dès le premier jour du projet"
+    },
+    {
+     "id": "B",
+     "text": "Seulement quand un besoin réel le justifie : monolithe d’abord"
+    },
+    {
+     "id": "C",
+     "text": "Jamais"
+    },
+    {
+     "id": "D",
+     "text": "Toujours, c’est plus moderne"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les microservices ajoutent un coût d’exploitation : on commence simple."
+  }
+ ],
+ "s05-tests-et-qualite": [
+  {
+   "id": "s05-tests-et-qualite-q1",
+   "question": "Votre projet a 100 % de couverture de tests. Est-il sans bug ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, tout le code est testé"
+    },
+    {
+     "id": "B",
+     "text": "Cela dépend de l’éditeur"
+    },
+    {
+     "id": "C",
+     "text": "Non : la couverture mesure le code exécuté, pas la qualité des vérifications"
+    },
+    {
+     "id": "D",
+     "text": "Oui, si les tests sont rapides"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un test sans assert donne de la couverture et aucune garantie."
+  },
+  {
+   "id": "s05-tests-et-qualite-q2",
+   "question": "Quelle est la structure d’un test lisible ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Début, milieu, fin"
+    },
+    {
+     "id": "B",
+     "text": "Écrire, lancer, oublier"
+    },
+    {
+     "id": "C",
+     "text": "Arrange, Act, Assert"
+    },
+    {
+     "id": "D",
+     "text": "Given, Run, Print"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On prépare les données, on exécute l’action, on vérifie le résultat."
+  },
+  {
+   "id": "s05-tests-et-qualite-q3",
+   "question": "Que recommande la pyramide des tests ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Autant de chaque type"
+    },
+    {
+     "id": "B",
+     "text": "Beaucoup de tests unitaires, quelques tests d’intégration, peu de bout en bout"
+    },
+    {
+     "id": "C",
+     "text": "Uniquement des tests manuels"
+    },
+    {
+     "id": "D",
+     "text": "Surtout des tests de bout en bout"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les tests unitaires sont rapides et précis ; les tests de bout en bout sont lents et fragiles."
+  },
+  {
+   "id": "s05-tests-et-qualite-q4",
+   "question": "Un test passe le lundi et échoue le mardi sans changement de code. Que penser ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ce n’est pas grave, on relance"
+    },
+    {
+     "id": "B",
+     "text": "C’est un test instable : il dépend de l’heure, du hasard ou du réseau"
+    },
+    {
+     "id": "C",
+     "text": "Il faut supprimer le test"
+    },
+    {
+     "id": "D",
+     "text": "Le code est parfait"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un test instable détruit la confiance : il faut trouver la dépendance cachée et l’isoler."
+  },
+  {
+   "id": "s05-tests-et-qualite-q5",
+   "question": "Quel est le cycle du TDD ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Commit, push, merge"
+    },
+    {
+     "id": "B",
+     "text": "Analyse, conception, codage"
+    },
+    {
+     "id": "C",
+     "text": "Rouge, vert, refactor"
+    },
+    {
+     "id": "D",
+     "text": "Code, test, déploiement"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On écrit un test qui échoue, le code minimal qui le fait passer, puis on améliore."
+  }
+ ],
+ "s06-securite-et-donnees": [
+  {
+   "id": "s06-securite-et-donnees-q1",
+   "question": "Un utilisateur connecté ouvre une page réservée aux administrateurs. Quel code HTTP ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "401 Unauthorized"
+    },
+    {
+     "id": "B",
+     "text": "200 OK"
+    },
+    {
+     "id": "C",
+     "text": "403 Forbidden"
+    },
+    {
+     "id": "D",
+     "text": "500 Internal Server Error"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il est authentifié (donc pas 401) mais n’a pas le droit : 403."
+  },
+  {
+   "id": "s06-securite-et-donnees-q2",
+   "question": "Que stocker dans la base pour vérifier un mot de passe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le mot de passe chiffré, pour le retrouver"
+    },
+    {
+     "id": "B",
+     "text": "Son MD5"
+    },
+    {
+     "id": "C",
+     "text": "Le mot de passe en clair, la base est privée"
+    },
+    {
+     "id": "D",
+     "text": "Une empreinte lente et salée (Argon2, bcrypt)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On ne retrouve jamais le mot de passe : on compare l’empreinte."
+  },
+  {
+   "id": "s06-securite-et-donnees-q3",
+   "question": "Comment se protéger de l’injection SQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cacher les messages d’erreur"
+    },
+    {
+     "id": "B",
+     "text": "Utiliser des requêtes paramétrées"
+    },
+    {
+     "id": "C",
+     "text": "Concaténer la saisie avec soin"
+    },
+    {
+     "id": "D",
+     "text": "Limiter la taille des champs"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Avec une requête paramétrée, la saisie reste une donnée et ne change jamais la requête."
+  },
+  {
+   "id": "s06-securite-et-donnees-q4",
+   "question": "Qu’est-ce qu’une faille XSS ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un mot de passe trop court"
+    },
+    {
+     "id": "B",
+     "text": "Une base de données trop lente"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur 500"
+    },
+    {
+     "id": "D",
+     "text": "Un texte saisi par un utilisateur qui s’exécute comme script chez un autre"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le texte utilisateur doit rester du texte : on l’échappe à l’affichage."
+  },
+  {
+   "id": "s06-securite-et-donnees-q5",
+   "question": "Quel principe s’applique aux données personnelles collectées ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tout collecter, on verra plus tard"
+    },
+    {
+     "id": "B",
+     "text": "Les partager pour améliorer le service"
+    },
+    {
+     "id": "C",
+     "text": "Les garder indéfiniment"
+    },
+    {
+     "id": "D",
+     "text": "Finalité et minimisation : ne collecter que le nécessaire, pour un but déclaré"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est le cœur des lois de protection des données, comme la loi 09-08 au Maroc."
+  }
+ ],
+ "s07-ci-cd-et-docker": [
+  {
+   "id": "s07-ci-cd-et-docker-q1",
+   "question": "Où placer le mot de passe de la base pour une application conteneurisée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le code de l’application"
+    },
+    {
+     "id": "B",
+     "text": "Dans une variable d’environnement fournie à l’exécution"
+    },
+    {
+     "id": "C",
+     "text": "Dans le README"
+    },
+    {
+     "id": "D",
+     "text": "Dans le Dockerfile avec ENV"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une image contient ce qu’on y met : le secret s’injecte au démarrage, jamais dans l’image."
+  },
+  {
+   "id": "s07-ci-cd-et-docker-q2",
+   "question": "Quelle est la relation entre Dockerfile, image et conteneur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le conteneur construit le Dockerfile"
+    },
+    {
+     "id": "B",
+     "text": "Le Dockerfile construit une image ; un conteneur est une image en cours d’exécution"
+    },
+    {
+     "id": "C",
+     "text": "L’image exécute le conteneur"
+    },
+    {
+     "id": "D",
+     "text": "Ce sont trois noms de la même chose"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Recette, modèle figé, instance qui tourne."
+  },
+  {
+   "id": "s07-ci-cd-et-docker-q3",
+   "question": "Que fait la CI à chaque push ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle écrit le changelog"
+    },
+    {
+     "id": "B",
+     "text": "Elle supprime les branches"
+    },
+    {
+     "id": "C",
+     "text": "Elle construit le projet et lance les tests automatiquement"
+    },
+    {
+     "id": "D",
+     "text": "Elle déploie en production sans vérification"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un échec de la CI bloque la pull request avant qu’il n’arrive dans main."
+  },
+  {
+   "id": "s07-ci-cd-et-docker-q4",
+   "question": "Votre pipeline CI est rouge sur une pull request. Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Désactiver le test qui échoue"
+    },
+    {
+     "id": "B",
+     "text": "Supprimer la pull request"
+    },
+    {
+     "id": "C",
+     "text": "Lire le journal, trouver la cause, corriger, relancer"
+    },
+    {
+     "id": "D",
+     "text": "Fusionner quand même"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le rouge est une information : désactiver le test cache le problème."
+  },
+  {
+   "id": "s07-ci-cd-et-docker-q5",
+   "question": "Dans la version 2.4.1, que signale le passage à 3.0.0 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une correction de bug"
+    },
+    {
+     "id": "B",
+     "text": "Une nouvelle fonctionnalité compatible"
+    },
+    {
+     "id": "C",
+     "text": "Rien de particulier"
+    },
+    {
+     "id": "D",
+     "text": "Un changement incompatible"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "MAJOR.MINOR.PATCH : le premier chiffre change quand la compatibilité est rompue."
+  }
+ ],
+ "s08-ia-et-developpement": [
+  {
+   "id": "s08-ia-et-developpement-q1",
+   "question": "Le code généré par une IA passe tous vos tests. Pouvez-vous le livrer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, les tests sont verts"
+    },
+    {
+     "id": "B",
+     "text": "Seulement si l’outil affirme qu’il est correct"
+    },
+    {
+     "id": "C",
+     "text": "Oui, si c’est rapide"
+    },
+    {
+     "id": "D",
+     "text": "Pas encore : il faut le comprendre, vérifier la sécurité et les dépendances"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Des tests verts ne garantissent ni la sécurité, ni la lisibilité, ni l’absence d’une dépendance douteuse."
+  },
+  {
+   "id": "s08-ia-et-developpement-q2",
+   "question": "Qu’est-ce qu’une hallucination d’un modèle de langage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une réponse lente"
+    },
+    {
+     "id": "B",
+     "text": "Une réponse plausible mais fausse, comme une fonction qui n’existe pas"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur de connexion"
+    },
+    {
+     "id": "D",
+     "text": "Un refus de répondre"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le modèle produit la suite la plus probable, pas forcément vraie, et peut se tromper avec assurance."
+  },
+  {
+   "id": "s08-ia-et-developpement-q3",
+   "question": "Quels éléments font un bon prompt ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des mots-clés en majuscules"
+    },
+    {
+     "id": "B",
+     "text": "Une seule phrase très courte"
+    },
+    {
+     "id": "C",
+     "text": "Contexte, tâche, contraintes, format attendu"
+    },
+    {
+     "id": "D",
+     "text": "Le projet entier sans explication"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Plus la demande est précise, plus la réponse est vérifiable."
+  },
+  {
+   "id": "s08-ia-et-developpement-q4",
+   "question": "Que pouvez-vous coller dans un outil d’IA externe pour un bug ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La base de données de production"
+    },
+    {
+     "id": "B",
+     "text": "Le message d’erreur et un extrait de code sans secret ni donnée personnelle"
+    },
+    {
+     "id": "C",
+     "text": "Le contrat du client"
+    },
+    {
+     "id": "D",
+     "text": "Tout le projet, y compris .env"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le minimum utile, sans secret, sans donnée personnelle, sans code confidentiel."
+  },
+  {
+   "id": "s08-ia-et-developpement-q5",
+   "question": "Présenter comme personnel un travail généré par une IA, c’est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Interdit seulement en entreprise"
+    },
+    {
+     "id": "B",
+     "text": "Normal, tout le monde le fait"
+    },
+    {
+     "id": "C",
+     "text": "Autorisé si le code fonctionne"
+    },
+    {
+     "id": "D",
+     "text": "Du plagiat, comme avec n’importe quelle autre source"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On déclare l’usage et on le trace : l’honnêteté est la même avec ou sans IA."
+  }
+ ],
+ "s09-projet-it-et-agile": [
+  {
+   "id": "s09-projet-it-et-agile-q1",
+   "question": "Il reste 3 semaines et le backlog dépasse le temps disponible. Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reporter la démonstration"
+    },
+    {
+     "id": "B",
+     "text": "Travailler la nuit"
+    },
+    {
+     "id": "C",
+     "text": "Tout commencer en même temps"
+    },
+    {
+     "id": "D",
+     "text": "Réduire le périmètre (MoSCoW) pour un MVP réaliste"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Délai et équipe sont fixes : le périmètre est la variable d’ajustement."
+  },
+  {
+   "id": "s09-projet-it-et-agile-q2",
+   "question": "« Mettre en place la base de données » est-elle une bonne user story ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, si elle est estimée"
+    },
+    {
+     "id": "B",
+     "text": "Non : c’est une tâche technique, sans valeur visible pour un utilisateur"
+    },
+    {
+     "id": "C",
+     "text": "Oui, elle est claire"
+    },
+    {
+     "id": "D",
+     "text": "Peu importe"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une story décrit un besoin utilisateur ; la base de données est une sous-tâche."
+  },
+  {
+   "id": "s09-projet-it-et-agile-q3",
+   "question": "Quel est le rôle d’un critère d’acceptation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Fixer le prix"
+    },
+    {
+     "id": "B",
+     "text": "Estimer la durée"
+    },
+    {
+     "id": "C",
+     "text": "Dire de façon vérifiable quand une story est terminée"
+    },
+    {
+     "id": "D",
+     "text": "Choisir le développeur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Étant donné… quand… alors… : on sait sans débat si c’est fini."
+  },
+  {
+   "id": "s09-projet-it-et-agile-q4",
+   "question": "Que limite la méthode Kanban ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de développeurs"
+    },
+    {
+     "id": "B",
+     "text": "Le travail en cours"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre de réunions"
+    },
+    {
+     "id": "D",
+     "text": "La durée du projet"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Moins de tâches commencées en parallèle, plus de tâches terminées."
+  },
+  {
+   "id": "s09-projet-it-et-agile-q5",
+   "question": "À quoi sert la rétrospective en fin de sprint ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À présenter le produit au client"
+    },
+    {
+     "id": "B",
+     "text": "À améliorer la façon de travailler de l’équipe"
+    },
+    {
+     "id": "C",
+     "text": "À écrire le code restant"
+    },
+    {
+     "id": "D",
+     "text": "À noter chaque membre"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La revue regarde le produit ; la rétrospective regarde le fonctionnement de l’équipe."
+  }
+ ],
+ "s11-documentation-maintenance-veille": [
+  {
+   "id": "s11-documentation-maintenance-veille-q1",
+   "question": "Un dépôt public n’a pas de fichier LICENSE. Que peuvent faire les autres de votre code ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le vendre"
+    },
+    {
+     "id": "B",
+     "text": "Le réutiliser librement"
+    },
+    {
+     "id": "C",
+     "text": "Rien, ils ne le voient pas"
+    },
+    {
+     "id": "D",
+     "text": "Le voir, mais pas le réutiliser légalement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sans licence, tous droits réservés : ajoutez un LICENSE (MIT, en général)."
+  },
+  {
+   "id": "s11-documentation-maintenance-veille-q2",
+   "question": "Quel est le meilleur indicateur d’une bonne documentation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un nouveau membre lance le projet et fait sa première PR dès le premier jour"
+    },
+    {
+     "id": "B",
+     "text": "Elle a de belles images"
+    },
+    {
+     "id": "C",
+     "text": "Elle est écrite en anglais"
+    },
+    {
+     "id": "D",
+     "text": "Elle fait 50 pages"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une documentation se mesure à son effet : quelqu’un d’autre devient autonome."
+  },
+  {
+   "id": "s11-documentation-maintenance-veille-q3",
+   "question": "À quoi sert OpenAPI ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À héberger une API"
+    },
+    {
+     "id": "B",
+     "text": "À décrire une API REST de façon standard et lisible par une machine"
+    },
+    {
+     "id": "C",
+     "text": "À chiffrer les échanges"
+    },
+    {
+     "id": "D",
+     "text": "À tester l’interface graphique"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La description sert à la fois de documentation, de contrat et de base pour générer des clients."
+  },
+  {
+   "id": "s11-documentation-maintenance-veille-q4",
+   "question": "Qu’est-ce que la dette technique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le coût des licences"
+    },
+    {
+     "id": "B",
+     "text": "Le coût futur d’un raccourci pris aujourd’hui"
+    },
+    {
+     "id": "C",
+     "text": "Une facture du fournisseur cloud"
+    },
+    {
+     "id": "D",
+     "text": "Le nombre de bugs ouverts"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On la rend visible (issues) et on la rembourse régulièrement."
+  },
+  {
+   "id": "s11-documentation-maintenance-veille-q5",
+   "question": "En entretien technique, face à un exercice, que faire d’abord ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Coder tout de suite en silence"
+    },
+    {
+     "id": "B",
+     "text": "Reformuler le problème et penser à voix haute"
+    },
+    {
+     "id": "C",
+     "text": "Demander la solution"
+    },
+    {
+     "id": "D",
+     "text": "Changer de sujet"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Reformuler, prendre un exemple, annoncer l’approche, coder, tester : le recruteur évalue le raisonnement."
+  }
+ ]
+}

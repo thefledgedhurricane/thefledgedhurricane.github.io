@@ -10,6 +10,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import algorithmique_programmation  # noqa: E402
+import developpement_logiciel_professionnel  # noqa: E402
 import intelligence_artificielle  # noqa: E402
 import programmation_orientee_objet  # noqa: E402
 import realite_etendue  # noqa: E402
@@ -20,7 +21,8 @@ LETTERS = "ABCDEF"
 def main():
     out_dir = ROOT / "content" / "quizzes"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for mod in (algorithmique_programmation, programmation_orientee_objet, intelligence_artificielle, realite_etendue):
+    for mod in (algorithmique_programmation, programmation_orientee_objet, intelligence_artificielle, realite_etendue,
+                developpement_logiciel_professionnel):
         meta = json.loads((ROOT / "content" / "decks" / f"{mod.COURSE}.json").read_text(encoding="utf-8"))
         slugs = [s["slug"] for s in meta["sessions"]]
         missing = [s for s in slugs if s not in mod.QUIZ]
@@ -43,7 +45,7 @@ def main():
                     "explanation": explanation,
                 })
             data[slug] = qs
-        (out_dir / f"{mod.COURSE}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out_dir / f"{mod.COURSE}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
         print(f"{mod.COURSE}: {len(data)} quiz, {sum(len(v) for v in data.values())} questions")
 
 
