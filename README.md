@@ -32,11 +32,23 @@ l'onglet Forms du site Netlify, où l'on peut activer une notification par e-mai
 
 ## Cours complets
 
-Les trois cours complets (algorithmique et programmation, intelligence artificielle, programmation
-orientée objet) sont importés depuis les dossiers d’enseignement, sans la marque de l’établissement :
+Les cours complets (algorithmique et programmation, intelligence artificielle, programmation
+orientée objet, développement logiciel professionnel, développement web : les bases) sont importés
+depuis les dossiers d’enseignement, sans la marque de l’établissement :
 
 ```
 python scripts/import_decks.py "E:/Projects/Teaching/Courses 2026-2027"
+```
+
+« Développement logiciel professionnel » reprend les séances de son dossier source, sans la séance PFE
+ni la journée de démonstration : les numéros de séance et les barres de progression comptent les
+séances en ligne. « Développement web : les bases » écrit ses séances 1 à 6 à partir des chapitres 1 à 5
+du livre du cours (le chapitre CSS est partagé en deux séances), puis reprend les deux diaporamas du
+dossier (révision, React). Lancer d’abord le convertisseur du livre, puis l’import :
+
+```
+cd scripts/authored
+python web_book.py "E:/Projects/Teaching/Courses 2026-2027"
 ```
 
 Le script lit `1_Cours/index.html` et les diapositives `Sxx_*.html` de chaque dossier, écrit des copies

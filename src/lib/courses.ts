@@ -1,5 +1,4 @@
 import algorithmique from '../../content/courses/algorithmique.json';
-import developpementWeb from '../../content/courses/developpement-web.json';
 import langageC from '../../content/courses/langage-c.json';
 import python from '../../content/courses/python.json';
 import iaApprentissage from '../../content/courses/ia-apprentissage.json';
@@ -76,7 +75,6 @@ const raw = [
   iaApprentissage,
   dataEngineering,
   sqlDatabases,
-  developpementWeb,
   langageC,
 ] as unknown as RawCourse[];
 

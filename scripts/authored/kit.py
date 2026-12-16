@@ -201,9 +201,31 @@ _LANG_FN = {
 }
 
 
+def _highlight_markup(src: str, lang: str) -> str:
+    """HTML, CSS, shell, JSON and plain text, with the same classes as highlight()."""
+    if lang == "text":
+        return esc(src)
+    if lang == "html":
+        pat = r"(?P<c><!--[\s\S]*?-->)|(?P<k></?[A-Za-z][A-Za-z0-9-]*|/?>|<!DOCTYPE)|(?P<s>\"[^\"\n]*\"|'[^'\n]*')|(?P<o>[\s\S])"
+    elif lang == "css":
+        pat = r"(?P<c>/\*[\s\S]*?\*/)|(?P<k>@[a-z-]+|![a-z]+)|(?P<s>\"[^\"\n]*\"|'[^'\n]*')|(?P<n>-?\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|fr|s|ms|deg)?\b|#[0-9A-Fa-f]{3,8}\b)|(?P<f>[a-z-]+(?=\s*:[^:]))|(?P<o>[\s\S])"
+    elif lang == "json":
+        pat = r"(?P<f>\"[^\"\n]*\"(?=\s*:))|(?P<s>\"[^\"\n]*\")|(?P<n>-?\b\d+(?:\.\d+)?\b)|(?P<k>\btrue\b|\bfalse\b|\bnull\b)|(?P<o>[\s\S])"
+    else:  # bash
+        pat = r"(?P<c>#[^\n]*)|(?P<s>\"[^\"\n]*\"|'[^'\n]*')|(?P<k>^\s*[a-z][a-z0-9-]*|(?<=\|)\s*[a-z][a-z0-9-]*)|(?P<o>[\s\S])"
+    out = []
+    for m in re.finditer(pat, src, re.M):
+        kind, val = m.lastgroup, m.group(0)
+        out.append(esc(val) if kind == "o" else f'<span class="{kind}">{esc(val)}</span>')
+    return "".join(out)
+
+
 def highlight(src: str, lang: str = "python") -> str:
     """Minimal highlighter for the deck classes k (keyword), s (string), c (comment), n (number), f (function)."""
-    lang = {"ts": "js", "javascript": "js", "typescript": "js", "cs": "csharp", "c#": "csharp", "c++": "cpp"}.get(lang, lang)
+    lang = {"ts": "js", "javascript": "js", "typescript": "js", "cs": "csharp", "c#": "csharp", "c++": "cpp",
+            "sh": "bash", "shell": "bash"}.get(lang, lang)
+    if lang in ("html", "css", "bash", "json", "text"):
+        return _highlight_markup(src, lang)
     kw = _LANG_KW.get(lang, _LANG_KW["python"])
     fn = _LANG_FN.get(lang, _LANG_FN["python"])
     comment_pat = r"#[^\n]*" if lang == "python" else r"//[^\n]*|/\*[\s\S]*?\*/"
@@ -544,7 +566,8 @@ class Session:
         d = OUT / self.course
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{self.slug}.json").write_text(
-            json.dumps({"session": self.meta, "blocks": self.blocks}, ensure_ascii=False, indent=1), encoding="utf-8"
+            json.dumps({"session": self.meta, "blocks": self.blocks}, ensure_ascii=False, indent=1), encoding="utf-8",
+            newline="\n"
         )
         n = sum(1 for b in self.blocks if b["kind"] != "chapter")
         print(f"{self.course}/{self.slug}: {n} sections")

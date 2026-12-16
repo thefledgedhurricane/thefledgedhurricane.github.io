@@ -1,0 +1,316 @@
+{
+ "session": {
+  "title": "CSS (1) : règles, cascade et boîtes",
+  "summary": "Règles et sélecteurs, cascade et spécificité, héritage, modèle de boîte, unités, couleurs, variables",
+  "part": "La mise en forme"
+ },
+ "blocks": [
+  {
+   "kind": "section",
+   "id": "s-ce-que-vous-allez-apprendre",
+   "title": "Ce que vous allez apprendre",
+   "tag": "Objectifs",
+   "tone": "",
+   "folded": false,
+   "html": "<p class=\"lead\">Le CSS décide de l’apparence : couleurs, typographie, espacements. Cette séance pose ses règles de fond : comment on vise un élément, qui l’emporte quand deux règles se contredisent, et comment le navigateur calcule la taille de chaque boîte.</p><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Objectifs</div><div class=\"bd\"><ul class=\"l \"><li>Écrire des règles CSS et choisir les bons <b>sélecteurs</b>.</li><li>Prévoir quelle règle s'applique : <b>cascade</b>, <b>spécificité</b>, <b>héritage</b>.</li><li>Calculer la taille d'une boîte : <b>modèle de boîte</b>, <code>box-sizing</code>, fusion des marges.</li><li>Utiliser les unités, les couleurs et les <b>variables CSS</b>.</li></ul></div></div>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "chapter",
+   "id": "s-le-cours",
+   "title": "Le cours",
+   "sub": "5 parties, avec exemples de code et résultats"
+  },
+  {
+   "kind": "section",
+   "id": "s-une-regle-css",
+   "title": "Une règle CSS",
+   "tag": "Cours",
+   "tone": "",
+   "folded": false,
+   "html": "<p>Une feuille de style est une liste de <b>règles</b>. Chaque règle associe un <b>sélecteur</b> (à quels éléments elle s'applique) à des <b>déclarations</b><code>propriété: valeur;</code>.</p><div class=\"code sm\"><div class=\"bar\"><span>regle.css</span><span></span></div><pre>h1 {                       <span class=\"c\">/* sélecteur : tous les h1 */</span>\n  <span class=\"f\">color</span>: <span class=\"n\">#0A9F55</span>;          <span class=\"c\">/* déclaration : propriété color, valeur #0A9F55 */</span>\n  <span class=\"f\">font-size</span>: <span class=\"n\">2rem</span>;\n  <span class=\"f\">margin-bottom</span>: <span class=\"n\">16px</span>;\n}</pre></div><p>On relie une feuille de style à une page de trois façons, de la meilleure à la moins bonne : un fichier externe (<code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code> dans le <code>head</code>, réutilisable par toutes les pages et mis en cache par le navigateur) ; un élément <code>&lt;style&gt;</code> dans le <code>head</code> ; l'attribut <code>style=\"…\"</code> d'un élément, à réserver aux cas exceptionnels.</p><h3>Vérifier dans un vrai navigateur</h3><p>Le CSS ne se « calcule » pas de tête avec certitude : c'est le navigateur qui décide. Pour que chaque affirmation de cette séance soit vérifiée, nous utilisons un petit outil qui ouvre une page dans un navigateur sans fenêtre (Edge, Chrome ou Brave, piloté par la bibliothèque <code>puppeteer-core</code>) et renvoie ce que calcule le moteur de rendu. La page est servie sous une adresse fictive, <code>http://souqly.test/</code>, pour se comporter comme une vraie page web. Dans votre propre travail, l'équivalent est l'onglet <b>Éléments › Calculé</b> (Computed) des outils de développement.</p><div class=\"code sm\"><div class=\"bar\"><span>outils/navigateur.js</span><span></span></div><pre><span class=\"c\">// Ouvre une page HTML dans un navigateur sans fenêtre et renvoie le résultat</span>\n<span class=\"c\">// d'une fonction exécutée DANS la page (mesures réelles du moteur de rendu).</span>\n<span class=\"k\">import</span> { existsSync } <span class=\"k\">from</span> <span class=\"s\">\"node:fs\"</span>;\n<span class=\"k\">import</span> puppeteer <span class=\"k\">from</span> <span class=\"s\">\"puppeteer-core\"</span>;\n\n<span class=\"k\">const</span> CHEMIN = [\n  <span class=\"s\">\"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe\"</span>,\n  <span class=\"s\">\"C:/Program Files/Google/Chrome/Application/chrome.exe\"</span>,\n  <span class=\"s\">\"C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe\"</span>,\n  <span class=\"s\">\"/usr/bin/chromium\"</span>, <span class=\"s\">\"/usr/bin/google-chrome\"</span>,\n].<span class=\"f\">find</span>(existsSync);\n<span class=\"k\">const</span> ORIGINE = <span class=\"s\">\"http://souqly.test/\"</span>;      <span class=\"c\">// adresse fictive : la page a une vraie origine (localStorage…)</span>\n\n<span class=\"k\">export</span> <span class=\"k\">const</span> lancerNavigateur = () =&gt; puppeteer.<span class=\"f\">launch</span>({ executablePath: CHEMIN, headless: <span class=\"k\">true</span> });\n\n<span class=\"k\">async</span> <span class=\"k\">function</span> <span class=\"f\">ouvrir</span>(nav, html, largeur, hauteur, echelle = <span class=\"n\">1</span>) {\n  <span class=\"k\">const</span> page = <span class=\"k\">await</span> nav.<span class=\"f\">newPage</span>();\n  <span class=\"k\">await</span> page.<span class=\"f\">setViewport</span>({ width: largeur, height: hauteur, deviceScaleFactor: echelle });\n  <span class=\"k\">await</span> page.<span class=\"f\">setRequestInterception</span>(<span class=\"k\">true</span>);  <span class=\"c\">// on répond nous-mêmes à la requête de la page</span>\n  page.<span class=\"f\">on</span>(<span class=\"s\">\"request\"</span>, r =&gt; r.<span class=\"f\">url</span>() === ORIGINE\n    ? r.<span class=\"f\">respond</span>({ contentType: <span class=\"s\">\"text/html; charset=utf-8\"</span>, body: html }) : r.<span class=\"k\">continue</span>());\n  <span class=\"k\">await</span> page.<span class=\"f\">goto</span>(ORIGINE, { waitUntil: <span class=\"s\">\"load\"</span> });\n  <span class=\"k\">return</span> page;\n}\n\n<span class=\"c\">// arg : une valeur transmise en paramètre à la fonction exécutée dans la page</span>\n<span class=\"k\">export</span> <span class=\"k\">async</span> <span class=\"k\">function</span> <span class=\"f\">mesurer</span>(html, fonction, { largeur = <span class=\"n\">1200</span>, hauteur = <span class=\"n\">900</span>, arg } = {}) {\n  <span class=\"k\">const</span> nav = <span class=\"k\">await</span> <span class=\"f\">lancerNavigateur</span>();\n  <span class=\"k\">try</span> {\n    <span class=\"k\">const</span> page = <span class=\"k\">await</span> <span class=\"f\">ouvrir</span>(nav, html, largeur, hauteur);\n    <span class=\"k\">return</span> <span class=\"k\">await</span> page.<span class=\"f\">evaluate</span>(fonction, arg);\n  } <span class=\"k\">finally</span> {\n    <span class=\"k\">await</span> nav.<span class=\"f\">close</span>();\n  }\n}\n\n<span class=\"k\">export</span> <span class=\"k\">async</span> <span class=\"k\">function</span> <span class=\"f\">capturer</span>(html, fichier, { largeur = <span class=\"n\">1200</span>, hauteur = <span class=\"n\">800</span> } = {}) {\n  <span class=\"k\">const</span> nav = <span class=\"k\">await</span> <span class=\"f\">lancerNavigateur</span>();\n  <span class=\"k\">try</span> {\n    <span class=\"k\">const</span> page = <span class=\"k\">await</span> <span class=\"f\">ouvrir</span>(nav, html, largeur, hauteur, <span class=\"n\">2</span>);\n    <span class=\"k\">await</span> page.<span class=\"f\">screenshot</span>({ path: fichier });\n  } <span class=\"k\">finally</span> {\n    <span class=\"k\">await</span> nav.<span class=\"f\">close</span>();\n  }\n}</pre></div>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-les-selecteurs",
+   "title": "Les sélecteurs",
+   "tag": "Cours",
+   "tone": "",
+   "folded": false,
+   "html": "<div class=\"tw\"><table class=\"tbl\"><tr><th style=\"width:30%\">Sélecteur</th><th>Désigne</th><th style=\"width:28%\">Exemple</th></tr><tr><td><code>p</code></td><td>tous les éléments de ce type</td><td><code>h2 { … }</code></td></tr><tr><td><code>.carte</code></td><td>les éléments de classe <code>carte</code></td><td><code>&lt;div class=\"carte\"&gt;</code></td></tr><tr><td><code>#panier</code></td><td>l'élément d'id <code>panier</code> (unique)</td><td><code>&lt;aside id=\"panier\"&gt;</code></td></tr><tr><td><code>nav a</code></td><td>les <code>a</code><b>descendants</b> d'un <code>nav</code> (à toute profondeur)</td><td>liens du menu</td></tr><tr><td><code>ul &gt; li</code></td><td>les <code>li</code><b>enfants directs</b> d'un <code>ul</code></td><td></td></tr><tr><td><code>h2 + p</code></td><td>le <code>p</code> qui suit immédiatement un <code>h2</code></td><td>chapeau d'article</td></tr><tr><td><code>a, button</code></td><td>les deux (liste de sélecteurs)</td><td></td></tr><tr><td><code>input[type=\"email\"]</code></td><td>selon un attribut</td><td></td></tr><tr><td><code>a:hover</code>, <code>:focus</code></td><td>pseudo-classes d'état : survol, focus clavier</td><td>bouton survolé</td></tr><tr><td><code>li:nth-child(2n)</code>, <code>:first-child</code></td><td>pseudo-classes de position</td><td>lignes paires d'un tableau</td></tr><tr><td><code>p::first-line</code>, <code>.prix::after</code></td><td>pseudo-éléments : une partie, ou un contenu ajouté</td><td><code>content: \" DH\";</code></td></tr></table></div><div class=\"code sm\"><div class=\"bar\"><span>selecteurs.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n\n<span class=\"k\">const</span> html = `&lt;style&gt;\n  li:nth-<span class=\"f\">child</span>(2n) { color: <span class=\"f\">rgb</span>(<span class=\"n\">200</span>, <span class=\"n\">0</span>, <span class=\"n\">0</span>); }\n  ul &gt; li.promo { font-weight: <span class=\"n\">700</span>; }\n  .prix::after { content: <span class=\"s\">\" DH\"</span>; }\n&lt;/style&gt;\n&lt;ul&gt;&lt;li&gt;Tajine&lt;/li&gt;&lt;li <span class=\"k\">class</span>=<span class=\"s\">\"promo\"</span>&gt;Tapis&lt;/li&gt;&lt;li&gt;Babouches&lt;/li&gt;&lt;li <span class=\"k\">class</span>=<span class=\"s\">\"promo\"</span>&gt;Argan&lt;/li&gt;&lt;/ul&gt;\n&lt;span <span class=\"k\">class</span>=<span class=\"s\">\"prix\"</span>&gt;<span class=\"n\">180</span>&lt;/span&gt;`;\n\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> <span class=\"f\">mesurer</span>(html, () =&gt; ({\n  rouges: [...document.<span class=\"f\">querySelectorAll</span>(<span class=\"s\">\"li\"</span>)].<span class=\"f\">filter</span>(li =&gt; <span class=\"f\">getComputedStyle</span>(li).color === <span class=\"s\">\"rgb(200, 0, 0)\"</span>).<span class=\"f\">map</span>(li =&gt; li.textContent),\n  gras: [...document.<span class=\"f\">querySelectorAll</span>(<span class=\"s\">\"li\"</span>)].<span class=\"f\">filter</span>(li =&gt; <span class=\"f\">getComputedStyle</span>(li).fontWeight === <span class=\"s\">\"700\"</span>).length,\n  suffixe: <span class=\"f\">getComputedStyle</span>(document.<span class=\"f\">querySelector</span>(<span class=\"s\">\".prix\"</span>), <span class=\"s\">\"::after\"</span>).content,\n})));</pre><div class=\"out\">{ rouges: [ 'Tapis', 'Argan' ], gras: 2, suffixe: '\" DH\"' }</div></div><p><code>nth-child(2n)</code> désigne les 2ᵉ, 4ᵉ… enfants. Le texte ajouté par <code>::after</code> s'affiche (« 180 DH ») mais ne fait pas partie du DOM : un lecteur d'écran peut l'ignorer, et on ne peut pas le sélectionner. On ne s'en sert que pour de la décoration.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-cascade-specificite-heritage",
+   "title": "Cascade, spécificité, héritage",
+   "tag": "Cours",
+   "tone": "",
+   "folded": false,
+   "html": "<p>Quand plusieurs règles donnent des valeurs différentes à la même propriété d'un même élément, le navigateur applique la <b>cascade</b> : il compare l'origine et l'importance (<code>!important</code>), puis la <b>spécificité</b> des sélecteurs, puis l'<b>ordre</b> d'apparition (la dernière règle gagne).</p><div class=\"co def\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg></span><div class=\"tt\">Spécificité</div><div class=\"bd\"><p>Triplet (a, b, c) : a = nombre d'<b>id</b> ; b = nombre de <b>classes</b>, d'<b>attributs</b> et de <b>pseudo-classes</b> ; c = nombre de <b>types d'éléments</b> et de pseudo-éléments. On compare a, puis b, puis c. Un style en ligne (<code>style=\"…\"</code>) l'emporte sur toute règle ; <code>!important</code> l'emporte sur tout.</p></div></div><div class=\"code sm\"><div class=\"bar\"><span>cascade.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n\n<span class=\"k\">const</span> html = `&lt;style&gt;\n  .carte p        { color: <span class=\"f\">rgb</span>(<span class=\"n\">0</span>, <span class=\"n\">0</span>, <span class=\"n\">255</span>); }    <span class=\"c\">/* (0,1,1) bleu   */</span>\n  p.prix          { color: <span class=\"f\">rgb</span>(<span class=\"n\">0</span>, <span class=\"n\">128</span>, <span class=\"n\">0</span>); }    <span class=\"c\">/* (0,1,1) vert : même spécificité, plus tard */</span>\n  #fiche p        { color: <span class=\"f\">rgb</span>(<span class=\"n\">255</span>, <span class=\"n\">0</span>, <span class=\"n\">0</span>); }    <span class=\"c\">/* (1,0,1) rouge  */</span>\n  article p.prix  { color: <span class=\"f\">rgb</span>(<span class=\"n\">255</span>, <span class=\"n\">165</span>, <span class=\"n\">0</span>); }  <span class=\"c\">/* (0,1,2) orange */</span>\n  .remise         { color: <span class=\"f\">rgb</span>(<span class=\"n\">128</span>, <span class=\"n\">0</span>, <span class=\"n\">128</span>) !important; }\n&lt;/style&gt;\n&lt;article id=<span class=\"s\">\"fiche\"</span> <span class=\"k\">class</span>=<span class=\"s\">\"carte\"</span>&gt;\n  &lt;p <span class=\"k\">class</span>=<span class=\"s\">\"prix\"</span>&gt;<span class=\"n\">180</span> DH&lt;/p&gt;\n  &lt;p <span class=\"k\">class</span>=<span class=\"s\">\"prix\"</span> style=<span class=\"s\">\"color: rgb(0, 0, 0)\"</span>&gt;Prix en ligne&lt;/p&gt;\n  &lt;p <span class=\"k\">class</span>=<span class=\"s\">\"prix remise\"</span>&gt;−<span class=\"n\">20</span> %&lt;/p&gt;\n  &lt;p&gt;Description&lt;/p&gt;\n&lt;/article&gt;`;\n\n<span class=\"k\">const</span> couleurs = <span class=\"k\">await</span> <span class=\"f\">mesurer</span>(html, () =&gt; [...document.<span class=\"f\">querySelectorAll</span>(<span class=\"s\">\"p\"</span>)].<span class=\"f\">map</span>(p =&gt; <span class=\"f\">getComputedStyle</span>(p).color));\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(couleurs.<span class=\"f\">join</span>(<span class=\"s\">\"\\n\"</span>));</pre><div class=\"out\">rgb(255, 0, 0)\nrgb(0, 0, 0)\nrgb(128, 0, 128)\nrgb(255, 0, 0)</div></div><p>Lisez ligne à ligne. Le premier paragraphe reçoit quatre règles : <code>#fiche p</code> (1, 0, 1) gagne, car un seul id pèse plus que n'importe quel nombre de classes — l'orange (0, 1, 2) perd malgré ses trois composants. Le deuxième a un style en ligne : noir. Le troisième est violet grâce à <code>!important</code>. Le quatrième n'a pas la classe <code>prix</code> : seules <code>.carte p</code> et <code>#fiche p</code> s'appliquent, rouge.</p><div class=\"co warn\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg></span><div class=\"tt\">La guerre de la spécificité</div><div class=\"bd\"><p>Quand une règle « ne marche pas », la tentation est d'ajouter un id ou <code>!important</code>. Chaque fois, la règle suivante devra être encore plus spécifique, et la feuille de style devient ingérable. La bonne pratique : des sélecteurs de <b>classe</b> simples, de spécificité égale (0, 1, 0), et l'ordre du fichier pour départager. Les ids sont réservés au JavaScript et aux ancres, <code>!important</code> aux cas désespérés.</p></div></div><h3>L'héritage</h3><p>Certaines propriétés se transmettent des parents aux enfants : celles du <b>texte</b> (<code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>text-align</code>…). Celles de la <b>boîte</b> (<code>margin</code>, <code>padding</code>, <code>border</code>, <code>width</code>, <code>background</code>) ne s'héritent pas. C'est pourquoi on fixe la police une seule fois, sur <code>body</code>.</p><div class=\"code sm\"><div class=\"bar\"><span>heritage.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n\n<span class=\"k\">const</span> html = `&lt;style&gt;\n  body { font-family: Georgia, serif; color: <span class=\"f\">rgb</span>(<span class=\"n\">30</span>, <span class=\"n\">30</span>, <span class=\"n\">30</span>); border: 2px solid red; }\n&lt;/style&gt;&lt;main&gt;&lt;p&gt;Texte d'un paragraphe&lt;/p&gt;&lt;/main&gt;`;\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> <span class=\"f\">mesurer</span>(html, () =&gt; {\n  <span class=\"k\">const</span> p = <span class=\"f\">getComputedStyle</span>(document.<span class=\"f\">querySelector</span>(<span class=\"s\">\"p\"</span>));\n  <span class=\"k\">return</span> { police: p.fontFamily, couleur: p.color, bordure: p.borderTopWidth };\n}));</pre><div class=\"out\">{\n  police: 'Georgia, serif',\n  couleur: 'rgb(30, 30, 30)',\n  bordure: '0px'\n}</div></div>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-le-modele-de-boite",
+   "title": "Le modèle de boîte",
+   "tag": "Cours",
+   "tone": "",
+   "folded": false,
+   "html": "<p>Chaque élément est une boîte rectangulaire composée, de l'intérieur vers l'extérieur, du <b>contenu</b>, du <b>padding</b> (marge intérieure, qui prend la couleur de fond), de la <b>bordure</b>, et de la <b>margin</b> (marge extérieure, transparente).</p><figure><svg viewbox=\"0 0 520 210\" width=\"100%\" style=\"max-width:520px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Figtree\" font-size=\"12\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"190\" fill=\"#FFF2D1\" stroke=\"#D99A00\" stroke-dasharray=\"5 4\"></rect><rect x=\"50\" y=\"40\" width=\"420\" height=\"130\" fill=\"#2B3A47\"></rect><rect x=\"62\" y=\"52\" width=\"396\" height=\"106\" fill=\"#E9EEF5\"></rect><rect x=\"122\" y=\"82\" width=\"276\" height=\"46\" fill=\"#fff\" stroke=\"#1F4E8C\"></rect><text x=\"260\" y=\"110\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#07703C\">contenu : width × height</text><text x=\"92\" y=\"74\" fill=\"#07703C\">padding</text><text x=\"56\" y=\"34\" fill=\"#2B3A47\">bordure (border)</text><text x=\"20\" y=\"192\" fill=\"#8A5200\">margin (transparente)</text></svg><figcaption><b>Figure 3.1</b> · Le modèle de boîte : contenu, padding, bordure, margin.</figcaption></figure><p>Par défaut (<code>box-sizing: content-box</code>), <code>width</code> ne désigne que le <b>contenu</b> : la largeur occupée à l'écran vaut <code>width + padding gauche et droit + bordures</code>. Avec <code>box-sizing: border-box</code>, <code>width</code> inclut le padding et la bordure, ce qui est bien plus intuitif ; presque tous les projets modernes commencent par l'appliquer à tous les éléments.</p><div class=\"code sm\"><div class=\"bar\"><span>boite.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n\n<span class=\"k\">const</span> html = `&lt;style&gt;\n  .boite { width: 200px; padding: 10px 20px; border: 3px solid; margin: 15px; }\n  .bb { box-sizing: border-box; }\n  .a { margin-bottom: 30px; } .b { margin-top: 20px; }\n&lt;/style&gt;\n&lt;div <span class=\"k\">class</span>=<span class=\"s\">\"boite\"</span> id=<span class=\"s\">\"c\"</span>&gt;content-box&lt;/div&gt;\n&lt;div <span class=\"k\">class</span>=<span class=\"s\">\"boite bb\"</span> id=<span class=\"s\">\"d\"</span>&gt;border-box&lt;/div&gt;\n&lt;div <span class=\"k\">class</span>=<span class=\"s\">\"a\"</span> id=<span class=\"s\">\"a\"</span>&gt;A&lt;/div&gt;&lt;div <span class=\"k\">class</span>=<span class=\"s\">\"b\"</span> id=<span class=\"s\">\"b\"</span>&gt;B&lt;/div&gt;`;\n\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> <span class=\"f\">mesurer</span>(html, () =&gt; {\n  <span class=\"k\">const</span> r = id =&gt; document.<span class=\"f\">getElementById</span>(id).<span class=\"f\">getBoundingClientRect</span>();\n  <span class=\"k\">return</span> { <span class=\"s\">\"content-box\"</span>: <span class=\"f\">r</span>(<span class=\"s\">\"c\"</span>).width, <span class=\"s\">\"border-box\"</span>: <span class=\"f\">r</span>(<span class=\"s\">\"d\"</span>).width, <span class=\"s\">\"écart entre A et B\"</span>: <span class=\"f\">r</span>(<span class=\"s\">\"b\"</span>).top - <span class=\"f\">r</span>(<span class=\"s\">\"a\"</span>).bottom };\n}));</pre><div class=\"out\">{ 'content-box': 246, 'border-box': 200, 'écart entre A et B': 30 }</div></div><p>En <code>content-box</code> : 200 + 2 × 20 + 2 × 3 = 246 px. En <code>border-box</code> : 200 px exactement. Et le dernier résultat révèle une règle surprenante : les marges <b>verticales</b> de deux blocs voisins ne s'additionnent pas, elles <b>fusionnent</b> (<i>margin collapsing</i>) : l'écart vaut la plus grande des deux, 30 px, et non 50 px.</p><h3>Block, inline, inline-block</h3><div class=\"tw\"><table class=\"tbl\"><tr><th style=\"width:20%\">display</th><th>Comportement</th><th style=\"width:28%\">Éléments par défaut</th></tr><tr><td><code>block</code></td><td>commence une nouvelle ligne, occupe toute la largeur disponible, accepte width et height</td><td><code>div</code>, <code>p</code>, <code>h1</code>, <code>section</code>, <code>ul</code></td></tr><tr><td><code>inline</code></td><td>s'insère dans la ligne de texte ; width, height et marges verticales sont ignorées</td><td><code>span</code>, <code>a</code>, <code>strong</code>, <code>em</code></td></tr><tr><td><code>inline-block</code></td><td>dans la ligne, mais accepte width, height et toutes les marges</td><td><code>button</code>, <code>input</code></td></tr><tr><td><code>none</code></td><td>l'élément n'est pas affiché et ne prend aucune place</td><td></td></tr><tr><td><code>flex</code>, <code>grid</code></td><td>l'élément devient un conteneur de mise en page (sections 3.6 et 3.7)</td><td></td></tr></table></div>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-unites-couleurs-typographie-variables",
+   "title": "Unités, couleurs, typographie, variables",
+   "tag": "Cours",
+   "tone": "",
+   "folded": false,
+   "html": "<div class=\"tw\"><table class=\"tbl\"><tr><th style=\"width:16%\">Unité</th><th>Relative à</th><th style=\"width:40%\">Usage conseillé</th></tr><tr><td><code>px</code></td><td>rien (pixel CSS)</td><td>bordures, petits détails</td></tr><tr><td><code>rem</code></td><td>la taille de police de <code>html</code> (16 px par défaut)</td><td>tailles de texte, espacements : respecte le réglage de l'utilisateur</td></tr><tr><td><code>em</code></td><td>la taille de police de l'élément (ou du parent pour font-size)</td><td>espacements proportionnels au texte d'un composant</td></tr><tr><td><code>%</code></td><td>la dimension correspondante du parent</td><td>largeurs fluides</td></tr><tr><td><code>vw</code>, <code>vh</code></td><td>1 % de la largeur / hauteur de la fenêtre</td><td>sections plein écran</td></tr><tr><td><code>fr</code></td><td>une fraction de l'espace libre d'une grille</td><td>colonnes de grid (section 3.7)</td></tr></table></div><p>Les couleurs s'écrivent en hexadécimal (<code>#0A9F55</code>, <code>#0A9F5580</code> avec transparence), en <code>rgb(10 159 85)</code>, en <code>hsl(150 88% 33%)</code> (teinte, saturation, luminosité : pratique pour dériver des nuances) ou par un nom (<code>tomato</code>). Pour une marque comme Souqly, on définit les couleurs une seule fois dans des <b>variables CSS</b> (propriétés personnalisées), qui se lisent avec <code>var()</code> et s'héritent comme le texte.</p><div class=\"code sm\"><div class=\"bar\"><span>variables.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n\n<span class=\"k\">const</span> html = `&lt;style&gt;\n  :root { --souqly: #0A9F55; --espace: 1rem; }\n  html { font-size: 16px; }\n  .bouton { background: <span class=\"k\">var</span>(--souqly); padding: <span class=\"k\">var</span>(--espace) <span class=\"f\">calc</span>(<span class=\"k\">var</span>(--espace) * <span class=\"n\">2</span>); font-size: <span class=\"n\">1</span>.25rem; }\n  .sombre { --souqly: #07703C; }               <span class=\"c\">/* on redéfinit la variable pour une zone */</span>\n  .petit { font-size: <span class=\"n\">0</span>.75em; }\n&lt;/style&gt;\n&lt;button <span class=\"k\">class</span>=<span class=\"s\">\"bouton\"</span> id=<span class=\"s\">\"a\"</span>&gt;Acheter&lt;/button&gt;\n&lt;div <span class=\"k\">class</span>=<span class=\"s\">\"sombre\"</span>&gt;&lt;button <span class=\"k\">class</span>=<span class=\"s\">\"bouton\"</span> id=<span class=\"s\">\"b\"</span>&gt;Acheter&lt;/button&gt;&lt;/div&gt;\n&lt;p style=<span class=\"s\">\"font-size: 20px\"</span>&gt;&lt;span <span class=\"k\">class</span>=<span class=\"s\">\"petit\"</span> id=<span class=\"s\">\"s\"</span>&gt;mention&lt;/span&gt;&lt;/p&gt;`;\n\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> <span class=\"f\">mesurer</span>(html, () =&gt; {\n  <span class=\"k\">const</span> s = id =&gt; <span class=\"f\">getComputedStyle</span>(document.<span class=\"f\">getElementById</span>(id));\n  <span class=\"k\">return</span> { fondA: <span class=\"f\">s</span>(<span class=\"s\">\"a\"</span>).backgroundColor, fondB: <span class=\"f\">s</span>(<span class=\"s\">\"b\"</span>).backgroundColor,\n           padding: <span class=\"f\">s</span>(<span class=\"s\">\"a\"</span>).paddingLeft, policeSpan: <span class=\"f\">s</span>(<span class=\"s\">\"s\"</span>).fontSize };\n}));</pre><div class=\"out\">{\n  fondA: 'rgb(10, 159, 85)',\n  fondB: 'rgb(7, 112, 60)',\n  padding: '32px',\n  policeSpan: '15px'\n}</div></div><p><code>calc(1rem × 2)</code> donne 32 px ; <code>0.75em</code> dans un parent à 20 px donne 15 px ; et redéfinir <code>--souqly</code> dans <code>.sombre</code> change la couleur de tous les boutons de cette zone, sans toucher à la règle <code>.bouton</code>. C'est le principe des thèmes (et du mode sombre).</p><p>Pour la typographie : <code>font-family</code> avec une liste de repli (<code>\"Inter\", system-ui, sans-serif</code>), <code>font-size</code>, <code>font-weight</code> (400 normal, 700 gras), <code>line-height</code> (1,5 pour le texte courant), <code>text-align</code>, <code>letter-spacing</code>. Une police web se charge par une balise <code>link</code> (Google Fonts) ou une règle <code>@font-face</code> ; pour l'arabe, prévoir une police qui le couvre (Noto Sans Arabic, Cairo…).</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "chapter",
+   "id": "s-synthese",
+   "title": "Synthèse",
+   "sub": "L’essentiel de la séance"
+  },
+  {
+   "kind": "section",
+   "id": "s-lessentiel",
+   "title": "L’essentiel",
+   "tag": "Synthèse",
+   "tone": "",
+   "folded": false,
+   "html": "<div class=\"cols\" style=\"--c:1fr 1fr\"><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Sélecteurs et cascade</div><div class=\"bd\"><ul><li><code>p</code> · <code>.classe</code> · <code>#id</code> · <code>a b</code> · <code>a &gt; b</code> · <code>:hover</code> · <code>::after</code></li><li>!important &gt; style en ligne &gt; spécificité (id, classes, types) &gt; ordre</li><li>texte hérité, boîte non</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Boîte</div><div class=\"bd\"><ul><li>contenu + padding + border (+ margin)</li><li><code>box-sizing: border-box</code> partout</li><li>marges verticales voisines : fusion (la plus grande)</li><li>block, inline, inline-block, none</li></ul></div></div></div>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "chapter",
+   "id": "s-entrainement",
+   "title": "Entraînement",
+   "sub": "Exercices corrigés"
+  },
+  {
+   "kind": "section",
+   "id": "s-exercice-1-specificite",
+   "title": "Exercice 1 · Spécificité",
+   "tag": "À vous",
+   "tone": "v",
+   "folded": false,
+   "html": "<p>Calculer la spécificité de : (a) <code>nav ul li a</code> ; (b) <code>.menu .actif</code> ; (c) <code>#entete .logo img</code> ; (d) <code>a:hover</code> ; (e) <code>input[type=\"email\"]:focus</code>. Classer ces sélecteurs du plus faible au plus fort.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-corrige-1-specificite",
+   "title": "Corrigé 1 · Spécificité",
+   "tag": "Corrigé",
+   "tone": "g",
+   "folded": true,
+   "html": "<p>(a) (0, 0, 4). (b) (0, 2, 0). (c) (1, 1, 1). (d) (0, 1, 1) : <code>:hover</code> compte comme une classe. (e) (0, 2, 1) : un attribut et une pseudo-classe. Ordre croissant : a, d, b, e, c. Un seul id (c) écrase tout le reste.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-exercice-2-taille-d-une-boite",
+   "title": "Exercice 2 · Taille d'une boîte",
+   "tag": "À vous",
+   "tone": "v",
+   "folded": false,
+   "html": "<p>Un bouton a <code>width: 150px; padding: 12px 24px; border: 2px solid;</code>. Quelle largeur occupe-t-il en <code>content-box</code> ? Quelle largeur faut-il écrire pour qu'il occupe 150 px sans changer de <code>box-sizing</code> ?</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-corrige-2-taille-d-une-boite",
+   "title": "Corrigé 2 · Taille d'une boîte",
+   "tag": "Corrigé",
+   "tone": "g",
+   "folded": true,
+   "html": "<p>150 + 2 × 24 + 2 × 2 = <b>202 px</b>. Pour occuper 150 px en content-box : <code>width: 98px</code> (150 − 48 − 4). C'est précisément ce genre de calcul que <code>box-sizing: border-box</code> rend inutile.</p><div class=\"code sm\"><div class=\"bar\"><span>ex32.js</span><span></span></div><pre><span class=\"k\">import</span> { mesurer } <span class=\"k\">from</span> <span class=\"s\">\"./outils/navigateur.js\"</span>;\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> <span class=\"f\">mesurer</span>(`&lt;button style=<span class=\"s\">\"width:150px;padding:12px 24px;border:2px solid\"</span>&gt;A&lt;/button&gt;\n&lt;button style=<span class=\"s\">\"width:98px;padding:12px 24px;border:2px solid;box-sizing:content-box\"</span>&gt;B&lt;/button&gt;`,\n  () =&gt; [...document.<span class=\"f\">querySelectorAll</span>(<span class=\"s\">\"button\"</span>)].<span class=\"f\">map</span>(b =&gt; b.<span class=\"f\">getBoundingClientRect</span>().width)));</pre><div class=\"out\">[ 150, 150 ]</div></div><p>Surprise : le premier bouton mesure 150 px, pas 202 ! Les <b>boutons</b> (et les champs de formulaire) ont <code>box-sizing: border-box</code> dans la feuille de style par défaut du navigateur. Le calcul de 202 px vaut pour un <code>div</code> ; le second bouton, forcé en <code>content-box</code>, le confirme : 98 + 48 + 4 = 150. Morale : vérifiez toujours dans l'onglet Calculé, et uniformisez avec <code>* { box-sizing: border-box }</code>.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-exercice-3-la-regle-qui-ne-s-applique-pas",
+   "title": "Exercice 3 · La règle qui ne s'applique pas",
+   "tag": "À vous",
+   "tone": "v",
+   "folded": false,
+   "html": "<p>Un étudiant écrit <code>#produits .carte { background: white; }</code> puis, plus bas, <code>.carte.promo { background: #FFF2D1; }</code>. Les cartes en promotion restent blanches. Expliquer et proposer deux corrections, dont une sans id.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "section",
+   "id": "s-corrige-3-la-regle-qui-ne-s-applique-pas",
+   "title": "Corrigé 3 · La règle qui ne s'applique pas",
+   "tag": "Corrigé",
+   "tone": "g",
+   "folded": true,
+   "html": "<p><code>#produits .carte</code> a une spécificité (1, 1, 0) ; <code>.carte.promo</code> seulement (0, 2, 0). L'id l'emporte, quel que soit l'ordre. Corrections : (1) augmenter la seconde règle : <code>#produits .carte.promo</code> (1, 2, 0) — efficace, mais on entre dans la guerre de spécificité ; (2) mieux : supprimer l'id de la première règle (<code>.carte { background: white; }</code>, (0, 1, 0)), puis <code>.carte.promo</code> l'emporte naturellement.</p>",
+   "steps": 0,
+   "notes": ""
+  },
+  {
+   "kind": "chapter",
+   "id": "s-testez-vous",
+   "title": "Testez-vous",
+   "sub": "Questions de la séance"
+  },
+  {
+   "kind": "quiz",
+   "id": "s-question-1",
+   "title": "Question 1",
+   "tag": "Vote",
+   "notes": "",
+   "question": "<p>Quel sélecteur est le plus spécifique ?</p>",
+   "options": [
+    {
+     "id": "A",
+     "html": "<span><code>.a .b .c</code></span>"
+    },
+    {
+     "id": "B",
+     "html": "<span><code>#x</code></span>"
+    },
+    {
+     "id": "C",
+     "html": "<span><code>div p span</code></span>"
+    },
+    {
+     "id": "D",
+     "html": "<span><code>p:hover</code></span>"
+    }
+   ],
+   "answer": "B",
+   "explanation": "<p>Un id (1, 0, 0) bat (0, 3, 0).</p>"
+  },
+  {
+   "kind": "quiz",
+   "id": "s-question-2",
+   "title": "Question 2",
+   "tag": "Vote",
+   "notes": "",
+   "question": "<p>Avec <code>width: 300px; padding: 20px; border: 1px solid</code> en content-box, la largeur occupée est :</p>",
+   "options": [
+    {
+     "id": "A",
+     "html": "<span>300 px</span>"
+    },
+    {
+     "id": "B",
+     "html": "<span>320 px</span>"
+    },
+    {
+     "id": "C",
+     "html": "<span>342 px</span>"
+    },
+    {
+     "id": "D",
+     "html": "<span>341 px</span>"
+    }
+   ],
+   "answer": "C",
+   "explanation": "<p>300 + 40 + 2.</p>"
+  },
+  {
+   "kind": "quiz",
+   "id": "s-question-3",
+   "title": "Question 3",
+   "tag": "Vote",
+   "notes": "",
+   "question": "<p>Deux blocs voisins ont <code>margin-bottom: 20px</code> et <code>margin-top: 30px</code>. L'écart entre eux vaut :</p>",
+   "options": [
+    {
+     "id": "A",
+     "html": "<span>20 px</span>"
+    },
+    {
+     "id": "B",
+     "html": "<span>30 px</span>"
+    },
+    {
+     "id": "C",
+     "html": "<span>50 px</span>"
+    },
+    {
+     "id": "D",
+     "html": "<span>10 px</span>"
+    }
+   ],
+   "answer": "B",
+   "explanation": "<p>Fusion des marges verticales.</p>"
+  },
+  {
+   "kind": "quiz",
+   "id": "s-question-4",
+   "title": "Question 4",
+   "tag": "Vote",
+   "notes": "",
+   "question": "<p>Quelle propriété est héritée ?</p>",
+   "options": [
+    {
+     "id": "A",
+     "html": "<span>margin</span>"
+    },
+    {
+     "id": "B",
+     "html": "<span>border</span>"
+    },
+    {
+     "id": "C",
+     "html": "<span>color</span>"
+    },
+    {
+     "id": "D",
+     "html": "<span>width</span>"
+    }
+   ],
+   "answer": "C",
+   "explanation": "<p>La bonne réponse est C : color.</p>"
+  },
+  {
+   "kind": "quiz",
+   "id": "s-question-5",
+   "title": "Question 5",
+   "tag": "Vote",
+   "notes": "",
+   "question": "<code>display: none</code> et <code>visibility: hidden</code> diffèrent car :",
+   "options": [
+    {
+     "id": "A",
+     "html": "<span>le premier libère la place, le second la garde</span>"
+    },
+    {
+     "id": "B",
+     "html": "<span>ils sont identiques</span>"
+    },
+    {
+     "id": "C",
+     "html": "<span>le second supprime l'élément du DOM</span>"
+    },
+    {
+     "id": "D",
+     "html": "<span>le premier ne marche que sur les images</span>"
+    }
+   ],
+   "answer": "A",
+   "explanation": "<p>La bonne réponse est A : le premier libère la place, le second la garde.</p>"
+  }
+ ]
+}

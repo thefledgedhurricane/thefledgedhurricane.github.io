@@ -1,0 +1,113 @@
+{
+  "id": "developpement-web-101",
+  "title": "Développement web : les bases",
+  "level": "debutant",
+  "description": "Comprendre ce qui se passe entre le navigateur et le serveur, structurer une page en HTML, la mettre en forme et en page avec CSS, la rendre vivante avec JavaScript, puis faire ses premiers pas avec React. Fil rouge : Souqly, une vitrine d’artisans marocains.",
+  "hoursPerSession": 3,
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "s01-comment-fonctionne-le-web",
+      "deck": null,
+      "slides": 0,
+      "title": "Comment fonctionne le web",
+      "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, un premier serveur, Git",
+      "part": "Les fondations",
+      "sections": 36,
+      "questions": 8,
+      "corrections": 6,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "s02-html-structurer-le-contenu",
+      "deck": null,
+      "slides": 0,
+      "title": "HTML : structurer le contenu",
+      "summary": "Balises et attributs, texte et liens, HTML sémantique, tableaux, formulaires, accessibilité",
+      "part": "Les fondations",
+      "sections": 36,
+      "questions": 8,
+      "corrections": 6,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "s03-css-regles-cascade-boites",
+      "deck": null,
+      "slides": 0,
+      "title": "CSS (1) : règles, cascade et boîtes",
+      "summary": "Règles et sélecteurs, cascade et spécificité, héritage, modèle de boîte, unités, couleurs, variables",
+      "part": "La mise en forme",
+      "sections": 18,
+      "questions": 5,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "s04-css-mise-en-page-responsive",
+      "deck": null,
+      "slides": 0,
+      "title": "CSS (2) : mise en page et responsive",
+      "summary": "Flexbox, Grid, responsive design et mobile first, positionnement, transitions",
+      "part": "La mise en forme",
+      "sections": 22,
+      "questions": 3,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "s05-javascript-le-langage",
+      "deck": null,
+      "slides": 0,
+      "title": "JavaScript : le langage",
+      "summary": "Variables et types, comparaisons, fonctions, tableaux, objets, classes, modules, erreurs",
+      "part": "JavaScript",
+      "sections": 37,
+      "questions": 8,
+      "corrections": 7,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "s06-javascript-dans-le-navigateur",
+      "deck": null,
+      "slides": 0,
+      "title": "JavaScript dans le navigateur",
+      "summary": "DOM, événements, formulaires, asynchrone et fetch, stockage local, XSS, organiser le code",
+      "part": "JavaScript",
+      "sections": 35,
+      "questions": 8,
+      "corrections": 6,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "s07-revision-html-css-javascript",
+      "deck": "/cours/developpement-web-101/s07-revision-html-css-javascript.html",
+      "part": "Synthèse et suite",
+      "title": "Révision : HTML, CSS et JavaScript",
+      "summary": "Tout le front-end en une séance : HTTP, HTML sémantique, cascade, Flexbox, Grid, responsive, JavaScript et le DOM",
+      "slides": 100,
+      "sections": 91,
+      "questions": 5,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "s08-premiers-pas-avec-react",
+      "deck": "/cours/developpement-web-101/s08-premiers-pas-avec-react.html",
+      "part": "Synthèse et suite",
+      "title": "Premiers pas avec React",
+      "summary": "Le modèle déclaratif, JSX, composants et props, état, formulaires et effets, Souqly en React",
+      "slides": 44,
+      "sections": 37,
+      "questions": 4,
+      "corrections": 0,
+      "minutes": 180
+    }
+  ]
+}

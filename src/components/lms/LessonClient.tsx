@@ -8,7 +8,7 @@ import Quiz from './Quiz';
 import { colabUrl, difficultyLabel, type Course } from '@/lib/courses';
 import { useProgress } from '@/lib/useProgress';
 
-const courseLanguage: Record<string, string> = { 'langage-c': 'c', 'sql-databases': 'sql', 'developpement-web': 'javascript' };
+const courseLanguage: Record<string, string> = { 'langage-c': 'c', 'sql-databases': 'sql' };
 
 const InteractiveDemo = dynamic(() => import('@/components/interactive/InteractiveDemo'), {
   ssr: false,

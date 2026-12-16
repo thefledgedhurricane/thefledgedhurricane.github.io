@@ -1,0 +1,978 @@
+{
+ "s01-comment-fonctionne-le-web": [
+  {
+   "id": "s01-comment-fonctionne-le-web-q1",
+   "question": "Quel service transforme un nom de domaine comme souqly.ma en adresse IP ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le DNS"
+    },
+    {
+     "id": "B",
+     "text": "TCP"
+    },
+    {
+     "id": "C",
+     "text": "HTTP"
+    },
+    {
+     "id": "D",
+     "text": "Le navigateur seul"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le DNS est l’annuaire du web : il donne l’adresse IP qui correspond à un nom."
+  },
+  {
+   "id": "s01-comment-fonctionne-le-web-q2",
+   "question": "Dans https://souqly.ma/produits?tri=prix#avis, quelle partie n’est pas envoyée au serveur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "?tri=prix"
+    },
+    {
+     "id": "B",
+     "text": "#avis"
+    },
+    {
+     "id": "C",
+     "text": "souqly.ma"
+    },
+    {
+     "id": "D",
+     "text": "/produits"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le fragment ne sert qu’au navigateur, pour se placer dans la page."
+  },
+  {
+   "id": "s01-comment-fonctionne-le-web-q3",
+   "question": "Quel code d’état signifie « ressource introuvable » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "200"
+    },
+    {
+     "id": "B",
+     "text": "404"
+    },
+    {
+     "id": "C",
+     "text": "301"
+    },
+    {
+     "id": "D",
+     "text": "500"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les codes 4xx signalent une erreur du client ; 404 : rien à cette adresse."
+  },
+  {
+   "id": "s01-comment-fonctionne-le-web-q4",
+   "question": "Quelle méthode HTTP sert à lire une ressource sans la modifier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "PUT"
+    },
+    {
+     "id": "B",
+     "text": "DELETE"
+    },
+    {
+     "id": "C",
+     "text": "POST"
+    },
+    {
+     "id": "D",
+     "text": "GET"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "GET lit ; POST crée ou envoie des données ; PUT et PATCH modifient ; DELETE supprime."
+  },
+  {
+   "id": "s01-comment-fonctionne-le-web-q5",
+   "question": "Pourquoi ne jamais faire confiance au front-end pour la sécurité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce qu’il est écrit en HTML"
+    },
+    {
+     "id": "B",
+     "text": "Parce qu’il est lent"
+    },
+    {
+     "id": "C",
+     "text": "Parce que l’utilisateur peut lire et modifier tout ce qui s’exécute dans son navigateur"
+    },
+    {
+     "id": "D",
+     "text": "Parce qu’il n’utilise pas HTTP"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le serveur doit toujours revérifier ce qu’il reçoit."
+  }
+ ],
+ "s02-html-structurer-le-contenu": [
+  {
+   "id": "s02-html-structurer-le-contenu-q1",
+   "question": "Que décrit le HTML ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le comportement au clic"
+    },
+    {
+     "id": "B",
+     "text": "L’apparence de la page"
+    },
+    {
+     "id": "C",
+     "text": "La nature et la structure du contenu"
+    },
+    {
+     "id": "D",
+     "text": "La base de données"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "HTML dit ce qu’est chaque morceau de contenu ; CSS son apparence ; JavaScript son comportement."
+  },
+  {
+   "id": "s02-html-structurer-le-contenu-q2",
+   "question": "Pourquoi l’attribut alt d’une image est-il important ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il ajoute une bordure"
+    },
+    {
+     "id": "B",
+     "text": "Il décrit l’image pour les lecteurs d’écran et quand elle ne s’affiche pas"
+    },
+    {
+     "id": "C",
+     "text": "Il accélère le chargement"
+    },
+    {
+     "id": "D",
+     "text": "Il fixe la taille"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une image informative a un alt qui dit ce qu’elle montre ; une image décorative, alt=\"\"."
+  },
+  {
+   "id": "s02-html-structurer-le-contenu-q3",
+   "question": "Quelle balise utiliser pour la navigation principale du site ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "<aside>"
+    },
+    {
+     "id": "B",
+     "text": "<div class=\"menu\">"
+    },
+    {
+     "id": "C",
+     "text": "<section>"
+    },
+    {
+     "id": "D",
+     "text": "<nav>"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les balises sémantiques donnent un sens que les lecteurs d’écran et les moteurs de recherche comprennent."
+  },
+  {
+   "id": "s02-html-structurer-le-contenu-q4",
+   "question": "Que se passe-t-il pour un champ de formulaire sans attribut name ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est envoyé vide"
+    },
+    {
+     "id": "B",
+     "text": "Le formulaire refuse de partir"
+    },
+    {
+     "id": "C",
+     "text": "Il est envoyé sous son id"
+    },
+    {
+     "id": "D",
+     "text": "Il n’est pas envoyé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Seuls les champs nommés font partie des données envoyées au serveur."
+  },
+  {
+   "id": "s02-html-structurer-le-contenu-q5",
+   "question": "À quoi sert l’élément <label> associé à un champ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À décorer le formulaire"
+    },
+    {
+     "id": "B",
+     "text": "À nommer le champ : cliquer dessus active le champ, et le lecteur d’écran le lit"
+    },
+    {
+     "id": "C",
+     "text": "À valider la saisie"
+    },
+    {
+     "id": "D",
+     "text": "À envoyer le formulaire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un label relié par for/id rend le formulaire utilisable par tous."
+  }
+ ],
+ "s03-css-regles-cascade-boites": [
+  {
+   "id": "s03-css-regles-cascade-boites-q1",
+   "question": "Deux règles visent le même élément avec la même spécificité. Laquelle s’applique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La dernière écrite"
+    },
+    {
+     "id": "B",
+     "text": "Aucune"
+    },
+    {
+     "id": "C",
+     "text": "La première écrite"
+    },
+    {
+     "id": "D",
+     "text": "La plus courte"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "À spécificité égale, la cascade donne raison à la règle déclarée en dernier."
+  },
+  {
+   "id": "s03-css-regles-cascade-boites-q2",
+   "question": "Quel sélecteur est le plus spécifique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "#panier"
+    },
+    {
+     "id": "B",
+     "text": ".carte .prix"
+    },
+    {
+     "id": "C",
+     "text": "p"
+    },
+    {
+     "id": "D",
+     "text": "article p span"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un id (1, 0, 0) l’emporte sur n’importe quel nombre de classes ou de balises."
+  },
+  {
+   "id": "s03-css-regles-cascade-boites-q3",
+   "question": "Avec box-sizing: border-box, la largeur déclarée inclut…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien de plus que la marge"
+    },
+    {
+     "id": "B",
+     "text": "Seulement le contenu"
+    },
+    {
+     "id": "C",
+     "text": "Le contenu, le padding et la bordure"
+    },
+    {
+     "id": "D",
+     "text": "Aussi la marge"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est pourquoi on l’applique souvent à tout le document : la largeur annoncée est la largeur réelle."
+  },
+  {
+   "id": "s03-css-regles-cascade-boites-q4",
+   "question": "Quelle unité dépend de la taille de police de l’élément racine (html) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "px"
+    },
+    {
+     "id": "B",
+     "text": "rem"
+    },
+    {
+     "id": "C",
+     "text": "%"
+    },
+    {
+     "id": "D",
+     "text": "em"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "rem : root em. Changer la taille de base de html redimensionne toute la page."
+  },
+  {
+   "id": "s03-css-regles-cascade-boites-q5",
+   "question": "À quoi servent les variables CSS (--couleur-principale) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À importer un fichier"
+    },
+    {
+     "id": "B",
+     "text": "À définir une valeur une seule fois et la réutiliser partout"
+    },
+    {
+     "id": "C",
+     "text": "À remplacer JavaScript"
+    },
+    {
+     "id": "D",
+     "text": "À exécuter du code"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On change le thème à un seul endroit : var(--couleur-principale)."
+  }
+ ],
+ "s04-css-mise-en-page-responsive": [
+  {
+   "id": "s04-css-mise-en-page-responsive-q1",
+   "question": "Flexbox est conçu d’abord pour…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Animer la page"
+    },
+    {
+     "id": "B",
+     "text": "Dessiner des images"
+    },
+    {
+     "id": "C",
+     "text": "Charger des polices"
+    },
+    {
+     "id": "D",
+     "text": "Disposer des éléments sur un axe (ligne ou colonne)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Flexbox aligne sur un axe ; Grid dispose sur deux dimensions."
+  },
+  {
+   "id": "s04-css-mise-en-page-responsive-q2",
+   "question": "Que fait grid-template-columns: repeat(3, 1fr) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Trois lignes de même hauteur"
+    },
+    {
+     "id": "B",
+     "text": "Une colonne de 3 px"
+    },
+    {
+     "id": "C",
+     "text": "Trois colonnes qui se partagent l’espace à parts égales"
+    },
+    {
+     "id": "D",
+     "text": "Trois grilles imbriquées"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "fr est une fraction de l’espace disponible."
+  },
+  {
+   "id": "s04-css-mise-en-page-responsive-q3",
+   "question": "Que signifie « mobile first » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Écrire d’abord le style du petit écran, puis l’enrichir avec des min-width"
+    },
+    {
+     "id": "B",
+     "text": "Masquer le contenu sur mobile"
+    },
+    {
+     "id": "C",
+     "text": "Créer une application mobile"
+    },
+    {
+     "id": "D",
+     "text": "Ne pas gérer les ordinateurs"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les media queries en min-width ajoutent de la mise en page quand la place le permet."
+  },
+  {
+   "id": "s04-css-mise-en-page-responsive-q4",
+   "question": "Sans la balise <meta name=\"viewport\" …>, que fait un téléphone ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il refuse la page"
+    },
+    {
+     "id": "B",
+     "text": "Rien de spécial"
+    },
+    {
+     "id": "C",
+     "text": "Il affiche la page comme sur un grand écran, en tout petit"
+    },
+    {
+     "id": "D",
+     "text": "Il désactive le CSS"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La balise viewport dit au navigateur mobile d’utiliser la largeur réelle de l’écran."
+  },
+  {
+   "id": "s04-css-mise-en-page-responsive-q5",
+   "question": "Un élément en position: absolute se place par rapport à…",
+   "options": [
+    {
+     "id": "A",
+     "text": "Son plus proche ancêtre positionné"
+    },
+    {
+     "id": "B",
+     "text": "Le body, toujours"
+    },
+    {
+     "id": "C",
+     "text": "Son frère précédent"
+    },
+    {
+     "id": "D",
+     "text": "La fenêtre, toujours"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "D’où l’habitude de mettre position: relative sur le conteneur."
+  }
+ ],
+ "s05-javascript-le-langage": [
+  {
+   "id": "s05-javascript-le-langage-q1",
+   "question": "Quelle déclaration utiliser par défaut pour une variable qu’on ne réaffecte pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "var"
+    },
+    {
+     "id": "B",
+     "text": "function"
+    },
+    {
+     "id": "C",
+     "text": "let"
+    },
+    {
+     "id": "D",
+     "text": "const"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "const par défaut, let si la valeur doit changer ; var est à éviter."
+  },
+  {
+   "id": "s05-javascript-le-langage-q2",
+   "question": "Que vaut \"5\" + 1 en JavaScript ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "NaN"
+    },
+    {
+     "id": "B",
+     "text": "\"51\""
+    },
+    {
+     "id": "C",
+     "text": "Une erreur"
+    },
+    {
+     "id": "D",
+     "text": "6"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Dès qu’un opérande est une chaîne, + concatène."
+  },
+  {
+   "id": "s05-javascript-le-langage-q3",
+   "question": "Pourquoi préférer === à == ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il n’y a aucune différence"
+    },
+    {
+     "id": "B",
+     "text": "Il compare sans conversion de type implicite"
+    },
+    {
+     "id": "C",
+     "text": "Il compare seulement les nombres"
+    },
+    {
+     "id": "D",
+     "text": "Il est plus rapide à écrire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "== convertit les types et donne des surprises : 0 == \"\" vaut true."
+  },
+  {
+   "id": "s05-javascript-le-langage-q4",
+   "question": "Que renvoie [1, 2, 3].map(x => x * 2) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "[1, 2, 3]"
+    },
+    {
+     "id": "B",
+     "text": "undefined"
+    },
+    {
+     "id": "C",
+     "text": "6"
+    },
+    {
+     "id": "D",
+     "text": "[2, 4, 6]"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "map crée un nouveau tableau ; il ne modifie pas l’original."
+  },
+  {
+   "id": "s05-javascript-le-langage-q5",
+   "question": "Après const a = { prix: 10 }; const b = a; b.prix = 20;, que vaut a.prix ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20"
+    },
+    {
+     "id": "B",
+     "text": "undefined"
+    },
+    {
+     "id": "C",
+     "text": "10"
+    },
+    {
+     "id": "D",
+     "text": "Une erreur, a est const"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les objets sont partagés par référence ; const empêche la réaffectation, pas la modification."
+  }
+ ],
+ "s06-javascript-dans-le-navigateur": [
+  {
+   "id": "s06-javascript-dans-le-navigateur-q1",
+   "question": "Qu’est-ce que le DOM ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’arbre d’objets que le navigateur construit à partir du HTML"
+    },
+    {
+     "id": "B",
+     "text": "Un serveur web"
+    },
+    {
+     "id": "C",
+     "text": "Une base de données"
+    },
+    {
+     "id": "D",
+     "text": "Un langage de style"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "JavaScript lit et modifie la page à travers le DOM."
+  },
+  {
+   "id": "s06-javascript-dans-le-navigateur-q2",
+   "question": "Pourquoi insérer un texte saisi par l’utilisateur avec textContent plutôt qu’innerHTML ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter qu’il soit interprété comme du HTML et exécuté (XSS)"
+    },
+    {
+     "id": "B",
+     "text": "Il n’y a aucune différence"
+    },
+    {
+     "id": "C",
+     "text": "C’est plus rapide"
+    },
+    {
+     "id": "D",
+     "text": "Pour garder la mise en forme"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "textContent garde le texte comme du texte : un <script> saisi ne s’exécute pas."
+  },
+  {
+   "id": "s06-javascript-dans-le-navigateur-q3",
+   "question": "Dans un gestionnaire de submit, à quoi sert event.preventDefault() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À envoyer le formulaire deux fois"
+    },
+    {
+     "id": "B",
+     "text": "À vider le formulaire"
+    },
+    {
+     "id": "C",
+     "text": "À empêcher l’envoi et le rechargement par défaut de la page"
+    },
+    {
+     "id": "D",
+     "text": "À valider les champs"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On traite alors les données en JavaScript, par exemple avec fetch."
+  },
+  {
+   "id": "s06-javascript-dans-le-navigateur-q4",
+   "question": "Que renvoie fetch(url) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une promesse de réponse"
+    },
+    {
+     "id": "B",
+     "text": "Rien"
+    },
+    {
+     "id": "C",
+     "text": "Directement les données JSON"
+    },
+    {
+     "id": "D",
+     "text": "Une chaîne de caractères"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On attend la réponse (await), puis on lit son corps : await reponse.json()."
+  },
+  {
+   "id": "s06-javascript-dans-le-navigateur-q5",
+   "question": "Que permet localStorage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Partager des données entre utilisateurs"
+    },
+    {
+     "id": "B",
+     "text": "Garder de petites données texte dans le navigateur, même après fermeture"
+    },
+    {
+     "id": "C",
+     "text": "Remplacer une base de données serveur"
+    },
+    {
+     "id": "D",
+     "text": "Stocker des secrets en sécurité"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Pratique pour un panier ou des préférences ; jamais pour un secret."
+  }
+ ],
+ "s07-revision-html-css-javascript": [
+  {
+   "id": "s07-revision-html-css-javascript-q1",
+   "question": "Qui fait quoi dans une page web ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tout se fait en JavaScript"
+    },
+    {
+     "id": "B",
+     "text": "HTML anime, CSS structure, JavaScript met en forme"
+    },
+    {
+     "id": "C",
+     "text": "HTML structure, CSS met en forme, JavaScript donne le comportement"
+    },
+    {
+     "id": "D",
+     "text": "CSS structure, HTML anime"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Trois langages, trois rôles : c’est le fil de tout le cours."
+  },
+  {
+   "id": "s07-revision-html-css-javascript-q2",
+   "question": "Un bouton doit déclencher une action. Quelle balise choisir ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "<a> sans href"
+    },
+    {
+     "id": "B",
+     "text": "<div onclick>"
+    },
+    {
+     "id": "C",
+     "text": "<span>"
+    },
+    {
+     "id": "D",
+     "text": "<button>"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un button est utilisable au clavier et annoncé par les lecteurs d’écran sans rien ajouter."
+  },
+  {
+   "id": "s07-revision-html-css-javascript-q3",
+   "question": "Une règle CSS ne s’applique pas alors que le sélecteur est juste. Que vérifier d’abord ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom du fichier HTML"
+    },
+    {
+     "id": "B",
+     "text": "La spécificité et l’ordre des règles qui visent le même élément"
+    },
+    {
+     "id": "C",
+     "text": "La version du navigateur"
+    },
+    {
+     "id": "D",
+     "text": "La connexion internet"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les outils du développeur montrent la règle barrée et celle qui l’emporte."
+  },
+  {
+   "id": "s07-revision-html-css-javascript-q4",
+   "question": "Quelle mise en page choisir pour une galerie de cartes sur plusieurs lignes et colonnes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Grid"
+    },
+    {
+     "id": "B",
+     "text": "Flexbox uniquement"
+    },
+    {
+     "id": "C",
+     "text": "position: absolute"
+    },
+    {
+     "id": "D",
+     "text": "Un tableau HTML"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Grid gère les deux dimensions ; un tableau HTML est réservé aux données tabulaires."
+  },
+  {
+   "id": "s07-revision-html-css-javascript-q5",
+   "question": "Où placer la balise <script> pour que le DOM soit prêt quand le code s’exécute ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans un commentaire"
+    },
+    {
+     "id": "B",
+     "text": "Au début du head, sans attribut"
+    },
+    {
+     "id": "C",
+     "text": "N’importe où, cela n’a pas d’effet"
+    },
+    {
+     "id": "D",
+     "text": "Dans le head avec defer, ou en fin de body"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un script s’exécute dès qu’il est lu : defer attend que le HTML soit analysé."
+  }
+ ],
+ "s08-premiers-pas-avec-react": [
+  {
+   "id": "s08-premiers-pas-avec-react-q1",
+   "question": "Que veut dire « React est déclaratif » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On modifie le DOM à la main, pas à pas"
+    },
+    {
+     "id": "B",
+     "text": "On n’utilise pas JavaScript"
+    },
+    {
+     "id": "C",
+     "text": "On écrit du HTML pur"
+    },
+    {
+     "id": "D",
+     "text": "On décrit l’interface pour un état donné ; React met le DOM à jour"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’écran est une fonction de l’état : on change l’état, React calcule les différences."
+  },
+  {
+   "id": "s08-premiers-pas-avec-react-q2",
+   "question": "Qu’est-ce qu’un composant React ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un fichier CSS"
+    },
+    {
+     "id": "B",
+     "text": "Une fonction qui reçoit des props et renvoie une description de l’interface (JSX)"
+    },
+    {
+     "id": "C",
+     "text": "Une balise HTML spéciale"
+    },
+    {
+     "id": "D",
+     "text": "Une base de données"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un composant a un contrat : ses props en entrée, du JSX en sortie."
+  },
+  {
+   "id": "s08-premiers-pas-avec-react-q3",
+   "question": "Pourquoi chaque élément d’une liste rendue avec map a-t-il besoin d’une key stable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour trier la liste"
+    },
+    {
+     "id": "B",
+     "text": "Pour le style"
+    },
+    {
+     "id": "C",
+     "text": "Ce n’est pas nécessaire"
+    },
+    {
+     "id": "D",
+     "text": "Pour que React reconnaisse chaque élément d’un rendu à l’autre"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une key stable (un id, pas l’index) évite des mises à jour fausses quand la liste change."
+  },
+  {
+   "id": "s08-premiers-pas-avec-react-q4",
+   "question": "Pour ajouter un produit à un panier stocké dans l’état, que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Modifier le DOM directement"
+    },
+    {
+     "id": "B",
+     "text": "panier = panier + produit"
+    },
+    {
+     "id": "C",
+     "text": "panier.push(produit)"
+    },
+    {
+     "id": "D",
+     "text": "setPanier([...panier, produit])"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On ne modifie jamais l’état en place : on crée une nouvelle valeur."
+  },
+  {
+   "id": "s08-premiers-pas-avec-react-q5",
+   "question": "À quoi sert useEffect ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À déclarer une variable d’état"
+    },
+    {
+     "id": "B",
+     "text": "À styliser un composant"
+    },
+    {
+     "id": "C",
+     "text": "À synchroniser le composant avec l’extérieur : chargement, abonnement, minuterie"
+    },
+    {
+     "id": "D",
+     "text": "À calculer une valeur dérivée"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un simple calcul n’a pas besoin d’effet : on le fait pendant le rendu."
+  }
+ ]
+}

@@ -117,11 +117,50 @@ COURSES = [
         },
         # Session numbers and progress bars count the sessions published online.
         "recount": True,
+        "mark": "DL",
         "retitle": {
             "s01-seance-inaugurale": ("s01-devenir-developpeur-professionnel",
                                       "Devenir un développeur professionnel",
                                       "Les profils IT, le plan du cours, le travail en équipe et le projet fil rouge"),
         },
+    },
+    {
+        # Sessions 1 to 6 are written from the course book (scripts/authored/web_book.py);
+        # the two SUP231 decks close the course: a full recap, then React.
+        "folder": "SUP231 - Framework Web",
+        "code": "SUP231",
+        "source_title": "Framework Web",
+        "id": "developpement-web-101",
+        "title": "Développement web : les bases",
+        "level": "debutant",
+        "hoursPerSession": 3,
+        "description": "Comprendre ce qui se passe entre le navigateur et le serveur, structurer une page en HTML, "
+        "la mettre en forme et en page avec CSS, la rendre vivante avec JavaScript, puis faire ses premiers "
+        "pas avec React. Fil rouge : Souqly, une vitrine d’artisans marocains.",
+        "rows": [
+            {"file": "S01_Rappel_HTML_CSS_JS.html", "part": "Synthèse et suite",
+             "title": "Rappel détaillé : HTML, CSS et JavaScript", "summary": ""},
+            {"file": "S02_Frontend_React_Fondamentaux.html", "part": "Synthèse et suite",
+             "title": "Front-end moderne : de JavaScript à React", "summary": ""},
+        ],
+        "retitle": {
+            "s01-rappel-html-css-js": ("s07-revision-html-css-javascript", "Révision : HTML, CSS et JavaScript",
+                                       "Tout le front-end en une séance : HTTP, HTML sémantique, cascade, Flexbox, Grid, "
+                                       "responsive, JavaScript et le DOM"),
+            "s02-frontend-react-fondamentaux": ("s08-premiers-pas-avec-react", "Premiers pas avec React",
+                                                "Le modèle déclaratif, JSX, composants et props, état, formulaires "
+                                                "et effets, Souqly en React"),
+        },
+        "recount": True,
+        "mark": "WEB",
+        "deck_total": 16,
+        "numbers": {1: (7, 8), 2: (8, 8)},
+        "book_refs": True,
+        "order": [
+            "s01-comment-fonctionne-le-web", "s02-html-structurer-le-contenu", "s03-css-regles-cascade-boites",
+            "s04-css-mise-en-page-responsive", "s05-javascript-le-langage", "s06-javascript-dans-le-navigateur",
+            "s07-revision-html-css-javascript", "s08-premiers-pas-avec-react",
+        ],
     },
 ]
 
@@ -205,10 +244,15 @@ def rebrand(s: str, c: dict) -> str:
     s = re.sub(r"Salle [^<]*", "Diapositives interactives, notes incluses", s)
     # PDF buttons: the PDFs are not published (the deck's own Print button remains).
     s = re.sub(r'\s*<a class="pill-btn[^"]*" href="[^"]+\.pdf"[^>]*>[\s\S]*?</a>', "", s)
+    # The deck badge (two or three letters) follows the online title.
+    if c.get("mark"):
+        s = re.sub(r'<span class="mark">[A-Z]{1,3}</span>', f'<span class="mark">{c["mark"]}</span>', s)
     # Palette. SupMTI decks are green: their accent and tinted canvas move to the site's navy too.
     s = re.sub(r"#0866FF", "#1F4E8C", s, flags=re.I)
     for green, navy in (("#0A9F55", "#1F4E8C"), ("#077A41", "#0B1E3B"), ("#07703C", "#1F4E8C"),
-                        ("#E3F6EC", "#E9EEF5"), ("#EEF4F0", "#EEF1F6"), ("#0F1D17", "#0E1A2B")):
+                        ("#E3F6EC", "#E9EEF5"), ("#EEF4F0", "#EEF1F6"), ("#0F1D17", "#0E1A2B"),
+                        ("#08150F", "#0A1424"), ("#7FD9A4", "#8DB6FF"), ("#9CD3E0", "#A8D8B0"), ("#1B3A2B", "#1B2C45"),
+                        ("#DDF3E6", "#E1ECFF")):
         s = re.sub(green, navy, s, flags=re.I)
     s = s.replace("</head>", THEME + "\n</head>", 1)
 
@@ -244,24 +288,57 @@ def parse_index(path: Path):
     return rows
 
 
-def recount(deck: str, n: int, total: int, skipped: list) -> str:
-    """Number a session among the sessions published: "Séance 11/12" becomes "Séance 10/10" when
-    S10 and S12 are skipped, and the progress bar loses the ticks of the skipped sessions."""
-    new_n, new_total = n - sum(1 for k in skipped if k < n), total - len(skipped)
-    deck = deck.replace(f"Séance {n}/{total}", f"Séance {new_n}/{new_total}")
+# Web course: book chapter → session, and the exercises of chapter 3, split over sessions 3 and 4.
+BOOK_SESSION = {1: 1, 2: 2, 3: 3, 4: 5, 5: 6}
+BOOK_EXO = {(3, 1): (3, 1), (3, 2): (3, 2), (3, 5): (3, 3), (3, 3): (4, 1), (3, 4): (4, 2), (3, 6): (4, 3)}
+
+
+def book_refs(deck: str) -> str:
+    """The decks cite the course book; online, the same material is in the course's sessions."""
+    def exo(m):
+        ch, k = int(m.group(2)), int(m.group(1))
+        sess, k2 = BOOK_EXO.get((ch, k), (BOOK_SESSION.get(ch, ch), k))
+        return f"xercice {k2} de la séance {sess}"
+
+    deck = re.sub(r"xercice (\d+) du chapitre (\d+)(?: du livre)?", exo, deck)
+    deck = re.sub(r"xercice (\d+) · chapitre (\d+)", lambda m: exo(m).replace(" de la séance", " · séance"), deck)
+    # Homework card and next-session boxes: online, React follows the recap and closes the course.
+    deck = deck.replace("Livre</h4><p>Chapitres <b>1 à 5</b> et leurs <b>QCM</b></p>",
+                        "Révision</h4><p>Séances <b>1 à 6</b> et leurs <b>questions</b></p>")
+    deck = re.sub(r'(Prochaine séance</div><div class="bd">)Node\.js et npm[^<]*',
+                  r"\1Premiers pas avec React : composants, JSX, état et événements, la vitrine Souqly en React.", deck)
+    deck = re.sub(r'Prochaine séance front-end(</div><div class="bd">)React application[^<]*',
+                  r"Pour aller plus loin\1Routage, contexte, appels d’API robustes et organisation d’une application "
+                  r"React complète.", deck)
+    deck = deck.replace(" Le parcours complet est dans le livre (« Souqly en seize étapes »).", "")
+    deck = deck.replace("du livre", "du cours").replace("Le livre ", "Le cours ")
+    deck = re.sub(r"de S01\b", "de la séance 7", deck)
+    deck = re.sub(r"\(chapitre (\d+) du (?:livre|cours)\)", lambda m: f"(séance {BOOK_SESSION[int(m.group(1))]})", deck)
+    deck = re.sub(r"du chapitre (\d+)(?: du (?:livre|cours))?", lambda m: f"de la séance {BOOK_SESSION[int(m.group(1))]}", deck)
+    deck = deck.replace("le livre du cours, chapitres 1 à 5", "les séances 1 à 6 du cours")
+    deck = re.sub(r"Relire les chapitres 1 à 5 du (?:livre|cours)", "Relire les séances 1 à 6", deck)
+    deck = deck.replace("des chapitres 3 à 5", "des séances 3 à 6")
+    deck = deck.replace("QCM de fin de chapitre", "questions de fin de séance")
+    return deck
+
+
+def recount(deck: str, n: int, total: int, new_n: int, new_total: int) -> str:
+    """Number a session among the sessions published online: "Séance 11/12" becomes "Séance 10/10"
+    when two sessions are skipped, and the progress bar is redrawn with the online count."""
+    deck = re.sub(rf"Séance {n}/\d+\b", f"Séance {new_n}/{new_total}", deck)
     # Recap slides give the next class date ("Prochaine séance · 29/10").
     deck = re.sub(r"((?:Prochaine|Dernière) séance) · \d{2}/\d{2}", r"\1", deck)
     if new_n != n:
         deck = re.sub(rf"\bSéance {n}\b", f"Séance {new_n}", deck)
+        deck = re.sub(rf"\bS{n:02d}\b", f"S{new_n:02d}", deck)
 
     def ticks(m):
-        marks = re.findall(r"<i[^>]*></i>", m.group(1))
-        if len(marks) != total:
+        if len(re.findall(r"<i[^>]*></i>", m.group(1))) != total:
             return m.group(0)
-        return '<span class="seg">' + "".join(t for k, t in enumerate(marks, 1) if k not in skipped) + "</span>"
+        marks = ("past" if k < new_n else "cur" if k == new_n else "" for k in range(1, new_total + 1))
+        return '<span class="seg">' + "".join(f'<i class="{c}"></i>' for c in marks) + "</span>"
 
     return re.sub(r'<span class="seg">((?:<i[^>]*></i>)+)</span>', ticks, deck)
-
 
 def main(src_root: str):
     src_root = Path(src_root)
@@ -276,9 +353,11 @@ def main(src_root: str):
                 old.unlink()  # sessions that were renamed or dropped must not linger
         folder = src_root / c["folder"] / "1_Cours"
         found = {}
-        rows = parse_index(folder / "index.html")
+        rows = c.get("rows") or parse_index(folder / "index.html")
         skipped = [int(re.match(r"S(\d+)", r["file"]).group(1)) for r in rows
                    if slugify(Path(r["file"]).stem) in c.get("skip", ())]
+        # Number of ticks in the decks' progress bar: the school calendar (12 or 16 weeks).
+        deck_total = c.get("deck_total", len(rows))
         for row in rows:
             slug = slugify(Path(row["file"]).stem)
             if slug in c.get("skip", ()):
@@ -290,7 +369,12 @@ def main(src_root: str):
                 deck = re.sub(r'<section class="slide[^"]*"[^>]*?\sdata-title="([^"]*)"[^>]*>[\s\S]*?</section>',
                               lambda m: "" if html.unescape(m.group(1)) in c["drop_slides"] else m.group(0), deck)
             if c.get("recount"):
-                deck = recount(deck, int(re.match(r"S(\d+)", row["file"]).group(1)), len(rows), skipped)
+                k = int(re.match(r"S(\d+)", row["file"]).group(1))
+                new_n, new_total = c.get("numbers", {}).get(k) or (k - sum(1 for x in skipped if x < k),
+                                                                    deck_total - len(skipped))
+                deck = recount(deck, k, deck_total, new_n, new_total)
+            if c.get("book_refs"):
+                deck = book_refs(deck)
             if new_title:
                 deck = deck.replace(row["title"], new_title)
             slug = new_slug or slug

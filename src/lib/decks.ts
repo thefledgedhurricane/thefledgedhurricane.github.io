@@ -1,4 +1,5 @@
 import algorithmique from '../../content/decks/algorithmique-programmation.json';
+import web101 from '../../content/decks/developpement-web-101.json';
 import ia from '../../content/decks/intelligence-artificielle.json';
 import poo from '../../content/decks/programmation-orientee-objet.json';
 import xr from '../../content/decks/realite-etendue.json';
@@ -34,7 +35,7 @@ export type DeckCourse = {
   sessions: Session[];
 };
 
-export const deckCourses = [algorithmique, ia, poo, devPro, xr] as DeckCourse[];
+export const deckCourses = [algorithmique, web101, ia, poo, devPro, xr] as DeckCourse[];
 
 export function getDeckCourse(id: string) {
   return deckCourses.find((c) => c.id === id);
