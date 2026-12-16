@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import CourseLessons from '@/components/lms/CourseLessons';
 import { courses, getCourse, levelLabel, difficultyLabel } from '@/lib/courses';
 import { deckCourses, getDeckCourse, deckLevelLabel, sectionCount, correctionCount, type DeckCourse } from '@/lib/decks';
-import DeckCourseSessions from '@/components/lms/DeckCourse';
+import DeckCourseSessions, { CourseMap } from '@/components/lms/DeckCourse';
 
 type Params = { params: Promise<{ course: string }> };
 
@@ -25,8 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function DeckCoursePage({ course }: { course: DeckCourse }) {
   const stats = [
     { k: 'Niveau', v: deckLevelLabel[course.level] },
-    { k: 'Durée', v: `${course.sessions.length * course.hoursPerSession} h` },
-    { k: 'Séances', v: course.sessions.length },
+    { k: 'Chapitres', v: course.sessions.length },
     { k: 'Sections', v: sectionCount(course) },
     { k: 'Corrigés', v: correctionCount(course) },
   ];
@@ -34,27 +33,50 @@ function DeckCoursePage({ course }: { course: DeckCourse }) {
     <>
       <Header />
       <main>
-        <section className="page py-16 lg:py-24">
-          <Link href="/enseignement/" className="text-[14px] text-ink-600 hover:text-navy-900">
-            Tous les cours
-          </Link>
-          <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="text-[15px] text-ink-600">Cours complet, séance par séance</p>
-              <h1 className="mt-4 text-5xl leading-[1.02] lg:text-7xl">{course.title}</h1>
-              <p className="mt-8 max-w-measure text-lg text-ink-700">{course.description}</p>
+        <section className="on-dark bg-navy-900 text-paper">
+          <div className="page pb-12 pt-12 lg:pb-16 lg:pt-16">
+            <Link href="/enseignement/" className="text-[14px] text-navy-200 hover:text-paper">
+              Tous les cours
+            </Link>
+            <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-7">
+                <h1 className="text-[clamp(2.6rem,6vw,5.2rem)] leading-[1.02] text-paper">{course.title}</h1>
+                <p className="mt-8 max-w-measure text-lg text-navy-100">{course.description}</p>
+                <dl className="num mt-10 flex flex-wrap gap-x-10 gap-y-4">
+                  {stats.map((s) => (
+                    <div key={s.k}>
+                      <dt className="text-[13px] text-navy-300">{s.k}</dt>
+                      <dd className="mt-1 text-xl text-paper">{s.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              {course.prerequisites && course.prerequisites.length > 0 && (
+                <aside
+                  aria-labelledby="prerequis"
+                  className="h-fit rounded-2xl bg-navy-800 p-7 ring-1 ring-inset ring-navy-600 lg:col-span-4 lg:col-start-9 lg:mt-3"
+                >
+                  <h2 id="prerequis" className="text-2xl text-paper">
+                    Prérequis
+                  </h2>
+                  <ul className="mt-5 space-y-4">
+                    {course.prerequisites.map((p) => (
+                      <li key={p} className="border-l-2 border-steel-300 pl-4 text-[16px] leading-snug text-navy-50">
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
             </div>
-            <dl className="num grid h-fit grid-cols-2 gap-x-10 gap-y-6 border-t border-steel-400 pt-6 sm:grid-cols-3 lg:col-span-4 lg:col-start-9 lg:mt-4 lg:grid-cols-2">
-              {stats.map((s, i) => (
-                <div key={s.k} className={i >= 2 ? 'lg:last:col-span-2' : ''}>
-                  <dt className="text-[13px] text-ink-600">{s.k}</dt>
-                  <dd className="mt-1 text-xl text-navy-900">{s.v}</dd>
-                </div>
-              ))}
-            </dl>
+          </div>
+          <div className="bg-navy-950">
+            <div className="page py-8">
+              <CourseMap course={course} />
+            </div>
           </div>
         </section>
-        <section className="page pb-24">
+        <section className="page pb-24 pt-16 lg:pt-20">
           <DeckCourseSessions course={course} />
         </section>
       </main>

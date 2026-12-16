@@ -1,9 +1,8 @@
 name: Build and deploy
 
 # Every push to main builds and type-checks the static site, then publishes it to
-# GitHub Pages (gh-pages branch). Netlify builds the same commit through its own Git
-# integration; with the NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets set, this
-# workflow deploys the files it built to Netlify instead. Pull requests only build.
+# GitHub Pages (gh-pages branch). Pull requests only build. The site is not deployed
+# to Netlify: netlify.toml tells Netlify's Git integration to skip every build.
 
 on:
   push:
@@ -21,8 +20,8 @@ permissions:
 
 env:
   NEXT_TELEMETRY_DISABLED: '1'
-  # Canonical address used in metadata (Netlify sets URL itself during its own builds).
-  URL: https://iannaki.netlify.app
+  # Canonical address used in metadata.
+  URL: https://thefledgedhurricane.github.io
 
 jobs:
   build:
@@ -75,35 +74,3 @@ jobs:
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
 
-  netlify:
-    needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: netlify
-      url: https://iannaki.netlify.app
-    env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          sparse-checkout: netlify.toml
-          sparse-checkout-cone-mode: false
-
-      - uses: actions/download-artifact@v8
-        with:
-          name: site
-          path: out
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Deploy the built files to production
-        run: |
-          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
-            echo "::notice::No Netlify secrets: Netlify deploys this commit through its Git integration."
-            exit 0
-          fi
-          npx --yes netlify-cli deploy --dir=out --prod --message "GitHub Actions, commit ${GITHUB_SHA::7}"

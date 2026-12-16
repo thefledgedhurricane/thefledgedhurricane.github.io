@@ -26,10 +26,13 @@ FIG_URL = f"/cours/{COURSE}/figures"
 SESSIONS = [
     {"slug": "s01-comment-fonctionne-le-web", "ch": "ch01", "part": "Les fondations",
      "title": "Comment fonctionne le web",
-     "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, un premier serveur, Git"},
+     "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, Git",
+     # No server in a first web course: the Node section, its exercises, project and question go.
+     "h2_skip": {5}, "exo_skip": {"1.4", "1.6"}, "qcm_skip": {7}, "tp": False},
     {"slug": "s02-html-structurer-le-contenu", "ch": "ch02", "part": "Les fondations",
      "title": "HTML : structurer le contenu",
-     "summary": "Balises et attributs, texte et liens, HTML sémantique, tableaux, formulaires, accessibilité"},
+     "summary": "Balises et attributs, texte et liens, HTML sémantique, tableaux, formulaires, accessibilité",
+     "step_skip": {"1", "2"}},
     {"slug": "s03-css-regles-cascade-boites", "ch": "ch03", "part": "La mise en forme",
      "title": "CSS (1) : règles, cascade et boîtes",
      "summary": "Règles et sélecteurs, cascade et spécificité, héritage, modèle de boîte, unités, couleurs, variables",
@@ -40,7 +43,7 @@ SESSIONS = [
     {"slug": "s04-css-mise-en-page-responsive", "ch": "ch03", "part": "La mise en forme",
      "title": "CSS (2) : mise en page et responsive",
      "summary": "Flexbox, Grid, responsive design et mobile first, positionnement, transitions",
-     "h2": range(5, 9), "exo": {"3.3", "3.4", "3.6"}, "memo": {2, 3}, "qcm": {5, 6, 7}, "tp": True,
+     "h2": range(5, 9), "exo": {"3.3", "3.4", "3.6"}, "memo": {2, 3}, "qcm": {5, 6, 7}, "tp": True, "step_skip": {"3"},
      "pitch": "Disposer les boîtes : en ligne avec Flexbox, en grille avec Grid, puis adapter la page à toutes "
               "les tailles d’écran. La séance se termine par la vitrine responsive de Souqly."},
     {"slug": "s05-javascript-le-langage", "ch": "ch04", "part": "JavaScript",
@@ -48,7 +51,8 @@ SESSIONS = [
      "summary": "Variables et types, comparaisons, fonctions, tableaux, objets, classes, modules, erreurs"},
     {"slug": "s06-javascript-dans-le-navigateur", "ch": "ch05", "part": "JavaScript",
      "title": "JavaScript dans le navigateur",
-     "summary": "DOM, événements, formulaires, asynchrone et fetch, stockage local, XSS, organiser le code"},
+     "summary": "DOM, événements, formulaires, asynchrone et fetch, stockage local, XSS, organiser le code",
+     "step_skip": {"4"}},
 ]
 
 # Book chapter → session of this course (chapter 12 is React: the course's last session).
@@ -216,6 +220,26 @@ def rewrite_refs(s):
     s = s.replace("chapitre suivant", "séance suivante").replace("chapitre précédent", "séance précédente")
     s = re.sub(r"\bchapitre (\d+)", lambda m: f"séance {CH_TO_SESSION[int(m.group(1))]}"
                if int(m.group(1)) in CH_TO_SESSION else "un cours plus avancé", s)
+    return no_server(s)
+
+
+def no_server(s):
+    """No Node server in this course: pages open with VS Code's Live Server extension."""
+    s = re.sub(r"et les servir avec le serveur de la séance 1, étendu pour envoyer les fichiers du dossier "
+               r"<code>public/</code>\.",
+               "et les ouvrir dans le navigateur avec l’extension <b>Live Server</b> de VS Code (clic droit sur "
+               "le fichier, « Open with Live Server »).", s)
+    s = re.sub(r"avec <code>node serveur\.js</code>(?: \(qui importe maintenant <code>statique\.js</code>\))?, "
+               r"la (\w+) (?:à (?:l'adresse )?)?(?:<code>public/[^<]*</code> à l'adresse )?<code>http://localhost:3000/([^<]*)</code>",
+               lambda m: f"avec Live Server, la {m.group(1)} <code>public/{m.group(2) or 'index.html'}</code> "
+                         f"dans le navigateur", s)
+    s = re.sub(r"avec <code>node serveur\.js</code> \(qui importe maintenant <code>statique\.js</code>\), la page "
+               r"<code>public/index\.html</code> à l'adresse <code>http://localhost:3000/</code>",
+               "avec Live Server, la page <code>public/index.html</code> dans le navigateur", s)
+    s = s.replace("Le navigateur ne peut charger que ce que sert le serveur, c'est-à-dire le dossier <code>public/</code>.",
+                  "La page ne charge que les fichiers du dossier <code>public/</code>, celui qu’ouvre Live Server.")
+    # Recap card of chapter 1: the server line goes with the server section.
+    s = re.sub(r"<li>serveur : <code>http\.createServer\(app\)\.listen\(3000\)</code></li>", "", s)
     return s
 
 
@@ -253,7 +277,7 @@ def build(spec, chapters):
     h2_index, sec_title, buf = -1, None, []
 
     def in_range(i):
-        return "h2" not in spec or i in spec["h2"]
+        return ("h2" not in spec or i in spec["h2"]) and i not in spec.get("h2_skip", ())
 
     def flush():
         if sec_title is not None and buf and in_range(h2_index):
@@ -289,6 +313,7 @@ def build(spec, chapters):
     corrs = {n.attrs["n"]: n for n in zones.get("cor", []) if isinstance(n, Node) and n.tag == "corr"}
     if "exo" in spec:
         exos = [e for e in exos if e.attrs["n"] in spec["exo"]]
+    exos = [e for e in exos if e.attrs["n"] not in spec.get("exo_skip", ())]
     if exos:
         s.chapter("Entraînement", "Exercices corrigés")
         for k, e in enumerate(exos, 1):
@@ -301,19 +326,20 @@ def build(spec, chapters):
         band = next(c for c in top if isinstance(c, Node) and c.tag == "band" and c.attrs.get("type") == "tp")
         s.chapter("Mini-projet", band.attrs.get("t", ""))
         intro = [c for c in zones["tp"] if not (isinstance(c, Node) and c.tag == "step")]
-        steps = [c for c in zones["tp"] if isinstance(c, Node) and c.tag == "step"]
+        steps = [c for c in zones["tp"] if isinstance(c, Node) and c.tag == "step"
+                 and c.attrs.get("n") not in spec.get("step_skip", ())]
         if intro:
             s.section(band.attrs.get("t", "Le projet"), rewrite_refs(flow(book, [c for c in intro if
                       not (isinstance(c, Node) and c.tag == "div" and "figure" in [k.tag for k in c.children if isinstance(k, Node)])])),
                       tag="Projet")
-        for st in steps:
+        for k_step, st in enumerate(steps, 1):
             body = []
             for k in st.children:
                 if isinstance(k, Node) and k.tag == "see":
                     body.append(co("ex", "Vous devez voir", flow(book, k.children)))
                 else:
                     body.append(flow(book, [k]))
-            s.section(f"Étape {st.attrs.get('n')} · {st.attrs.get('t', '')}", rewrite_refs("".join(body)), tag="Projet")
+            s.section(f"Étape {k_step} · {st.attrs.get('t', '')}", rewrite_refs("".join(body)), tag="Projet")
         figs = [n for n in walk(intro) if n.tag == "figure"]
         if figs:
             s.section("Le résultat attendu", cols(*[node(book, f) for f in figs], c="1fr 1fr"), tag="Projet")
@@ -326,7 +352,7 @@ def build(spec, chapters):
         items = [n for n in walk([qcm]) if n.tag == "li"]
         votes = []
         for k, li in enumerate(items, 1):
-            if "qcm" in spec and k not in spec["qcm"]:
+            if ("qcm" in spec and k not in spec["qcm"]) or k in spec.get("qcm_skip", ()):
                 continue
             ch = next(n for n in li.children if isinstance(n, Node) and n.attrs.get("class") == "ch")
             q = flow(book, [c for c in li.children if c is not ch]).strip()

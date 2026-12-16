@@ -30,8 +30,8 @@ export default function SessionFinish({
             key={s.slug}
             questions={quiz}
             passed={done}
-            heading="Quiz de la séance"
-            passMessage="Quiz validé : la séance est marquée comme terminée."
+            heading="Quiz du chapitre"
+            passMessage="Quiz validé : le chapitre est marqué comme terminé."
             onPass={() => markSeen(s.slug)}
           />
         </section>
@@ -40,9 +40,9 @@ export default function SessionFinish({
       <section className={`${quiz.length ? 'mt-16 border-t border-ink-300' : 'mt-24 border-t-2 border-navy-900'} pt-10`}>
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div>
-            <h2 className="text-3xl">{done ? 'Séance terminée' : 'Fin de la séance'}</h2>
+            <h2 className="text-3xl">{done ? 'Chapitre terminé' : 'Fin du chapitre'}</h2>
             <p className="num mt-2 text-[15px] text-ink-600">
-              {ready ? `${seenCount} séance${seenCount > 1 ? 's' : ''} sur ${course.sessions.length} terminée${seenCount > 1 ? 's' : ''} dans ce cours` : ' '}
+              {ready ? `${seenCount} chapitre${seenCount > 1 ? 's' : ''} sur ${course.sessions.length} terminé${seenCount > 1 ? 's' : ''} dans ce cours` : ' '}
             </p>
           </div>
           {!done && (
@@ -53,11 +53,11 @@ export default function SessionFinish({
         </div>
       </section>
 
-      <nav className="mt-14 grid gap-6 border-t border-ink-300 pt-8 sm:grid-cols-2" aria-label="Séance précédente et suivante">
+      <nav className="mt-14 grid gap-6 border-t border-ink-300 pt-8 sm:grid-cols-2" aria-label="Chapitre précédent et suivant">
         <div>
           {prev && (
             <Link href={`/enseignement/${course.id}/${prev.slug}/`} className="group block">
-              <span className="text-[14px] text-ink-600">Séance {prev.n}</span>
+              <span className="text-[14px] text-ink-600">Chapitre {prev.n}</span>
               <span className="mt-1 block text-xl leading-snug text-navy-900 group-hover:text-steel-700">{prev.title}</span>
             </Link>
           )}
@@ -69,12 +69,12 @@ export default function SessionFinish({
               onClick={() => !done && markSeen(s.slug)}
               className="group block"
             >
-              <span className="text-[14px] text-ink-600">Séance {next.n}</span>
+              <span className="text-[14px] text-ink-600">Chapitre {next.n}</span>
               <span className="mt-1 block text-xl leading-snug text-navy-900 group-hover:text-steel-700">{next.title}</span>
             </Link>
           ) : (
             <Link href={`/enseignement/${course.id}/`} className="group block">
-              <span className="text-[14px] text-ink-600">Dernière séance</span>
+              <span className="text-[14px] text-ink-600">Dernier chapitre</span>
               <span className="mt-1 block text-xl text-navy-900 group-hover:text-steel-700">Retour au cours</span>
             </Link>
           )}

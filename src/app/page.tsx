@@ -40,7 +40,7 @@ export default function Home() {
                   { k: 'Publications', v: publications.length },
                   { k: 'Citations', v: totalCitations },
                   { k: 'Indice h', v: hIndex },
-                  { k: 'Séances et leçons en ligne', v: totalLessons() + totalSessions() },
+                  { k: 'Chapitres et leçons en ligne', v: totalLessons() + totalSessions() },
                 ].map((s) => (
                   <div key={s.k} className="border-t border-ink-200 pt-3">
                     <CountUp value={s.v} className="text-[clamp(1.8rem,2.6vw,2.6rem)] font-medium leading-none tracking-[-0.04em] text-navy-900" />
@@ -145,8 +145,8 @@ export default function Home() {
                 Enseignement
               </Reveal>
               <p className="mt-8 max-w-sm text-navy-200">
-                Onze cours en accès libre, écrits pour mes étudiants : quatre cours complets,
-                séance par séance, et sept parcours guidés avec quiz.
+                Douze cours en accès libre, écrits pour mes étudiants : six cours complets,
+                chapitre par chapitre, et six parcours guidés avec quiz.
               </p>
               <Link href="/enseignement/" data-magnetic className="btn-light mt-10">
                 Ouvrir les cours
@@ -166,7 +166,7 @@ export default function Home() {
                       {c.title}
                     </span>
                     <span className="num text-[14px] text-navy-300">
-                      {deckLevelLabel[c.level]}, {c.sessions.length} séances
+                      {deckLevelLabel[c.level]}, {c.sessions.length} chapitres
                     </span>
                   </Link>
                 </li>

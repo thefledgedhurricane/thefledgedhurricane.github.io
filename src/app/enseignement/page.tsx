@@ -8,7 +8,7 @@ import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 export const metadata: Metadata = {
   title: 'Cours en ligne',
   description:
-    'Quatre cours complets, séance par séance (algorithmique, intelligence artificielle, programmation orientée objet, réalité étendue), et sept parcours guidés avec quiz.',
+    'Six cours complets, chapitre par chapitre (algorithmique, développement web, intelligence artificielle, programmation orientée objet, développement logiciel professionnel, réalité étendue), et six parcours guidés avec quiz.',
 };
 
 export default function TeachingPage() {
@@ -22,8 +22,8 @@ export default function TeachingPage() {
           </div>
           <div className="text-ink-700 lg:col-span-6 lg:col-start-7 lg:pt-4">
             <p>
-              Des cours libres d’accès, écrits pour mes étudiants. Deux formats : des cours complets, séance par
-              séance, avec exercices corrigés, questions et notes de l’enseignant ; et des parcours guidés, où chaque
+              Des cours libres d’accès, écrits pour mes étudiants. Deux formats : des cours complets, chapitre par
+              chapitre, avec exercices corrigés, questions et notes de l’enseignant ; et des parcours guidés, où chaque
               leçon se termine par un quiz et 70 % de bonnes réponses ouvrent la suivante.
             </p>
             <p className="mt-4">Votre progression est enregistrée dans ce navigateur, sans compte.</p>
@@ -33,7 +33,7 @@ export default function TeachingPage() {
         <section aria-labelledby="complets" className="mt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-navy-900 pb-4">
             <h2 id="complets" className="text-3xl">Cours complets</h2>
-            <p className="text-[15px] text-ink-600">Séance par séance, exercices corrigés et quiz</p>
+            <p className="text-[15px] text-ink-600">Chapitre par chapitre, exercices corrigés et quiz</p>
           </div>
           <ul className="ledger">
             {deckCourses.map((c) => (
@@ -47,7 +47,7 @@ export default function TeachingPage() {
                     {deckLevelLabel[c.level]}
                     <br className="hidden lg:block" />
                     <span className="lg:hidden">, </span>
-                    {c.sessions.length} séances, {sectionCount(c)} sections
+                    {c.sessions.length} chapitres, {sectionCount(c)} sections
                   </span>
                 </Link>
               </li>

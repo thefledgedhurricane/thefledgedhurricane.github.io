@@ -75,7 +75,7 @@ export default function SessionLesson({ course, index }: { course: DeckCourse; i
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="num text-[15px] text-steel-700">
-              {`Séance ${s.n} sur ${course.sessions.length}${s.part ? `, ${s.part}` : ''}`}
+              {`Chapitre ${s.n} sur ${course.sessions.length}${s.part ? `, ${s.part}` : ''}`}
             </p>
             <h1 className="mt-4 text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02]">{s.title}</h1>
             <p className="mt-6 max-w-measure text-[19px] leading-relaxed text-ink-700">{s.summary}</p>
@@ -91,8 +91,8 @@ export default function SessionLesson({ course, index }: { course: DeckCourse; i
                 <dd className="mt-1 text-2xl text-ink-900">{s.corrections}</dd>
               </div>
               <div>
-                <dt className="text-ink-500">Durée</dt>
-                <dd className="mt-1 text-2xl text-ink-900">{s.minutes / 60} h</dd>
+                <dt className="text-ink-500">Diapositives</dt>
+                <dd className="mt-1 text-2xl text-ink-900">{s.slides}</dd>
               </div>
             </dl>
             {s.deck && (
@@ -107,7 +107,7 @@ export default function SessionLesson({ course, index }: { course: DeckCourse; i
       <div className="page grid gap-10 pb-28 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-8 lg:max-h-[calc(100vh-4rem)] lg:self-start lg:overflow-y-auto lg:pb-10" data-lenis-prevent>
           <SessionToc
-            entries={[...tocOf(blocks), ...(quiz.length ? [{ id: 'quiz-de-seance', title: 'Quiz de la séance', chapter: true }] : [])]}
+            entries={[...tocOf(blocks), ...(quiz.length ? [{ id: 'quiz-de-seance', title: 'Quiz du chapitre', chapter: true }] : [])]}
           />
         </aside>
 

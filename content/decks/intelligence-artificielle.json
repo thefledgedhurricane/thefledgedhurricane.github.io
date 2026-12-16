@@ -4,6 +4,11 @@
   "level": "intermediaire",
   "description": "Représenter un problème et le résoudre par la recherche, jouer avec minimax et alpha-bêta, puis apprendre à partir des données : la régression, la classification sous toutes ses formes, l’évaluation des modèles et l’apprentissage non supervisé, jusqu’aux espaces latents.",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "Programmer en Python : fonctions, listes, dictionnaires",
+    "Structures de données : piles, files, graphes",
+    "Probabilités et statistiques de base"
+  ],
   "sessions": [
     {
       "n": 1,

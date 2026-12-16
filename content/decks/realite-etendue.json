@@ -3,6 +3,11 @@
   "title": "Réalité étendue : VR, AR et systèmes immersifs",
   "level": "intermediaire",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "La programmation orientée objet, idéalement en C# ou en Java",
+    "Algèbre linéaire : vecteurs et matrices",
+    "Géométrie dans l’espace : repères, angles, distances"
+  ],
   "description": "Du continuum réalité-virtualité aux systèmes immersifs complets : perception humaine, optique et affichage, géométrie 3D et quaternions, suivi 6 DoF et SLAM, rendu temps réel et optimisation, interaction et locomotion, Unity / OpenXR, AR mobile et WebXR, confort, éthique et analyse de trajectoires en VR.",
   "sessions": [
     {

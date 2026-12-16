@@ -1,4 +1,7 @@
+# The site is published on GitHub Pages only. « ignore » exiting 0 makes Netlify
+# cancel every build its Git integration starts.
 [build]
+  ignore = "exit 0"
   command = "npm run build"
   publish = "out"
 

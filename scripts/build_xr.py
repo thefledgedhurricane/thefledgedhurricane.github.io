@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from xr_slides import render_deck  # noqa: E402
+from online_terms import chapters, online  # noqa: E402
 
 AUTHORED_DIR = ROOT / "scripts" / "authored"
 AUTHORED_OUT = ROOT / "content" / "authored" / "realite-etendue"
@@ -28,6 +29,11 @@ COURSE = {
     "title": "Réalité étendue : VR, AR et systèmes immersifs",
     "level": "intermediaire",
     "hoursPerSession": 3,
+    "prerequisites": [
+        "La programmation orientée objet, idéalement en C# ou en Java",
+        "Algèbre linéaire : vecteurs et matrices",
+        "Géométrie dans l’espace : repères, angles, distances",
+    ],
     "description": (
         "Du continuum réalité-virtualité aux systèmes immersifs complets : perception humaine, optique et affichage, "
         "géométrie 3D et quaternions, suivi 6 DoF et SLAM, rendu temps réel et optimisation, interaction et locomotion, "
@@ -65,15 +71,17 @@ def main():
         src = AUTHORED_OUT / f"{slug}.json"
         if not src.exists():
             raise SystemExit(f"Fichier généré introuvable : {src}")
-        doc = json.loads(src.read_text(encoding="utf-8"))
+        doc = json.loads(online(src.read_text(encoding="utf-8")))
         blocks = doc["blocks"]
 
         deck_file = PUBLIC_DECKS / f"{slug}.html"
         slide_count = render_deck(COURSE["title"], n, total_sessions, doc, deck_file)
+        deck_file.write_text(online(deck_file.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
 
         (COURSE_DIR / f"{slug}.json").write_text(
             json.dumps({"blocks": blocks}, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
+            newline="\n",
         )
         sessions.append({
             "n": n,
@@ -91,11 +99,12 @@ def main():
 
     meta = {**COURSE, "sessions": sessions}
     (DECKS_OUT / f"{COURSE['id']}.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2),
+        chapters(json.dumps(meta, ensure_ascii=False, indent=2)),
         encoding="utf-8",
+        newline="\n",
     )
     print(
-        f"{COURSE['id']}: {len(sessions)} séances, "
+        f"{COURSE['id']}: {len(sessions)} chapitres, "
         f"{sum(s['slides'] for s in sessions)} diapositives, "
         f"{sum(s['sections'] for s in sessions)} sections, "
         f"{sum(s['corrections'] for s in sessions)} corrigés, "

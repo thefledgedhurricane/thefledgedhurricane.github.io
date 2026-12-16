@@ -1,6 +1,6 @@
 # Ihababdelbasset Annaki — site personnel
 
-Site statique Next.js (export), prêt pour Netlify.
+Site statique Next.js (export), publié sur GitHub Pages.
 
 - `npm install` puis `npm run dev` : développement sur http://localhost:3000
 - `npm run build` : génère le site dans `out/`
@@ -17,18 +17,15 @@ Le monogramme « IA. » (tuile bleu nuit du site) est dessiné en formes vectori
 `scripts/make_favicon.mjs`, qui écrit `favicon.svg`, `favicon.ico`, les PNG et `site.webmanifest`
 dans `public/` : `node scripts/make_favicon.mjs`.
 
-## Netlify
+## Déploiement
 
-`netlify.toml` fixe la commande (`npm run build`) et le dossier publié (`out`).
+Le site est publié sur GitHub Pages seulement (https://thefledgedhurricane.github.io). À chaque push
+sur `main`, GitHub Actions (`.github/workflows/deploy.yml`) vérifie les types, lance `next build`
+et publie `out/` sur la branche `gh-pages`. Les pull requests sont seulement construites.
 
-Le déploiement passe par GitHub Actions (`.github/workflows/deploy.yml`) : à chaque push sur `main`,
-le site est construit (vérification des types, `next build`) puis publié sur GitHub Pages (branche
-`gh-pages`). Netlify (https://iannaki.netlify.app) construit le même commit par son intégration Git.
-Pour que ce soit plutôt GitHub Actions qui publie sur Netlify, ajouter les secrets du dépôt
-`NETLIFY_AUTH_TOKEN` et `NETLIFY_SITE_ID`, puis désactiver les builds automatiques côté Netlify.
-Les pull requests sont seulement construites.
-Le formulaire de contact passe par Netlify Forms (`public/__forms.html`) ; les messages arrivent dans
-l'onglet Forms du site Netlify, où l'on peut activer une notification par e-mail.
+Netlify ne déploie plus : `netlify.toml` contient `ignore = "exit 0"`, qui annule chaque build lancé
+par l'intégration Git de Netlify. Le formulaire de contact (`public/__forms.html`) reposait sur
+Netlify Forms et ne reçoit plus de messages sur GitHub Pages.
 
 ## Cours complets
 
@@ -54,6 +51,11 @@ python web_book.py "E:/Projects/Teaching/Courses 2026-2027"
 Le script lit `1_Cours/index.html` et les diapositives `Sxx_*.html` de chaque dossier, écrit des copies
 rebaptisées dans `public/cours/<cours>/` et la description du cours dans `content/decks/<cours>.json`.
 Il s’arrête si une mention de l’établissement subsiste. Les dossiers source ne sont jamais modifiés.
+
+En ligne, les séances du dossier source deviennent des chapitres. `scripts/online_terms.py`, appelé
+par l’import et par `build_xr.py`, retire des diapositives et des pages de lecture les horaires, les
+dates, le logo et le badge du cours, et remplace « séance » par « chapitre ». Les prérequis affichés
+sur la page du cours sont dans la configuration de chaque cours (`prerequisites`).
 
 Chaque séance devient aussi une page de lecture : `scripts/deck_lessons.py` découpe les diapositives en
 parties, sections, questions interactives (votes) et corrigés repliés, avec les notes de l’enseignant, et

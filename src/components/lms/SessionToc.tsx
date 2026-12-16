@@ -84,14 +84,14 @@ export default function SessionToc({ entries }: { entries: TocEntry[] }) {
         <div className="h-full origin-left bg-navy-900" style={{ transform: `scaleX(${progress})` }} />
       </div>
 
-      <nav aria-label="Dans cette séance">
+      <nav aria-label="Dans ce chapitre">
         <button
           type="button"
           className="btn-quiet w-full lg:hidden"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? 'Masquer le sommaire' : `Sommaire de la séance (${doneSections}/${sections})`}
+          {open ? 'Masquer le sommaire' : `Sommaire du chapitre (${doneSections}/${sections})`}
         </button>
         <div className={`${open ? 'mt-4 block' : 'hidden'} lg:block`}>
           <p className="num hidden text-[13px] text-ink-500 lg:block">

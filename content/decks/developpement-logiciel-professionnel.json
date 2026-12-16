@@ -4,6 +4,11 @@
   "level": "intermediaire",
   "description": "Les pratiques qui font passer du code qui marche au logiciel qu’une équipe peut faire vivre : Git et GitHub, code propre, architecture et API, tests, sécurité, CI/CD et Docker, l’IA comme outil, la conduite de projet agile, la documentation et la maintenance.",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "Programmer avec aisance dans un langage : Java, Python ou JavaScript",
+    "La programmation orientée objet",
+    "Les bases du web : HTTP, HTML, appeler une API"
+  ],
   "sessions": [
     {
       "n": 1,

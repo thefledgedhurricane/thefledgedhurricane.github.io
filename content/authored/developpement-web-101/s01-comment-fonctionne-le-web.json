@@ -1,7 +1,7 @@
 {
  "session": {
   "title": "Comment fonctionne le web",
-  "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, un premier serveur, Git",
+  "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, Git",
   "part": "Les fondations"
  },
  "blocks": [
@@ -20,7 +20,7 @@
    "kind": "chapter",
    "id": "s-le-cours",
    "title": "Le cours",
-   "sub": "7 parties, avec exemples de code et résultats"
+   "sub": "6 parties, avec exemples de code et résultats"
   },
   {
    "kind": "section",
@@ -79,17 +79,6 @@
   },
   {
    "kind": "section",
-   "id": "s-un-premier-serveur-web-avec-node-js",
-   "title": "Un premier serveur web avec Node.js",
-   "tag": "Cours",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Il est temps d'être de l'autre côté : écrire le programme qui <b>répond</b> aux requêtes. Node.js fournit le module <code>http</code>. Une application web, à ce niveau, n'est qu'une fonction qui reçoit la requête (<code>req</code>) et remplit la réponse (<code>res</code>).</p><div class=\"code sm\"><div class=\"bar\"><span>souqly/app.js</span><span></span></div><pre><span class=\"c\">// Une application web = une fonction (requête, réponse)</span>\n<span class=\"k\">export</span> <span class=\"k\">function</span> <span class=\"f\">app</span>(req, res) {\n  <span class=\"k\">if</span> (req.method === <span class=\"s\">\"GET\"</span> &amp;&amp; req.url === <span class=\"s\">\"/\"</span>) {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">200</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"text/html; charset=utf-8\"</span> });\n    res.<span class=\"f\">end</span>(<span class=\"s\">\"&lt;!DOCTYPE html&gt;&lt;html lang='fr'&gt;&lt;title&gt;Souqly&lt;/title&gt;&lt;h1&gt;Souqly arrive bientôt&lt;/h1&gt;&lt;/html&gt;\"</span>);\n  } <span class=\"k\">else</span> <span class=\"k\">if</span> (req.url === <span class=\"s\">\"/api/statut\"</span>) {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">200</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> });\n    res.<span class=\"f\">end</span>(JSON.<span class=\"f\">stringify</span>({ application: <span class=\"s\">\"Souqly\"</span>, etat: <span class=\"s\">\"en construction\"</span> }));\n  } <span class=\"k\">else</span> {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">404</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"text/plain; charset=utf-8\"</span> });\n    res.<span class=\"f\">end</span>(<span class=\"s\">\"Page introuvable\"</span>);\n  }\n}</pre></div><div class=\"code sm\"><div class=\"bar\"><span>souqly/serveur.js</span><span></span></div><pre><span class=\"k\">import</span> http <span class=\"k\">from</span> <span class=\"s\">\"node:http\"</span>;\n<span class=\"k\">import</span> { app } <span class=\"k\">from</span> <span class=\"s\">\"./app.js\"</span>;\n\n<span class=\"k\">const</span> serveur = http.<span class=\"f\">createServer</span>(app);\nserveur.<span class=\"f\">listen</span>(<span class=\"n\">3000</span>, () =&gt; <span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"s\">\"Souqly écoute sur http://localhost:3000\"</span>));</pre></div><p>On lance le serveur par <code>node souqly/serveur.js</code> et on ouvre <code>http://localhost:3000</code> dans le navigateur. <code>localhost</code> désigne votre propre machine (adresse <code>127.0.0.1</code>) ; <code>3000</code> est le <b>port</b>, le « numéro de porte » sur lequel le programme attend les requêtes. Le serveur tourne jusqu'à ce qu'on l'arrête par Ctrl + C.</p><p>Séparer la fonction <code>app</code> (le <b>quoi</b> : comment répondre) du fichier <code>serveur.js</code> (le <b>où</b> : sur quel port écouter) n'est pas un caprice : cela permet de <b>tester</b> l'application par programme. Le script suivant démarre le serveur sur un port libre, lui envoie trois requêtes avec <code>fetch</code> — exactement comme un navigateur — et affiche ce qu'il reçoit.</p><div class=\"code sm\"><div class=\"bar\"><span>souqly/essai-serveur.js</span><span></span></div><pre><span class=\"k\">import</span> http <span class=\"k\">from</span> <span class=\"s\">\"node:http\"</span>;\n<span class=\"k\">import</span> { app } <span class=\"k\">from</span> <span class=\"s\">\"./app.js\"</span>;\n\n<span class=\"k\">const</span> serveur = http.<span class=\"f\">createServer</span>(app).<span class=\"f\">listen</span>(<span class=\"n\">0</span>);          <span class=\"c\">// 0 : un port libre au hasard</span>\n<span class=\"k\">const</span> base = <span class=\"s\">`http://localhost:${serveur.address().port}`</span>;\n\n<span class=\"k\">for</span> (<span class=\"k\">const</span> chemin <span class=\"k\">of</span> [<span class=\"s\">\"/\"</span>, <span class=\"s\">\"/api/statut\"</span>, <span class=\"s\">\"/contact\"</span>]) {\n  <span class=\"k\">const</span> r = <span class=\"k\">await</span> <span class=\"f\">fetch</span>(base + chemin);\n  <span class=\"f\">console</span>.<span class=\"f\">log</span>(r.status, r.headers.<span class=\"f\">get</span>(<span class=\"s\">\"content-type\"</span>), <span class=\"s\">\"→\"</span>, (<span class=\"k\">await</span> r.<span class=\"f\">text</span>()).<span class=\"f\">slice</span>(<span class=\"n\">0</span>, <span class=\"n\">45</span>));\n}\nserveur.<span class=\"f\">close</span>();</pre><div class=\"out\">200 text/html; charset=utf-8 → &lt;!DOCTYPE html&gt;&lt;html lang='fr'&gt;&lt;title&gt;Souqly&lt;\n200 application/json → {\"application\":\"Souqly\",\"etat\":\"en constructi\n404 text/plain; charset=utf-8 → Page introuvable</div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">À retenir</div><div class=\"bd\"><p>Un serveur web, c'est un programme qui écoute sur un port et qui, pour chaque requête, choisit une réponse en fonction de la <b>méthode</b> et du <b>chemin</b>, puis renvoie un <b>code d'état</b>, un <b>type de contenu</b> et un <b>corps</b>. Tout le reste — Express, Next.js — n'est qu'une manière plus confortable d'écrire cette fonction.</p></div></div><div class=\"co tip\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/></svg></span><div class=\"tt\">Ailleurs</div><div class=\"bd\"><p>Le même serveur s'écrit en PHP (<code>echo</code> dans un fichier servi par Apache), en Python (Flask : <code>@app.get(\"/\")</code>), en Java (Spring : <code>@GetMapping(\"/\")</code>). La syntaxe change ; la logique — une route, une méthode, un code d'état, un corps — est identique.</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
    "id": "s-git-garder-l-historique-de-son-projet",
    "title": "Git : garder l'historique de son projet",
    "tag": "Cours",
@@ -112,7 +101,7 @@
    "tag": "Synthèse",
    "tone": "",
    "folded": false,
-   "html": "<div class=\"cols\" style=\"--c:1fr 1fr\"><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Le trajet d'une requête</div><div class=\"bd\"><ul><li>URL → DNS (nom → IP) → TCP/TLS → requête HTTP → réponse → rendu</li><li>URL : protocole, hôte, port, chemin, ?requête, #fragment</li><li>le fragment n'est pas envoyé au serveur</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">HTTP</div><div class=\"bd\"><ul><li>requête : méthode, chemin, en-têtes, corps</li><li>réponse : code d'état, en-têtes, corps</li><li>GET lire · POST créer · PUT/PATCH modifier · DELETE supprimer</li><li>2xx succès · 3xx redirection · 4xx client · 5xx serveur</li><li>sans état → cookies, sessions, jetons</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Rôles</div><div class=\"bd\"><ul><li>front-end : HTML, CSS, JS dans le navigateur</li><li>back-end : serveur, règles, base de données</li><li>API : données JSON pour des programmes</li><li>fullstack : les deux, et HTTP entre eux</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Outils</div><div class=\"bd\"><ul><li><code>node f.js</code>, Ctrl + C pour arrêter</li><li>F12 : Éléments, Console, Réseau, Application</li><li>serveur : <code>http.createServer(app).listen(3000)</code></li><li>Git : <code>init</code>, <code>add</code>, <code>commit</code>, <code>push</code> ; <code>.gitignore</code></li></ul></div></div></div>",
+   "html": "<div class=\"cols\" style=\"--c:1fr 1fr\"><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Le trajet d'une requête</div><div class=\"bd\"><ul><li>URL → DNS (nom → IP) → TCP/TLS → requête HTTP → réponse → rendu</li><li>URL : protocole, hôte, port, chemin, ?requête, #fragment</li><li>le fragment n'est pas envoyé au serveur</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">HTTP</div><div class=\"bd\"><ul><li>requête : méthode, chemin, en-têtes, corps</li><li>réponse : code d'état, en-têtes, corps</li><li>GET lire · POST créer · PUT/PATCH modifier · DELETE supprimer</li><li>2xx succès · 3xx redirection · 4xx client · 5xx serveur</li><li>sans état → cookies, sessions, jetons</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Rôles</div><div class=\"bd\"><ul><li>front-end : HTML, CSS, JS dans le navigateur</li><li>back-end : serveur, règles, base de données</li><li>API : données JSON pour des programmes</li><li>fullstack : les deux, et HTTP entre eux</li></ul></div></div><div class=\"co key\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.5 2.3a.5.5 0 0 1 1 0l2.3 4.7a2.1 2.1 0 0 0 1.6 1.2l5.2.7a.5.5 0 0 1 .3.9l-3.8 3.6a2.1 2.1 0 0 0-.6 1.9l.9 5.1a.5.5 0 0 1-.8.6l-4.6-2.4a2.1 2.1 0 0 0-2 0l-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.1a2.1 2.1 0 0 0-.6-1.9L2.2 9.8a.5.5 0 0 1 .3-.9l5.2-.7a2.1 2.1 0 0 0 1.6-1.2z\"/></svg></span><div class=\"tt\">Outils</div><div class=\"bd\"><ul><li><code>node f.js</code>, Ctrl + C pour arrêter</li><li>F12 : Éléments, Console, Réseau, Application</li><li>Git : <code>init</code>, <code>add</code>, <code>commit</code>, <code>push</code> ; <code>.gitignore</code></li></ul></div></div></div>",
    "steps": 0,
    "notes": ""
   },
@@ -190,30 +179,8 @@
   },
   {
    "kind": "section",
-   "id": "s-exercice-4-une-route-de-plus",
-   "title": "Exercice 4 · Une route de plus",
-   "tag": "À vous",
-   "tone": "v",
-   "folded": false,
-   "html": "<p>Ajouter à <code>app.js</code> une route <code>GET /api/heure</code> qui renvoie l'heure du serveur en JSON, sous la forme <code>{\"heure\": \"14:05\"}</code>. Écrire un script de test qui l'appelle et vérifie que le code d'état vaut 200.</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-corrige-4-une-route-de-plus",
-   "title": "Corrigé 4 · Une route de plus",
-   "tag": "Corrigé",
-   "tone": "g",
-   "folded": true,
-   "html": "<div class=\"code sm\"><div class=\"bar\"><span>souqly/app2.js</span><span></span></div><pre><span class=\"k\">export</span> <span class=\"k\">function</span> <span class=\"f\">app</span>(req, res) {\n  <span class=\"k\">if</span> (req.method === <span class=\"s\">\"GET\"</span> &amp;&amp; req.url === <span class=\"s\">\"/api/heure\"</span>) {\n    <span class=\"k\">const</span> d = <span class=\"k\">new</span> <span class=\"f\">Date</span>();\n    <span class=\"k\">const</span> heure = <span class=\"s\">`${String(d.getHours()).padStart(2, \"0\")}:${String(d.getMinutes()).padStart(2, \"0\")}`</span>;\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">200</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> });\n    res.<span class=\"f\">end</span>(JSON.<span class=\"f\">stringify</span>({ heure }));\n  } <span class=\"k\">else</span> {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">404</span>);\n    res.<span class=\"f\">end</span>();\n  }\n}</pre></div><div class=\"code sm\"><div class=\"bar\"><span>souqly/essai-heure.js</span><span></span></div><pre><span class=\"k\">import</span> http <span class=\"k\">from</span> <span class=\"s\">\"node:http\"</span>;\n<span class=\"k\">import</span> { app } <span class=\"k\">from</span> <span class=\"s\">\"./app2.js\"</span>;\n\n<span class=\"k\">const</span> s = http.<span class=\"f\">createServer</span>(app).<span class=\"f\">listen</span>(<span class=\"n\">0</span>);\n<span class=\"k\">const</span> r = <span class=\"k\">await</span> <span class=\"f\">fetch</span>(<span class=\"s\">`http://localhost:${s.address().port}/api/heure`</span>);\n<span class=\"k\">const</span> corps = <span class=\"k\">await</span> r.<span class=\"f\">json</span>();\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(r.status === <span class=\"n\">200</span> ? <span class=\"s\">\"OK\"</span> : <span class=\"s\">\"ÉCHEC\"</span>, /^\\d\\d:\\d\\d$/.<span class=\"f\">test</span>(corps.heure) ? <span class=\"s\">\"format HH:MM\"</span> : <span class=\"s\">\"mauvais format\"</span>);\ns.<span class=\"f\">close</span>();</pre><div class=\"out\">OK format HH:MM</div></div><p><code>padStart(2, \"0\")</code> écrit <code>09</code> au lieu de <code>9</code>. Le test ne vérifie pas l'heure elle-même (elle change !) mais son <b>format</b> : c'est une idée que nous retrouverons plus tard.</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-exercice-5-combien-de-requetes",
-   "title": "Exercice 5 · Combien de requêtes ?",
+   "id": "s-exercice-4-combien-de-requetes",
+   "title": "Exercice 4 · Combien de requêtes ?",
    "tag": "À vous",
    "tone": "v",
    "folded": false,
@@ -223,117 +190,12 @@
   },
   {
    "kind": "section",
-   "id": "s-corrige-5-combien-de-requetes",
-   "title": "Corrigé 5 · Combien de requêtes ?",
+   "id": "s-corrige-4-combien-de-requetes",
+   "title": "Corrigé 4 · Combien de requêtes ?",
    "tag": "Corrigé",
    "tone": "g",
    "folded": true,
    "html": "<p>Au minimum 1 + 1 + 2 + 5 = <b>9 requêtes</b> (et souvent une dixième pour l'icône <code>favicon.ico</code>). On le vérifie dans l'onglet Réseau des outils de développement, en cochant « Désactiver le cache » puis en rechargeant. Les requêtes partent en parallèle : HTTP/2 les fait même passer par une seule connexion.</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-exercice-6-un-serveur-qui-compte",
-   "title": "Exercice 6 · Un serveur qui compte",
-   "tag": "À vous",
-   "tone": "v",
-   "folded": false,
-   "html": "<p>Modifier <code>app.js</code> pour que <code>GET /api/visites</code> renvoie le nombre de requêtes reçues par le serveur depuis son démarrage. Pourquoi ce compteur revient-il à zéro quand on redémarre le serveur ? Que faudrait-il pour qu'il soit conservé ?</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-corrige-6-un-serveur-qui-compte",
-   "title": "Corrigé 6 · Un serveur qui compte",
-   "tag": "Corrigé",
-   "tone": "g",
-   "folded": true,
-   "html": "<div class=\"code sm\"><div class=\"bar\"><span>souqly/app3.js</span><span></span></div><pre><span class=\"k\">let</span> visites = <span class=\"n\">0</span>;                                   <span class=\"c\">// variable du module : partagée par toutes les requêtes</span>\n<span class=\"k\">export</span> <span class=\"k\">function</span> <span class=\"f\">app</span>(req, res) {\n  visites++;\n  <span class=\"k\">if</span> (req.url === <span class=\"s\">\"/api/visites\"</span>) {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">200</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"application/json\"</span> });\n    res.<span class=\"f\">end</span>(JSON.<span class=\"f\">stringify</span>({ visites }));\n  } <span class=\"k\">else</span> {\n    res.<span class=\"f\">writeHead</span>(<span class=\"n\">200</span>, { <span class=\"s\">\"Content-Type\"</span>: <span class=\"s\">\"text/plain; charset=utf-8\"</span> });\n    res.<span class=\"f\">end</span>(<span class=\"s\">\"Bonjour\"</span>);\n  }\n}</pre></div><div class=\"code sm\"><div class=\"bar\"><span>souqly/essai-visites.js</span><span></span></div><pre><span class=\"k\">import</span> http <span class=\"k\">from</span> <span class=\"s\">\"node:http\"</span>;\n<span class=\"k\">import</span> { app } <span class=\"k\">from</span> <span class=\"s\">\"./app3.js\"</span>;\n\n<span class=\"k\">const</span> s = http.<span class=\"f\">createServer</span>(app).<span class=\"f\">listen</span>(<span class=\"n\">0</span>);\n<span class=\"k\">const</span> base = <span class=\"s\">`http://localhost:${s.address().port}`</span>;\n<span class=\"k\">await</span> <span class=\"f\">fetch</span>(base + <span class=\"s\">\"/\"</span>); <span class=\"k\">await</span> <span class=\"f\">fetch</span>(base + <span class=\"s\">\"/produits\"</span>);\n<span class=\"f\">console</span>.<span class=\"f\">log</span>(<span class=\"k\">await</span> (<span class=\"k\">await</span> <span class=\"f\">fetch</span>(base + <span class=\"s\">\"/api/visites\"</span>)).<span class=\"f\">json</span>());\ns.<span class=\"f\">close</span>();</pre><div class=\"out\">{ visites: 3 }</div></div><p>Le compteur vit dans la <b>mémoire</b> du processus Node : quand le processus s'arrête, la mémoire est libérée. Pour conserver une donnée, il faut la <b>persister</b> : dans un fichier ou, mieux, dans une base de données. Remarque : un serveur qui tourne sur plusieurs machines aurait autant de compteurs que de machines — une autre raison de stocker l'état dans une base partagée.</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "chapter",
-   "id": "s-mini-projet",
-   "title": "Mini-projet",
-   "sub": "Souqly, bientôt en ligne"
-  },
-  {
-   "kind": "section",
-   "id": "s-souqly-bientot-en-ligne",
-   "title": "Souqly, bientôt en ligne",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Objectif : mettre en ligne sur votre machine la première page de Souqly, servie par votre propre serveur, et observer les échanges HTTP avec les outils de développement.</p>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-1-preparer-le-projet",
-   "title": "Étape 1 · Préparer le projet",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Créez un dossier <code>souqly</code>, ouvrez-le dans VS Code, puis ouvrez le terminal intégré. Vérifiez les outils avec <code>node --version</code> et <code>git --version</code>, puis initialisez le dépôt avec <code>git init</code>.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>deux numéros de version, puis le message « Initialized empty Git repository ».</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-2-ecrire-l-application",
-   "title": "Étape 2 · Écrire l'application",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Créez <code>app.js</code> et <code>serveur.js</code> comme dans la section 1.6. Ajoutez en tête de <code>package.json</code> (créez-le avec <code>npm init -y</code>) la ligne <code>\"type\": \"module\"</code>, qui autorise la syntaxe <code>import</code>.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>trois fichiers dans le dossier : <code>app.js</code>, <code>serveur.js</code>, <code>package.json</code>.</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-3-lancer-le-serveur",
-   "title": "Étape 3 · Lancer le serveur",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Dans le terminal : <code>node serveur.js</code>. Ouvrez <code>http://localhost:3000</code> dans le navigateur.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>dans le terminal, « Souqly écoute sur http://localhost:3000 » ; dans le navigateur, le titre « Souqly arrive bientôt ».</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-4-observer-les-requetes",
-   "title": "Étape 4 · Observer les requêtes",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Ouvrez les outils de développement (F12), onglet Réseau, rechargez. Visitez ensuite <code>/api/statut</code> puis <code>/nimporte-quoi</code>.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>une requête <code>GET</code> de code <code>200</code> pour la page, une réponse JSON pour <code>/api/statut</code>, un code <code>404</code> en rouge pour le chemin inconnu. Le navigateur demande peut-être aussi <code>/favicon.ico</code> : 404 également.</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-5-enrichir-la-page",
-   "title": "Étape 5 · Enrichir la page",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Remplacez le titre par une vraie page : un titre, un paragraphe de présentation (« Souqly réunit les artisans du Maroc… »), une liste de trois catégories (poterie, tapis, maroquinerie). Arrêtez (Ctrl + C) et relancez le serveur après chaque modification.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>la nouvelle page après redémarrage ; sans redémarrage, l'ancienne. (Plus tard, l'option <code>node --watch</code> redémarrera automatiquement.)</p></div></div>",
-   "steps": 0,
-   "notes": ""
-  },
-  {
-   "kind": "section",
-   "id": "s-etape-6-enregistrer-le-travail",
-   "title": "Étape 6 · Enregistrer le travail",
-   "tag": "Projet",
-   "tone": "",
-   "folded": false,
-   "html": "<p>Créez un fichier <code>.gitignore</code> contenant <code>node_modules/</code>, puis <code>git add .</code> et <code>git commit -m \"Première page de Souqly\"</code>.</p><div class=\"co ex\"><span class=\"ic\"><svg class=\"i\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div class=\"tt\">Vous devez voir</div><div class=\"bd\"><p>« 1 file changed… » puis, avec <code>git log --oneline</code>, votre premier commit.</p></div></div>",
    "steps": 0,
    "notes": ""
   },
@@ -515,34 +377,6 @@
    "kind": "quiz",
    "id": "s-question-7",
    "title": "Question 7",
-   "tag": "Vote",
-   "notes": "",
-   "question": "<p>Dans <code>http.createServer(app).listen(3000)</code>, 3000 est :</p>",
-   "options": [
-    {
-     "id": "A",
-     "html": "<span>le nombre maximal de visiteurs</span>"
-    },
-    {
-     "id": "B",
-     "html": "<span>le port d'écoute</span>"
-    },
-    {
-     "id": "C",
-     "html": "<span>un délai en millisecondes</span>"
-    },
-    {
-     "id": "D",
-     "html": "<span>l'adresse IP</span>"
-    }
-   ],
-   "answer": "B",
-   "explanation": "<p>La bonne réponse est B : le port d'écoute.</p>"
-  },
-  {
-   "kind": "quiz",
-   "id": "s-question-8",
-   "title": "Question 8",
    "tag": "Vote",
    "notes": "",
    "question": "<p>Pourquoi une vérification faite seulement en JavaScript dans le navigateur n'est-elle pas une sécurité ?</p>",

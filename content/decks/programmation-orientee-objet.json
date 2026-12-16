@@ -4,6 +4,10 @@
   "level": "intermediaire",
   "description": "Classes, encapsulation, associations, héritage, polymorphisme et interfaces en Java, puis C++, Python, concurrence, interfaces graphiques, JDBC et un projet complet.",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "Les bases de la programmation : variables, conditions, boucles, fonctions",
+    "Avoir écrit de petits programmes en C ou en Python"
+  ],
   "sessions": [
     {
       "n": 1,

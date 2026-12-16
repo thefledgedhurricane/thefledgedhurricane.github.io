@@ -4,6 +4,11 @@
   "level": "debutant",
   "description": "Du problème à l’algorithme, puis au code : variables, conditions, boucles, fonctions, récursivité et complexité, mis en pratique en C et en Python.",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "Aucune expérience de la programmation",
+    "Savoir utiliser un ordinateur : fichiers, dossiers, navigateur",
+    "Les mathématiques du lycée"
+  ],
   "sessions": [
     {
       "n": 1,

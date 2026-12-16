@@ -4,6 +4,11 @@
   "level": "debutant",
   "description": "Comprendre ce qui se passe entre le navigateur et le serveur, structurer une page en HTML, la mettre en forme et en page avec CSS, la rendre vivante avec JavaScript, puis faire ses premiers pas avec React. Fil rouge : Souqly, une vitrine d’artisans marocains.",
   "hoursPerSession": 3,
+  "prerequisites": [
+    "Aucune expérience du code",
+    "Un ordinateur avec un navigateur récent et VS Code",
+    "Savoir créer, nommer et ranger des fichiers"
+  ],
   "sessions": [
     {
       "n": 1,
@@ -11,11 +16,11 @@
       "deck": null,
       "slides": 0,
       "title": "Comment fonctionne le web",
-      "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, un premier serveur, Git",
+      "summary": "URL, DNS et HTTP, client et serveur, JSON, outils du navigateur, Git",
       "part": "Les fondations",
-      "sections": 36,
-      "questions": 8,
-      "corrections": 6,
+      "sections": 23,
+      "questions": 7,
+      "corrections": 4,
       "minutes": 180
     },
     {
@@ -26,7 +31,7 @@
       "title": "HTML : structurer le contenu",
       "summary": "Balises et attributs, texte et liens, HTML sémantique, tableaux, formulaires, accessibilité",
       "part": "Les fondations",
-      "sections": 36,
+      "sections": 34,
       "questions": 8,
       "corrections": 6,
       "minutes": 180
@@ -52,7 +57,7 @@
       "title": "CSS (2) : mise en page et responsive",
       "summary": "Flexbox, Grid, responsive design et mobile first, positionnement, transitions",
       "part": "La mise en forme",
-      "sections": 22,
+      "sections": 21,
       "questions": 3,
       "corrections": 3,
       "minutes": 180
@@ -78,7 +83,7 @@
       "title": "JavaScript dans le navigateur",
       "summary": "DOM, événements, formulaires, asynchrone et fetch, stockage local, XSS, organiser le code",
       "part": "JavaScript",
-      "sections": 35,
+      "sections": 34,
       "questions": 8,
       "corrections": 6,
       "minutes": 180
@@ -89,7 +94,7 @@
       "deck": "/cours/developpement-web-101/s07-revision-html-css-javascript.html",
       "part": "Synthèse et suite",
       "title": "Révision : HTML, CSS et JavaScript",
-      "summary": "Tout le front-end en une séance : HTTP, HTML sémantique, cascade, Flexbox, Grid, responsive, JavaScript et le DOM",
+      "summary": "Tout le front-end en un chapitre : HTTP, HTML sémantique, cascade, Flexbox, Grid, responsive, JavaScript et le DOM",
       "slides": 100,
       "sections": 91,
       "questions": 5,

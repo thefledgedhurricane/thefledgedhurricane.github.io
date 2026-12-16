@@ -16,6 +16,7 @@ import unicodedata
 from pathlib import Path
 
 from deck_lessons import deck_css, drop_exam_slides, extract_blocks
+from online_terms import chapters, leftover_dates, online
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DECKS = ROOT / "public" / "cours"
@@ -33,6 +34,11 @@ COURSES = [
         "title": "Algorithmique et programmation",
         "level": "debutant",
         "hoursPerSession": 3,
+        "prerequisites": [
+            "Aucune expérience de la programmation",
+            "Savoir utiliser un ordinateur : fichiers, dossiers, navigateur",
+            "Les mathématiques du lycée",
+        ],
         "description": "Du problème à l’algorithme, puis au code : variables, conditions, boucles, fonctions, "
         "récursivité et complexité, mis en pratique en C et en Python.",
         "retitle": {
@@ -50,6 +56,11 @@ COURSES = [
         "title": "Intelligence artificielle : les fondements",
         "level": "intermediaire",
         "hoursPerSession": 3,
+        "prerequisites": [
+            "Programmer en Python : fonctions, listes, dictionnaires",
+            "Structures de données : piles, files, graphes",
+            "Probabilités et statistiques de base",
+        ],
         "description": "Représenter un problème et le résoudre par la recherche, jouer avec minimax et alpha-bêta, "
         "puis apprendre à partir des données : la régression, la classification sous toutes ses formes, "
         "l’évaluation des modèles et l’apprentissage non supervisé, jusqu’aux espaces latents.",
@@ -87,6 +98,10 @@ COURSES = [
         "title": "Programmation orientée objet",
         "level": "intermediaire",
         "hoursPerSession": 3,
+        "prerequisites": [
+            "Les bases de la programmation : variables, conditions, boucles, fonctions",
+            "Avoir écrit de petits programmes en C ou en Python",
+        ],
         "description": "Classes, encapsulation, associations, héritage, polymorphisme et interfaces en Java, "
         "puis C++, Python, concurrence, interfaces graphiques, JDBC et un projet complet.",
         "retitle": {
@@ -104,6 +119,11 @@ COURSES = [
         "title": "Développement logiciel professionnel",
         "level": "intermediaire",
         "hoursPerSession": 3,
+        "prerequisites": [
+            "Programmer avec aisance dans un langage : Java, Python ou JavaScript",
+            "La programmation orientée objet",
+            "Les bases du web : HTTP, HTML, appeler une API",
+        ],
         "description": "Les pratiques qui font passer du code qui marche au logiciel qu’une équipe peut faire vivre : "
         "Git et GitHub, code propre, architecture et API, tests, sécurité, CI/CD et Docker, l’IA comme outil, "
         "la conduite de projet agile, la documentation et la maintenance.",
@@ -134,6 +154,11 @@ COURSES = [
         "title": "Développement web : les bases",
         "level": "debutant",
         "hoursPerSession": 3,
+        "prerequisites": [
+            "Aucune expérience du code",
+            "Un ordinateur avec un navigateur récent et VS Code",
+            "Savoir créer, nommer et ranger des fichiers",
+        ],
         "description": "Comprendre ce qui se passe entre le navigateur et le serveur, structurer une page en HTML, "
         "la mettre en forme et en page avec CSS, la rendre vivante avec JavaScript, puis faire ses premiers "
         "pas avec React. Fil rouge : Souqly, une vitrine d’artisans marocains.",
@@ -377,6 +402,10 @@ def main(src_root: str):
                 deck = book_refs(deck)
             if new_title:
                 deck = deck.replace(row["title"], new_title)
+            # Online: no timetable, no dates, no logo, chapters rather than class sessions.
+            deck = online(deck)
+            for left in leftover_dates(DATA_URI.sub("", deck)):
+                print(f"  ! date ou horaire restant ({slug}) : {left.strip()}")
             slug = new_slug or slug
             (out / f"{slug}.html").write_text(deck, encoding="utf-8", newline="\n")
             light = DATA_URI.sub("", deck)
@@ -385,15 +414,15 @@ def main(src_root: str):
                 "meta": {
                     "slug": slug,
                     "deck": f"/cours/{c['id']}/{slug}.html",
-                    "part": c.get("parts", {}).get(slug, row["part"]),
-                    "title": new_title or row["title"],
-                    "summary": new_summary or row["summary"],
+                    "part": chapters(c.get("parts", {}).get(slug, row["part"])),
+                    "title": chapters(new_title or row["title"]),
+                    "summary": chapters(new_summary or row["summary"]),
                     "slides": len(re.findall(r'<section class="slide[ "]', deck)),
                 },
                 "blocks": extract_blocks(light),
             }
         for f in sorted((AUTHORED / c["id"]).glob("*.json")) if (AUTHORED / c["id"]).exists() else []:
-            doc = json.loads(f.read_text(encoding="utf-8"))
+            doc = json.loads(online(f.read_text(encoding="utf-8")))
             meta = {"slug": f.stem, "deck": None, "slides": 0, **doc["session"]}
             meta["part"] = c.get("parts", {}).get(f.stem, meta.get("part", ""))
             found[f.stem] = {"meta": meta, "blocks": doc["blocks"]}
@@ -415,10 +444,10 @@ def main(src_root: str):
                 "corrections": sum(1 for b in blocks if b.get("folded")),
                 "minutes": c["hoursPerSession"] * 60,
             })
-        meta = {k: c[k] for k in ("id", "title", "level", "description", "hoursPerSession")}
+        meta = {k: c[k] for k in ("id", "title", "level", "description", "hoursPerSession", "prerequisites")}
         meta["sessions"] = sessions
         (OUT_JSON / f"{c['id']}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
-        print(f"{c['id']}: {len(sessions)} séances, {sum(x['slides'] for x in sessions)} diapositives")
+        print(f"{c['id']}: {len(sessions)} chapitres, {sum(x['slides'] for x in sessions)} diapositives")
     CSS_OUT.write_text("/* Generated by scripts/import_decks.py from the decks' own styles. Do not edit. */\n"
                        + deck_css(all_decks), encoding="utf-8", newline="\n")
 

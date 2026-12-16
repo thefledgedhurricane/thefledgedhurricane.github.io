@@ -32,6 +32,8 @@ export type DeckCourse = {
   level: 'debutant' | 'intermediaire' | 'avance';
   description: string;
   hoursPerSession: number;
+  /** What a reader should know before starting, shown on the course page. */
+  prerequisites?: string[];
   sessions: Session[];
 };
 
