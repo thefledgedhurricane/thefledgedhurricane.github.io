@@ -8,7 +8,7 @@ import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 export const metadata: Metadata = {
   title: 'Cours en ligne',
   description:
-    'Trois cours complets, séance par séance (algorithmique, intelligence artificielle, programmation orientée objet), et sept parcours guidés avec quiz.',
+    'Quatre cours complets, séance par séance (algorithmique, intelligence artificielle, programmation orientée objet, réalité étendue), et sept parcours guidés avec quiz.',
 };
 
 export default function TeachingPage() {
@@ -33,7 +33,7 @@ export default function TeachingPage() {
         <section aria-labelledby="complets" className="mt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-navy-900 pb-4">
             <h2 id="complets" className="text-3xl">Cours complets</h2>
-            <p className="text-[15px] text-ink-600">Diapositives interactives, une par séance</p>
+            <p className="text-[15px] text-ink-600">Séance par séance, exercices corrigés et quiz</p>
           </div>
           <ul className="ledger">
             {deckCourses.map((c) => (

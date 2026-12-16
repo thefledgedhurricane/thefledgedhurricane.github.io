@@ -65,6 +65,15 @@ python ia_bayes_ensembles.py
 python ia_non_supervise_representations.py
 ```
 
+Le cours complet de réalité étendue (`realite-etendue`, 12 séances réparties en 4 parties) est
+écrit avec cette boîte à outils (`scripts/authored/xr_s*.py`) et compilé à la fois en pages de
+lecture (`content/decks/realite-etendue/`) et en diapositives interactives
+(`public/cours/realite-etendue/*.html`, générées par `scripts/xr_slides.py`) par :
+
+```
+python scripts/build_xr.py
+```
+
 Chaque séance se termine par un quiz de cinq questions (70 % pour la valider), écrit dans
 `scripts/quizzes/<cours>.py` et compilé dans `content/quizzes/<cours>.json` :
 

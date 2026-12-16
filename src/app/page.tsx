@@ -145,7 +145,7 @@ export default function Home() {
                 Enseignement
               </Reveal>
               <p className="mt-8 max-w-sm text-navy-200">
-                Dix cours en accès libre, écrits pour mes étudiants : trois cours complets,
+                Onze cours en accès libre, écrits pour mes étudiants : quatre cours complets,
                 séance par séance, et sept parcours guidés avec quiz.
               </p>
               <Link href="/enseignement/" data-magnetic className="btn-light mt-10">

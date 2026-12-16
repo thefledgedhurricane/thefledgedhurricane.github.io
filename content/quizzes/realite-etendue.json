@@ -1,0 +1,2330 @@
+{
+ "s01-introduction-continuum-xr": [
+  {
+   "id": "s01-introduction-continuum-xr-q1",
+   "question": "Dans la taxonomie tridimensionnelle de Milgram et Kishino (1994), quelles sont les trois dimensions qui caractérisent un système de réalité mixte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Connaissance du monde (EWK), fidélité de reproduction (RF) et métaphore de présence (EPM)"
+    },
+    {
+     "id": "B",
+     "text": "CPU, GPU et bande passante réseau"
+    },
+    {
+     "id": "C",
+     "text": "Couleur, contraste et luminance"
+    },
+    {
+     "id": "D",
+     "text": "Résolution, fréquence d’images et poids du casque"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Milgram et Kishino classent les systèmes selon EWK (compréhension géométrique/sémantique du réel), RF (qualité du rendu) et EPM (degré d’immersion égocentrique)."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q2",
+   "question": "Qu’est-ce qui distingue techniquement la réalité mixte (MR) d’une simple superposition de réalité augmentée (AR) 2D ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le fait d’occulter 100 % du monde physique"
+    },
+    {
+     "id": "B",
+     "text": "L’absence totale d’interaction utilisateur"
+    },
+    {
+     "id": "C",
+     "text": "L’utilisation obligatoire d’un câble relié à un PC"
+    },
+    {
+     "id": "D",
+     "text": "L’ancrage spatial 3D persistant, la cohérence lumineuse et l’occlusion mutuelle avec la géométrie réelle"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "En MR, le système reconstruit les surfaces/profondeurs réelles pour que le virtuel soit occulté par les meubles ou les mains et réagisse aux collisions."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q3",
+   "question": "Quelle est la distinction rigoureuse entre immersion et présence (Mel Slater) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La présence se mesure en pixels par degré et l’immersion par questionnaire"
+    },
+    {
+     "id": "B",
+     "text": "L’immersion est une caractéristique technique objective du dispositif ; la présence est la réponse perceptive subjective « d’être là »"
+    },
+    {
+     "id": "C",
+     "text": "Ce sont deux synonymes exacts"
+    },
+    {
+     "id": "D",
+     "text": "La présence est impossible sans photoréalisme complet"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un dispositif plus immersif (FoV, 6 DoF, faible latence) soutient les contingences sensori-motrices qui favorisent la présence, sans la garantir si la cohérence s’effondre."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q4",
+   "question": "Dans le cadre théorique de Mel Slater (2009), que recouvre la Plausibility Illusion (Psi) par opposition à la Place Illusion (PI) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’illusion d’optique liée aux lentilles de Fresnel"
+    },
+    {
+     "id": "B",
+     "text": "La sensation que les événements observés se produisent véritablement et répondent de manière crédible aux actions de l’utilisateur"
+    },
+    {
+     "id": "C",
+     "text": "Le suivi 6 DoF de la position de la tête"
+    },
+    {
+     "id": "D",
+     "text": "La netteté optique au centre de la lentille"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "PI = « j’ai la sensation physique d’être dans ce lieu » (contingences sensori-motrices) ; Psi = « ce qui se passe semble réel » (réactivité cohérente du monde et des agents)."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q5",
+   "question": "Quelles sont les trois composantes fondamentales du sentiment d’incarnation (Sense of Embodiment) dans un avatar virtuel ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vitesse, force et précision"
+    },
+    {
+     "id": "B",
+     "text": "Lacet, tangage et roulis"
+    },
+    {
+     "id": "C",
+     "text": "Modélisation 3D, texturage et éclairage"
+    },
+    {
+     "id": "D",
+     "text": "Auto-localisation (self-location), agence (agency) et propriété corporelle (body ownership)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La synchronisation visuo-motrice (< 80–100 ms) et visuo-tactile permet au cerveau d’adopter le corps virtuel comme le sien."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q6",
+   "question": "Sous quel seuil la latence motion-to-photon bout-en-bout doit-elle impérativement rester pour préserver l’agence et éviter la cybermaladie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 ms"
+    },
+    {
+     "id": "B",
+     "text": "500 ms"
+    },
+    {
+     "id": "C",
+     "text": "150 ms"
+    },
+    {
+     "id": "D",
+     "text": "80 ms"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Au-delà d’environ 15 à 20 ms, l’écart entre le réflexe vestibulo-oculaire et le déplacement de l’image rétinienne devient perceptible."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q7",
+   "question": "À 90 Hz avec synchronisation verticale (V-Sync) sans synthèse de trame, que devient la cadence effective si le rendu d’une scène dépasse 11,11 ms et prend 13,5 ms ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle chute brutalement de moitié à 45 Hz (22,22 ms par image) car l’échéance V-Sync est manquée"
+    },
+    {
+     "id": "B",
+     "text": "Elle descend doucement à 74 Hz"
+    },
+    {
+     "id": "C",
+     "text": "L’écran s’éteint définitivement"
+    },
+    {
+     "id": "D",
+     "text": "Elle reste à 90 Hz sans conséquence"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Rater le front V-Sync de 11,11 ms oblige à attendre le balayage suivant (+11,11 ms), doublant instantanément le temps d’affichage."
+  },
+  {
+   "id": "s01-introduction-continuum-xr-q8",
+   "question": "Dans le cadre DICE de Jeremy Bailenson pour qualifier la pertinence métier d’un projet VR, quels cas d’usage sont privilégiés ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les formulaires administratifs et la bureautique"
+    },
+    {
+     "id": "B",
+     "text": "Les situations Dangereuses, Impossibles, Contre-productives ou Coûteuses (Expensive) dans le monde réel"
+    },
+    {
+     "id": "C",
+     "text": "Les tâches ne demandant aucune perception spatiale"
+    },
+    {
+     "id": "D",
+     "text": "Uniquement les jeux d’arcade"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "DICE évite d’utiliser la VR là où un écran plat 2D est plus ergonomique et économique."
+  }
+ ],
+ "s02-perception-visuelle-sensorielle": [
+  {
+   "id": "s02-perception-visuelle-sensorielle-q1",
+   "question": "Pourquoi notre vision périphérique (> 20° d’excentricité) est-elle très sensible au scintillement et au flux optique mais incapable de lire du texte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que la cornée bloque les rayons périphériques"
+    },
+    {
+     "id": "B",
+     "text": "Parce que le nerf optique désactive la périphérie en couleur"
+    },
+    {
+     "id": "C",
+     "text": "Parce que la fovéa concentre les cônes à haute acuité, tandis que la périphérie est dominée par les bâtonnets à réponse temporelle rapide mais faible résolution spatiale"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le cristallin ne couvre que 2°"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Cette anatomie justifie à la fois le rendu fovéal (basse résolution périphérique) et le vignettage dynamique (masquer le flux optique périphérique)."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q2",
+   "question": "Pour un écart interpupillaire IPD = 64 mm, que vaut approximativement l’angle de vergence θ = 2·arctan(IPD / 2d) lorsqu’on fixe un objet à d = 0,50 m ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1,8°"
+    },
+    {
+     "id": "B",
+     "text": "7,3°"
+    },
+    {
+     "id": "C",
+     "text": "24,0°"
+    },
+    {
+     "id": "D",
+     "text": "0,5°"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "arctan(0,032 / 0,50) = arctan(0,064) ≈ 3,66°, donc θ = 2 × 3,66° ≈ 7,32°."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q3",
+   "question": "Quelle est l’origine exacte du conflit vergence-accommodation (VAC) dans les casques VR à focale fixe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La fréquence de rafraîchissement est trop élevée"
+    },
+    {
+     "id": "B",
+     "text": "Les yeux convergent à la distance simulée d de l’objet virtuel, mais doivent accommoder sur le plan focal fixe de l’optique (ex. 1,5 m)"
+    },
+    {
+     "id": "C",
+     "text": "Les deux écrans n’ont pas la même luminosité"
+    },
+    {
+     "id": "D",
+     "text": "Le suivi 6 DoF ignore la gravité"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Lorsque |1/d − 1/d_focal| dépasse ~0,3 à 0,4 dioptrie (objets à moins de ~0,8–1,0 m), ce découplage provoque fatigue oculaire et flou."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q4",
+   "question": "À combien de pixels par degré (PPD) correspond l’acuité visuelle humaine normale 20/20 (résolution minimale de 1 minute d’arc) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "15 PPD"
+    },
+    {
+     "id": "B",
+     "text": "180 PPD"
+    },
+    {
+     "id": "C",
+     "text": "60 PPD"
+    },
+    {
+     "id": "D",
+     "text": "24 PPD"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "1° = 60 minutes d’arc : résoudre un détail de 1′ (cycle de 2′) requiert 60 pixels par degré (fréquence de Nyquist de 30 cycles/degré)."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q5",
+   "question": "Que se passe-t-il perceptivement si l’IPD logiciel/optique du casque est réglé à 70 mm pour un utilisateur dont l’IPD réel est de 58 mm ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucun effet sur l’échelle perçue"
+    },
+    {
+     "id": "B",
+     "text": "Le monde virtuel paraît anormalement petit (effet maquette) et provoque une divergence oculaire fatigante à l’infini"
+    },
+    {
+     "id": "C",
+     "text": "La fréquence d’images chute de moitié"
+    },
+    {
+     "id": "D",
+     "text": "Le monde passe en noir et blanc"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un écart de caméras virtuelles plus grand que l’IPD réel exagère la parallaxe binoculaire (hyper-stéréoscopie → monde miniaturisé) et contraint les axes oculaires."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q6",
+   "question": "Selon la formule de Woodworth Δt = (r/c)·(θ + sin θ) pour une tête de rayon r = 8,75 cm (c = 343 m/s), quel est l’ordre de grandeur de l’ITD maximal pour un son venant à 90° sur le côté ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "15 ms"
+    },
+    {
+     "id": "B",
+     "text": "0,66 ms"
+    },
+    {
+     "id": "C",
+     "text": "0,01 ms"
+    },
+    {
+     "id": "D",
+     "text": "120 ms"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "À θ = π/2 : Δt = (0,0875 / 343) × (1,5708 + 1) ≈ 0,000656 s ≈ 0,66 ms."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q7",
+   "question": "Comment un système XR lève-t-il l’ambiguïté du « cône de confusion » acoustique (avant vs arrière dans le plan médian où ITD = 0 et ILD = 0) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En combinant le filtrage spectral directionnel du pavillon (HRTF) et la mise à jour dynamique liée aux micro-rotations 6 DoF de la tête"
+    },
+    {
+     "id": "B",
+     "text": "En supprimant les fréquences au-dessus de 500 Hz"
+    },
+    {
+     "id": "C",
+     "text": "En doublant le volume général"
+    },
+    {
+     "id": "D",
+     "text": "En coupant le canal gauche"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les encoches spectrales HRTF et la variation d’ITD dès que la tête pivote de quelques degrés permettent au cerveau de localiser immédiatement la source."
+  },
+  {
+   "id": "s02-perception-visuelle-sensorielle-q8",
+   "question": "Autour de quelle plage de fréquences les corpuscules de Pacini de la peau humaine présentent-ils leur sensibilité maximale aux vibrations haptiques ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "200 à 250 Hz"
+    },
+    {
+     "id": "B",
+     "text": "10 à 15 Hz"
+    },
+    {
+     "id": "C",
+     "text": "15 000 Hz"
+    },
+    {
+     "id": "D",
+     "text": "0,5 à 2 Hz"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les actionneurs vibrotactiles LRA des contrôleurs XR sont précisément accordés autour de 160–250 Hz pour stimuler efficacement les mécanorécepteurs de Pacini."
+  }
+ ],
+ "s03-materiel-optique-affichage": [
+  {
+   "id": "s03-materiel-optique-affichage-q1",
+   "question": "D’après la relation de conjugaison 1/f = 1/d_o + 1/d_i d’une lentille mince formant une image virtuelle à d_i = −1,5 m (|d_i| >> f), où doit être placée la dalle par rapport à la focale f ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Légèrement à l’intérieur de la distance focale (d_o < f, très proche de f)"
+    },
+    {
+     "id": "B",
+     "text": "À d_o = 2f exactement"
+    },
+    {
+     "id": "C",
+     "text": "Collée directement sur la cornée"
+    },
+    {
+     "id": "D",
+     "text": "À d_o = 1,5 m devant l’œil"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "1/d_o = 1/f − 1/(−1,5) = 1/f + 0,67 D > 1/f, donc d_o est légèrement inférieur à f (fonctionnement en loupe)."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q2",
+   "question": "Pourquoi le rendement optique théorique maximal d’un objectif pancake à repliement par polarisation et miroir semi-réfléchissant 50/50 ne dépasse-t-il pas 25 % (et ~10–15 % en pratique) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que la lumière infrarouge bloque le visible"
+    },
+    {
+     "id": "B",
+     "text": "Parce que les pixels OLED s’éteignent au bord"
+    },
+    {
+     "id": "C",
+     "text": "Parce que le verre est peint en noir"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le rayon traverse deux fois un séparateur 50/50 (0,5 × 0,5 = 0,25), auquel s’ajoutent les pertes des polariseurs et lames quart d’onde"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "50 % est perdu à la première traversée du miroir semi-réfléchissant et 50 % du reste à la réflexion retour, d’où 25 % maximum théorique sur lumière déjà polarisée."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q3",
+   "question": "Si la tête tourne à ω = 200°/s devant un écran sample-and-hold allumé pendant toute la trame à 90 Hz (11,1 ms), quelle est la largeur du flou rétinien, contre une illumination basse persistance de 1,5 ms ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,02° contre 0,01°"
+    },
+    {
+     "id": "B",
+     "text": "Aucun flou tant que le GPU tient 90 Hz"
+    },
+    {
+     "id": "C",
+     "text": "20° dans les deux cas"
+    },
+    {
+     "id": "D",
+     "text": "2,22° (flou sévère) contre 0,30° (image nette)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Δθ = ω · τ : 200 × 0,0111 ≈ 2,22° (~133 minutes d’arc !) contre 200 × 0,0015 = 0,30° en basse persistance."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q4",
+   "question": "Dans le modèle radial de Brown-Conrady r_d = r·(1 + k₁r² + k₂r⁴) utilisé pour la pré-distorsion GPU en barillet, quel est le signe typique de k₁ et pourquoi sur-échantillonne-t-on le framebuffer à ~1,4× ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "k₁ > 0 ; pour économiser de la VRAM"
+    },
+    {
+     "id": "B",
+     "text": "k₁ = 0 ; le barillet ne modifie aucun pixel"
+    },
+    {
+     "id": "C",
+     "text": "k₁ > 10 ; pour inverser le haut et le bas"
+    },
+    {
+     "id": "D",
+     "text": "k₁ < 0 (contraction périphérique) ; pour préserver une densité 1:1 au centre malgré l’étirement en coussinet de la lentille"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La lentille grossit le centre et étire les bords : le shader comprime les bords (k₁ < 0), ce qui exige une cible de rendu ~1,4× plus dense pour ne pas sous-échantillonner la fovéa centrale."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q5",
+   "question": "Sur quel phénomène physique repose le guidage de la lumière à l’intérieur d’un guide d’ondes AR mince en verre d’indice n = 1,70 entouré d’air (n₀ = 1,00) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La réflexion totale interne (TIR) pour tout angle d’incidence supérieur à θ_c = arcsin(1 / 1,70) ≈ 36,0°"
+    },
+    {
+     "id": "B",
+     "text": "La diffusion Rayleigh"
+    },
+    {
+     "id": "C",
+     "text": "L’absorption totale par le substrat"
+    },
+    {
+     "id": "D",
+     "text": "La supraconductivité"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Injectée au-delà de l’angle critique θ_c par un réseau de diffraction d’entrée, la lumière rebondit sans perte jusqu’au réseau d’extraction devant l’œil."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q6",
+   "question": "Pourquoi une dalle micro-OLED de 5 000 nits ne délivre-t-elle qu’environ 90 nits effectifs à l’œil dans un casque pancake à 15 % de persistance et 12 % d’efficacité optique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que la luminance perçue suit le produit L_œil = 5000 × 0,15 × 0,12 = 90 nits (loi de Talbot-Plateau)"
+    },
+    {
+     "id": "B",
+     "text": "Parce que le GPU divise les couleurs par 50"
+    },
+    {
+     "id": "C",
+     "text": "Parce que le verre filtre uniquement le vert"
+    },
+    {
+     "id": "D",
+     "text": "C’est une erreur : l’œil reçoit bien 5 000 nits"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La combinaison du faible rapport cyclique (basse persistance) et de l’atténuation pancake multiplie l’exigence de luminance crête de la dalle par ~50 à 60 !"
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q7",
+   "question": "En réalité mixte Video See-Through (VST), pourquoi observe-t-on parfois une légère déformation (warping) autour des mains en mouvement proche ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce qu’OpenXR désactive la stéréoscopie en MR"
+    },
+    {
+     "id": "B",
+     "text": "Parce que les caméras externes ne sont pas exactement à l’emplacement optique des pupilles : le casque doit reprojeter l’image via une carte de profondeur 3D imparfaite"
+    },
+    {
+     "id": "C",
+     "text": "Parce que les caméras filment en noir et blanc"
+    },
+    {
+     "id": "D",
+     "text": "Parce que les lentilles pancake tournent sur elles-mêmes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Corriger l’écart de parallaxe entre caméras de façade et yeux exige une reconstruction de profondeur temps réel ; toute erreur sur le bord d’une main crée un artefact de reprojection."
+  },
+  {
+   "id": "s03-materiel-optique-affichage-q8",
+   "question": "Quel est l’ordre de grandeur de l’enveloppe thermique dissipable sans brûler le visage sur un casque XR autonome (~500 g), limitant directement le SoC mobile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 000 W avec refroidissement passif"
+    },
+    {
+     "id": "B",
+     "text": "8 à 12 W au total (contre 250–450 W pour un GPU PC de bureau)"
+    },
+    {
+     "id": "C",
+     "text": "0,01 W"
+    },
+    {
+     "id": "D",
+     "text": "150 à 200 W"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Cette contrainte énergétique (~10 W partagés entre SoC, écrans, 4–6 caméras SLAM et Wi-Fi) explique toute l’architecture logicielle d’optimisation XR."
+  }
+ ],
+ "s04-geometrie-3d-transformations-quaternions": [
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q1",
+   "question": "Pour convertir un point p_RH = (x, y, z) d’un repère main droite OpenXR (+Y haut, −Z avant) vers un repère main gauche Unity (+Y haut, +Z avant) via C = diag(1, 1, −1), comment se transforme une matrice de rotation R_RH ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par similitude : R_LH = C · R_RH · C (inversion du signe des termes couplant Z avec X ou Y)"
+    },
+    {
+     "id": "B",
+     "text": "R_LH = −R_RH"
+    },
+    {
+     "id": "C",
+     "text": "R_LH = R_RH sans aucun changement"
+    },
+    {
+     "id": "D",
+     "text": "En transposant uniquement la première ligne"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Pour que p'_LH = C p'_RH = C R_RH p_RH = (C R_RH C)(C p_RH), la matrice dans la nouvelle base est C R_RH C⁻¹ = C R_RH C."
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q2",
+   "question": "Quelle est l’expression exacte de l’inverse d’une transformation rigide homogène 4×4 M = [[R, t], [0, 1]] (où R est orthogonale, RᵀR = I) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "[[Rᵀ, −t], [0, 1]]"
+    },
+    {
+     "id": "B",
+     "text": "[[R, −R t], [0, 1]]"
+    },
+    {
+     "id": "C",
+     "text": "[[Rᵀ, −Rᵀ t], [0, 1]]"
+    },
+    {
+     "id": "D",
+     "text": "[[−R, −t], [0, −1]]"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On vérifie [[Rᵀ, −Rᵀt], [0, 1]] · [[R, t], [0, 1]] = [[RᵀR, Rᵀt − Rᵀt], [0, 1]] = I₄ : c’est la formule de la matrice View d’une caméra !"
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q3",
+   "question": "En présence d’une mise à l’échelle non uniforme (ex. S = diag(2, 1, 1)) dans la matrice modèle M, par quelle matrice 3×3 faut-il multiplier les vecteurs normaux pour qu’ils restent perpendiculaires aux surfaces ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La transposée de l’inverse : (M₃⁻¹)ᵀ"
+    },
+    {
+     "id": "B",
+     "text": "M₃²"
+    },
+    {
+     "id": "C",
+     "text": "La matrice identité"
+    },
+    {
+     "id": "D",
+     "text": "La sous-matrice 3×3 supérieure gauche M₃ telle quelle"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Si un tangent t devient M₃ t, préserver n′ᵀ (M₃ t) = 0 impose n′ ∝ (M₃⁻¹)ᵀ n, suivie d’une renormalisation."
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q4",
+   "question": "Dans la composition d’Euler R = R_y(ψ)·R_x(θ)·R_z(φ), que se passe-t-il algébriquement lorsque le tangage vaut θ = +90° ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le déterminant passe de +1 à −1"
+    },
+    {
+     "id": "B",
+     "text": "cos θ = 0 et sin θ = 1 : la matrice ne dépend plus que de la différence (ψ − φ), faisant chuter le rang du jacobien de 3 à 2 (gimbal lock)"
+    },
+    {
+     "id": "C",
+     "text": "La matrice devient nulle"
+    },
+    {
+     "id": "D",
+     "text": "L’axe X disparaît de la mémoire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les rotations lacet ψ et roulis φ agissent alors autour du même axe monde : on a perdu un degré de liberté instantané."
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q5",
+   "question": "Quelle formule vectorielle optimisée permet de tourner un vecteur v par le quaternion unitaire q = (w, u) dans un vertex shader sans construire de matrice 3×3 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "v′ = v + 2w(u × v) + 2(u × (u × v))"
+    },
+    {
+     "id": "B",
+     "text": "v′ = (u · v) u"
+    },
+    {
+     "id": "C",
+     "text": "v′ = w·v + u"
+    },
+    {
+     "id": "D",
+     "text": "v′ = v − w(u × v)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Dérivée du produit sandwich q(0,v)q*, cette identité de Rodrigues quaternionique ne coûte que deux produits vectoriels !"
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q6",
+   "question": "Que vaut le quaternion unitaire représentant une rotation de 120° autour de l’axe unitaire u = (0, 1, 0) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(cos 60°, 0, sin 60°, 0) = (0,5 ; 0 ; 0,866 ; 0)"
+    },
+    {
+     "id": "B",
+     "text": "(1, 0, 1, 0)"
+    },
+    {
+     "id": "C",
+     "text": "(0,866 ; 0 ; 0,5 ; 0)"
+    },
+    {
+     "id": "D",
+     "text": "(cos 120°, 0, sin 120°, 0) = (−0,5 ; 0 ; 0,866 ; 0)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un quaternion de rotation utilise toujours le demi-angle θ/2 = 60° : cos 60° = 0,5 et sin 60° = √3/2 ≈ 0,866."
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q7",
+   "question": "Lors d’une interpolation SLERP entre q₁ et q₂, vous observez que q₁ · q₂ = −0,85. Que se passe-t-il si vous n’inversez pas le signe de q₂ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’objet rétrécit jusqu’à une échelle nulle"
+    },
+    {
+     "id": "B",
+     "text": "Aucun effet, car SLERP ignore le signe"
+    },
+    {
+     "id": "C",
+     "text": "L’objet tourne par le chemin long (> 180°, presque un tour complet à l’envers) au lieu de l’arc géodésique court"
+    },
+    {
+     "id": "D",
+     "text": "Une division par zéro immédiate"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sur S³, q₂ et −q₂ représentent la même rotation 3D ; si q₁ · q₂ < 0, l’angle sur S³ dépasse 90° (donc > 180° en 3D) : remplacer q₂ par −q₂ garantit le plus court chemin."
+  },
+  {
+   "id": "s04-geometrie-3d-transformations-quaternions-q8",
+   "question": "À quoi sert la décomposition Swing-Twist d’un quaternion en développement d’avatars XR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À convertir un quaternion en matrice de projection"
+    },
+    {
+     "id": "B",
+     "text": "À séparer une rotation en une torsion axiale (twist, ex. avant-bras) et une inclinaison conique (swing) pour appliquer des limites articulaires réalistes"
+    },
+    {
+     "id": "C",
+     "text": "À compresser la géométrie du maillage"
+    },
+    {
+     "id": "D",
+     "text": "À calculer l’éclairage diffus"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Isoler twist et swing évite les torsions anatomiquement impossibles du poignet ou du cou en cinématique inverse (IK)."
+  }
+ ],
+ "s05-suivi-spatial-6dof-slam": [
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q1",
+   "question": "Outre la dérive quadratique ½·b_a·t² due au biais d’accéléromètre, quel effet produit un biais de gyroscope b_g sur l’estimation inertielle de position ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une réduction du bruit thermique"
+    },
+    {
+     "id": "B",
+     "text": "Aucun effet sur la position, seulement sur la couleur"
+    },
+    {
+     "id": "C",
+     "text": "Une simple erreur constante de 1 mm"
+    },
+    {
+     "id": "D",
+     "text": "Une erreur d’inclinaison θ ≈ b_g·t qui projette à tort une fraction de la gravité g dans le plan horizontal, engendrant une dérive cubique en ⅙·g·b_g·t³"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Comme g ≈ 9,81 m/s² est immense, une infime erreur d’angle vertical fausse la soustraction de la gravité et fait exploser la dérive en t³ !"
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q2",
+   "question": "Dans une caméra sténopé de matrice intrinsèque K avec focale f_x = 500 px et centre optique c_x = 320 px, à quelle abscisse pixel u se projette un point 3D situé à (X, Y, Z) = (0,4 m ; 0 ; 2,0 m) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "u = 120 px"
+    },
+    {
+     "id": "B",
+     "text": "u = 520 px"
+    },
+    {
+     "id": "C",
+     "text": "u = 320 px"
+    },
+    {
+     "id": "D",
+     "text": "u = 420 px"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "u = f_x · (X / Z) + c_x = 500 × (0,4 / 2,0) + 320 = 100 + 320 = 420 px."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q3",
+   "question": "Quel est le rôle de RANSAC lors du suivi de points d’intérêt entre deux trames d’odométrie visuelle (VIO) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Augmenter le contraste de l’image"
+    },
+    {
+     "id": "B",
+     "text": "Remplacer le gyroscope"
+    },
+    {
+     "id": "C",
+     "text": "Éliminer les fausses correspondances (outliers : reflets, objets mobiles dans la pièce) pour n’estimer la pose de la caméra que sur les points statiques cohérents"
+    },
+    {
+     "id": "D",
+     "text": "Compresser le flux vidéo en H.265"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une personne qui marche devant l’utilisateur génère des points mobiles : RANSAC les rejette comme outliers du modèle géométrique épipolaire."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q4",
+   "question": "Dans un filtre de Kalman scalaire, la variance prédite de l’état vaut P⁻ = 4,0 et la variance du bruit de mesure caméra vaut R = 1,0 (avec H = 1). Que vaut le gain de Kalman K ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "K = 0,80"
+    },
+    {
+     "id": "B",
+     "text": "K = 4,00"
+    },
+    {
+     "id": "C",
+     "text": "K = 0,20"
+    },
+    {
+     "id": "D",
+     "text": "K = 0,50"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "K = P⁻ / (P⁻ + R) = 4,0 / (4,0 + 1,0) = 0,80 : la mesure étant 4 fois plus précise que la prédiction, le filtre lui accorde 80 % de poids."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q5",
+   "question": "Pourquoi un runtime OpenXR prédit-il la pose de la tête à l’instant futur predictedDisplayTime (typiquement +12 à +18 ms) plutôt que d’utiliser la dernière pose mesurée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour ralentir les mouvements rapides"
+    },
+    {
+     "id": "B",
+     "text": "Pour que l’image rendue corresponde à l’orientation exacte qu’aura la tête au moment où les photons quitteront réellement la dalle"
+    },
+    {
+     "id": "C",
+     "text": "Parce que l’IMU a 1 seconde de retard"
+    },
+    {
+     "id": "D",
+     "text": "Pour économiser des calculs matriciels"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sans extrapolation cinématique vers l’instant d’illumination des pixels, le monde virtuel « traînerait » derrière chaque mouvement de tête."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q6",
+   "question": "Comment un casque à suivi inside-out continue-t-il à suivre une manette pendant une demi-seconde lorsqu’elle passe temporairement dans le dos de l’utilisateur (hors champ des caméras) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il fige totalement la manette dans l’espace"
+    },
+    {
+     "id": "B",
+     "text": "Il intègre à haute fréquence l’IMU interne de la manette (dead-reckoning) jusqu’à ce que la constellation de LED IR redevienne visible pour un recalage PnP"
+    },
+    {
+     "id": "C",
+     "text": "Il utilise le microphone"
+    },
+    {
+     "id": "D",
+     "text": "Il coupe la session OpenXR"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sur une fenêtre brève (< 0,5–1 s), la dérive IMU reste modérée ; dès que les caméras revoient les LED infrarouges, PnP recale instantanément la pose absolue."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q7",
+   "question": "En SLAM, quelle est la différence entre l’odométrie visuelle-inertielle locale (VIO) et la fermeture de boucle (loop closure) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La VIO estime le mouvement incrémental trame par trame (avec légère dérive), tandis que la fermeture de boucle reconnaît un lieu déjà visité et réoptimise globalement le graphe de poses"
+    },
+    {
+     "id": "B",
+     "text": "La fermeture de boucle ne fonctionne qu’en 3 DoF"
+    },
+    {
+     "id": "C",
+     "text": "La VIO n’utilise pas de caméras"
+    },
+    {
+     "id": "D",
+     "text": "Aucune différence"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La reconnaissance de descripteurs visuels (ex. DBoW) ajoute une contrainte globale qui annule la dérive accumulée le long d’un grand parcours."
+  },
+  {
+   "id": "s05-suivi-spatial-6dof-slam-q8",
+   "question": "Sur quel principe optique fonctionnent la plupart des capteurs d’eye-tracking embarqués dans les casques XR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des électrodes collées sur la rétine"
+    },
+    {
+     "id": "B",
+     "text": "La mesure de la pression mécanique des paupières"
+    },
+    {
+     "id": "C",
+     "text": "L’analyse du son des battements de cils"
+    },
+    {
+     "id": "D",
+     "text": "L’éclairage infrarouge invisible créant des reflets cornéens (reflets de Purkinje / glints) comparés au centre de la pupille par caméras IR rapides"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le vecteur entre le reflet cornéen fixe et le centre mobile de la pupille donne la direction 3D du regard à 90–120 Hz de façon robuste aux micro-glissements du casque."
+  }
+ ],
+ "s06-rendu-temps-reel-shaders-optimisation": [
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q1",
+   "question": "Pourquoi configure-t-on un tampon de profondeur Reverse-Z (near → 1,0, far → 0,0 en flottant 32 bits) dans les moteurs XR modernes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour diviser par deux le nombre de sommets"
+    },
+    {
+     "id": "B",
+     "text": "Pour inverser la gauche et la droite"
+    },
+    {
+     "id": "C",
+     "text": "Parce que la densité d’exposants IEEE-754 près de 0 compense la non-linéarité en 1/z, éliminant le z-fighting lointain malgré un plan near très proche (5 cm pour voir ses mains)"
+    },
+    {
+     "id": "D",
+     "text": "Pour désactiver l’antialiasing"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "En XR, near doit être très petit (~0,05 m), ce qui ruine la précision d’un z-buffer standard [0, 1] au-delà de quelques dizaines de mètres ; Reverse-Z résout ce problème."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q2",
+   "question": "Sur un GPU mobile à architecture Tile-Based (Adreno / Mali d’un casque autonome), pourquoi le MSAA 4× en rendu Forward est-il très économique alors que le rendu Deferred ou un post-processing plein écran coûte très cher ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que le rendu Deferred interdit les textures"
+    },
+    {
+     "id": "B",
+     "text": "Parce que le GPU mobile ne supporte pas les shaders"
+    },
+    {
+     "id": "C",
+     "text": "Parce que le MSAA 4× est résolu directement dans la mémoire SRAM ultra-rapide sur puce tuile par tuile, alors que les G-Buffers et passes plein écran forcent des allers-retours massifs vers la RAM externe LPDDR"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le MSAA réduit la résolution par 4"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La bande passante mémoire externe est le goulot n°1 énergétique et temporel des SoC autonomes : rester « on-tile » est la règle d’or."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q3",
+   "question": "Dans OpenXR, comment sont définis les angles du frustum stéréoscopique d’un œil via XrFovf ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par quatre angles tangents asymétriques (angleLeft, angleRight, angleUp, angleDown) adaptés au décentrement optique réel de chaque lentille"
+    },
+    {
+     "id": "B",
+     "text": "Par la distance focale en millimètres uniquement"
+    },
+    {
+     "id": "C",
+     "text": "Par un seul angle symétrique de 90°"
+    },
+    {
+     "id": "D",
+     "text": "Par une projection orthographique sans perspective"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les optiques VR sont volontairement asymétriques (plus de champ vers les tempes que vers le nez) : la matrice de projection utilise directement ces 4 tangentes."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q4",
+   "question": "Qu’est-ce que le « Late Latching » dans un pipeline de rendu XR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mettre à jour le tampon uniforme (UBO) contenant la pose tête/caméra au tout dernier moment juste avant l’exécution des commandes GPU, gagnant plusieurs millisecondes de latence"
+    },
+    {
+     "id": "B",
+     "text": "Désactiver le suivi des manettes"
+    },
+    {
+     "id": "C",
+     "text": "Verrouiller la porte de la salle"
+    },
+    {
+     "id": "D",
+     "text": "Retarder l’affichage d’une seconde"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Au lieu de figer la pose au début du travail CPU de la trame, le GPU lit une pose fraîchement prédite à l’instant où il commence réellement le vertex shading."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q5",
+   "question": "Pourquoi affiche-t-on idéalement un panneau de texte fin via une couche compositeur (XrCompositionLayerQuad) plutôt que comme un maillage 3D ordinaire dans la scène ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour supprimer l’alpha-blending"
+    },
+    {
+     "id": "B",
+     "text": "Parce que les maillages 3D ne peuvent pas afficher de lettres"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter le double ré-échantillonnage bilinéaire (rendu dans l’eye-buffer 3D, puis déformation en barillet), le compositeur échantillonnant directement la texture haute définition du panneau en une seule passe"
+    },
+    {
+     "id": "D",
+     "text": "Pour forcer le texte à clignoter"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’échantillonnage direct par le compositeur lors du warp optique offre une lisibilité nettement supérieure à résolution égale."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q6",
+   "question": "En Variable Rate Shading (VRS) pour le rendu fovéal, si une tuile de 16×16 pixels périphériques est configurée en taux 4×4, combien de fois le fragment shader est-il évalué sur cette tuile (hors bords de triangles) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "256 fois"
+    },
+    {
+     "id": "B",
+     "text": "0 fois"
+    },
+    {
+     "id": "C",
+     "text": "64 fois"
+    },
+    {
+     "id": "D",
+     "text": "16 fois (1 évaluation par bloc de 4×4 pixels, soit 16× moins !)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "256 / 16 = 16 invocations de fragment shader tout en conservant la couverture géométrique aux bords pour éviter le crénelage."
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q7",
+   "question": "Quelle transformation mathématique exacte Asynchronous Timewarp (ATW rotationnel) applique-t-il à l’image déjà rendue lorsque la tête a tourné de R_Δ entre le rendu et le V-Sync ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une simple translation 2D constante"
+    },
+    {
+     "id": "B",
+     "text": "Une homographie planaire 3×3 H = K · R_Δ · K⁻¹ projetant chaque rayon directionnel dans le nouveau repère tourné"
+    },
+    {
+     "id": "C",
+     "text": "Une inversion du tampon de profondeur"
+    },
+    {
+     "id": "D",
+     "text": "Une transformée de Fourier"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Pour une pure rotation 3D autour du centre optique, le changement de vue est exact par homographie projective sans connaître la profondeur de la scène !"
+  },
+  {
+   "id": "s06-rendu-temps-reel-shaders-optimisation-q8",
+   "question": "Quel artefact visuel trahit typiquement qu’une application ne tient pas 90 Hz natifs et repose en permanence sur Asynchronous Spacewarp (ASW 45 → 90 Hz) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une inversion gauche/droite des deux yeux"
+    },
+    {
+     "id": "B",
+     "text": "Des ondulations ou halos de désocclusion autour des objets proches en mouvement rapide (mains, barres verticales) sur fond texturé"
+    },
+    {
+     "id": "C",
+     "text": "L’écran devient entièrement bleu"
+    },
+    {
+     "id": "D",
+     "text": "La disparition complète du son"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les pixels nouvellement découverts derrière une main en mouvement n’existaient pas dans la trame précédente : l’extrapolation par vecteurs de mouvement y produit des artefacts caractéristiques."
+  }
+ ],
+ "s07-interaction-locomotion-ergonomie": [
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q1",
+   "question": "Pourquoi attacher un objet saisi en VR par simple parentage cinématique (obj.transform.parent = hand) pose-t-il un grave problème dans un environnement avec murs et tables ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cela double le nombre de draw calls"
+    },
+    {
+     "id": "B",
+     "text": "Cela bloque la fréquence à 60 Hz"
+    },
+    {
+     "id": "C",
+     "text": "Cela empêche de lire les quaternions"
+    },
+    {
+     "id": "D",
+     "text": "L’objet traverse librement les murs et meubles (tunneling/clipping) en ignorant les réponses de collision du moteur physique"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Piloter un Rigidbody par suivi de vitesse / ressort amorti (PD controller) permet à l’objet de buter physiquement contre l’établi pendant que la main virtuelle indique l’écart."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q2",
+   "question": "Quel est le principe ingénieux du filtre 1€ (Casiez et al., 2012) pour stabiliser un rayon de pointage XR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il arrondit les positions au mètre le plus proche"
+    },
+    {
+     "id": "B",
+     "text": "Il adapte dynamiquement sa fréquence de coupure à la vitesse du mouvement : très basse à l’arrêt (zéro tremblement pour viser) et haute en mouvement rapide (zéro latence perçue)"
+    },
+    {
+     "id": "C",
+     "text": "Il bloque tout mouvement pendant 1 seconde"
+    },
+    {
+     "id": "D",
+     "text": "Il coûte 1 euro de licence"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "f_c = f_c,min + β·|ẋ| résout élégamment le dilemme classique entre stabilité de visée fine et réactivité dynamique."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q3",
+   "question": "À 3,0 m de distance, quelle erreur linéaire Δx sur la cible produit un micro-tremblement angulaire du poignet de Δθ = 0,5° lors d’un pointage par rayon ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,2 mm"
+    },
+    {
+     "id": "B",
+     "text": "3,0 m"
+    },
+    {
+     "id": "C",
+     "text": "50 cm"
+    },
+    {
+     "id": "D",
+     "text": "2,6 cm (3,0 × tan 0,5° ≈ 0,0262 m)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "À 3 m, un demi-degré déplace déjà l’impact de 2,6 cm : un bouton de 2 cm devient très difficile à cliquer sans filtrage ni magnétisme angulaire."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q4",
+   "question": "Dans la technique de sélection non linéaire Go-Go (Poupyrev et al.), comment évolue la portée de la main virtuelle R_v en fonction de l’extension réelle du bras R_r ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La main se téléporte aléatoirement"
+    },
+    {
+     "id": "B",
+     "text": "R_v = 10 · R_r dès le premier centimètre"
+    },
+    {
+     "id": "C",
+     "text": "R_v diminue quand on tend le bras"
+    },
+    {
+     "id": "D",
+     "text": "Isomorphe 1:1 en zone proche (R_v = R_r si R_r < D), puis croissance quadratique R_v = R_r + k(R_r − D)² au-delà du seuil D"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On conserve ainsi une manipulation précise 1:1 près du corps tout en atteignant des objets éloignés en tendant complètement le bras."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q5",
+   "question": "Que représente l’unité typographique spatiale dmm (distance-independent millimeter) utilisée en conception d’interfaces XR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 centimètres quelle que soit la distance"
+    },
+    {
+     "id": "B",
+     "text": "Une taille angulaire constante équivalente à 1 mm vu à 1 mètre de distance (~0,0573°), soit une hauteur physique de d × (N dmm) millimètres à distance d"
+    },
+    {
+     "id": "C",
+     "text": "1 millimètre physique sur la dalle micro-OLED"
+    },
+    {
+     "id": "D",
+     "text": "La distance minimale du mur Guardian"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un texte de 24 dmm mesure 24 mm à 1 m, 48 mm à 2 m et 72 mm à 3 m, conservant exactement la même lisibilité angulaire !"
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q6",
+   "question": "D’après les études psychophysiques de Steinicke et al. sur la marche redirigée (Redirected Walking), quel rayon de courbure physique minimal faut-il environ pour faire marcher un utilisateur en cercle tout en lui donnant l’illusion d’un couloir rectiligne infini ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Environ 22 m (et gains de rotation compris entre ~0,67 et 1,24 lors des virages sur place)"
+    },
+    {
+     "id": "B",
+     "text": "500 m"
+    },
+    {
+     "id": "C",
+     "text": "1,5 m"
+    },
+    {
+     "id": "D",
+     "text": "4 m"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La courbure continue sans détection exige une grande salle (~22 m de rayon), mais les gains de rotation appliqués pendant les vrais virages de tête permettent de rediriger dans des espaces plus modestes."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q7",
+   "question": "Pourquoi un HUD verrouillé rigidement au repère de la tête (head-locked) est-il fortement déconseillé en VR/MR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il désactive l’audio spatial"
+    },
+    {
+     "id": "B",
+     "text": "Il empêche de tourner les yeux naturellement pour lire les bords (l’élément fuit le regard si l’on tourne la tête) et accentue la gêne visuo-vestibulaire"
+    },
+    {
+     "id": "C",
+     "text": "OpenXR interdit l’espace VIEW"
+    },
+    {
+     "id": "D",
+     "text": "Il consomme 10 fois plus de GPU qu’un panneau monde"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un panneau ancré dans le monde ou doté d’un suivi souple à seuil angulaire (lazy tag-along) permet de balayer naturellement l’interface du regard et de la tête."
+  },
+  {
+   "id": "s07-interaction-locomotion-ergonomie-q8",
+   "question": "Comment créer un effet « pseudo-haptique » de poids lourd sur un objet virtuel manipulé avec de simples manettes sans exosquelette à retour de force ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En coupant le suivi 6 DoF"
+    },
+    {
+     "id": "B",
+     "text": "En abaissant le ratio contrôle/affichage (C/D < 1 : l’objet suit la main avec une légère inertie/traînée élastique), accompagné d’un son grave et d’un grain vibratoire basse fréquence"
+    },
+    {
+     "id": "C",
+     "text": "En rendant l’objet transparent"
+    },
+    {
+     "id": "D",
+     "text": "En augmentant la luminosité de l’écran au maximum"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le cerveau intègre la résistance visuelle (écart main réelle / objet virtuel) et acoustique comme une sensation convaincante de masse mécanique."
+  }
+ ],
+ "s08-developpement-unity-openxr": [
+  {
+   "id": "s08-developpement-unity-openxr-q1",
+   "question": "Dans la machine à états d’une session OpenXR, quelle est la différence cruciale entre l’état VISIBLE et l’état FOCUSED ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En VISIBLE l’application doit continuer à rendre la scène (ex. visible derrière un menu système superposé), mais ne reçoit les entrées utilisateur actives qu’en état FOCUSED"
+    },
+    {
+     "id": "B",
+     "text": "En VISIBLE l’écran est éteint"
+    },
+    {
+     "id": "C",
+     "text": "FOCUSED désactive le suivi 6 DoF"
+    },
+    {
+     "id": "D",
+     "text": "VISIBLE ne concerne que les smartphones"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Lorsque l’utilisateur ouvre l’overlay système du casque, la session repasse de FOCUSED à VISIBLE : il faut continuer le rendu de fond tout en suspendant les actions de jeu."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q2",
+   "question": "Dans une boucle native OpenXR C++, quel appel bloque pour cadencer le CPU sur le compositeur et retourne l’horodatage prédit d’affichage (predictedDisplayTime) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "xrWaitFrame()"
+    },
+    {
+     "id": "B",
+     "text": "xrDestroySession()"
+    },
+    {
+     "id": "C",
+     "text": "xrStringToPath()"
+    },
+    {
+     "id": "D",
+     "text": "xrCreateInstance()"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "xrWaitFrame() régule le rythme de production des trames et fournit predictedDisplayTime passé ensuite à xrLocateViews() et xrLocateSpace()."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q3",
+   "question": "Un joueur a marché physiquement de (+1,2 m ; 0 ; −0,8 m) par rapport au centre de son XR Origin situé en (0, 0, 0). Où faut-il placer XR Origin pour téléporter ses pieds exactement sur la cible monde (10, 0, 5) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En (10 ; 0 ; 5)"
+    },
+    {
+     "id": "B",
+     "text": "En (8,8 ; 0 ; 5,8), en soustrayant le décalage horizontal (cam_xz − origin_xz)"
+    },
+    {
+     "id": "C",
+     "text": "En déplaçant uniquement transform.localPosition de la Main Camera"
+    },
+    {
+     "id": "D",
+     "text": "En (11,2 ; 0 ; 4,2)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "origin' = target − (cam_xz − origin_xz) = (10 − 1,2 ; 0 ; 5 − (−0,8)) = (8,8 ; 0 ; 5,8), ce qui amène la caméra exactement au-dessus de (10, y_tête, 5)."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q4",
+   "question": "Que se passe-t-il si vous implémentez un Snap Turn de 45° par xrOrigin.transform.Rotate(0, 45, 0) alors que le joueur se tient à 2 mètres du centre de sa zone STAGE ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La rotation est ignorée"
+    },
+    {
+     "id": "B",
+     "text": "Le quaternion perd sa norme"
+    },
+    {
+     "id": "C",
+     "text": "Il est projeté latéralement le long d’un arc de cercle de rayon 2 m autour du centre de la pièce au lieu de pivoter autour de l’axe vertical passant par sa tête !"
+    },
+    {
+     "id": "D",
+     "text": "Il tourne proprement sur lui-même"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il faut toujours pivoter autour de la position monde actuelle de la caméra : RotateAround(camera.transform.position, Vector3.up, 45f)."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q5",
+   "question": "Pourquoi l’utilisation de Physics.RaycastAll(), de requêtes LINQ ou de concaténations de chaînes dans Update() est-elle critique sur un casque VR autonome à 90 Hz ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce qu’elles allouent sur le tas managé à chaque trame, déclenchant des pauses du Garbage Collector (4 à 15 ms) qui font rater l’échéance de 11,1 ms et provoquent des saccades visibles"
+    },
+    {
+     "id": "B",
+     "text": "Parce que le compilateur C# les refuse sur ARM"
+    },
+    {
+     "id": "C",
+     "text": "Parce qu’elles désactivent le MSAA"
+    },
+    {
+     "id": "D",
+     "text": "Parce qu’elles inversent les couches d’interaction"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "En boucle temps réel 90 Hz, on utilise des tampons pré-alloués (Physics.RaycastNonAlloc, listes réutilisées) pour viser zéro octet alloué par trame."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q6",
+   "question": "Dans Unity Input System pour OpenXR, quel avantage apporte le mode de mise à jour DynamicUpdate + BeforeRender sur le TrackedPoseDriver de la caméra ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il divise par deux la résolution"
+    },
+    {
+     "id": "B",
+     "text": "Il échantillonne une première pose pour la logique d’Update(), puis ré-échantillonne une pose fraîche juste avant l’envoi au GPU pour minimiser la latence motion-to-photon"
+    },
+    {
+     "id": "C",
+     "text": "Il remplace FixedUpdate"
+    },
+    {
+     "id": "D",
+     "text": "Il supprime le besoin d’actions OpenXR"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Update() dispose d’une pose cohérente pour les raycasts gameplay, et BeforeRender actualise la matrice de vue au plus près du rendu."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q7",
+   "question": "Dans XR Interaction Toolkit 3, quel composant permet à une même main d’attraper directement un objet proche au contact ET d’interagir à distance par rayon sans conflit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CanvasScaler"
+    },
+    {
+     "id": "B",
+     "text": "AudioListener"
+    },
+    {
+     "id": "C",
+     "text": "Deux Main Cameras"
+    },
+    {
+     "id": "D",
+     "text": "NearFarInteractor (ou un groupe d’interaction arbitrant priorité Direct > Poke > Ray)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’arbitrage de groupe / NearFarInteractor bascule proprement de l’interaction à distance vers la saisie directe dès qu’une cible entre à portée de main."
+  },
+  {
+   "id": "s08-developpement-unity-openxr-q8",
+   "question": "Quel réglage physique Unity faut-il ajuster pour éviter le tremblement (judder) des objets physiques tenus en main sur un casque cadencé à 90 Hz ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mettre Time.timeScale = 0"
+    },
+    {
+     "id": "B",
+     "text": "Multiplier la masse par 1 000"
+    },
+    {
+     "id": "C",
+     "text": "Régler Time.fixedDeltaTime = 1/90 (≈ 0,01111 s) ou activer Rigidbody.interpolation = Interpolate"
+    },
+    {
+     "id": "D",
+     "text": "Désactiver tous les Colliders"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le pas par défaut de 0,02 s (50 Hz) ne divise pas 90 Hz, causant un battement stroboscopique visible sur tout objet suivi de près."
+  }
+ ],
+ "s09-realite-augmentee-webxr": [
+  {
+   "id": "s09-realite-augmentee-webxr-q1",
+   "question": "Lors de la détection d’un plan 3D par RANSAC à partir d’un nuage de points VIO contenant w = 50 % d’inliers, combien de points tire-t-on par hypothèse minimale et combien d’itérations environ garantissent 99 % de chances de trouver le bon plan ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 points et 1 itération"
+    },
+    {
+     "id": "B",
+     "text": "100 points et 10 000 itérations"
+    },
+    {
+     "id": "C",
+     "text": "1 point et 2 itérations"
+    },
+    {
+     "id": "D",
+     "text": "3 points non colinéaires ; k = ln(1 − 0,99) / ln(1 − 0,5³) = ln(0,01) / ln(0,875) ≈ 35 itérations"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Trois points définissent un plan en 3D ; la probabilité que les 3 soient inliers vaut 0,5³ = 0,125, d’où seulement ~35 tirages pour 99 % de confiance !"
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q2",
+   "question": "Quelles caractéristiques visuelles font d’une affiche imprimée une excellente cible de suivi d’image (ARTrackedImageManager) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un damier parfaitement périodique et symétrique"
+    },
+    {
+     "id": "B",
+     "text": "Un grand carré blanc uni sur papier brillant"
+    },
+    {
+     "id": "C",
+     "text": "Un motif asymétrique non répétitif, riche en coins à fort contraste local, imprimé sur support mat sans reflets spéculaires"
+    },
+    {
+     "id": "D",
+     "text": "Un code couleur pastel très flou"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les détecteurs de descripteurs locaux exigent des gradients variés et non répétitifs ; un damier symétrique crée des ambiguïtés d’orientation et de correspondance."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q3",
+   "question": "À quoi servent les harmoniques sphériques d’ordre 2 (9 coefficients par canal RGB) fournies par l’estimation d’éclairage en AR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À compresser le son binaural"
+    },
+    {
+     "id": "B",
+     "text": "À représenter efficacement l’irradiance diffuse directionnelle basse fréquence de la pièce réelle pour éclairer doucement l’objet virtuel sous tous les angles"
+    },
+    {
+     "id": "C",
+     "text": "À chiffrer la session HTTPS"
+    },
+    {
+     "id": "D",
+     "text": "À calculer les collisions du sol"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Neuf coefficients suffisent à capturer l’éclairage ambiant directionnel (fenêtre à gauche, sol chaud, plafond neutre) à coût GPU quasi nul."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q4",
+   "question": "Quel problème visuel survient lors de l’occlusion AR par carte de profondeur monoculaire basse résolution, et comment le shader d’occlusion l’atténue-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les bords de la main réelle découpent l’objet virtuel avec un crénelage dur ou clignotant → on applique un lissage spatial/temporel guidé par l’image RGB et une transition alpha douce (soft feathering) aux frontières de profondeur"
+    },
+    {
+     "id": "B",
+     "text": "L’image devient inversée verticalement"
+    },
+    {
+     "id": "C",
+     "text": "Le téléphone s’éteint"
+    },
+    {
+     "id": "D",
+     "text": "Les couleurs passent en négatif"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La carte de profondeur (ex. 240×180) est bien moins définie que le flux vidéo 1080p : un filtrage bilatéral joint / feathering évite les contours dentelés."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q5",
+   "question": "En WebXR, quelle différence sépare requiredFeatures et optionalFeatures lors de l’appel navigator.xr.requestSession('immersive-ar', options) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Si un appareil ne supporte pas une fonctionnalité de requiredFeatures, la promesse requestSession est rejetée ; dans optionalFeatures, la session démarre quand même et l’application dégrade gracieusement la fonction absente"
+    },
+    {
+     "id": "B",
+     "text": "optionalFeatures ne fonctionne qu’en HTTP non sécurisé"
+    },
+    {
+     "id": "C",
+     "text": "requiredFeatures désactive les contrôleurs"
+    },
+    {
+     "id": "D",
+     "text": "Aucune différence"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Par exemple, mettre 'hit-test' en requis pour du placement AR, mais 'depth-sensing' ou 'hand-tracking' en optionnel permet de supporter bien plus d’appareils."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q6",
+   "question": "Dans l’API WebXR Hit-Test, dans quel espace de référence crée-t-on typiquement la source de rayon pour lancer un test depuis le centre de l’écran ou du casque à chaque trame ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’espace 'viewer' pour l’origine du rayon, puis getPose(hit, localFloorSpace) pour récupérer la matrice 4×4 monde du point d’impact"
+    },
+    {
+     "id": "B",
+     "text": "Uniquement les coordonnées pixels 2D CSS"
+    },
+    {
+     "id": "C",
+     "text": "Le fuseau horaire UTC"
+    },
+    {
+     "id": "D",
+     "text": "Le tampon audio WebAudio"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "requestHitTestSource({ space: viewerSpace }) lance le rayon dans l’axe de visée courant, et hit.getPose(refSpace) exprime l’impact dans le repère stable de la scène."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q7",
+   "question": "Pourquoi privilégie-t-on des textures KTX2 (Basis Universal → ASTC/BC7) plutôt que des images PNG ou JPEG dans une scène WebXR sur casque autonome ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour supprimer le besoin de WebGL"
+    },
+    {
+     "id": "B",
+     "text": "Parce que PNG ne gère pas la couleur bleue"
+    },
+    {
+     "id": "C",
+     "text": "Parce que JPEG est interdit par le W3C"
+    },
+    {
+     "id": "D",
+     "text": "Parce qu’un PNG/JPEG doit être entièrement décompressé en RGBA8 non compressé en VRAM (4 octets/pixel + mipmaps), alors que KTX2 se transcode directement en blocs compressés matériellement sur le GPU (4 à 8× moins de VRAM !)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une texture 4K RGBA8 avec mipmaps pèse ~85 Mo en VRAM GPU, contre ~11 à 21 Mo en KTX2/ASTC, évitant les crashs mémoire du navigateur XR."
+  },
+  {
+   "id": "s09-realite-augmentee-webxr-q8",
+   "question": "Quelle fonctionnalité WebXR permet d’afficher des boutons HTML/CSS 2D tactiles par-dessus la vue caméra pendant une session immersive-ar sur smartphone ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un alert() JavaScript"
+    },
+    {
+     "id": "B",
+     "text": "La fonctionnalité 'dom-overlay' avec domOverlay: { root: document.getElementById('ui') }"
+    },
+    {
+     "id": "C",
+     "text": "Une balise <iframe>"
+    },
+    {
+     "id": "D",
+     "text": "Ce n’est jamais possible en WebXR"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’extension standard dom-overlay superpose proprement un conteneur DOM interactif (bouton quitter, sélecteur de couleur) au flux AR."
+  }
+ ],
+ "s10-confort-cybermaladie-ethique": [
+  {
+   "id": "s10-confort-cybermaladie-ethique-q1",
+   "question": "Dans le modèle neurophysiologique de la copie d’efférence (modèle interne prédictif), quand le signal déclencheur de cybermaladie apparaît-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Uniquement lorsque le son dépasse 60 dB"
+    },
+    {
+     "id": "B",
+     "text": "Lorsqu’il existe une erreur persistante entre les retours multisensoriels prédits par le cerveau à partir de ses commandes motrices et les signaux visuels/vestibulaires réellement reçus"
+    },
+    {
+     "id": "C",
+     "text": "Quand l’objet virtuel est de couleur verte"
+    },
+    {
+     "id": "D",
+     "text": "Dès que l’utilisateur ferme les yeux"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est pourquoi être conducteur actif (on anticipe le mouvement) rend moins malade qu’être passager passif subissant une caméra déplacée sans commande motrice propre."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q2",
+   "question": "Selon l’équation du flux optique sphérique |θ̇| = (v · sin α) / r pour une translation à vitesse v à distance r des parois, dans quelle direction angulaire α par rapport au vecteur vitesse le défilement rétinien est-il maximal ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Uniquement les yeux fermés"
+    },
+    {
+     "id": "B",
+     "text": "Droit devant au point d’expansion (α = 0°, où sin 0° = 0)"
+    },
+    {
+     "id": "C",
+     "text": "En vision latérale périphérique à α = 90° (sin 90° = 1), surtout près du sol et des murs proches (r petit)"
+    },
+    {
+     "id": "D",
+     "text": "Le flux est constant pour tout α"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le centre du champ visuel (α ≈ 0°) a un flux presque nul tandis que les côtés à 90° défilent très vite : c’est la justification mathématique directe du vignettage périphérique !"
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q3",
+   "question": "Un participant présente après test les sommes brutes SSQ suivantes : Σ_N = 2, Σ_O = 3, Σ_D = 4. Que vaut son score Total SSQ avec la formule de Kennedy TS = (Σ_N + Σ_O + Σ_D) × 3,74 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "9,00"
+    },
+    {
+     "id": "B",
+     "text": "89,50"
+    },
+    {
+     "id": "C",
+     "text": "33,66"
+    },
+    {
+     "id": "D",
+     "text": "22,44"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "(2 + 3 + 4) × 3,74 = 9 × 3,74 = 33,66 (inconfort modéré à élevé, dominé par la désorientation D = 4 × 13,92 = 55,68)."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q4",
+   "question": "Quel profil relatif des trois sous-échelles SSQ est typiquement observé en réalité virtuelle (par contraste avec le mal de mer où la Nausée domine) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Désorientation (D) > Oculomoteur (O) > Nausée (N) (ou D nettement en tête)"
+    },
+    {
+     "id": "B",
+     "text": "Les trois scores sont toujours négatifs"
+    },
+    {
+     "id": "C",
+     "text": "Uniquement de la faim"
+    },
+    {
+     "id": "D",
+     "text": "O = 0 et D = 0 systématiquement"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "En VR, les conflits de vection, de latence et de VAC sollicitent fortement les composantes vestibulaires/désorientation et oculomotrices."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q5",
+   "question": "Pourquoi recommande-t-on de mesurer ΔSSQ = SSQ_post − SSQ_pré (ou de vérifier l’état initial) lors d’une étude expérimentale rigoureuse ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour diviser le score par zéro"
+    },
+    {
+     "id": "B",
+     "text": "Parce que la fatigue visuelle, le manque de sommeil ou une migraine préexistante gonflent déjà plusieurs items oculomoteurs avant même d’enfiler le casque"
+    },
+    {
+     "id": "C",
+     "text": "Pour rallonger la séance de 2 heures"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le SSQ ne comporte que 2 questions"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Contrôler l’état de base évite d’attribuer au système VR une fatigue préexistante et permet d’arrêter d’emblée un participant déjà souffrant."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q6",
+   "question": "D’après les travaux de Nair et al. (2023) sur plus de 50 000 utilisateurs VR, que permettent d’inférer 100 secondes d’enregistrement brut de poses 6 DoF (tête + deux mains) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien d’utile sans photo du visage"
+    },
+    {
+     "id": "B",
+     "text": "L’identité unique de l’utilisateur avec plus de 94 % d’exactitude grâce aux proportions corporelles implicites (taille, envergure) et à la signature dynamique des mouvements"
+    },
+    {
+     "id": "C",
+     "text": "Uniquement la marque du routeur Wi-Fi"
+    },
+    {
+     "id": "D",
+     "text": "Seulement la langue parlée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La télémétrie cinématique 6 DoF est une donnée pseudo-biométrique hautement identifiante, soumise aux principes stricts de minimisation et de protection RGPD."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q7",
+   "question": "Comment implémenter correctement des sous-titres accessibles (directives W3C XAUR) dans une expérience immersive 360° ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les placer dans un cône central confortable (~1,5–2 m, suivi souple avec fond semi-opaque contrasté) accompagnés d’un indicateur directionnel pointant vers le locuteur hors champ"
+    },
+    {
+     "id": "B",
+     "text": "Les coller à 20 cm des yeux dans le coin extrême bas-gauche de la lentille"
+    },
+    {
+     "id": "C",
+     "text": "Les fixer sur un seul mur derrière le joueur"
+    },
+    {
+     "id": "D",
+     "text": "Les faire défiler à 500 mots/minute sans contraste"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "En 360°, un locuteur peut parler dans le dos de l’utilisateur : un sous-titre lisible suivi en douceur avec flèche directionnelle guide l’orientation sans fatigue oculaire."
+  },
+  {
+   "id": "s10-confort-cybermaladie-ethique-q8",
+   "question": "Quelle règle absolue s’applique aux cinématiques et transitions de caméra en réalité virtuelle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Zoomer rapidement en changeant le FoV de 110° à 30°"
+    },
+    {
+     "id": "B",
+     "text": "Bloquer le suivi 6 DoF pendant les dialogues"
+    },
+    {
+     "id": "C",
+     "text": "Secouer la caméra lors des explosions comme au cinéma (camera shake)"
+    },
+    {
+     "id": "D",
+     "text": "Ne jamais imposer de rotation (surtout roulis et tangage) ni d’accélération de caméra non commandée par la tête ; utiliser des fondus au noir pour changer de point de vue"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Prendre le contrôle de la rotation de la caméra ou modifier le FoV optique équivaut à injecter un mouvement vestibulaire fantôme violent."
+  }
+ ],
+ "s11-xr-ia-analyse-comportementale": [
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q1",
+   "question": "Dans l’étude de la navigation spatiale humaine en VR, qu’oppose une stratégie égocentrique à une stratégie allocentrique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le mode assis contre le mode debout"
+    },
+    {
+     "id": "B",
+     "text": "L’utilisation d’une manette droite contre une manette gauche"
+    },
+    {
+     "id": "C",
+     "text": "Le rendu Forward contre le rendu Deferred"
+    },
+    {
+     "id": "D",
+     "text": "La stratégie égocentrique mémorise une séquence de mouvements relatifs au corps (tourner à gauche puis droite), tandis que la stratégie allocentrique s’appuie sur une carte cognitive globale et des repères distants indépendamment du point de départ"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "En changeant le point de départ d’un essai à l’autre en VR, on distingue expérimentalement si le participant a construit une vraie carte allocentrique !"
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q2",
+   "question": "Si la position 6 DoF est entachée d’un bruit blanc gaussien d’écart-type σ_x = 1 mm échantillonné à 90 Hz (Δt ≈ 0,0111 s), quel est l’ordre de grandeur du bruit σ_v sur la vitesse calculée par simple différence finie (x_k − x_{k−1})/Δt ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "√2 · σ_x / Δt ≈ 1,414 × 0,001 / 0,0111 ≈ 0,13 m/s (et > 16 m/s² à la seconde dérivation pour l’accélération !)"
+    },
+    {
+     "id": "B",
+     "text": "Exactement 1 mm/s"
+    },
+    {
+     "id": "C",
+     "text": "Le bruit s’annule par dérivation"
+    },
+    {
+     "id": "D",
+     "text": "0,00001 m/s"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Diviser par un petit Δt multiplie l’écart-type du bruit par √2/Δt (~127× à chaque dérivation !) : un lissage Savitzky-Golay ou Butterworth préalable est impératif."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q3",
+   "question": "Un participant parcourt une courbe de longueur totale L = 9,0 m pour relier un départ (0, 0) à une cible située en (3, 4). Que vaut son indice de tortuosité T = L / D ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "T = 1,00"
+    },
+    {
+     "id": "B",
+     "text": "T = 0,56"
+    },
+    {
+     "id": "C",
+     "text": "T = 1,80"
+    },
+    {
+     "id": "D",
+     "text": "T = 9,00"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La distance euclidienne directe vaut D = √(3² + 4²) = 5,0 m ; donc T = 9,0 / 5,0 = 1,80 (80 % de trajet supplémentaire par rapport à la ligne droite)."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q4",
+   "question": "Comment calcule-t-on proprement la vitesse angulaire instantanée ω (en rad/s) de la tête entre deux quaternions unitaires successifs q_{t−1} et q_t séparés de Δt ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ω = 2 · arccos(min(1, |q_t · q_{t−1}|)) / Δt"
+    },
+    {
+     "id": "B",
+     "text": "ω = |q_t.x + q_t.y + q_t.z|"
+    },
+    {
+     "id": "C",
+     "text": "En additionnant les 4 composantes"
+    },
+    {
+     "id": "D",
+     "text": "ω = (q_t.w − q_{t−1}.w) / Δt"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La valeur absolue du produit scalaire |q_t · q_{t−1}| = cos(Δθ/2) gère la double couverture q ≡ −q et donne directement l’angle géodésique exact Δθ."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q5",
+   "question": "Que révèle une entropie de Shannon élevée H = −Σ p_k log₂ p_k calculée sur la grille 2D d’occupation spatiale d’un participant pendant une tâche de recherche en VR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une trajectoire très focalisée restée sur 2 ou 3 cellules directes"
+    },
+    {
+     "id": "B",
+     "text": "Une exploration spatialement dispersée couvrant de façon quasi uniforme un grand nombre de zones de l’arène (errance ou recherche extensive)"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur du capteur gyroscope"
+    },
+    {
+     "id": "D",
+     "text": "Une fréquence GPU parfaitement stable"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "H vaut 0 si toute la durée est concentrée dans une cellule, et atteint son maximum log₂(M) lorsque le participant erre uniformément sur M cellules."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q6",
+   "question": "Dans la récurrence de programmation dynamique DTW, D(i, j) = d(x_i, y_j) + min(D(i−1, j), D(i, j−1), D(i−1, j−1)), à quoi sert une bande de Sakoe-Chiba de largeur r ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À convertir les mètres en pieds"
+    },
+    {
+     "id": "B",
+     "text": "À interdire les trajectoires 3D"
+    },
+    {
+     "id": "C",
+     "text": "À restreindre l’alignement à |i − j| ≤ r pour éviter des distorsions temporelles pathologiques et ramener la complexité de O(N·M) à O(N·r)"
+    },
+    {
+     "id": "D",
+     "text": "À supprimer le besoin de normalisation"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Contraindre le couloir d’alignement accélère fortement le calcul et empêche d’associer le début d’un essai à la toute fin d’un autre."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q7",
+   "question": "Quel avantage offre le Deep Temporal Clustering (auto-encodeur temporel optimisé conjointement avec une perte de clustering) sur un k-means appliqué directement aux coordonnées brutes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il garantit une complexité O(1)"
+    },
+    {
+     "id": "B",
+     "text": "Il apprend un espace latent bas-dimensionnel invariant aux micro-décalages et au bruit où les dynamiques spatio-temporelles semblables forment des groupes séparables"
+    },
+    {
+     "id": "C",
+     "text": "Il remplace le moteur de rendu Unity"
+    },
+    {
+     "id": "D",
+     "text": "Il ne nécessite aucune donnée d’entrée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Coupler l’extraction de représentation latente et l’objectif de regroupement sculpte un espace latent adapté aux motifs cinématiques complexes."
+  },
+  {
+   "id": "s11-xr-ia-analyse-comportementale-q8",
+   "question": "Quelle architecture logicielle adopte-t-on pour intégrer un agent virtuel piloté par LLM + synthèse vocale dans une scène VR tournant à 90 Hz ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Abaisser le casque à 2 images par seconde"
+    },
+    {
+     "id": "B",
+     "text": "Appeler la requête HTTP du LLM de façon synchrone bloquante dans Update()"
+    },
+    {
+     "id": "C",
+     "text": "Découpler totalement le pipeline conversationnel asynchrone (streaming STT → LLM → TTS par chunks + visèmes) sur tâches de fond, sans jamais bloquer le thread principal à 11,1 ms"
+    },
+    {
+     "id": "D",
+     "text": "Désactiver le suivi de la tête pendant que le PNJ réfléchit"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Pendant les ~400–800 ms du premier jeton audio, l’avatar joue localement à 90 Hz un comportement non verbal naturel (regard, respiration, hochement)."
+  }
+ ],
+ "s12-conception-evaluation-projet-xr": [
+  {
+   "id": "s12-conception-evaluation-projet-xr-q1",
+   "question": "Dans le zonage proxémique 360° autour d’un utilisateur XR, quelle zone est la plus adaptée aux panneaux d’information, consignes et dialogues prolongés ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Au-delà de 50 m sans mise à l’échelle"
+    },
+    {
+     "id": "B",
+     "text": "0,10 m à 0,35 m (zone intime proche des yeux)"
+    },
+    {
+     "id": "C",
+     "text": "1,2 m à 3,5 m dans un cône horizontal de ±30° (zone sociale / lecture confortable alignée sur le plan focal)"
+    },
+    {
+     "id": "D",
+     "text": "Exactement derrière le dos à 180°"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Entre 1,2 et 3,5 m, on évite le conflit vergence-accommodation et l’envahissement de l’espace intime tout en gardant d’excellentes conditions de pointage."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q2",
+   "question": "Pourquoi utilise-t-on un plan en carré latin contrebalancé lors d’une étude intra-sujets (within-subjects) comparant trois techniques de locomotion VR (A, B, C) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour neutraliser les effets d’ordre : apprentissage de la tâche d’un essai au suivant et accumulation progressive de fatigue ou de cybermaladie"
+    },
+    {
+     "id": "B",
+     "text": "Pour réduire le nombre de participants à un seul"
+    },
+    {
+     "id": "C",
+     "text": "Pour compiler le code plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter d’utiliser un questionnaire SUS"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Si C passait toujours en dernier, son score SSQ cumulerait la nausée de A et B et son temps bénéficierait de l’entraînement acquis sur A et B."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q3",
+   "question": "Dans le calcul officiel du score SUS (System Usability Scale, 10 items notés de 1 à 5), un utilisateur répond 5 à tous les items impairs (positifs) et 1 à tous les items pairs (négatifs). Quel score SUS obtient-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "50 / 100"
+    },
+    {
+     "id": "B",
+     "text": "40 / 100"
+    },
+    {
+     "id": "C",
+     "text": "100 / 100"
+    },
+    {
+     "id": "D",
+     "text": "75 / 100"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque item impair contribue (5 − 1) = 4 (×5 = 20) et chaque item pair contribue (5 − 1) = 4 (×5 = 20) ; somme = 40, multipliée par 2,5 = 100 / 100."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q4",
+   "question": "Quelles sont les sous-dimensions évaluées par le questionnaire IPQ (Igroup Presence Questionnaire) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Nausée, Oculomoteur et Désorientation"
+    },
+    {
+     "id": "B",
+     "text": "CPU, GPU et RAM"
+    },
+    {
+     "id": "C",
+     "text": "Présence générale (G), Présence spatiale (SP), Implication (INV) et Réalisme ressenti (REAL)"
+    },
+    {
+     "id": "D",
+     "text": "Force, Agilité et Endurance"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’IPQ sépare finement le sentiment d’habiter l’espace (SP), l’attention captivée excluant le monde réel (INV) et la crédibilité perçue (REAL)."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q5",
+   "question": "Pourquoi le FPS moyen (ex. 87 Hz) est-il un indicateur insuffisant en assurance qualité XR, et quelle métrique faut-il exiger à la place ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le FPS moyen est trop difficile à calculer"
+    },
+    {
+     "id": "B",
+     "text": "Seul le FPS minimal au démarrage de l’écran titre compte"
+    },
+    {
+     "id": "C",
+     "text": "Une moyenne de 87 Hz peut masquer des pics réguliers à 25–40 ms (99ᵉ centile de temps de trame / 1 %-low FPS) qui provoquent des micro-gels immédiatement nauséogènes"
+    },
+    {
+     "id": "D",
+     "text": "Il faut viser 24 Hz comme au cinéma"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’analyse du 99ᵉ centile de temps de trame (p99 < 11,1 ms à 90 Hz) et du nombre de trames re-projetées détecte les saccades que la moyenne lisse."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q6",
+   "question": "Combien de mémoire VRAM environ occupe une texture 2048 × 2048 avec chaîne complète de mipmaps (× 1,33) en RGBA8 non compressé (4 octets/px) contre une compression matérielle ASTC 6×6 (~0,44 octet/px) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "22,3 Mo en RGBA8 contre ~2,5 Mo en ASTC 6×6 (gain ~9× !)"
+    },
+    {
+     "id": "B",
+     "text": "ASTC prend plus de place que RGBA8"
+    },
+    {
+     "id": "C",
+     "text": "1 Ko dans les deux cas"
+    },
+    {
+     "id": "D",
+     "text": "500 Mo dans les deux cas"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "4 194 304 px × 4 × 1,33 ≈ 22,3 Mo en RGBA8, contre 128 bits par bloc de 36 pixels (4,27 bits/px) × 1,33 ≈ 2,5 Mo en ASTC 6×6."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q7",
+   "question": "Que doit impérativement faire une application VR autonome lorsque le capteur de proximité détecte que l’utilisateur retire le casque ou sort de sa zone Guardian ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Continuer le scénario chronométré à pleine vitesse et ignorer l’événement"
+    },
+    {
+     "id": "B",
+     "text": "Mettre proprement en pause la simulation/chronomètre, couper les impulsions haptiques et sauvegarder l’état en écoutant les transitions de session OpenXR"
+    },
+    {
+     "id": "C",
+     "text": "Forcer le volume sonore à 100 %"
+    },
+    {
+     "id": "D",
+     "text": "Supprimer la sauvegarde locale"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est une exigence systématique de certification technique (Meta Horizon / Pico / SteamVR) et de sécurité utilisateur."
+  },
+  {
+   "id": "s12-conception-evaluation-projet-xr-q8",
+   "question": "Lors du déploiement d’un atelier VR multi-utilisateurs en école ou en clinique (rotation toutes les 20 minutes), quels facteurs opérationnels déterminent souvent le succès réel au-delà du code ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Uniquement le nombre de triangles du logo"
+    },
+    {
+     "id": "B",
+     "text": "Le réglage manuel du code source par chaque participant"
+    },
+    {
+     "id": "C",
+     "text": "L’hygiène (interfaces faciales silicone désinfectables), la gestion batterie/charge continue, un mode kiosque/réinitialisation en 1 clic et un onboarding guidé de moins de 90 secondes"
+    },
+    {
+     "id": "D",
+     "text": "L’obligation de recompiler le projet entre chaque élève"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sur le terrain, la friction logistique (buée, sangles, recentrage rapide, batterie vide à midi) fait échouer des prototypes pourtant techniquement brillants."
+  }
+ ]
+}

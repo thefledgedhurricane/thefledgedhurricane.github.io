@@ -162,17 +162,53 @@ def captions(items) -> str:
 
 
 # --- code ----------------------------------------------------------------------------------
-_PY_KW = (
-    "False None True and as assert break class continue def del elif else except finally for from global if import in "
-    "is lambda nonlocal not or pass raise return try while with yield"
-).split()
-_PY_FN = "print range len sum min max abs zip enumerate sorted list dict set round float int map isinstance".split()
+_LANG_KW = {
+    "python": set(
+        "False None True and as assert break class continue def del elif else except finally for from global if import in "
+        "is lambda nonlocal not or pass raise return try while with yield".split()
+    ),
+    "csharp": set(
+        "abstract as base bool break byte case catch char checked class const continue decimal default delegate do double "
+        "else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal "
+        "is lock long namespace new null object operator out override params private protected public readonly ref return "
+        "sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked "
+        "unsafe ushort using var virtual void volatile while async await".split()
+    ),
+    "glsl": set(
+        "attribute const uniform varying layout centroid flat smooth noperspective patch sample break continue do for "
+        "while switch case default if else subroutine in out inout float double int void bool true false invariant discard "
+        "return mat2 mat3 mat4 vec2 vec3 vec4 ivec2 ivec3 ivec4 bvec2 bvec3 bvec4 uint uvec2 uvec3 uvec4 sampler2D "
+        "samplerCube struct precision highp mediump lowp".split()
+    ),
+    "js": set(
+        "async await break case catch class const continue debugger default delete do else export extends false finally "
+        "for from function if import in instanceof let new null of return static super switch this throw true try typeof "
+        "undefined var void while with yield".split()
+    ),
+    "cpp": set(
+        "alignas auto bool break case catch char class const constexpr continue default delete do double else enum "
+        "explicit export extern false float for friend goto if inline int long mutable namespace new noexcept nullptr "
+        "operator private protected public register return short signed sizeof static struct switch template this throw "
+        "true try typedef typename union unsigned using virtual void volatile while".split()
+    ),
+}
+_LANG_FN = {
+    "python": set("print range len sum min max abs zip enumerate sorted list dict set round float int map isinstance".split()),
+    "csharp": set("Awake Start Update FixedUpdate LateUpdate Debug Log Clamp Lerp Slerp Dot Cross Normalize".split()),
+    "glsl": set("normalize dot cross reflect pow max min clamp mix length distance texture smoothstep".split()),
+    "js": set("console requestAnimationFrame setAnimationLoop addEventListener querySelector Promise Math".split()),
+    "cpp": set("xrCreateSession xrLocateSpace xrWaitFrame xrBeginFrame xrEndFrame std printf".split()),
+}
 
 
 def highlight(src: str, lang: str = "python") -> str:
     """Minimal highlighter for the deck classes k (keyword), s (string), c (comment), n (number), f (function)."""
+    lang = {"ts": "js", "javascript": "js", "typescript": "js", "cs": "csharp", "c#": "csharp", "c++": "cpp"}.get(lang, lang)
+    kw = _LANG_KW.get(lang, _LANG_KW["python"])
+    fn = _LANG_FN.get(lang, _LANG_FN["python"])
+    comment_pat = r"#[^\n]*" if lang == "python" else r"//[^\n]*|/\*[\s\S]*?\*/"
     tokens = re.compile(
-        r"(?P<c>#[^\n]*)|(?P<s>'[^'\n]*'|\"[^\"\n]*\")|(?P<n>\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|(?P<w>[A-Za-z_][A-Za-z_0-9]*)|(?P<o>.)",
+        rf"(?P<c>{comment_pat})|(?P<s>'[^'\n]*'|\"[^\"\n]*\"|`[^`\n]*`)|(?P<n>\b\d+(?:\.\d+)?(?:e-?\d+)?f?\b)|(?P<w>[A-Za-z_][A-Za-z_0-9]*)|(?P<o>.)",
         re.S,
     )
     out = []
@@ -185,9 +221,9 @@ def highlight(src: str, lang: str = "python") -> str:
         elif kind == "n":
             out.append(f'<span class="n">{esc(val)}</span>')
         elif kind == "w":
-            if val in _PY_KW:
+            if val in kw:
                 out.append(f'<span class="k">{val}</span>')
-            elif val in _PY_FN or re.match(r"\s*\(", src[m.end():m.end() + 2] or ""):
+            elif val in fn or re.match(r"\s*\(", src[m.end():m.end() + 2] or ""):
                 out.append(f'<span class="f">{val}</span>')
             else:
                 out.append(val)
@@ -209,10 +245,10 @@ def code(src: str, name: str = "", out: str | None = None, size: str = "sm", lan
     return f'<div class="code {size}">{bar}<pre>{bands}{highlight(src, lang)}</pre>{o}</div>'
 
 
-def traced_code(src: str, name: str, trace, out: str | None = None, size: str = "sm") -> str:
+def traced_code(src: str, name: str, trace, out: str | None = None, size: str = "sm", lang: str = "python") -> str:
     """Code read line by line: trace = [(line_index, caption_html), ...]."""
     marks = [(ln, i, i + 1) for i, (ln, _) in enumerate(trace, 1)]
-    return stack(code(src, name, out, size, marks=marks), captions([c for _, c in trace]), gap=12)
+    return stack(code(src, name, out, size, lang=lang, marks=marks), captions([c for _, c in trace]), gap=12)
 
 
 # --- figures -------------------------------------------------------------------------------
