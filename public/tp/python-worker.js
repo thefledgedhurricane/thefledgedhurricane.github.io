@@ -11,7 +11,7 @@ def run(code, stdin, after):
     def fake_input(prompt=""):
         out.write(str(prompt))
         if not lines or (len(lines) == 1 and lines[0] == ""):
-            raise EOFError("le programme demande plus de valeurs que prévu")
+            raise EOFError("input() est appelé plus de fois qu'il n'y a de valeurs. Lisez chaque valeur une seule fois : les lignes input() du code de départ comptent déjà.")
         value = lines.pop(0)
         out.write("\\n")
         return value

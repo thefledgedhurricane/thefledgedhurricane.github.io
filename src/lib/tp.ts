@@ -59,7 +59,7 @@ export const exercises: Exercise[] = [
       'Affichez leur somme, puis leur moyenne avec une décimale. Attention à la division entière.',
     ],
     example: 'Avec 7 et 5 :\nSomme : 12\nMoyenne : 6.0',
-    starter: cMain('    int a, b;\n    /* à vous */'),
+    starter: cMain('    int a, b;\n    /* Lisez a et b, puis affichez les résultats. */'),
     tests: [
       { label: '7 et 5', stdin: '7\n5\n', expect: [n('12'), n('6\\.0')] },
       { label: '7 et 4', stdin: '7\n4\n', expect: [n('11'), n('5\\.5')] },
@@ -77,7 +77,7 @@ export const exercises: Exercise[] = [
       'Affichez seulement la mention, sans autre phrase contenant le mot « bien ».',
     ],
     example: '13 → Assez bien\n9.99 → Ajourné',
-    starter: cMain('    float note;\n    scanf("%f", &note);\n    /* à vous */'),
+    starter: cMain('    float note;\n    scanf("%f", &note);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '17', stdin: '17\n', expect: ['tr[eè]s bien'] },
       { label: '14', stdin: '14\n', expect: ['^(?![\\s\\S]*(tr[eè]s|assez))[\\s\\S]*bien'] },
@@ -96,7 +96,7 @@ export const exercises: Exercise[] = [
       'Affichez le résultat avec un switch. Une division par zéro affiche « Erreur ». Un autre opérateur affiche « inconnu ».',
     ],
     example: '8 * 3 → 24\n5 / 0 → Erreur',
-    starter: cMain('    int a, b;\n    char op;\n    scanf("%d %c %d", &a, &op, &b);\n    /* à vous */'),
+    starter: cMain('    int a, b;\n    char op;\n    scanf("%d %c %d", &a, &op, &b);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '8 * 3', stdin: '8 * 3\n', expect: [n('24')] },
       { label: '8 - 30', stdin: '8 - 30\n', expect: [n('-22')] },
@@ -116,7 +116,7 @@ export const exercises: Exercise[] = [
       'Affichez ensuite le PGCD de a et b (algorithme d’Euclide avec une boucle while).',
     ],
     example: 'Avec 20 48 18 :\n2 3 5 7 11 13 17 19\nPGCD = 6',
-    starter: cMain('    int limite, a, b;\n    scanf("%d %d %d", &limite, &a, &b);\n    /* à vous */'),
+    starter: cMain('    int limite, a, b;\n    scanf("%d %d %d", &limite, &a, &b);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '20 48 18', stdin: '20 48 18\n', expect: ['(?<!\\d)2\\s+3\\s+5\\s+7\\s+11\\s+13\\s+17\\s+19(?!\\s*\\d)', n('6')] },
       { label: '11 100 75', stdin: '11 100 75\n', expect: ['(?<!\\d)2\\s+3\\s+5\\s+7\\s+11(?!\\s*\\d)', n('25')] },
@@ -175,7 +175,7 @@ export const exercises: Exercise[] = [
     title: 'Bonjour, et dans dix ans',
     statement: ['Demandez un nom puis un âge.', 'Saluez la personne et affichez son âge dans 10 ans.'],
     example: 'Avec Sara et 19 :\nBonjour Sara ! Dans 10 ans : 29 ans.',
-    starter: 'nom = input("Votre nom ? ")\n# à vous\n',
+    starter: '# Le nom est déjà lu : lisez l’âge, puis affichez la phrase.\nnom = input("Votre nom ? ")\n',
     tests: [
       { label: 'Sara, 19', stdin: 'Sara\n19\n', expect: ['bonjour\\s+sara', n('29')] },
       { label: 'Yassine, 40', stdin: 'Yassine\n40\n', expect: ['bonjour\\s+yassine', n('50')] },
@@ -191,7 +191,7 @@ export const exercises: Exercise[] = [
       'Affichez l’IMC (poids divisé par la taille au carré) avec une décimale.',
     ],
     example: '70 et 1.75 → IMC : 22.9',
-    starter: 'poids = float(input("Poids ? "))\n# à vous\n',
+    starter: '# Le poids est déjà lu : lisez la taille, puis affichez l’IMC.\npoids = float(input("Poids ? "))\n',
     tests: [
       { label: '70 et 1.75', stdin: '70\n1.75\n', expect: [n('22\\.9')] },
       { label: '50 et 1.80', stdin: '50\n1.80\n', expect: [n('15\\.4')] },
@@ -208,7 +208,7 @@ export const exercises: Exercise[] = [
       'Affichez « Joueur 1 gagne », « Joueur 2 gagne » ou « Égalité ».',
     ],
     example: 'pierre, ciseaux → Joueur 1 gagne',
-    starter: 'a = input()\nb = input()\n# à vous\n',
+    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\na = input()\nb = input()\n',
     tests: [
       ['pierre', 'ciseaux', 'joueur 1'],
       ['feuille', 'pierre', 'joueur 1'],
@@ -228,7 +228,7 @@ export const exercises: Exercise[] = [
       'Un multiple de 3 devient Fizz, un multiple de 5 devient Buzz, un multiple des deux devient FizzBuzz.',
     ],
     example: '15 → 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz',
-    starter: 'n = int(input())\n# à vous\n',
+    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\nn = int(input())\n',
     tests: [
       { label: 'n = 15', stdin: '15\n', expect: ['^\\s*1\\s+2\\s+fizz\\s+4\\s+buzz\\s+fizz\\s+7\\s+8\\s+fizz\\s+buzz\\s+11\\s+fizz\\s+13\\s+14\\s+fizzbuzz\\s*$'] },
       { label: 'n = 5', stdin: '5\n', expect: ['^\\s*1\\s+2\\s+fizz\\s+4\\s+buzz\\s*$'] },
