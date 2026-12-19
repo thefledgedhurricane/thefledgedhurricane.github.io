@@ -23,7 +23,8 @@
           {
             "t": "vend des cahiers",
             "role": "contexte",
-            "note": "Décor de l’histoire. Aucune variable ni instruction n’en découle."
+            "note": "Décor de l’histoire. Aucune variable ni instruction n’en découle.",
+            "code": "// aucune ligne de pseudo-code"
           },
           {
             "t": ". Écrire un programme qui "
@@ -31,7 +32,8 @@
           {
             "t": "lit le prix unitaire",
             "role": "entree",
-            "note": "« Lit » annonce une entrée. Un prix peut avoir des centimes : variable prix, de type réel."
+            "note": "« Lit » annonce une entrée. Un prix peut avoir des centimes : variable prix, de type réel.",
+            "code": "Variables prix : Réel\n...\n  Lire(prix)"
           },
           {
             "t": " et "
@@ -39,7 +41,8 @@
           {
             "t": "le nombre de cahiers achetés",
             "role": "entree",
-            "note": "Deuxième entrée. On compte des objets : variable n, de type entier."
+            "note": "Deuxième entrée. On compte des objets : variable n, de type entier.",
+            "code": "Variables n : Entier\n...\n  Lire(n)"
           },
           {
             "t": ". "
@@ -47,7 +50,8 @@
           {
             "t": "Si le total dépasse 200 DH",
             "role": "condition",
-            "note": "« Si » annonce une condition. « Dépasse » veut dire strictement supérieur : total > 200. Un total de 200 DH n’a pas de remise."
+            "note": "« Si » annonce une condition. « Dépasse » veut dire strictement supérieur : total > 200. Un total de 200 DH n’a pas de remise.",
+            "code": "Si total > 200 Alors\n  ...\nSinon\n  ...\nFinSi"
           },
           {
             "t": ", la librairie "
@@ -55,7 +59,8 @@
           {
             "t": "accorde une remise de 10 %",
             "role": "traitement",
-            "note": "Calcul fait seulement quand la condition est vraie : net ← total × 0,9. Sinon, net ← total."
+            "note": "Calcul fait seulement quand la condition est vraie : net ← total × 0,9. Sinon, net ← total.",
+            "code": "net ← total × 0,9      // quand la condition est vraie\nnet ← total            // sinon"
           },
           {
             "t": ". Le programme "
@@ -63,7 +68,8 @@
           {
             "t": "affiche le montant à payer",
             "role": "sortie",
-            "note": "« Affiche » annonce la sortie. Une seule valeur est demandée : net, de type réel."
+            "note": "« Affiche » annonce la sortie. Une seule valeur est demandée : net, de type réel.",
+            "code": "Écrire(net)"
           },
           {
             "t": "."
@@ -77,10 +83,10 @@
         "p": "Il faut un total avant de le comparer, mais aucune phrase ne demande de le calculer : total ← prix × n. Repérer ces étapes cachées fait partie de l’analyse."
       },
       {
-        "h": "L’algorithme"
+        "h": "L’algorithme complet"
       },
       {
-        "code": "LIRE prix, n\ntotal ← prix × n\nSI total > 200 ALORS\n    net ← total × 0,9\nSINON\n    net ← total\nFINSI\nAFFICHER net"
+        "code": "Algorithme Librairie\nVariables prix, total, net : Réel\n          n : Entier\nDébut\n  Lire(prix)\n  Lire(n)\n  total ← prix × n\n  Si total > 200 Alors\n    net ← total × 0,9\n  Sinon\n    net ← total\n  FinSi\n  Écrire(net)\nFin"
       },
       {
         "h": "La traduction en Python"
@@ -131,7 +137,7 @@
         "p": "Écrivez la solution en français structuré, sans syntaxe."
       },
       {
-        "code": "LIRE a, b\nsomme ← a + b\nmoyenne ← somme / 2\nAFFICHER somme, moyenne"
+        "code": "Algorithme SommeEtMoyenne\nVariables a, b, somme : Entier\n          moyenne : Réel\nDébut\n  Lire(a)\n  Lire(b)\n  somme ← a + b\n  moyenne ← somme / 2\n  Écrire(somme, moyenne)\nFin"
       },
       {
         "h": "4. Traduire dans le langage"

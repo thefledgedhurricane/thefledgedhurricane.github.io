@@ -31,11 +31,15 @@ export default function Enonce({ parts }: { parts: Fragment[] }) {
             <span className={`num mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[14px] font-semibold text-ink-900 ${roles[p.role!][1]}`}>
               {i + 1}
             </span>
-            <span className="text-ink-800">
+            <span className="min-w-0 flex-1 text-ink-800">
               <strong className="block text-ink-900">
                 {roles[p.role!][0]} : « {p.t} »
               </strong>
               {p.note}
+              <span className="mt-2 block text-[14px] text-ink-500">Pseudo-code obtenu</span>
+              <code className="mt-1 block overflow-x-auto whitespace-pre rounded-lg bg-ink-50 p-3 font-mono text-[14px] text-ink-900">
+                {p.code}
+              </code>
             </span>
           </li>
         ))}

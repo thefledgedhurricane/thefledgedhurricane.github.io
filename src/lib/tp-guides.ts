@@ -25,10 +25,16 @@ export const guides: Record<string, Guide> = {
     ],
     outputs: ['la somme (entière)', 'la moyenne (réelle, une décimale)'],
     steps: ['Récupérer les deux nombres.', 'Calculer la somme.', 'Calculer la moyenne à partir de la somme.', 'Afficher les deux résultats.'],
-    algorithm: `LIRE a, b
-somme ← a + b
-moyenne ← somme / 2      (division réelle)
-AFFICHER somme, moyenne`,
+    algorithm: `Algorithme SommeEtMoyenne
+Variables a, b, somme : Entier
+          moyenne : Réel
+Début
+  Lire(a)
+  Lire(b)
+  somme ← a + b
+  moyenne ← somme / 2        // division réelle
+  Écrire(somme, moyenne)
+Fin`,
     translation: [
       { idea: 'Déclarer une variable', code: 'int age;\ndouble prix;', explain: 'En C, toute variable a un type annoncé avant de servir : int pour un entier, double pour un réel.' },
       { idea: 'Lire au clavier', code: 'scanf("%d", &age);', explain: '%d annonce un entier. Le & donne l’adresse de la variable : scanf doit savoir où ranger la valeur.' },
@@ -48,11 +54,19 @@ AFFICHER somme, moyenne`,
       'Tester du plus exigeant au moins exigeant.',
       'Prévoir le cas restant : aucune des conditions n’est vraie.',
     ],
-    algorithm: `LIRE note
-SI note >= seuil le plus haut ALORS afficher la première mention
-SINON SI note >= seuil suivant ALORS afficher la deuxième
-...
-SINON afficher le cas restant`,
+    algorithm: `Algorithme Mention
+Variables note : Réel
+Début
+  Lire(note)
+  Si note >= seuil le plus haut Alors
+    Écrire(première mention)
+  SinonSi note >= seuil suivant Alors
+    Écrire(deuxième mention)
+  ...
+  Sinon
+    Écrire(mention restante)
+  FinSi
+Fin`,
     translation: [
       { idea: 'Lire un réel', code: 'float temperature;\nscanf("%f", &temperature);', explain: '%f lit un float.' },
       { idea: 'Choisir', code: 'if (temperature >= 30) puts("Chaud");\nelse if (temperature >= 15) puts("Doux");\nelse puts("Froid");', explain: 'Dès qu’une condition est vraie, les suivantes sont ignorées : l’ordre compte. puts affiche un texte et passe à la ligne.' },
@@ -69,13 +83,26 @@ SINON afficher le cas restant`,
     ],
     outputs: ['le résultat', 'ou « Erreur » (division par zéro)', 'ou « inconnu » (autre opérateur)'],
     steps: ['Lire les trois valeurs.', 'Selon l’opérateur, faire le calcul.', 'Pour la division, vérifier d’abord que b n’est pas nul.', 'Traiter tout autre opérateur.'],
-    algorithm: `LIRE a, op, b
-SELON op
-   CAS '+' : afficher a + b
-   CAS '-' : ...
-   CAS '*' : ...
-   CAS '/' : SI b = 0 ALORS « Erreur » SINON afficher a / b
-   AUTRE   : « inconnu »`,
+    algorithm: `Algorithme Calculatrice
+Variables a, b : Entier
+          op : Caractère
+Début
+  Lire(a)
+  Lire(op)
+  Lire(b)
+  Selon op
+    Cas '+' : Écrire(a + b)
+    Cas '-' : ...
+    Cas '*' : ...
+    Cas '/' :
+      Si b = 0 Alors
+        Écrire("Erreur")
+      Sinon
+        Écrire(a / b)
+      FinSi
+    Autre   : Écrire("inconnu")
+  FinSelon
+Fin`,
     translation: [
       { idea: 'Lire un caractère après un nombre', code: 'scanf("%d %c", &quantite, &unite);', explain: 'L’espace avant %c saute les blancs ; %c lit un seul caractère.' },
       { idea: 'Selon la valeur', code: "switch (choix) {\n    case 'o': puts(\"Oui\"); break;\n    case 'n': puts(\"Non\"); break;\n    default:  puts(\"?\");\n}", explain: 'break termine le cas. Sans lui, l’exécution continue dans le cas suivant.' },
@@ -96,15 +123,30 @@ SELON op
       'Décider « premier » : chercher un diviseur de 2 jusqu’à la racine de n ; un drapeau retient la réponse.',
       'Sous-problème 2 : remplacer (a, b) par (b, reste de a par b) tant que b n’est pas nul.',
     ],
-    algorithm: `POUR n de 2 à limite
-   premier ← vrai
-   POUR d de 2 tant que d × d <= n
-      SI n est divisible par d ALORS premier ← faux, sortir
-   SI premier ALORS afficher n
+    algorithm: `Algorithme PremiersEtPGCD
+Variables limite, n, d, a, b, r : Entier
+          premier : Booléen
+Début
+  Lire(limite, a, b)
+  Pour n de 2 à limite Faire
+    premier ← Vrai
+    d ← 2
+    TantQue premier ET d×d <= n Faire
+      Si n mod d = 0 Alors
+        premier ← Faux
+      FinSi
+      d ← d + 1
+    FinTantQue
+    Si premier Alors Écrire(n) FinSi
+  FinPour
 
-TANT QUE b <> 0
-   r ← a modulo b ; a ← b ; b ← r
-AFFICHER a`,
+  TantQue b <> 0 Faire
+    r ← a mod b
+    a ← b
+    b ← r
+  FinTantQue
+  Écrire(a)
+Fin`,
     translation: [
       { idea: 'Boucle « pour »', code: 'for (int i = 0; i < 5; i++) { ... }', explain: 'Départ ; condition pour continuer ; évolution à chaque tour.' },
       { idea: 'Reste de la division', code: 'if (total % 3 == 0) ...', explain: '% donne le reste ; un reste nul signifie « divisible ».' },
@@ -127,15 +169,26 @@ AFFICHER a`,
       'factorielle : accumuler un produit, en partant de 1.',
       'somme_chiffres : prendre le dernier chiffre (modulo 10), puis le retirer (diviser par 10).',
     ],
-    algorithm: `FONCTION factorielle(n)
-   resultat ← 1
-   POUR i de 2 à n : resultat ← resultat × i
-   RETOURNER resultat
+    algorithm: `Fonction factorielle(n : Entier) : Entier
+Variables i, resultat : Entier
+Début
+  resultat ← 1
+  Pour i de 2 à n Faire
+    resultat ← resultat × i
+  FinPour
+  Retourner resultat
+FinFonction
 
-FONCTION somme_chiffres(n)
-   s ← 0
-   TANT QUE n > 0 : s ← s + (n modulo 10) ; n ← n / 10
-   RETOURNER s`,
+Fonction somme_chiffres(n : Entier) : Entier
+Variables s : Entier
+Début
+  s ← 0
+  TantQue n > 0 Faire
+    s ← s + (n mod 10)
+    n ← n div 10
+  FinTantQue
+  Retourner s
+FinFonction`,
     translation: [
       { idea: 'Définir une fonction', code: 'int carre(int x) {\n    return x * x;\n}', explain: 'Type du résultat, nom, paramètres typés. return rend la valeur et quitte la fonction.' },
       { idea: 'Grands entiers', code: 'long long population = 8000000000LL;', explain: 'Un int s’arrête vers 2 milliards ; long long va beaucoup plus loin (20! y tient).' },
@@ -156,9 +209,26 @@ FONCTION somme_chiffres(n)
       'Trouver la relation avec un cas plus petit.',
       'Vérifier que chaque appel se rapproche du cas de base.',
     ],
-    algorithm: `fact(n) : SI n <= 1 ALORS 1 SINON n × fact(n − 1)
-fib(n)  : SI n < 2  ALORS n SINON fib(n − 1) + fib(n − 2)
-pgcd    : SI b = 0  ALORS a SINON pgcd(b, a modulo b)`,
+    algorithm: `Fonction fact(n : Entier) : Entier
+Début
+  Si n <= 1 Alors Retourner 1
+  Sinon Retourner n × fact(n − 1)
+  FinSi
+FinFonction
+
+Fonction fib(n : Entier) : Entier
+Début
+  Si n < 2 Alors Retourner n
+  Sinon Retourner fib(n − 1) + fib(n − 2)
+  FinSi
+FinFonction
+
+Fonction pgcd(a, b : Entier) : Entier
+Début
+  Si b = 0 Alors Retourner a
+  Sinon Retourner pgcd(b, a mod b)
+  FinSi
+FinFonction`,
     translation: [
       { idea: 'Une fonction qui s’appelle', code: 'int somme(int n) {\n    if (n == 0) return 0;\n    return n + somme(n - 1);\n}', explain: 'Le cas de base d’abord, puis l’appel sur un problème plus petit.' },
     ],
@@ -173,10 +243,15 @@ pgcd    : SI b = 0  ALORS a SINON pgcd(b, a modulo b)`,
     ],
     outputs: ['une phrase avec le nom et l’âge dans 10 ans'],
     steps: ['Lire le nom.', 'Lire l’âge et le convertir en nombre.', 'Calculer l’âge futur.', 'Composer la phrase.'],
-    algorithm: `LIRE nom
-LIRE age (entier)
-futur ← age + 10
-AFFICHER « Bonjour nom ! Dans 10 ans : futur ans. »`,
+    algorithm: `Algorithme Bonjour
+Variables nom : Chaîne
+          age, futur : Entier
+Début
+  Lire(nom)
+  Lire(age)
+  futur ← age + 10
+  Écrire("Bonjour ", nom, " ! Dans 10 ans : ", futur, " ans.")
+Fin`,
     translation: [
       { idea: 'Lire un texte', code: 'ville = input("Ville ? ")', explain: 'input rend toujours un texte.' },
       { idea: 'Convertir', code: 'quantite = int(input("Quantité ? "))', explain: 'int() transforme « 19 » en 19. Sans cela, on ne peut pas additionner.' },
@@ -193,9 +268,14 @@ AFFICHER « Bonjour nom ! Dans 10 ans : futur ans. »`,
     ],
     outputs: ['l’IMC avec une décimale'],
     steps: ['Lire les deux mesures.', 'Calculer le carré de la taille.', 'Diviser le poids par ce carré.', 'Afficher avec une décimale.'],
-    algorithm: `LIRE poids, taille
-imc ← poids / (taille × taille)
-AFFICHER imc arrondi à une décimale`,
+    algorithm: `Algorithme IMC
+Variables poids, taille, imc : Réel
+Début
+  Lire(poids)
+  Lire(taille)
+  imc ← poids / (taille × taille)
+  Écrire(imc arrondi à une décimale)
+Fin`,
     translation: [
       { idea: 'Lire un réel', code: 'prix = float(input("Prix ? "))', explain: 'float() accepte les nombres à virgule, écrits avec un point.' },
       { idea: 'Puissance', code: 'aire = cote ** 2', explain: '** élève à la puissance et passe avant la division.' },
@@ -217,10 +297,19 @@ AFFICHER imc arrondi à une décimale`,
       'Parmi les 6 autres, lister les 3 où le joueur 1 gagne.',
       'Le reste revient au joueur 2 : inutile de l’écrire.',
     ],
-    algorithm: `LIRE a, b
-SI a = b ALORS « Égalité »
-SINON SI (a, b) est un cas gagnant du joueur 1 ALORS « Joueur 1 gagne »
-SINON « Joueur 2 gagne »`,
+    algorithm: `Algorithme PierreFeuilleCiseaux
+Variables a, b : Chaîne
+Début
+  Lire(a)
+  Lire(b)
+  Si a = b Alors
+    Écrire("Égalité")
+  SinonSi le joueur 1 bat le 2 Alors
+    Écrire("Joueur 1 gagne")
+  Sinon
+    Écrire("Joueur 2 gagne")
+  FinSi
+Fin`,
     translation: [
       { idea: 'Comparer des textes', code: 'if reponse == "oui":', explain: 'La ligne finit par deux-points ; le bloc qui suit est indenté de 4 espaces.' },
       { idea: 'Plusieurs branches', code: 'if x > 0:\n    ...\nelif x < 0:\n    ...\nelse:\n    ...', explain: 'Une seule branche s’exécute.' },
@@ -234,12 +323,22 @@ SINON « Joueur 2 gagne »`,
     inputs: [['n', 'entier', 'le dernier nombre']],
     outputs: ['n éléments, des nombres ou les mots Fizz, Buzz, FizzBuzz'],
     steps: ['Parcourir les nombres de 1 à n.', 'Pour chacun, tester d’abord le cas le plus précis : multiple de 3 et de 5.', 'Puis multiple de 3, puis de 5.', 'Sinon afficher le nombre.'],
-    algorithm: `LIRE n
-POUR i de 1 à n
-   SI i divisible par 15 ALORS « FizzBuzz »
-   SINON SI divisible par 3 ALORS « Fizz »
-   SINON SI divisible par 5 ALORS « Buzz »
-   SINON afficher i`,
+    algorithm: `Algorithme FizzBuzz
+Variables n, i : Entier
+Début
+  Lire(n)
+  Pour i de 1 à n Faire
+    Si i mod 15 = 0 Alors
+      Écrire("FizzBuzz")
+    SinonSi i mod 3 = 0 Alors
+      Écrire("Fizz")
+    SinonSi i mod 5 = 0 Alors
+      Écrire("Buzz")
+    Sinon
+      Écrire(i)
+    FinSi
+  FinPour
+Fin`,
     translation: [
       { idea: 'Parcourir un intervalle', code: 'for k in range(1, 6):\n    print(k)', explain: 'range(1, 6) donne 1 à 5 : la borne de fin est exclue.' },
       { idea: 'Divisibilité', code: 'if k % 2 == 0:', explain: '% donne le reste de la division.' },
@@ -256,10 +355,18 @@ POUR i de 1 à n
     ],
     outputs: ['chaque fonction retourne une valeur'],
     steps: ['moyenne : somme divisée par le nombre de notes.', 'nb_admis : parcourir et compter les notes d’au moins 10.', 'mention : tester du seuil le plus haut au plus bas.'],
-    algorithm: `FONCTION nb_admis(notes)
-   compteur ← 0
-   POUR chaque n de notes : SI n >= 10 ALORS compteur ← compteur + 1
-   RETOURNER compteur`,
+    algorithm: `Fonction nb_admis(notes : Liste de Réel) : Entier
+Variables compteur : Entier
+          n : Réel
+Début
+  compteur ← 0
+  Pour chaque n de notes Faire
+    Si n >= 10 Alors
+      compteur ← compteur + 1
+    FinSi
+  FinPour
+  Retourner compteur
+FinFonction`,
     translation: [
       { idea: 'Définir une fonction', code: 'def double(x):\n    return 2 * x', explain: 'return rend le résultat ; print ne ferait que l’afficher.' },
       { idea: 'Somme et longueur', code: 'sum(temperatures)\nlen(temperatures)', explain: 'Fonctions fournies par Python pour les listes.' },
@@ -273,9 +380,31 @@ POUR i de 1 à n
     inputs: [['n', 'entier', 'paramètre de compte ; les deux autres n’en ont pas']],
     outputs: ['une suite de valeurs, produites à la demande'],
     steps: ['Pour chaque suite, repérer l’état à retenir : le compteur, ou les deux derniers termes.', 'Produire la valeur courante.', 'Mettre l’état à jour.', 'Recommencer : sans fin pour carres et fibonacci.'],
-    algorithm: `compte(n) : POUR i de 1 à n : PRODUIRE i
-carres()  : i ← 1 ; TOUJOURS : PRODUIRE i × i ; i ← i + 1
-fibonacci : a, b ← 0, 1 ; TOUJOURS : PRODUIRE a ; (a, b) ← (b, a + b)`,
+    algorithm: `Générateur compte(n : Entier)
+Variables i : Entier
+Début
+  Pour i de 1 à n Faire Produire i FinPour
+Fin
+
+Générateur carres()
+Variables i : Entier
+Début
+  i ← 1
+  TantQue Vrai Faire
+    Produire i × i
+    i ← i + 1
+  FinTantQue
+Fin
+
+Générateur fibonacci()
+Variables a, b : Entier
+Début
+  a ← 0 ; b ← 1
+  TantQue Vrai Faire
+    Produire a
+    (a, b) ← (b, a + b)
+  FinTantQue
+Fin`,
     translation: [
       { idea: 'Produire une valeur', code: 'def pairs():\n    k = 0\n    while True:\n        yield k\n        k += 2', explain: 'yield rend une valeur et met la fonction en pause ; elle reprend à la demande suivante.' },
       { idea: 'Affectation double', code: 'x, y = y, x', explain: 'Les deux valeurs de droite sont calculées avant d’être rangées.' },

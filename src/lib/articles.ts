@@ -1,7 +1,7 @@
 import data from '../../content/articles.json';
 
 export type Role = 'contexte' | 'entree' | 'condition' | 'traitement' | 'sortie';
-export type Fragment = { t: string; role?: Role; note?: string };
+export type Fragment = { t: string; role?: Role; note?: string; code?: string };
 export type Block = { h?: string; p?: string; code?: string; enonce?: Fragment[] };
 export type Article = { slug: string; title: string; date: string; description: string; visual: string[]; blocks: Block[] };
 
