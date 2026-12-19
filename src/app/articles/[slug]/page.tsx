@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: Params) {
           <img src={`/og/article-${a.slug}.png`} alt="" width={1200} height={627} className="mt-8 w-full rounded-xl" />
           {a.blocks.map((b, i) =>
             b.steps ? (
-              <ol key={i} className="mt-4 list-decimal space-y-3 pl-6 text-[18px] leading-relaxed text-ink-800 marker:font-semibold">
+              <ol key={i} start={b.start} className="mt-4 list-decimal space-y-3 pl-6 text-[18px] leading-relaxed text-ink-800 marker:font-semibold">
                 {b.steps.map((step) => (
                   <li key={step}>{step}</li>
                 ))}
@@ -58,8 +58,8 @@ export default async function ArticlePage({ params }: Params) {
               </aside>
             ) : b.img ? (
               <figure key={i} className="mt-6">
-                <img src={b.img} alt={b.alt} width={571} height={400} loading="lazy" className="w-full rounded-xl border border-ink-200" />
-                <figcaption className="mt-2 text-[13px] text-ink-500">Capture : {b.source}</figcaption>
+                <img src={b.img} alt={b.alt} width={b.w ?? 571} height={b.height ?? 400} loading="lazy" className="w-full rounded-xl border border-ink-200" />
+                <figcaption className="mt-2 text-[13px] text-ink-500">{b.source ? `Capture : ${b.source}` : 'Schéma simplifié : votre écran peut différer légèrement.'}</figcaption>
               </figure>
             ) : b.enonce ? (
               <Enonce key={i} parts={b.enonce} />

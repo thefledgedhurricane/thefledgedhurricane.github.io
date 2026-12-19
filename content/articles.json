@@ -38,6 +38,39 @@
         ]
       },
       {
+        "img": "/articles/installation/schemas/extensions-fichiers.png",
+        "alt": "Explorateur : Affichage, Afficher, Extensions de noms de fichiers",
+        "w": 800,
+        "height": 450
+      },
+      {
+        "h": "Se repérer dans PowerShell"
+      },
+      {
+        "p": "PowerShell attend une commande. Voici comment l’ouvrir, puis comment lire ce qu’il affiche."
+      },
+      {
+        "img": "/articles/installation/schemas/ouvrir-powershell.png",
+        "alt": "Menu Démarrer : taper powershell puis choisir Windows PowerShell",
+        "w": 800,
+        "height": 380
+      },
+      {
+        "img": "/articles/installation/schemas/lire-powershell.png",
+        "alt": "Fenêtre PowerShell : le dossier courant, la commande tapée et la réponse",
+        "w": 800,
+        "height": 338
+      },
+      {
+        "p": "Trois commandes suffisent pour ne pas se perdre. La première affiche le dossier où vous êtes, la deuxième la liste de ses fichiers, la troisième entre dans le dossier code. Pour revenir en arrière, tapez cd .. puis Entrée."
+      },
+      {
+        "code": "pwd\ndir\ncd code"
+      },
+      {
+        "p": "Ne tapez pas le texte qui précède le signe > : il est déjà affiché. Si un texte rouge apparaît, rien n’est cassé : lisez-le et revenez à l’étape précédente."
+      },
+      {
         "h": "Comprendre la variable Path"
       },
       {
@@ -147,6 +180,12 @@
         "code": "python bonjour.py"
       },
       {
+        "img": "/articles/installation/schemas/programme-python.png",
+        "alt": "Terminal : exécution du programme Python, qui affiche Bonjour",
+        "w": 800,
+        "height": 168
+      },
+      {
         "p": "Le mot Bonjour s’affiche. Python a lu votre fichier et exécuté l’instruction print."
       },
       {
@@ -210,6 +249,12 @@
         "code": "pacman -S mingw-w64-ucrt-x86_64-gcc"
       },
       {
+        "img": "/articles/installation/schemas/installer-gcc.png",
+        "alt": "Terminal MSYS2 : la commande pacman et la confirmation Y",
+        "w": 800,
+        "height": 270
+      },
+      {
         "p": "Appuyez sur Entrée quand il demande de confirmer, puis attendez la fin. Le compilateur se trouve alors dans C:\\msys64\\ucrt64\\bin."
       },
       {
@@ -218,19 +263,69 @@
       {
         "steps": [
           "Dans l’Explorateur, allez dans C:\\msys64\\ucrt64\\bin et vérifiez qu’il contient gcc.exe. S’il n’y est pas, refaites l’étape B.",
-          "Cliquez dans la barre d’adresse de l’Explorateur et copiez le chemin (Ctrl+C).",
-          "Appuyez sur la touche Windows, tapez « variables d’environnement » et ouvrez « Modifier les variables d’environnement pour votre compte ».",
-          "Dans la partie du haut (variables utilisateur), cliquez une fois sur la ligne « Path », puis sur « Modifier ».",
-          "Cliquez sur « Nouveau » et collez le chemin (Ctrl+V). Une nouvelle ligne apparaît. Ne modifiez et ne supprimez aucune autre ligne.",
+          "Cliquez dans la barre d’adresse de l’Explorateur et copiez le chemin (Ctrl+C)."
+        ]
+      },
+      {
+        "img": "/articles/installation/schemas/dossier-gcc.png",
+        "alt": "Explorateur dans C:\\msys64\\ucrt64\\bin avec gcc.exe et la barre d’adresse",
+        "w": 800,
+        "height": 420
+      },
+      {
+        "steps": [
+          "Appuyez sur la touche Windows, tapez « variables d’environnement » et ouvrez « Modifier les variables d’environnement pour votre compte »."
+        ],
+        "start": 3
+      },
+      {
+        "img": "/articles/installation/schemas/chercher-variables.png",
+        "alt": "Recherche Windows : Modifier les variables d’environnement pour votre compte",
+        "w": 800,
+        "height": 380
+      },
+      {
+        "steps": [
+          "Dans la partie du haut (variables utilisateur), cliquez une fois sur la ligne « Path », puis sur « Modifier »."
+        ],
+        "start": 4
+      },
+      {
+        "img": "/articles/installation/schemas/variables-path.png",
+        "alt": "Fenêtre Variables d’environnement : sélectionner Path puis Modifier",
+        "w": 800,
+        "height": 470
+      },
+      {
+        "steps": [
+          "Cliquez sur « Nouveau » et collez le chemin (Ctrl+V). Une nouvelle ligne apparaît. Ne modifiez et ne supprimez aucune autre ligne."
+        ],
+        "start": 5
+      },
+      {
+        "img": "/articles/installation/schemas/ajouter-chemin.png",
+        "alt": "Liste du Path : bouton Nouveau, chemin ajouté, puis OK",
+        "w": 800,
+        "height": 440
+      },
+      {
+        "steps": [
           "Cliquez sur « OK » dans la fenêtre de la liste, puis encore sur « OK » dans la première fenêtre.",
           "Fermez tous les terminaux et VS Code, puis rouvrez-les."
-        ]
+        ],
+        "start": 6
       },
       {
         "p": "Étape D : vérifier."
       },
       {
         "code": "where.exe gcc\ngcc --version"
+      },
+      {
+        "img": "/articles/installation/schemas/verifier-gcc.png",
+        "alt": "PowerShell : where.exe gcc et gcc --version donnent une réponse",
+        "w": 800,
+        "height": 236
       },
       {
         "p": "La première commande affiche le dossier où Windows a trouvé gcc. La seconde affiche sa version. Si plusieurs chemins apparaissent, Windows utilise le premier."
@@ -246,6 +341,12 @@
       },
       {
         "code": "gcc bonjour.c -o bonjour\n.\\bonjour"
+      },
+      {
+        "img": "/articles/installation/schemas/programme-c.png",
+        "alt": "Terminal : exécution du programme C, qui affiche Bonjour",
+        "w": 800,
+        "height": 202
       },
       {
         "p": "La première commande compile : elle fabrique bonjour.exe et n’affiche rien si tout va bien. La seconde exécute ce programme, qui affiche Bonjour. Après chaque modification du fichier, compilez à nouveau."
@@ -307,6 +408,12 @@
         "code": "javac Bonjour.java\njava Bonjour"
       },
       {
+        "img": "/articles/installation/schemas/programme-java.png",
+        "alt": "Terminal : exécution du programme Java, qui affiche Bonjour",
+        "w": 800,
+        "height": 202
+      },
+      {
         "p": "javac compile et crée Bonjour.class ; java l’exécute. Le nom du fichier doit être celui de la classe, majuscule comprise."
       },
       {
@@ -361,6 +468,12 @@
       },
       {
         "code": "node bonjour.js"
+      },
+      {
+        "img": "/articles/installation/schemas/programme-js.png",
+        "alt": "Terminal : exécution du programme JavaScript, qui affiche Bonjour",
+        "w": 800,
+        "height": 168
       },
       {
         "p": "Le mot Bonjour s’affiche."
