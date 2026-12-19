@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "pensee-algorithmique-cinq-etapes",
+    "title": "Avant de coder : cinq étapes de pensée algorithmique",
+    "date": "2026-12-19",
+    "description": "Entrées et sorties, décomposition, algorithme, traduction et test à la main : une méthode pour écrire un programme que l’on comprend.",
+    "visual": ["Comprendre", "Décomposer", "Algorithme", "Traduire", "Tester"],
+    "blocks": [
+      { "p": "Beaucoup de débutants ouvrent l’éditeur dès la lecture de l’énoncé, puis corrigent au hasard jusqu’à ce que le programme semble marcher. La difficulté vient rarement du langage : elle vient d’un problème qui n’a pas encore été pensé. Voici la méthode que j’utilise dans les travaux pratiques, sur un exemple : afficher la somme et la moyenne de deux entiers." },
+      { "h": "1. Comprendre : ce qui entre, ce qui sort" },
+      { "p": "Nommez chaque donnée, son type et son rôle. Ici, deux entiers entrent. Deux résultats sortent : une somme entière et une moyenne réelle. Ce dernier mot, « réelle », évite déjà une erreur classique." },
+      { "h": "2. Décomposer" },
+      { "p": "Découpez le problème en tâches assez petites pour être évidentes : lire les nombres, additionner, diviser, afficher. Une tâche qui reste floue doit être découpée à nouveau." },
+      { "h": "3. Écrire l’algorithme" },
+      { "p": "Écrivez la solution en français structuré, sans syntaxe." },
+      { "code": "LIRE a, b\nsomme ← a + b\nmoyenne ← somme / 2\nAFFICHER somme, moyenne" },
+      { "h": "4. Traduire dans le langage" },
+      { "p": "Chaque ligne de l’algorithme devient une ou deux lignes de code. C’est là que les règles du langage comptent. En C, diviser un entier par 2 donne un entier : il faut diviser par 2.0." },
+      { "code": "double moyenne = somme / 2.0;" },
+      { "h": "5. Tester à la main" },
+      { "p": "Déroulez un cas avant d’exécuter : 7 et 4 donnent 11, puis 5.5. Choisissez un cas qui peut échouer. Avec 7 et 5, la moyenne tombe juste et la division entière passe inaperçue." },
+      { "p": "Ces cinq étapes prennent quelques minutes. Elles évitent souvent une heure de corrections à l’aveugle." }
+    ]
+  }
+]

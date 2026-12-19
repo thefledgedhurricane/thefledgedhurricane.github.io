@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { share } from '@/lib/share';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -11,7 +12,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () => exercises.map((e) => ({ course: TP_COURSE, exercise: e.id }));
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  return { title: getExercise((await params).exercise)?.title };
+  const ex = getExercise((await params).exercise);
+  return ex ? share('tp', ex.title, ex.statement[0]) : {};
 }
 
 export default async function ExercisePage({ params }: Params) {

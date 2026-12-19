@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { share } from '@/lib/share';
 import Header from '@/components/Header';
 import LessonClient from '@/components/lms/LessonClient';
 import { courses, getCourse } from '@/lib/courses';
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await params;
   const deck = getDeckCourse(p.course);
   const session = deck?.sessions.find((s) => s.slug === p.lesson);
-  if (deck && session) return { title: `${session.title}, ${deck.title}`, description: session.summary };
+  if (deck && session) return share(`course-${deck.id}`, `${session.title}, ${deck.title}`, session.summary);
   const course = getCourse(p.course);
   const lesson = course?.lessons.find((l) => l.id === p.lesson);
-  return lesson && course ? { title: `${lesson.title}, ${course.title}`, description: lesson.description } : {};
+  return lesson && course ? share(`course-${p.course}`, `${lesson.title}, ${course.title}`, lesson.description) : {};
 }
 
 export default async function LessonPage({ params }: Params) {

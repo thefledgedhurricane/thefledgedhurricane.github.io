@@ -28,7 +28,14 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
-  openGraph: { type: 'website', locale: 'fr_FR', title: person.name, description: person.pitch },
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    title: person.name,
+    description: person.pitch,
+    images: [{ url: '/og/site.png', width: 1200, height: 627 }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og/site.png'] },
 };
 
 // Runs before first paint: enables motion styles, and the intro curtain on a first visit to the home page.

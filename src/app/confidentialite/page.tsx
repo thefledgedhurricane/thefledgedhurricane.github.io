@@ -1,12 +1,9 @@
-import type { Metadata } from 'next';
+import { share } from '@/lib/share';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { CONTACT_EMAIL } from '@/lib/contact';
 
-export const metadata: Metadata = {
-  title: 'Confidentialité et mentions légales',
-  description: 'Les données personnelles traitées par ce site, vos droits au titre de la loi 09-08 et les mentions légales.',
-};
+export const metadata = share('legal', 'Confidentialité et mentions légales', 'Les données traitées par ce site, vos droits au titre de la loi 09-08 et les mentions légales.');
 
 /** Receipt number given by the CNDP after notification; shown only once it exists. */
 const CNDP_RECEIPT = '';

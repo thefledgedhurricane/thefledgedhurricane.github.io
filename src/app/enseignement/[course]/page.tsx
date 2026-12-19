@@ -7,6 +7,7 @@ import CourseLessons from '@/components/lms/CourseLessons';
 import { courses, getCourse, levelLabel, difficultyLabel } from '@/lib/courses';
 import { deckCourses, getDeckCourse, deckLevelLabel, sectionCount, correctionCount, type DeckCourse } from '@/lib/decks';
 import { TP_COURSE } from '@/lib/tp';
+import { share } from '@/lib/share';
 import DeckCourseSessions, { CourseMap } from '@/components/lms/DeckCourse';
 
 type Params = { params: Promise<{ course: string }> };
@@ -20,7 +21,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const id = (await params).course;
   const course = getDeckCourse(id) ?? getCourse(id);
-  return course ? { title: course.title, description: course.description } : {};
+  return course ? share(`course-${course.id}`, course.title, course.description) : {};
 }
 
 function DeckCoursePage({ course }: { course: DeckCourse }) {

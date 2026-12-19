@@ -1,15 +1,11 @@
-import type { Metadata } from 'next';
+import { share } from '@/lib/share';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { courses, levelLabel } from '@/lib/courses';
 import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 
-export const metadata: Metadata = {
-  title: 'Cours en ligne',
-  description:
-    'Six cours complets, chapitre par chapitre (algorithmique, développement web, intelligence artificielle, programmation orientée objet, développement logiciel professionnel, réalité étendue), et six parcours guidés avec quiz.',
-};
+export const metadata = share('cours', 'Cours en ligne', 'Six cours complets et six parcours guidés avec quiz, en accès libre.');
 
 export default function TeachingPage() {
   return (

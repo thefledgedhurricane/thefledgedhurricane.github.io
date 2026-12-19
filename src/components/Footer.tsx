@@ -10,6 +10,7 @@ const columns = [
       { label: 'Cours en ligne', href: '/enseignement/' },
       { label: 'Travaux pratiques et certificats', href: '/enseignement/algorithmique-programmation/tp/' },
       { label: 'Publications', href: '/#publications' },
+      { label: 'Articles', href: '/articles/' },
     ],
   },
   {

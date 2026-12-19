@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
+import { share } from '@/lib/share';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TpBoard from '@/components/tp/TpBoard';
 import { TP_COURSE } from '@/lib/tp';
 
-export const metadata: Metadata = {
-  title: 'Travaux pratiques et certificats',
-  description: 'TP de Python et de langage C corrigés automatiquement, avec un certificat par langage.',
-};
+export const metadata = share('tp', 'Travaux pratiques et certificats', 'TP de Python et de langage C corrigés automatiquement, avec un certificat par langage.');
 
 export const dynamicParams = false;
 export const generateStaticParams = () => [{ course: TP_COURSE }];

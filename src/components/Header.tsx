@@ -5,6 +5,7 @@ const nav = [
   { href: '/#recherche', label: 'Recherche' },
   { href: '/#publications', label: 'Publications' },
   { href: '/enseignement/', label: 'Enseignement' },
+  { href: '/articles/', label: 'Articles' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -22,7 +23,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
       <nav aria-label="Navigation principale">
         <ul className="flex items-center gap-4 text-[14px] sm:gap-8 sm:text-[15px]">
           {nav.map((item) => (
-            <li key={item.href} className={item.href === '/#publications' ? 'hidden md:block' : ''}>
+            <li key={item.href} className={item.href === '/#publications' ? 'hidden md:block' : item.href === '/#recherche' ? 'hidden sm:block' : ''}>
               <Link href={item.href} data-scramble className={`u-link ${overlay ? '' : 'text-ink-600 hover:text-ink-900'}`}>
                 {item.label}
               </Link>
