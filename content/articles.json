@@ -1,5 +1,168 @@
 [
   {
+    "slug": "installer-c-python-java-javascript",
+    "title": "Débutant : installer C, Python, Java et JavaScript sous Windows",
+    "date": "2026-12-19",
+    "description": "Un éditeur, quatre langages, et pour chacun : où télécharger, quoi faire, comment vérifier avec un premier programme.",
+    "visual": [
+      "VS Code",
+      "Python",
+      "C avec GCC",
+      "Java",
+      "JavaScript"
+    ],
+    "blocks": [
+      {
+        "p": "Avant d’écrire un programme, il faut deux choses : un éditeur pour taper le code, et l’outil du langage pour l’exécuter. Ce guide vise Windows 10 ou 11. Installez seulement les langages dont vous avez besoin. Les captures viennent des sites officiels et datent de décembre 2026 : les numéros de version changent, la démarche reste."
+      },
+      {
+        "h": "Avant de commencer : le terminal"
+      },
+      {
+        "p": "Le terminal est la fenêtre où l’on tape des commandes. Ouvrez le menu Démarrer, tapez « PowerShell » et validez. Après chaque installation, fermez-le puis rouvrez-le : un terminal déjà ouvert ne voit pas les nouveaux programmes."
+      },
+      {
+        "h": "1. L’éditeur : Visual Studio Code"
+      },
+      {
+        "p": "Sur code.visualstudio.com/Download, cliquez sur le bouton « Download » de la colonne Windows, puis lancez le fichier téléchargé."
+      },
+      {
+        "img": "/articles/installation/vscode.jpg",
+        "alt": "Page de téléchargement de Visual Studio Code avec le bouton Download pour Windows",
+        "source": "code.visualstudio.com/Download"
+      },
+      {
+        "p": "Ouvrez VS Code, puis le panneau Extensions (Ctrl+Maj+X). Ajoutez celles de vos langages : « Python », « C/C++ » (toutes deux de Microsoft) et « Extension Pack for Java ». JavaScript fonctionne sans extension."
+      },
+      {
+        "h": "2. Python"
+      },
+      {
+        "p": "Sur python.org/downloads/windows, choisissez « Latest Python install manager », puis « Download Installer (MSIX) ». Double-cliquez sur le fichier et choisissez « Install »."
+      },
+      {
+        "img": "/articles/installation/python.jpg",
+        "alt": "Page Python Releases for Windows avec le lien Latest Python install manager",
+        "source": "python.org/downloads/windows"
+      },
+      {
+        "p": "Dans un nouveau terminal, tapez la commande suivante. La première fois, le gestionnaire peut proposer d’installer Python : acceptez."
+      },
+      {
+        "code": "python --version"
+      },
+      {
+        "p": "Vous devez voir « Python » suivi d’un numéro. Créez ensuite le fichier bonjour.py :"
+      },
+      {
+        "code": "print(\"Bonjour\")"
+      },
+      {
+        "code": "python bonjour.py"
+      },
+      {
+        "h": "3. Langage C : le compilateur GCC"
+      },
+      {
+        "p": "Windows ne fournit pas de compilateur C. MSYS2 en installe un. Sur msys2.org, téléchargez le fichier msys2-x86_64, lancez-le et gardez le dossier proposé, C:\\msys64."
+      },
+      {
+        "img": "/articles/installation/c-msys2.jpg",
+        "alt": "Site MSYS2 : bouton de téléchargement et fenêtre de choix du dossier d’installation",
+        "source": "msys2.org"
+      },
+      {
+        "p": "À la fin, un terminal MSYS2 s’ouvre. Tapez-y cette commande et validez les questions :"
+      },
+      {
+        "code": "pacman -S mingw-w64-ucrt-x86_64-gcc"
+      },
+      {
+        "p": "Il reste à dire à Windows où se trouve le compilateur. Dans la recherche Windows, ouvrez « Modifier les variables d’environnement pour votre compte ». Sélectionnez « Path », puis « Modifier », « Nouveau », et ajoutez :"
+      },
+      {
+        "code": "C:\\msys64\\ucrt64\\bin"
+      },
+      {
+        "p": "Validez, rouvrez PowerShell, puis vérifiez :"
+      },
+      {
+        "code": "gcc --version"
+      },
+      {
+        "p": "Créez bonjour.c :"
+      },
+      {
+        "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Bonjour\\n\");\n    return 0;\n}"
+      },
+      {
+        "p": "En C, on compile d’abord, puis on exécute le programme obtenu :"
+      },
+      {
+        "code": "gcc bonjour.c -o bonjour\n.\\bonjour"
+      },
+      {
+        "h": "4. Java"
+      },
+      {
+        "p": "Il faut un JDK, qui contient le compilateur. Sur adoptium.net, cliquez sur « Download Temurin » (version LTS, c’est-à-dire suivie longtemps), puis lancez l’installateur."
+      },
+      {
+        "img": "/articles/installation/java.jpg",
+        "alt": "Site Adoptium avec le bouton Download Temurin pour Windows",
+        "source": "adoptium.net"
+      },
+      {
+        "code": "java -version\njavac -version"
+      },
+      {
+        "p": "Créez Bonjour.java. Le nom du fichier doit être celui de la classe, majuscule comprise :"
+      },
+      {
+        "code": "public class Bonjour {\n    public static void main(String[] args) {\n        System.out.println(\"Bonjour\");\n    }\n}"
+      },
+      {
+        "code": "javac Bonjour.java\njava Bonjour"
+      },
+      {
+        "h": "5. JavaScript : Node.js"
+      },
+      {
+        "p": "Le navigateur exécute déjà JavaScript. Node.js permet de l’exécuter dans le terminal. Sur nodejs.org/en/download, gardez la version LTS, descendez jusqu’au bouton « Windows Installer (.msi) » et lancez le fichier."
+      },
+      {
+        "img": "/articles/installation/node.jpg",
+        "alt": "Page de téléchargement de Node.js avec le bouton Windows Installer (.msi)",
+        "source": "nodejs.org/en/download"
+      },
+      {
+        "code": "node -v"
+      },
+      {
+        "p": "Créez bonjour.js :"
+      },
+      {
+        "code": "console.log(\"Bonjour\");"
+      },
+      {
+        "code": "node bonjour.js"
+      },
+      {
+        "h": "Si une commande « n’est pas reconnue »"
+      },
+      {
+        "p": "Fermez et rouvrez le terminal. Si le message reste, le dossier du programme manque dans la variable Path : ajoutez-le comme pour GCC. Lisez le message d’erreur en entier : il nomme la commande que Windows ne trouve pas."
+      },
+      {
+        "h": "Pour lancer un fichier au bon endroit"
+      },
+      {
+        "p": "Le terminal travaille dans un dossier précis. Dans VS Code, faites « Fichier », « Ouvrir le dossier », puis « Terminal », « Nouveau terminal » : il s’ouvre directement dans le dossier de vos fichiers."
+      }
+    ]
+  },
+  {
     "slug": "etude-de-cas-lire-un-enonce",
     "title": "Étude de cas : lire un énoncé mot par mot",
     "date": "2026-12-19",

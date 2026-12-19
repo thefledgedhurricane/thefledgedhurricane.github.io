@@ -35,7 +35,12 @@ export default async function ArticlePage({ params }: Params) {
           <p className="num mt-4 text-[14px] text-ink-500">Ihababdelbasset Annaki, {frDate(a.date)}</p>
           <img src={`/og/article-${a.slug}.png`} alt="" width={1200} height={627} className="mt-8 w-full rounded-xl" />
           {a.blocks.map((b, i) =>
-            b.enonce ? (
+            b.img ? (
+              <figure key={i} className="mt-6">
+                <img src={b.img} alt={b.alt} width={571} height={400} loading="lazy" className="w-full rounded-xl border border-ink-200" />
+                <figcaption className="mt-2 text-[13px] text-ink-500">Capture : {b.source}</figcaption>
+              </figure>
+            ) : b.enonce ? (
               <Enonce key={i} parts={b.enonce} />
             ) : b.h ? (
               <h2 key={i} className="mt-10 text-2xl">{b.h}</h2>
