@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import CourseLessons from '@/components/lms/CourseLessons';
 import { courses, getCourse, levelLabel, difficultyLabel } from '@/lib/courses';
 import { deckCourses, getDeckCourse, deckLevelLabel, sectionCount, correctionCount, type DeckCourse } from '@/lib/decks';
+import { TP_COURSE } from '@/lib/tp';
 import DeckCourseSessions, { CourseMap } from '@/components/lms/DeckCourse';
 
 type Params = { params: Promise<{ course: string }> };
@@ -42,6 +43,11 @@ function DeckCoursePage({ course }: { course: DeckCourse }) {
               <div className="lg:col-span-7">
                 <h1 className="text-[clamp(2.6rem,6vw,5.2rem)] leading-[1.02] text-paper">{course.title}</h1>
                 <p className="mt-8 max-w-measure text-lg text-navy-100">{course.description}</p>
+                {course.id === TP_COURSE && (
+                  <Link href={`/enseignement/${course.id}/tp/`} className="btn-light mt-8">
+                    TP corrigés et certificat
+                  </Link>
+                )}
                 <dl className="num mt-10 flex flex-wrap gap-x-10 gap-y-4">
                   {stats.map((s) => (
                     <div key={s.k}>

@@ -97,3 +97,11 @@ Chaque séance se termine par un quiz de cinq questions (70 % pour la valider), 
 ```
 python scripts/quizzes/build.py
 ```
+
+## TP corrigés et certificats
+
+Les TP de Python et de C du cours d’algorithmique sont sur `/enseignement/algorithmique-programmation/tp/`.
+Énoncés et tests : `src/lib/tp.ts`. Le code de l’étudiant s’exécute dans son navigateur : Python avec
+Pyodide, C avec clang en WebAssembly (`public/tp/`, chargés depuis jsDelivr). Le certificat d’un langage
+s’ouvre quand tous ses TP passent ; la page les réexécute avant de l’afficher. Sans serveur, ce certificat
+est une attestation d’auto-formation : il n’est pas vérifiable par un tiers.

@@ -174,3 +174,25 @@ html.intro .intro-panel {
   background-size: calc(var(--rule) * 100%) 1px;
   background-position: 0 0;
 }
+
+/* Printing a certificate: the certificate alone, on one landscape page. */
+@media print {
+  body:has(.certificate) * {
+    visibility: hidden;
+  }
+  body:has(.certificate) .certificate,
+  body:has(.certificate) .certificate * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .certificate {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}
