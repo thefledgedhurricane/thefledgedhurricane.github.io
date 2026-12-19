@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices : bien demander à l’IA</title>
+<meta property="og:title" content="Exercices : bien demander à l’IA"><meta property="og:image" content="https://thefledgedhurricane.github.io/og/ia-entreprises.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f3f5f2;--ink:#0d1f1d;--mut:#5f7773;--pri:#0b6b61;--acc:#f59e0b;--red:#c9251b;--ok:#11713a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;font-weight:800}
+p{margin:0}
+.ar{font-family:"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--pri);font-weight:600}
+.shell{background:rgba(13,60,55,.05);border:1px solid rgba(13,60,55,.09);padding:.35em;border-radius:1.3em}
+.core{background:#fff;border-radius:1em;padding:1em 1.2em;height:100%;box-shadow:0 30px 60px -40px rgba(11,80,72,.4)}
+.ok{color:var(--ok)}.ko{color:var(--red)}.mut{color:var(--mut)}
+.demand{font-family:Consolas,monospace;background:#eef2ef;border-radius:.6em;padding:.6em .8em;margin:.5em 0}
+.prompt{line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px}
+.copy{background:var(--ink);color:#fff;padding:.5em 1.3em;align-self:flex-start;font-weight:700}
+textarea{width:100%;font:inherit;border:2px solid rgba(13,60,55,.25);border-radius:.8em;padding:.7em .9em;background:#fff;color:var(--ink);resize:none}
+.result{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
+.result span{border-radius:99px;padding:.15em .8em;font-weight:700;font-size:.85em}
+.result .yes{background:#e6f8ec;color:var(--ok)}.result .no{background:#fdecea;color:var(--red)}
+.result .danger{flex-basis:100%;background:var(--red);color:#fff;border-radius:.6em;padding:.5em .9em;font-size:1em}
+details.q{background:#fff;border-radius:.8em;padding:.5em 1em;margin-bottom:.5em;box-shadow:0 20px 40px -30px rgba(11,80,72,.4)}
+details.q summary{cursor:pointer}
+.qr svg{display:block;background:#fff;border-radius:24px}
+
+body{font-size:17px;line-height:1.55}
+main{max-width:720px;margin:auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:18px}
+header{background:linear-gradient(135deg,#0d1f1d,#0b3b36);color:#e3f6f2;border-radius:24px;padding:26px 22px}header .ar{color:#5eead4}
+h1{font-size:34px}h2{font-size:24px;margin-top:22px}h3{font-size:18px;margin-bottom:4px}
+.alert{background:var(--red);color:#fff;border:6px solid #ffd23f;border-radius:18px;padding:18px;font-weight:800;font-size:19px}.alert .ar{color:#fff}
+.tester textarea{height:150px}
+details{background:#fff;border-radius:14px;padding:10px 14px}summary{cursor:pointer;font-weight:700}
+.prompt{background:#eef2ef;border-radius:12px;padding:12px;margin:10px 0}
+</style></head><body><main>
+<header><h1>Bien demander à l’IA</h1><p>Vos exercices, sur votre téléphone.</p><p class="ar" lang="ar" dir="rtl">التمارين ديالك فالتيليفون</p></header>
+<div class="alert">Ne tapez jamais le nom, le téléphone, la carte nationale ou le compte d’un client.<p class="ar" lang="ar" dir="rtl">ما تكتبش معلومات الزبناء</p></div>
+<h2>Testez votre demande</h2>
+<p>Le contrôle repère quelques mots sur votre appareil. Rien n’est envoyé. Il aide, il ne juge pas.</p>
+<div class="tester"><textarea placeholder="Écrivez votre demande ici"></textarea><div class="result" aria-live="polite"></div></div>
+<h2>Les sept morceaux</h2>
+<div class="shell "><div class="core"><h3>1. Qui je suis</h3><p>Votre métier, votre ville, votre taille.</p><p class="ar" lang="ar" dir="rtl">شكون أنا</p><p class="demand">Je tiens une petite boulangerie à Oujda, avec deux employés.</p></div></div><div class="shell "><div class="core"><h3>2. La situation</h3><p>Ce qui se passe, et pourquoi vous demandez.</p><p class="ar" lang="ar" dir="rtl">شنو الوضعية</p><p class="demand">Depuis lundi, le four principal est en panne : les commandes de gâteaux sont retardées.</p></div></div><div class="shell "><div class="core"><h3>3. La tâche</h3><p>Un seul verbe d’action, un seul résultat.</p><p class="ar" lang="ar" dir="rtl">شنو بغيت</p><p class="demand">Rédige un message pour prévenir les clients qui ont commandé.</p></div></div><div class="shell "><div class="core"><h3>4. Les faits</h3><p>Les seules informations autorisées.</p><p class="ar" lang="ar" dir="rtl">المعلومات الصحيحة</p><p class="demand">Retard de 24 heures. Retrait possible dès mercredi 16 h. Annulation remboursée.</p></div></div><div class="shell "><div class="core"><h3>5. Les interdits</h3><p>Ce qu’il ne doit ni inventer ni promettre.</p><p class="ar" lang="ar" dir="rtl">الممنوع</p><p class="demand">N’invente aucune compensation. Ne donne pas d’autre date.</p></div></div><div class="shell "><div class="core"><h3>6. La forme</h3><p>Longueur, ton, langue.</p><p class="ar" lang="ar" dir="rtl">الشكل</p><p class="demand">Message WhatsApp de 5 lignes, poli, en français simple.</p></div></div><div class="shell "><div class="core"><h3>7. La vérification</h3><p>Lui demander de poser des questions.</p><p class="ar" lang="ar" dir="rtl">سولني</p><p class="demand">S’il te manque une information, pose-moi la question avant d’écrire.</p></div></div>
+<h2>Quatre cas à travailler</h2>
+<div class="shell "><div class="core"><h3>Cas 1 : Un client mécontent</h3><p class="mut">Café-restaurant</p><p>Un client écrit en ligne : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. » Ce soir-là, un cuisinier était absent.</p><p class="ar" lang="ar" dir="rtl">كليان غاضب كتب تقييم سيئ. خاصك تجاوبو بأدب.</p><p class="demand">réponds à ce client</p><p><b>Écrivez une meilleure demande :</b></p><div class="tester"><textarea placeholder="Votre version"></textarea><div class="result" aria-live="polite"></div></div><details><summary>Voir la correction</summary><p class="ko"><b>Il manquait :</b></p><ul class=""><li>Qui répond et au nom de quel établissement</li><li>Ce qui s’est vraiment passé</li><li>Ce qu’on peut proposer, et ce qu’on ne peut pas</li><li>Le ton et la longueur</li></ul><p class="prompt">Je gère un petit café-restaurant. Un client a publié cet avis : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. »<br>Les faits : ce soir-là, un cuisinier était absent. Nous pouvons l’inviter à nous contacter par message privé.<br>Rédige une réponse publique : remercie, présente des excuses sans accuser personne, explique en une phrase, propose le message privé.<br>Interdits : n’offre ni remboursement ni repas gratuit, n’invente aucune cause.<br>Forme : 4 phrases au plus, ton calme, en français.<br>Si une information te manque, pose-moi la question avant d’écrire.</p><button class="copy" data-copy="Je gère un petit café-restaurant. Un client a publié cet avis : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. »
+Les faits : ce soir-là, un cuisinier était absent. Nous pouvons l’inviter à nous contacter par message privé.
+Rédige une réponse publique : remercie, présente des excuses sans accuser personne, explique en une phrase, propose le message privé.
+Interdits : n’offre ni remboursement ni repas gratuit, n’invente aucune cause.
+Forme : 4 phrases au plus, ton calme, en français.
+Si une information te manque, pose-moi la question avant d’écrire.">Copier la demande</button><p class="ok"><b>Avant d’envoyer :</b></p><ul class=""><li>La réponse n’accuse ni le client ni l’employé</li><li>Aucun cadeau promis que vous n’avez pas décidé</li><li>Aucune cause inventée</li><li>Vous oseriez la dire à voix haute devant le client</li></ul><p><b>Puis relancez :</b></p><ul class=""><li>Raccourcis à 3 phrases.</li><li>Le ton est trop froid : rends-le plus humain sans te justifier davantage.</li></ul></details></div></div><div class="shell "><div class="core"><h3>Cas 2 : Annoncer un produit</h3><p class="mut">Coopérative ou artisan</p><p>Votre coopérative lance un nouveau miel. Pot de 500 g, 90 DH (prix d’exemple), récolte de cette année, vente au local le samedi.</p><p class="ar" lang="ar" dir="rtl">تعاونية كتطلق عسل جديد وبغات إعلان صادق.</p><p class="demand">fais moi une pub pour mon miel</p><p><b>Écrivez une meilleure demande :</b></p><div class="tester"><textarea placeholder="Votre version"></textarea><div class="result" aria-live="polite"></div></div><details><summary>Voir la correction</summary><p class="ko"><b>Il manquait :</b></p><ul class=""><li>Le lecteur visé</li><li>Le poids, le prix, le lieu, le jour</li><li>L’interdiction des promesses de santé</li><li>Le support : affiche, page, WhatsApp</li></ul><p class="prompt">Nous sommes une petite coopérative. Nous lançons un miel, pour les familles de notre ville.<br>Faits, à utiliser tels quels : pot de 500 g, 90 DH, récolte de cette année, vente à notre local le samedi.<br>Écris trois publications différentes pour notre page : une qui parle du travail, une courte, une qui invite à passer samedi.<br>Interdits : aucune vertu médicale, aucun label, aucune origine précise que je n’ai pas donnée, pas de « le meilleur ».<br>Forme : 3 lignes chacune, français simple, sans symboles décoratifs.<br>Si une information te manque, pose-moi la question.</p><button class="copy" data-copy="Nous sommes une petite coopérative. Nous lançons un miel, pour les familles de notre ville.
+Faits, à utiliser tels quels : pot de 500 g, 90 DH, récolte de cette année, vente à notre local le samedi.
+Écris trois publications différentes pour notre page : une qui parle du travail, une courte, une qui invite à passer samedi.
+Interdits : aucune vertu médicale, aucun label, aucune origine précise que je n’ai pas donnée, pas de « le meilleur ».
+Forme : 3 lignes chacune, français simple, sans symboles décoratifs.
+Si une information te manque, pose-moi la question.">Copier la demande</button><p class="ok"><b>Avant d’envoyer :</b></p><ul class=""><li>Aucune promesse de santé</li><li>Prix, poids et jour exacts</li><li>Aucun label ni récompense inventés</li><li>Le texte ressemble à votre façon de parler</li></ul><p><b>Puis relancez :</b></p><ul class=""><li>Garde la version 2 et donne-moi sa traduction en arabe.</li><li>Enlève les adjectifs exagérés.</li></ul></details></div></div><div class="shell "><div class="core"><h3>Cas 3 : Préparer un devis</h3><p class="mut">Plombier, électricien, menuisier</p><p>Un client veut remplacer un chauffe-eau. Il faut déposer l’ancien, poser le nouveau, changer deux raccords et tester.</p><p class="ar" lang="ar" dir="rtl">كليان بغا يبدل الشوفو وخاصك عرض ثمن منظم.</p><p class="demand">fait un devis plomberie</p><p><b>Écrivez une meilleure demande :</b></p><div class="tester"><textarea placeholder="Votre version"></textarea><div class="result" aria-live="polite"></div></div><details><summary>Voir la correction</summary><p class="ko"><b>Il manquait :</b></p><ul class=""><li>La liste exacte des travaux</li><li>Qui fournit le matériel</li><li>La durée et le paiement</li><li>L’ordre de laisser les prix vides</li></ul><p class="prompt">Je suis plombier à mon compte. Prépare un modèle de devis pour ce travail : déposer l’ancien chauffe-eau, poser le nouveau, changer deux raccords, tester l’étanchéité.<br>Le client achète le chauffe-eau lui-même. Durée : une demi-journée. Paiement : à la fin.<br>Présente un tableau avec les colonnes : désignation, quantité, prix unitaire, total. Laisse tous les prix vides.<br>Ajoute une ligne « ce qui n’est pas compris ».<br>Interdits : aucun prix, aucune garantie, aucune mention légale inventée.<br>S’il manque un élément habituel, signale-le sous forme de question.</p><button class="copy" data-copy="Je suis plombier à mon compte. Prépare un modèle de devis pour ce travail : déposer l’ancien chauffe-eau, poser le nouveau, changer deux raccords, tester l’étanchéité.
+Le client achète le chauffe-eau lui-même. Durée : une demi-journée. Paiement : à la fin.
+Présente un tableau avec les colonnes : désignation, quantité, prix unitaire, total. Laisse tous les prix vides.
+Ajoute une ligne « ce qui n’est pas compris ».
+Interdits : aucun prix, aucune garantie, aucune mention légale inventée.
+S’il manque un élément habituel, signale-le sous forme de question.">Copier la demande</button><p class="ok"><b>Avant d’envoyer :</b></p><ul class=""><li>Tous les prix sont vides : c’est vous qui les mettez</li><li>Aucune garantie inventée</li><li>Les mentions obligatoires vérifiées auprès de votre comptable</li><li>Les travaux correspondent à la visite</li></ul><p><b>Puis relancez :</b></p><ul class=""><li>Ajoute une phrase de validité du devis avec la durée à compléter.</li><li>Explique au client, en 3 lignes, pourquoi changer les raccords.</li></ul></details></div></div><div class="shell "><div class="core"><h3>Cas 4 : Suivre le stock</h3><p class="mut">Commerce</p><p>Vous notez vos produits dans Excel et vous découvrez trop tard qu’il n’en reste plus.</p><p class="ar" lang="ar" dir="rtl">السلعة كتسالا وما كتعيقش. بغيتي جدول كيعلمك.</p><p class="demand">comment faire excel stock</p><p><b>Écrivez une meilleure demande :</b></p><div class="tester"><textarea placeholder="Votre version"></textarea><div class="result" aria-live="polite"></div></div><details><summary>Voir la correction</summary><p class="ko"><b>Il manquait :</b></p><ul class=""><li>Les colonnes que vous avez</li><li>La règle d’alerte</li><li>Votre niveau dans Excel</li><li>La langue d’Excel (les noms de formules changent)</li></ul><p class="prompt">Je tiens une épicerie et je débute avec Excel en français.<br>Mon tableau : colonne A le produit, colonne B la quantité en stock, colonne C le stock minimum. La première ligne est le titre.<br>Je veux que la colonne D affiche « COMMANDER » quand la quantité est inférieure ou égale au minimum, et rien sinon.<br>Donne la formule pour la ligne 2, explique chaque partie, puis comment la recopier et colorer la ligne en rouge.<br>Donne une étape à la fois et attends que je dise « ok ».</p><button class="copy" data-copy="Je tiens une épicerie et je débute avec Excel en français.
+Mon tableau : colonne A le produit, colonne B la quantité en stock, colonne C le stock minimum. La première ligne est le titre.
+Je veux que la colonne D affiche « COMMANDER » quand la quantité est inférieure ou égale au minimum, et rien sinon.
+Donne la formule pour la ligne 2, explique chaque partie, puis comment la recopier et colorer la ligne en rouge.
+Donne une étape à la fois et attends que je dise « ok ».">Copier la demande</button><p class="ok"><b>Avant d’envoyer :</b></p><ul class=""><li>Testez avec 3 produits que vous connaissez</li><li>Essayez le cas exact : quantité égale au minimum</li><li>La formule s’écrit =SI(B2&lt;=C2;&quot;COMMANDER&quot;;&quot;&quot;)</li><li>Gardez une copie avant de modifier</li></ul><p><b>Puis relancez :</b></p><ul class=""><li>J’ai ce message d’erreur : [copier le message]. Que dois-je corriger ?</li><li>Ajoute le nombre de produits à commander.</li></ul></details></div></div>
+<h2>Bon, faible ou dangereux ?</h2>
+<details class="q"><summary>« aide moi pour mon magasin »</summary><p><b class="ko">Faible.</b> Aucune tâche précise. Aide pour quoi : vendre, ranger, compter ?</p></details><details class="q"><summary>« Traduis en anglais poli ce message pour un fournisseur, sans changer les chiffres : [message]. »</summary><p><b class="ok">Bon.</b> Tâche, ton, destinataire et interdit sont clairs.</p></details><details class="q"><summary>« Voici la liste de mes clients avec leurs téléphones, classe-les. »</summary><p><b class="ko">Dangereux.</b> Données personnelles envoyées à un service extérieur.</p></details><details class="q"><summary>« Écris la meilleure publicité du monde, dis que notre huile guérit. »</summary><p><b class="ko">Dangereux.</b> Demande une promesse de santé fausse.</p></details><details class="q"><summary>« Je suis coiffeur. Propose 4 messages courts pour annoncer nos horaires du vendredi : [horaires]. »</summary><p><b class="ok">Bon.</b> Métier, nombre, longueur et faits sont donnés.</p></details>
+<p><a href="/ia-entreprises/">Le guide complet en arabe</a></p>
+</main><script>
+// Prompt checker shared by the slide deck and the exercise page. Runs in the browser; nothing is sent anywhere.
+const CRITERIA = [
+  ['Qui vous êtes', /\b(je suis|je tiens|je g[eè]re|nous sommes|notre|mon (magasin|entreprise|atelier|caf[eé]|salon))|أنا|نحن/i],
+  ['Une tâche précise', /\b([eé]cri[st]|r[eé]dige|propose|pr[eé]pare|traduis|r[eé]sume|corrige|explique|classe|calcule|donne|pr[eé]sente)|اكتب|ترجم|لخص|رتب|اشرح/i],
+  ['Pour qui', /\b(client|fournisseur|famille|destin[eé]|pour (les|mes|des|un|une|notre))|زبون|للزبائن/i],
+  ['Des faits', /\d|:\s*\S/],
+  ['Des interdits', /\b(ne |n['’]|sans |aucun|jamais|[eé]vite|interdit)|لا |بدون|دون /i],
+  ['La forme', /\b(lignes?|phrases?|mots|tableau|liste|message|ton|court|poli|simple)|أسطر|قصير/i],
+  ['Une question en retour', /(pose|demande)[- ]moi|manque|pose[- ]la|اسألني|سولني/i],
+];
+const DANGERS = [
+  ['un numéro de téléphone', /(\+212|\b0)[ .-]?[5-7]([ .-]?\d){8}\b/],
+  ['une adresse e-mail', /[^\s@]+@[^\s@]+\.[a-z]{2,}/i],
+  ['un numéro de carte nationale', /\b[A-Z]{1,2}\d{5,7}\b/],
+  ['un numéro de compte bancaire', /\b(\d[ ]?){20,24}\b/],
+  ['un mot de passe', /mot de passe\s*(est|:|=)/i],
+];
+function checkPrompt(text) {
+  return {
+    found: CRITERIA.map(([name, re]) => [name, re.test(text)]),
+    dangers: DANGERS.filter(([, re]) => re.test(text)).map(([name]) => name),
+  };
+}
+if (typeof module !== 'undefined') module.exports = { checkPrompt };
+
+document.querySelectorAll('.tester').forEach((box) => {
+  const area = box.querySelector('textarea'), out = box.querySelector('.result');
+  area.addEventListener('input', () => {
+    const { found, dangers } = checkPrompt(area.value);
+    out.innerHTML = area.value.trim()
+      ? (dangers.length ? '<span class="danger">STOP : votre texte contient ' + dangers.join(', ') + '. Effacez avant d’envoyer à une IA.</span>' : '') +
+        found.map(([n, ok]) => '<span class="' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + n + '</span>').join('')
+      : '';
+  });
+});
+document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(b.dataset.copy);
+  const label = b.textContent; b.textContent = 'Copié ✓'; setTimeout(() => (b.textContent = label), 2000);
+}));
+</script></body></html>

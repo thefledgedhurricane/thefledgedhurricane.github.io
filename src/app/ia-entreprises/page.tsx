@@ -90,19 +90,22 @@ function Item({ block }: { block: Block }) {
 }
 
 const lights = [
-  ['bg-emerald-50 border-emerald-500', '🟢', 'دعه يقوم بالعمل', 'أفكار، ترتيب نص، ترجمة أولية، صيغ Excel. خطأ صغير يُصلَح بسهولة.'],
-  ['bg-amber-50 border-amber-500', '🟡', 'هو يقترح وأنت تقرر', 'رسائل الزبائن، الإعلانات، عروض الأثمنة، التقارير. لا يخرج شيء دون مراجعتك.'],
-  ['bg-rose-50 border-rose-500', '🔴', 'الإنسان وحده', 'القرارات حول الأشخاص، الصحة، السلامة، القانون، الضرائب، التحويلات المالية.'],
+  ['bg-emerald-50 border-emerald-500', 'دعه يقوم بالعمل', 'أفكار، ترتيب نص، ترجمة أولية، صيغ Excel. خطأ صغير يُصلَح بسهولة.'],
+  ['bg-amber-50 border-amber-500', 'هو يقترح وأنت تقرر', 'رسائل الزبائن، الإعلانات، عروض الأثمنة، التقارير. لا يخرج شيء دون مراجعتك.'],
+  ['bg-rose-50 border-rose-500', 'الإنسان وحده', 'القرارات حول الأشخاص، الصحة، السلامة، القانون، الضرائب، التحويلات المالية.'],
 ];
 
 const journey = [
-  ['📣', 'أن يعرفك الزبون', 'منشورات وإعلانات'],
-  ['💬', 'أن تجيبه', 'أجوبة متكررة وترجمة'],
-  ['🧾', 'أن تبيع', 'عرض ثمن واضح'],
-  ['📦', 'أن تسلّم', 'مواعيد ورسائل الحالة'],
-  ['🔁', 'أن يعود', 'تذكير لمن وافق'],
-  ['📊', 'أن تسيّر', 'مخزون وجداول ومحاضر'],
+  ['أن يعرفك الزبون', 'منشورات وإعلانات'],
+  ['أن تجيبه', 'أجوبة متكررة وترجمة'],
+  ['أن تبيع', 'عرض ثمن واضح'],
+  ['أن تسلّم', 'مواعيد ورسائل الحالة'],
+  ['أن يعود', 'تذكير لمن وافق'],
+  ['أن تسيّر', 'مخزون وجداول ومحاضر'],
 ];
+
+/** Guard rails added to every sector request. */
+const guard = ' لا تخترع أي ثمن أو تاريخ أو معلومة. إذا نقصك شيء، اسألني قبل أن تكتب.';
 
 const Heading = ({ children }: { children: string }) => (
   <h2 className="text-2xl leading-snug text-ink-900 lg:text-3xl" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
@@ -117,18 +120,17 @@ function Sectors() {
         <Heading>أين تُدخل الذكاء الاصطناعي في مقاولتك</Heading>
         <p className="mt-3">اتبع رحلة الزبون، وابحث عن المحطة التي تضيّع فيها أكثر وقت.</p>
         <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {journey.map(([icon, stage, help], i) => (
+          {journey.map(([stage, help], i) => (
             <li key={stage} className="rounded-2xl border border-ink-200 p-4">
-              <span className="text-3xl" aria-hidden>{icon}</span>
               <span className="mt-1 block font-semibold text-ink-900">{i + 1}. {stage}</span>
               <span className="block text-[15px] leading-relaxed">{help}</span>
             </li>
           ))}
         </ol>
         <div className="mt-6 space-y-3">
-          {lights.map(([tone, dot, title, text]) => (
+          {lights.map(([tone, title, text]) => (
             <div key={title} className={`rounded-2xl border-s-8 p-4 ${tone}`}>
-              <p className="font-semibold text-ink-900"><span aria-hidden>{dot}</span> {title}</p>
+              <p className="font-semibold text-ink-900">{title}</p>
               <p className="text-[16px]">{text}</p>
             </div>
           ))}
@@ -142,7 +144,7 @@ function Sectors() {
           {sectors.map((s) => (
             <li key={s.id}>
               <a href={`#pme-${s.id}`} className="inline-block rounded-full border border-ink-200 px-4 py-1 text-[15px] hover:bg-ink-50">
-                <span aria-hidden>{s.icon}</span> {s.name}
+                {s.name}
               </a>
             </li>
           ))}
@@ -150,21 +152,21 @@ function Sectors() {
         {sectors.map((s) => (
           <article key={s.id} id={`pme-${s.id}`} className="mt-8 scroll-mt-6 overflow-hidden rounded-2xl border border-ink-200">
             <h3 className="bg-navy-900 px-5 py-3 text-xl text-paper" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
-              <span aria-hidden>{s.icon}</span> {s.name}
+              {s.name}
             </h3>
             <ul>
               {s.items.map(([problem, help, prompt]) => (
                 <li key={problem} className="border-b border-ink-200 p-5">
                   <p className="font-semibold text-ink-900">المشكل: {problem}</p>
                   <p>دور الذكاء الاصطناعي: {help}.</p>
-                  <p className="mt-3 rounded-xl bg-ink-50 p-4 text-[16px] text-ink-900">{prompt}</p>
+                  <p className="mt-3 rounded-xl bg-ink-50 p-4 text-[16px] text-ink-900">{prompt + guard}</p>
                   <div className="mt-2">
-                    <CopyButton text={prompt} />
+                    <CopyButton text={prompt + guard} />
                   </div>
                 </li>
               ))}
             </ul>
-            <p className="bg-rose-50 px-5 py-3 text-[16px]"><strong>🔴 يبقى بيدك:</strong> {s.human}</p>
+            <p className="bg-rose-50 px-5 py-3 text-[16px]"><strong>يبقى بيدك:</strong> {s.human}</p>
           </article>
         ))}
       </section>
@@ -196,6 +198,7 @@ export default function SmallBusinessAiGuide() {
             <p className="mt-6 flex flex-wrap gap-3">
               <a href="#sectors" className="rounded-full bg-amber-400 px-6 py-2 font-semibold text-navy-900">اختر نشاطك</a>
               <a href="#first" className="rounded-full border border-paper px-6 py-2">أول استعمال</a>
+              <a href="/ia-entreprises/exercices/" className="rounded-full border border-paper px-6 py-2">تمارين الطلبات (بالفرنسية)</a>
             </p>
           </div>
           <nav aria-label="فهرس الدليل" className="mt-8 rounded-xl border border-ink-200 p-5">
@@ -214,6 +217,11 @@ export default function SmallBusinessAiGuide() {
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="mt-12 scroll-mt-6">
               <h2 className="text-2xl leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>{s.title}</h2>
+              {s.id === 'data' && (
+                <p role="alert" className="mt-4 rounded-2xl border-4 border-amber-400 bg-red-700 p-5 text-2xl font-bold leading-relaxed text-white">
+                  لا تكتب أبداً اسم زبون أو هاتفه أو بطاقته الوطنية أو حسابه البنكي.
+                </p>
+              )}
               {s.blocks.map((b, i) => (
                 <Item key={i} block={b} />
               ))}

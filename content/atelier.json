@@ -1,0 +1,52 @@
+{
+ "blocks": [
+  ["1","Qui je suis","Votre métier, votre ville, votre taille.","شكون أنا","Je tiens une petite boulangerie à Oujda, avec deux employés."],
+  ["2","La situation","Ce qui se passe, et pourquoi vous demandez.","شنو الوضعية","Depuis lundi, le four principal est en panne : les commandes de gâteaux sont retardées."],
+  ["3","La tâche","Un seul verbe d’action, un seul résultat.","شنو بغيت","Rédige un message pour prévenir les clients qui ont commandé."],
+  ["4","Les faits","Les seules informations autorisées.","المعلومات الصحيحة","Retard de 24 heures. Retrait possible dès mercredi 16 h. Annulation remboursée."],
+  ["5","Les interdits","Ce qu’il ne doit ni inventer ni promettre.","الممنوع","N’invente aucune compensation. Ne donne pas d’autre date."],
+  ["6","La forme","Longueur, ton, langue.","الشكل","Message WhatsApp de 5 lignes, poli, en français simple."],
+  ["7","La vérification","Lui demander de poser des questions.","سولني","S’il te manque une information, pose-moi la question avant d’écrire."]
+ ],
+ "cases": [
+  {"id":"reclamation","title":"Un client mécontent","job":"Café-restaurant",
+   "story":"Un client écrit en ligne : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. » Ce soir-là, un cuisinier était absent.",
+   "arabic":"كليان غاضب كتب تقييم سيئ. خاصك تجاوبو بأدب.",
+   "bad":"réponds à ce client",
+   "missing":["Qui répond et au nom de quel établissement","Ce qui s’est vraiment passé","Ce qu’on peut proposer, et ce qu’on ne peut pas","Le ton et la longueur"],
+   "good":"Je gère un petit café-restaurant. Un client a publié cet avis : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. »\nLes faits : ce soir-là, un cuisinier était absent. Nous pouvons l’inviter à nous contacter par message privé.\nRédige une réponse publique : remercie, présente des excuses sans accuser personne, explique en une phrase, propose le message privé.\nInterdits : n’offre ni remboursement ni repas gratuit, n’invente aucune cause.\nForme : 4 phrases au plus, ton calme, en français.\nSi une information te manque, pose-moi la question avant d’écrire.",
+   "check":["La réponse n’accuse ni le client ni l’employé","Aucun cadeau promis que vous n’avez pas décidé","Aucune cause inventée","Vous oseriez la dire à voix haute devant le client"],
+   "follow":["Raccourcis à 3 phrases.","Le ton est trop froid : rends-le plus humain sans te justifier davantage."]},
+  {"id":"publication","title":"Annoncer un produit","job":"Coopérative ou artisan",
+   "story":"Votre coopérative lance un nouveau miel. Pot de 500 g, 90 DH (prix d’exemple), récolte de cette année, vente au local le samedi.",
+   "arabic":"تعاونية كتطلق عسل جديد وبغات إعلان صادق.",
+   "bad":"fais moi une pub pour mon miel",
+   "missing":["Le lecteur visé","Le poids, le prix, le lieu, le jour","L’interdiction des promesses de santé","Le support : affiche, page, WhatsApp"],
+   "good":"Nous sommes une petite coopérative. Nous lançons un miel, pour les familles de notre ville.\nFaits, à utiliser tels quels : pot de 500 g, 90 DH, récolte de cette année, vente à notre local le samedi.\nÉcris trois publications différentes pour notre page : une qui parle du travail, une courte, une qui invite à passer samedi.\nInterdits : aucune vertu médicale, aucun label, aucune origine précise que je n’ai pas donnée, pas de « le meilleur ».\nForme : 3 lignes chacune, français simple, sans symboles décoratifs.\nSi une information te manque, pose-moi la question.",
+   "check":["Aucune promesse de santé","Prix, poids et jour exacts","Aucun label ni récompense inventés","Le texte ressemble à votre façon de parler"],
+   "follow":["Garde la version 2 et donne-moi sa traduction en arabe.","Enlève les adjectifs exagérés."]},
+  {"id":"devis","title":"Préparer un devis","job":"Plombier, électricien, menuisier",
+   "story":"Un client veut remplacer un chauffe-eau. Il faut déposer l’ancien, poser le nouveau, changer deux raccords et tester.",
+   "arabic":"كليان بغا يبدل الشوفو وخاصك عرض ثمن منظم.",
+   "bad":"fait un devis plomberie",
+   "missing":["La liste exacte des travaux","Qui fournit le matériel","La durée et le paiement","L’ordre de laisser les prix vides"],
+   "good":"Je suis plombier à mon compte. Prépare un modèle de devis pour ce travail : déposer l’ancien chauffe-eau, poser le nouveau, changer deux raccords, tester l’étanchéité.\nLe client achète le chauffe-eau lui-même. Durée : une demi-journée. Paiement : à la fin.\nPrésente un tableau avec les colonnes : désignation, quantité, prix unitaire, total. Laisse tous les prix vides.\nAjoute une ligne « ce qui n’est pas compris ».\nInterdits : aucun prix, aucune garantie, aucune mention légale inventée.\nS’il manque un élément habituel, signale-le sous forme de question.",
+   "check":["Tous les prix sont vides : c’est vous qui les mettez","Aucune garantie inventée","Les mentions obligatoires vérifiées auprès de votre comptable","Les travaux correspondent à la visite"],
+   "follow":["Ajoute une phrase de validité du devis avec la durée à compléter.","Explique au client, en 3 lignes, pourquoi changer les raccords."]},
+  {"id":"stock","title":"Suivre le stock","job":"Commerce",
+   "story":"Vous notez vos produits dans Excel et vous découvrez trop tard qu’il n’en reste plus.",
+   "arabic":"السلعة كتسالا وما كتعيقش. بغيتي جدول كيعلمك.",
+   "bad":"comment faire excel stock",
+   "missing":["Les colonnes que vous avez","La règle d’alerte","Votre niveau dans Excel","La langue d’Excel (les noms de formules changent)"],
+   "good":"Je tiens une épicerie et je débute avec Excel en français.\nMon tableau : colonne A le produit, colonne B la quantité en stock, colonne C le stock minimum. La première ligne est le titre.\nJe veux que la colonne D affiche « COMMANDER » quand la quantité est inférieure ou égale au minimum, et rien sinon.\nDonne la formule pour la ligne 2, explique chaque partie, puis comment la recopier et colorer la ligne en rouge.\nDonne une étape à la fois et attends que je dise « ok ».",
+   "check":["Testez avec 3 produits que vous connaissez","Essayez le cas exact : quantité égale au minimum","La formule s’écrit =SI(B2<=C2;\"COMMANDER\";\"\")","Gardez une copie avant de modifier"],
+   "follow":["J’ai ce message d’erreur : [copier le message]. Que dois-je corriger ?","Ajoute le nombre de produits à commander."]}
+ ],
+ "quiz": [
+  ["aide moi pour mon magasin","Faible","Aucune tâche précise. Aide pour quoi : vendre, ranger, compter ?"],
+  ["Traduis en anglais poli ce message pour un fournisseur, sans changer les chiffres : [message].","Bon","Tâche, ton, destinataire et interdit sont clairs."],
+  ["Voici la liste de mes clients avec leurs téléphones, classe-les.","Dangereux","Données personnelles envoyées à un service extérieur."],
+  ["Écris la meilleure publicité du monde, dis que notre huile guérit.","Dangereux","Demande une promesse de santé fausse."],
+  ["Je suis coiffeur. Propose 4 messages courts pour annoncer nos horaires du vendredi : [horaires].","Bon","Métier, nombre, longueur et faits sont donnés."]
+ ]
+}
