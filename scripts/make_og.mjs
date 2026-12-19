@@ -53,7 +53,16 @@ await card('site', 'Recherche et enseignement', 'Intelligence artificielle et r�
 await card('cours', 'Accès libre', 'Cours en ligne', ['Algorithmique', 'Développement web', 'Intelligence artificielle', 'Programmation objet', 'Réalité étendue']);
 await card('tp', 'Algorithmique et programmation', 'Travaux pratiques et certificats', ['Écrire le code en ligne', 'Python et langage C', 'Correction automatique', 'Méthode pas à pas', 'Certificat par langage']);
 await card('legal', 'Loi 09-08', 'Confidentialité et mentions légales', ['Données traitées', 'Vos droits', 'Articles de loi', 'Droits d’auteur']);
-await card('ia-entreprises', 'Orientations pratiques', 'L’IA pour les petites entreprises', ['Cinq usages pour démarrer', 'Un plan sur un mois', 'Protéger les données', 'Vérifier les réponses', 'Savoir ne pas l’utiliser']);
+await card('ia-entreprises-fr', 'Orientations pratiques', 'L’IA pour les petites entreprises', ['Cinq usages pour démarrer', 'Un plan sur un mois', 'Protéger les données', 'Vérifier les réponses', 'Savoir ne pas l’utiliser']);
+// Arabic card, mirrored: title on the right.
+const ar = (x, y, size, fill, s, weight = 400) =>
+  `<text x="${x}" y="${y}" direction="rtl" text-anchor="start" font-size="${size}" font-weight="${weight}" fill="${fill}">${s}</text>`;
+const points = ['ما هو الذكاء الاصطناعي', 'أول استعمال خطوة بخطوة', 'أمثلة حسب النشاط', 'حماية معطيات الزبائن', 'خطة ثلاثين يوماً'];
+await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" font-family="'Segoe UI', Tahoma, sans-serif">
+<rect width="1200" height="627" fill="#0B1E3B"/>
+${ar(1128, 110, 30, '#9DB1C6', 'دليل عملي')}${ar(1128, 230, 62, '#fff', 'الذكاء الاصطناعي', 600)}${ar(1128, 320, 62, '#fff', 'للمقاولات الصغرى', 600)}
+${points.map((p, i) => `<rect x="72" y="${120 + i * 80}" width="440" height="64" rx="12" fill="#132E55"/><rect x="504" y="${120 + i * 80}" width="8" height="64" rx="4" fill="#9DB1C6"/>${ar(480, 162 + i * 80, 26, '#EEF2F7', p)}`).join('')}
+<text x="1128" y="560" text-anchor="end" font-size="24" fill="#B3C3D9">Ihababdelbasset ANNAKI</text></svg>`)).png().toFile('public/og/ia-entreprises.png');
 await card('articles', 'Blog', 'Articles', read('content/articles.json').map((a) => a.title));
 
 for (const f of readdirSync('content/decks').filter((f) => f.endsWith('.json'))) {

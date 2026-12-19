@@ -1,89 +1,134 @@
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { share } from '@/lib/share';
+import { sections, type Block } from './content';
 
-export const metadata = share(
-  'ia-entreprises',
-  'L’IA pour les petites entreprises',
-  'Par où commencer, quels usages essayer, quelles données protéger : des orientations pratiques, sans jargon.',
-);
+const title = 'الذكاء الاصطناعي للمقاولات الصغرى: دليل عملي';
+const meta = share('ia-entreprises', title, 'دليل مبسط خطوة بخطوة للمقاولات الصغرى المغربية: البداية، الأمثلة، وحماية معطيات الزبائن.');
+export const metadata = { ...meta, openGraph: { ...meta.openGraph, locale: 'ar_MA' } };
 
-const uses = [
-  ['Répondre aux clients', 'Préparer des réponses aux questions qui reviennent. Une personne relit avant l’envoi.', 'Rédige une réponse polie à un client qui demande nos délais de livraison. Nos délais sont de [à compléter]. Cinq phrases au plus.'],
-  ['Écrire des textes commerciaux', 'Fiches produits, publications, annonces. Vous gardez les faits, l’outil propose la forme.', 'Propose trois versions courtes d’une annonce pour [produit]. Atouts réels : [liste]. N’invente aucune caractéristique.'],
-  ['Traduire et reformuler', 'Passer du français à l’arabe ou à l’anglais, simplifier un message. Faites relire ce qui engage l’entreprise.', 'Traduis ce message en anglais professionnel et signale les passages ambigus : [texte].'],
-  ['Résumer et classer', 'Comptes rendus, longs courriels, avis clients.', 'Classe ces avis en trois groupes, avec un exemple par groupe. Retire d’abord les noms : [avis].'],
-  ['Aider sur le tableur', 'Formules, tri, contrôle d’erreurs.', 'Dans mon tableur, la colonne B contient les prix et la colonne C les quantités. Donne la formule du total et explique-la.'],
-];
+function Item({ block }: { block: Block }) {
+  if ('p' in block) return <p className="mt-4">{block.p}</p>;
+  if ('note' in block) return <p className="mt-4 rounded-lg border-s-4 border-navy-700 bg-ink-50 p-4">{block.note}</p>;
+  if ('list' in block)
+    return (
+      <ul className="mt-4 list-disc space-y-2 ps-6">
+        {block.list.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+    );
+  if ('steps' in block)
+    return (
+      <ol className="mt-4 list-decimal space-y-3 ps-6 marker:font-semibold">
+        {block.steps.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ol>
+    );
+  if ('prompt' in block)
+    return (
+      <figure className="mt-4 rounded-xl border border-ink-200 p-4">
+        {block.label && <figcaption className="text-[15px] font-semibold text-navy-700">{block.label}</figcaption>}
+        <p className="mt-1 text-ink-900">{block.prompt}</p>
+      </figure>
+    );
+  if ('cards' in block)
+    return (
+      <dl className="mt-4 space-y-3">
+        {block.cards.map(([term, text]) => (
+          <div key={term} className="rounded-lg bg-ink-50 p-4">
+            <dt className="font-semibold text-ink-900">{term}</dt>
+            <dd className="mt-1">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  if ('links' in block)
+    return (
+      <ul className="mt-4 space-y-2">
+        {block.links.map(([url, label, why]) => (
+          <li key={url}>
+            <a href={url} target="_blank" rel="noopener" className="font-semibold text-navy-700 underline" dir="ltr">
+              {label}
+            </a>
+            : {why}
+          </li>
+        ))}
+      </ul>
+    );
+  const [head, ...rows] = block.table;
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-start text-[16px]">
+        <thead>
+          <tr className="border-b border-ink-900">
+            {head.map((h) => (
+              <th key={h} className="py-2 pe-3 text-start">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0] + row[1]} className="border-b border-ink-200 align-top">
+              {row.map((cell) => (
+                <td key={cell} className="py-2 pe-3">{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
-const steps = [
-  ['Semaine 1 : choisir une seule tâche', 'Une tâche fréquente, ennuyeuse et peu risquée. Mesurez le temps qu’elle prend aujourd’hui.'],
-  ['Semaine 2 : essayer sans données sensibles', 'Utilisez des exemples inventés ou anonymisés. Notez les consignes qui donnent de bons résultats.'],
-  ['Semaine 3 : fixer les règles', 'Qui utilise l’outil, pour quoi, qui relit, ce qu’on ne colle jamais. Une page suffit.'],
-  ['Semaine 4 : comparer et décider', 'Temps gagné, erreurs constatées, coût. Gardez, corrigez ou arrêtez.'],
-];
-
-const rules = [
-  'Ne collez pas de données de clients ou d’employés (noms, numéros, carte nationale, santé, salaires) dans un outil grand public.',
-  'Ne collez ni mot de passe, ni coordonnées bancaires, ni contrat confidentiel.',
-  'Lisez les conditions de l’outil : vos textes sont-ils conservés ou réutilisés ? Peut-on le refuser ?',
-  'Au Maroc, les données personnelles relèvent de la loi 09-08. Avant de les traiter avec un service en ligne, souvent hébergé à l’étranger, renseignez-vous auprès de la CNDP.',
-  'Vérifiez chaque chiffre, date, prix et référence : l’outil peut inventer avec assurance.',
-  'Une décision qui touche une personne (embauche, crédit, sanction) reste prise par un humain.',
-];
-
-export default function SmallBusinessAiPage() {
+export default function SmallBusinessAiGuide() {
   return (
     <>
       <Header />
-      <main className="page py-16 lg:py-24">
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-4xl lg:text-6xl">L’IA pour les petites entreprises</h1>
-          <p className="mt-6 text-[19px] leading-relaxed text-ink-800">
-            Commencer petit, sur une tâche précise, sans exposer les données de vos clients. Voici comment.
+      <main className="page py-12 lg:py-20">
+        <div
+          lang="ar"
+          dir="rtl"
+          className="mx-auto max-w-2xl text-[18px] leading-loose text-ink-800"
+          style={{ fontFamily: "'Segoe UI', Tahoma, 'Noto Naskh Arabic', 'Geeza Pro', sans-serif" }}
+        >
+          <Link href="/ia-entreprises/fr/" lang="fr" dir="ltr" className="text-[14px] text-navy-700 underline">
+            Version courte en français
+          </Link>
+          <h1 className="mt-6 text-3xl leading-snug text-ink-900 lg:text-5xl" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+            {title}
+          </h1>
+          <p className="mt-6 text-[20px]">
+            هذا الدليل لصاحب محل أو ورشة أو تعاونية أو مقاولة صغيرة، حتى إن لم يستعمل هذه الأدوات من قبل. اقرأه بالترتيب، وجرّب بعد كل جزء.
           </p>
-
-          <h2 className="mt-14 text-2xl">Cinq usages pour démarrer</h2>
-          <ul className="mt-4 border-t border-ink-900">
-            {uses.map(([title, text, prompt]) => (
-              <li key={title} className="border-b border-ink-200 py-5">
-                <h3 className="text-[19px] text-ink-900">{title}</h3>
-                <p className="mt-1 text-ink-700">{text}</p>
-                <p className="mt-3 rounded-lg bg-ink-50 p-3 text-[15px] text-ink-800">
-                  <strong>Exemple de consigne :</strong> {prompt}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="mt-14 text-2xl">Un mois pour se faire une opinion</h2>
-          <ol className="mt-4 list-decimal space-y-3 pl-6 text-ink-800">
-            {steps.map(([title, text]) => (
-              <li key={title}>
-                <strong className="text-ink-900">{title}.</strong> {text}
-              </li>
-            ))}
-          </ol>
-
-          <h2 className="mt-14 text-2xl">Les règles à ne pas négocier</h2>
-          <ul className="mt-4 list-disc space-y-3 pl-6 text-ink-800">
-            {rules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-
-          <h2 className="mt-14 text-2xl">Quand l’IA n’est pas la réponse</h2>
-          <p className="mt-4 text-ink-800">
-            Si la tâche demande un résultat exact à chaque fois, comme une facture ou un stock, un logiciel classique ou un tableur bien
-            construit convient mieux. Si vos informations sont dispersées ou fausses, mettez-les d’abord en ordre.
-          </p>
-
-          <p className="mt-12 text-ink-800">Vous hésitez sur la première tâche ? Décrivez-la en quelques lignes, sans données sensibles.</p>
-          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('IA pour mon entreprise')}`} className="btn-primary mt-4">
-            Écrire à propos de mon entreprise
+          <nav aria-label="فهرس الدليل" className="mt-8 rounded-xl border border-ink-200 p-5">
+            <p className="font-semibold text-ink-900">الفهرس</p>
+            <ul className="mt-2">
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="text-navy-700 underline">{s.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {sections.map((s) => (
+            <section key={s.id} id={s.id} className="mt-12 scroll-mt-6">
+              <h2 className="text-2xl leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>{s.title}</h2>
+              {s.blocks.map((b, i) => (
+                <Item key={i} block={b} />
+              ))}
+            </section>
+          ))}
+          <p className="mt-12">محتار في أول مهمة؟ صِفها لي في بضعة أسطر، دون معطيات شخصية.</p>
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('الذكاء الاصطناعي لمقاولتي')}`} className="btn-primary mt-4">
+            راسلني بخصوص مقاولتك
           </a>
-          <p className="mt-10 text-[13px] text-ink-500">Orientations générales, qui ne remplacent pas un conseil juridique.</p>
+          <p className="mt-10 text-[14px] text-ink-500">
+            إرشادات عامة لا تعوّض الاستشارة القانونية. الأمثلة والأرقام للتوضيح فقط.
+          </p>
         </div>
       </main>
       <Footer />
