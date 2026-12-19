@@ -11,6 +11,7 @@ const columns = [
       { label: 'Travaux pratiques et certificats', href: '/enseignement/algorithmique-programmation/tp/' },
       { label: 'Publications', href: '/#publications' },
       { label: 'Articles', href: '/articles/' },
+      { label: 'IA pour les entreprises', href: '/ia-entreprises/' },
     ],
   },
   {

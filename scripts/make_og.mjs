@@ -53,6 +53,7 @@ await card('site', 'Recherche et enseignement', 'Intelligence artificielle et r�
 await card('cours', 'Accès libre', 'Cours en ligne', ['Algorithmique', 'Développement web', 'Intelligence artificielle', 'Programmation objet', 'Réalité étendue']);
 await card('tp', 'Algorithmique et programmation', 'Travaux pratiques et certificats', ['Écrire le code en ligne', 'Python et langage C', 'Correction automatique', 'Méthode pas à pas', 'Certificat par langage']);
 await card('legal', 'Loi 09-08', 'Confidentialité et mentions légales', ['Données traitées', 'Vos droits', 'Articles de loi', 'Droits d’auteur']);
+await card('ia-entreprises', 'Orientations pratiques', 'L’IA pour les petites entreprises', ['Cinq usages pour démarrer', 'Un plan sur un mois', 'Protéger les données', 'Vérifier les réponses', 'Savoir ne pas l’utiliser']);
 await card('articles', 'Blog', 'Articles', read('content/articles.json').map((a) => a.title));
 
 for (const f of readdirSync('content/decks').filter((f) => f.endsWith('.json'))) {
