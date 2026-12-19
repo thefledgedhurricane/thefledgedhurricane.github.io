@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { byLang, getExercise, langName, TP_COURSE } from '@/lib/tp';
+import { guides } from '@/lib/tp-guides';
+import TpGuide from './TpGuide';
 import { load, preload, save, verify, type Verdict } from '@/lib/tp-run';
 
 export default function TpExercise({ id }: { id: string }) {
@@ -59,6 +61,7 @@ export default function TpExercise({ id }: { id: string }) {
       </div>
 
       <div className="min-w-0 lg:col-span-8">
+        {guides[ex.id] && <TpGuide guide={guides[ex.id]} />}
         <label htmlFor="code" className="text-[14px] text-ink-600">
           Votre code ({ex.harness ? 'maths.c' : ex.lang === 'c' ? 'main.c' : 'tp.py'})
         </label>
