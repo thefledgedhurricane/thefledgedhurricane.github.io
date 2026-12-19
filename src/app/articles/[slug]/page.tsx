@@ -35,7 +35,28 @@ export default async function ArticlePage({ params }: Params) {
           <p className="num mt-4 text-[14px] text-ink-500">Ihababdelbasset Annaki, {frDate(a.date)}</p>
           <img src={`/og/article-${a.slug}.png`} alt="" width={1200} height={627} className="mt-8 w-full rounded-xl" />
           {a.blocks.map((b, i) =>
-            b.img ? (
+            b.steps ? (
+              <ol key={i} className="mt-4 list-decimal space-y-3 pl-6 text-[18px] leading-relaxed text-ink-800 marker:font-semibold">
+                {b.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            ) : b.links ? (
+              <aside key={i} className="mt-6 rounded-xl border border-ink-200 p-4">
+                <p className="font-semibold text-ink-900">Pour aller plus loin</p>
+                <ul className="mt-2 space-y-2 text-[15px] text-ink-700">
+                  {b.links.map((l) => (
+                    <li key={l.url}>
+                      <a href={l.url} target="_blank" rel="noopener" className="font-medium text-navy-700 underline">
+                        {l.label}
+                      </a>
+                      {' : '}
+                      {l.why}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : b.img ? (
               <figure key={i} className="mt-6">
                 <img src={b.img} alt={b.alt} width={571} height={400} loading="lazy" className="w-full rounded-xl border border-ink-200" />
                 <figcaption className="mt-2 text-[13px] text-ink-500">Capture : {b.source}</figcaption>

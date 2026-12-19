@@ -1,9 +1,9 @@
 [
   {
     "slug": "installer-c-python-java-javascript",
-    "title": "Débutant : installer C, Python, Java et JavaScript sous Windows",
+    "title": "Débutant : installer C, Python, Java et JavaScript sous Windows, pas à pas",
     "date": "2026-12-19",
-    "description": "Un éditeur, quatre langages, et pour chacun : où télécharger, quoi faire, comment vérifier avec un premier programme.",
+    "description": "Chaque clic est expliqué, y compris la variable Path, avec une vérification après chaque étape et des liens pour aller plus loin.",
     "visual": [
       "VS Code",
       "Python",
@@ -13,19 +13,71 @@
     ],
     "blocks": [
       {
-        "p": "Avant d’écrire un programme, il faut deux choses : un éditeur pour taper le code, et l’outil du langage pour l’exécuter. Ce guide vise Windows 10 ou 11. Installez seulement les langages dont vous avez besoin. Les captures viennent des sites officiels et datent de décembre 2026 : les numéros de version changent, la démarche reste."
+        "p": "Ce guide suppose que vous n’avez jamais programmé. Suivez les étapes dans l’ordre et vérifiez après chacune : une erreur se corrige facilement quand on sait à quelle étape elle apparaît. Il vise Windows 10 ou 11. Les captures datent de décembre 2026 ; les numéros de version changent, la démarche reste."
       },
       {
-        "h": "Avant de commencer : le terminal"
+        "h": "Les mots à connaître"
       },
       {
-        "p": "Le terminal est la fenêtre où l’on tape des commandes. Ouvrez le menu Démarrer, tapez « PowerShell » et validez. Après chaque installation, fermez-le puis rouvrez-le : un terminal déjà ouvert ne voit pas les nouveaux programmes."
+        "p": "Un code source est le texte que vous écrivez. Un fichier source porte une extension qui indique le langage : .py pour Python, .c pour C, .java pour Java, .js pour JavaScript."
+      },
+      {
+        "p": "Un compilateur transforme tout le fichier en un programme, que l’on exécute ensuite : c’est le cas du C et de Java. Un interpréteur lit le code et l’exécute directement : c’est le cas de Python et, avec Node.js, de JavaScript."
+      },
+      {
+        "p": "Le terminal est une fenêtre où l’on écrit des ordres à l’ordinateur. Une commande est un ordre : on la tape, puis on appuie sur Entrée."
+      },
+      {
+        "h": "Préparation : afficher les extensions et créer un dossier"
+      },
+      {
+        "steps": [
+          "Ouvrez l’Explorateur de fichiers.",
+          "Activez « Affichage », « Afficher », « Extensions de noms de fichiers ». Sans cela, un fichier bonjour.py.txt ressemble à bonjour.py et rien ne marche.",
+          "Dans « Documents », créez un dossier nommé code. Évitez les accents et les espaces dans les noms : certaines commandes les lisent mal."
+        ]
+      },
+      {
+        "h": "Comprendre la variable Path"
+      },
+      {
+        "p": "Quand vous tapez gcc, Windows ne fouille pas tout le disque. Il cherche un programme de ce nom dans le dossier courant puis dans une liste de dossiers précise. Cette liste s’appelle le Path."
+      },
+      {
+        "p": "Si le dossier du programme n’est pas dans la liste, Windows répond que la commande « n’est pas reconnue », même si le programme est bien installé. Ajouter un dossier au Path, c’est dire à Windows : « cherche aussi ici »."
+      },
+      {
+        "code": "Vous tapez :  gcc\n\nWindows cherche gcc.exe dans :\n  C:\\Windows\\System32      pas trouvé\n  C:\\Windows               pas trouvé\n  C:\\msys64\\ucrt64\\bin     trouvé : il le lance"
+      },
+      {
+        "p": "Retenez deux règles. On ajoute au Path un dossier, jamais le fichier .exe lui-même. Et un terminal lit le Path à son ouverture : après une modification, il faut le fermer et en ouvrir un nouveau."
+      },
+      {
+        "p": "Pour voir votre Path, un dossier par ligne, tapez dans PowerShell :"
+      },
+      {
+        "code": "$env:Path -split ';'"
+      },
+      {
+        "links": [
+          {
+            "url": "https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/path",
+            "label": "La commande path (Microsoft)",
+            "why": "la définition officielle : la liste des dossiers où Windows cherche les programmes."
+          }
+        ]
       },
       {
         "h": "1. L’éditeur : Visual Studio Code"
       },
       {
-        "p": "Sur code.visualstudio.com/Download, cliquez sur le bouton « Download » de la colonne Windows, puis lancez le fichier téléchargé."
+        "steps": [
+          "Ouvrez la page code.visualstudio.com/Download.",
+          "Sous « Windows », cliquez sur « Download ».",
+          "Ouvrez le fichier téléchargé, dans le dossier « Téléchargements ».",
+          "Acceptez la licence et cliquez sur « Suivant ». À l’écran des tâches supplémentaires, laissez cochée la case « Ajouter à PATH » : la commande code fonctionnera dans le terminal.",
+          "Cliquez sur « Installer », puis « Terminer »."
+        ]
       },
       {
         "img": "/articles/installation/vscode.jpg",
@@ -33,13 +85,43 @@
         "source": "code.visualstudio.com/Download"
       },
       {
-        "p": "Ouvrez VS Code, puis le panneau Extensions (Ctrl+Maj+X). Ajoutez celles de vos langages : « Python », « C/C++ » (toutes deux de Microsoft) et « Extension Pack for Java ». JavaScript fonctionne sans extension."
+        "steps": [
+          "Ouvrez VS Code puis le panneau Extensions avec Ctrl+Maj+X. Une extension ajoute à l’éditeur la prise en charge d’un langage.",
+          "Cherchez et installez « Python » (Microsoft), « C/C++ » (Microsoft) et « Extension Pack for Java », selon vos langages.",
+          "Faites « Fichier », « Ouvrir le dossier » et choisissez votre dossier code.",
+          "Faites « Terminal », « Nouveau terminal » : le terminal s’ouvre en bas, déjà placé dans ce dossier."
+        ]
+      },
+      {
+        "img": "/articles/installation/vscode-extension-cpp.jpg",
+        "alt": "Panneau Extensions de VS Code : extension C/C++ de Microsoft et bouton Install",
+        "source": "documentation de Visual Studio Code, code.visualstudio.com/docs/cpp/config-mingw"
+      },
+      {
+        "links": [
+          {
+            "url": "https://code.visualstudio.com/Download",
+            "label": "Télécharger VS Code",
+            "why": "la page officielle de l’installateur."
+          },
+          {
+            "url": "https://code.visualstudio.com/docs/getstarted/getting-started",
+            "label": "Prise en main de VS Code",
+            "why": "en anglais : l’interface expliquée pour une première utilisation."
+          }
+        ]
       },
       {
         "h": "2. Python"
       },
       {
-        "p": "Sur python.org/downloads/windows, choisissez « Latest Python install manager », puis « Download Installer (MSIX) ». Double-cliquez sur le fichier et choisissez « Install »."
+        "steps": [
+          "Ouvrez la page python.org/downloads/windows.",
+          "Cliquez sur « Latest Python install manager », puis sur « Download Installer (MSIX) ». Ce gestionnaire installe et met à jour Python pour vous.",
+          "Double-cliquez sur le fichier téléchargé et choisissez « Install ».",
+          "Ouvrez un nouveau terminal et tapez python --version. La première fois, acceptez l’installation de Python si elle est proposée.",
+          "Si l’on vous propose d’ajouter un dossier au Path, ce dossier est %LocalAppData%\\Python\\bin. C’est facultatif avec la commande py. La méthode d’ajout est détaillée dans la partie C ci-dessous."
+        ]
       },
       {
         "img": "/articles/installation/python.jpg",
@@ -47,25 +129,61 @@
         "source": "python.org/downloads/windows"
       },
       {
-        "p": "Dans un nouveau terminal, tapez la commande suivante. La première fois, le gestionnaire peut proposer d’installer Python : acceptez."
-      },
-      {
         "code": "python --version"
       },
       {
-        "p": "Vous devez voir « Python » suivi d’un numéro. Créez ensuite le fichier bonjour.py :"
+        "p": "Résultat attendu : « Python » suivi d’un numéro, par exemple Python 3.15.3."
+      },
+      {
+        "p": "Votre premier programme. Dans VS Code, faites « Fichier », « Nouveau fichier », collez ce texte et enregistrez (Ctrl+S) sous le nom bonjour.py dans votre dossier de travail :"
       },
       {
         "code": "print(\"Bonjour\")"
       },
       {
+        "p": "Dans le terminal de VS Code, tapez :"
+      },
+      {
         "code": "python bonjour.py"
+      },
+      {
+        "p": "Le mot Bonjour s’affiche. Python a lu votre fichier et exécuté l’instruction print."
+      },
+      {
+        "links": [
+          {
+            "url": "https://www.python.org/downloads/windows/",
+            "label": "Télécharger Python",
+            "why": "la page officielle pour Windows."
+          },
+          {
+            "url": "https://docs.python.org/fr/3/tutorial/",
+            "label": "Tutoriel Python",
+            "why": "en français, pour apprendre le langage depuis le début."
+          },
+          {
+            "url": "https://docs.python.org/3/using/windows.html",
+            "label": "Python sous Windows",
+            "why": "en anglais : le gestionnaire d’installation, le Path et le dépannage."
+          }
+        ]
       },
       {
         "h": "3. Langage C : le compilateur GCC"
       },
       {
-        "p": "Windows ne fournit pas de compilateur C. MSYS2 en installe un. Sur msys2.org, téléchargez le fichier msys2-x86_64, lancez-le et gardez le dossier proposé, C:\\msys64."
+        "p": "Windows n’a pas de compilateur C. On installe MSYS2, un outil qui sait télécharger le compilateur GCC."
+      },
+      {
+        "p": "Étape A : installer MSYS2."
+      },
+      {
+        "steps": [
+          "Ouvrez msys2.org et cliquez sur le bouton msys2-x86_64 (le modèle ARM64 ne concerne que les ordinateurs à processeur ARM).",
+          "Lancez le fichier et cliquez sur « Suivant ».",
+          "Gardez le dossier proposé, C:\\msys64, et notez-le : vous en aurez besoin pour le Path.",
+          "Terminez en laissant cochée l’option qui lance MSYS2. Une fenêtre noire s’ouvre : le terminal MSYS2."
+        ]
       },
       {
         "img": "/articles/installation/c-msys2.jpg",
@@ -73,40 +191,97 @@
         "source": "msys2.org"
       },
       {
-        "p": "À la fin, un terminal MSYS2 s’ouvre. Tapez-y cette commande et validez les questions :"
+        "img": "/articles/installation/msys2-fin.png",
+        "alt": "Dernier écran de l’installation de MSYS2 avec la case Run MSYS2 now cochée et le bouton Finish",
+        "source": "msys2.org"
+      },
+      {
+        "p": "La case « Run MSYS2 now » reste cochée, puis « Finish ». Voici la fenêtre qui s’ouvre. La mention UCRT64 indique le bon terminal."
+      },
+      {
+        "img": "/articles/installation/msys2-terminal.png",
+        "alt": "Fenêtre de terminal MSYS2 UCRT64 vide, prête à recevoir une commande",
+        "source": "msys2.org"
+      },
+      {
+        "p": "Étape B : installer le compilateur. Dans la fenêtre MSYS2 (pas dans PowerShell), tapez cette commande. pacman est l’outil de MSYS2 qui télécharge les programmes."
       },
       {
         "code": "pacman -S mingw-w64-ucrt-x86_64-gcc"
       },
       {
-        "p": "Il reste à dire à Windows où se trouve le compilateur. Dans la recherche Windows, ouvrez « Modifier les variables d’environnement pour votre compte ». Sélectionnez « Path », puis « Modifier », « Nouveau », et ajoutez :"
+        "p": "Appuyez sur Entrée quand il demande de confirmer, puis attendez la fin. Le compilateur se trouve alors dans C:\\msys64\\ucrt64\\bin."
       },
       {
-        "code": "C:\\msys64\\ucrt64\\bin"
+        "p": "Étape C : ajouter ce dossier au Path."
       },
       {
-        "p": "Validez, rouvrez PowerShell, puis vérifiez :"
+        "steps": [
+          "Dans l’Explorateur, allez dans C:\\msys64\\ucrt64\\bin et vérifiez qu’il contient gcc.exe. S’il n’y est pas, refaites l’étape B.",
+          "Cliquez dans la barre d’adresse de l’Explorateur et copiez le chemin (Ctrl+C).",
+          "Appuyez sur la touche Windows, tapez « variables d’environnement » et ouvrez « Modifier les variables d’environnement pour votre compte ».",
+          "Dans la partie du haut (variables utilisateur), cliquez une fois sur la ligne « Path », puis sur « Modifier ».",
+          "Cliquez sur « Nouveau » et collez le chemin (Ctrl+V). Une nouvelle ligne apparaît. Ne modifiez et ne supprimez aucune autre ligne.",
+          "Cliquez sur « OK » dans la fenêtre de la liste, puis encore sur « OK » dans la première fenêtre.",
+          "Fermez tous les terminaux et VS Code, puis rouvrez-les."
+        ]
       },
       {
-        "code": "gcc --version"
+        "p": "Étape D : vérifier."
       },
       {
-        "p": "Créez bonjour.c :"
+        "code": "where.exe gcc\ngcc --version"
+      },
+      {
+        "p": "La première commande affiche le dossier où Windows a trouvé gcc. La seconde affiche sa version. Si plusieurs chemins apparaissent, Windows utilise le premier."
+      },
+      {
+        "p": "Votre premier programme. Dans VS Code, faites « Fichier », « Nouveau fichier », collez ce texte et enregistrez (Ctrl+S) sous le nom bonjour.c dans votre dossier de travail :"
       },
       {
         "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Bonjour\\n\");\n    return 0;\n}"
       },
       {
-        "p": "En C, on compile d’abord, puis on exécute le programme obtenu :"
+        "p": "Dans le terminal de VS Code, tapez :"
       },
       {
         "code": "gcc bonjour.c -o bonjour\n.\\bonjour"
       },
       {
+        "p": "La première commande compile : elle fabrique bonjour.exe et n’affiche rien si tout va bien. La seconde exécute ce programme, qui affiche Bonjour. Après chaque modification du fichier, compilez à nouveau."
+      },
+      {
+        "links": [
+          {
+            "url": "https://www.msys2.org/",
+            "label": "MSYS2",
+            "why": "le site officiel, avec les captures de l’installation."
+          },
+          {
+            "url": "https://code.visualstudio.com/docs/cpp/config-mingw",
+            "label": "GCC avec VS Code",
+            "why": "en anglais : la même installation, Path compris, puis le débogage."
+          },
+          {
+            "url": "https://fr.wikibooks.org/wiki/Programmation_C",
+            "label": "Programmation C (Wikilivres)",
+            "why": "en français, pour apprendre le langage."
+          }
+        ]
+      },
+      {
         "h": "4. Java"
       },
       {
-        "p": "Il faut un JDK, qui contient le compilateur. Sur adoptium.net, cliquez sur « Download Temurin » (version LTS, c’est-à-dire suivie longtemps), puis lancez l’installateur."
+        "p": "Il faut un JDK (Java Development Kit). Il contient javac, le compilateur, et java, qui exécute le programme. LTS signifie que la version est suivie longtemps."
+      },
+      {
+        "steps": [
+          "Sur adoptium.net, cliquez sur « Download Temurin ».",
+          "Lancez le fichier et acceptez la licence.",
+          "À l’écran des fonctionnalités, vérifiez que l’ajout au PATH est activé (il l’est par défaut). Vous pouvez aussi activer JAVA_HOME, une variable que certains outils lisent pour trouver Java.",
+          "Cliquez sur « Install », puis « Finish ». Rouvrez le terminal."
+        ]
       },
       {
         "img": "/articles/installation/java.jpg",
@@ -117,19 +292,55 @@
         "code": "java -version\njavac -version"
       },
       {
-        "p": "Créez Bonjour.java. Le nom du fichier doit être celui de la classe, majuscule comprise :"
+        "p": "Les deux commandes doivent afficher un numéro de version. Si javac n’est pas reconnu, ajoutez au Path le dossier bin de l’installation, avec la méthode de l’étape C."
+      },
+      {
+        "p": "Votre premier programme. Dans VS Code, faites « Fichier », « Nouveau fichier », collez ce texte et enregistrez (Ctrl+S) sous le nom Bonjour.java dans votre dossier de travail :"
       },
       {
         "code": "public class Bonjour {\n    public static void main(String[] args) {\n        System.out.println(\"Bonjour\");\n    }\n}"
       },
       {
+        "p": "Dans le terminal de VS Code, tapez :"
+      },
+      {
         "code": "javac Bonjour.java\njava Bonjour"
+      },
+      {
+        "p": "javac compile et crée Bonjour.class ; java l’exécute. Le nom du fichier doit être celui de la classe, majuscule comprise."
+      },
+      {
+        "links": [
+          {
+            "url": "https://adoptium.net/",
+            "label": "Eclipse Temurin",
+            "why": "le JDK gratuit utilisé ici."
+          },
+          {
+            "url": "https://adoptium.net/installation/windows",
+            "label": "Installation sous Windows",
+            "why": "en anglais : les options de l’installateur, dont PATH et JAVA_HOME."
+          },
+          {
+            "url": "https://dev.java/learn/",
+            "label": "Apprendre Java",
+            "why": "en anglais : les tutoriels officiels."
+          }
+        ]
       },
       {
         "h": "5. JavaScript : Node.js"
       },
       {
-        "p": "Le navigateur exécute déjà JavaScript. Node.js permet de l’exécuter dans le terminal. Sur nodejs.org/en/download, gardez la version LTS, descendez jusqu’au bouton « Windows Installer (.msi) » et lancez le fichier."
+        "p": "Votre navigateur exécute déjà JavaScript. Node.js permet de l’exécuter aussi dans le terminal."
+      },
+      {
+        "steps": [
+          "Ouvrez la page de téléchargement de Node.js et gardez la version marquée LTS.",
+          "Descendez jusqu’au bouton « Windows Installer (.msi) » et cliquez dessus. Vous n’avez pas besoin des commandes affichées plus haut sur la page.",
+          "Lancez le fichier et gardez les choix proposés, dont l’ajout au PATH.",
+          "Rouvrez le terminal."
+        ]
       },
       {
         "img": "/articles/installation/node.jpg",
@@ -140,25 +351,42 @@
         "code": "node -v"
       },
       {
-        "p": "Créez bonjour.js :"
+        "p": "Votre premier programme. Dans VS Code, faites « Fichier », « Nouveau fichier », collez ce texte et enregistrez (Ctrl+S) sous le nom bonjour.js dans votre dossier de travail :"
       },
       {
         "code": "console.log(\"Bonjour\");"
       },
       {
+        "p": "Dans le terminal de VS Code, tapez :"
+      },
+      {
         "code": "node bonjour.js"
       },
       {
-        "h": "Si une commande « n’est pas reconnue »"
+        "p": "Le mot Bonjour s’affiche."
       },
       {
-        "p": "Fermez et rouvrez le terminal. Si le message reste, le dossier du programme manque dans la variable Path : ajoutez-le comme pour GCC. Lisez le message d’erreur en entier : il nomme la commande que Windows ne trouve pas."
+        "links": [
+          {
+            "url": "https://nodejs.org/en/download",
+            "label": "Télécharger Node.js",
+            "why": "la page officielle."
+          },
+          {
+            "url": "https://developer.mozilla.org/fr/docs/Learn_web_development",
+            "label": "Apprendre le développement web (MDN)",
+            "why": "HTML, CSS et JavaScript depuis le début."
+          }
+        ]
       },
       {
-        "h": "Pour lancer un fichier au bon endroit"
+        "h": "En cas de problème"
       },
       {
-        "p": "Le terminal travaille dans un dossier précis. Dans VS Code, faites « Fichier », « Ouvrir le dossier », puis « Terminal », « Nouveau terminal » : il s’ouvre directement dans le dossier de vos fichiers."
+        "code": "Message                               Que faire\n\n« n'est pas reconnu »                 le terminal est-il nouveau ?\n                                      le dossier est-il dans le Path ?\n\n« No such file or directory »         vous n'êtes pas dans le bon dossier,\n                                      ou le nom du fichier diffère.\n                                      Tapez dir pour voir les fichiers.\n\nbonjour.py.txt apparaît dans dir      renommez le fichier sans .txt"
+      },
+      {
+        "p": "Lisez le message d’erreur en entier avant de changer quelque chose : il nomme souvent le fichier, la ligne ou la commande en cause."
       }
     ]
   },
