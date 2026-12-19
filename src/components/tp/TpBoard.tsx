@@ -26,6 +26,28 @@ export default function TpBoard() {
 
   return (
     <>
+    <section aria-labelledby="transfert" className="mb-14 rounded-2xl border border-navy-900 p-6 sm:p-8">
+      <h2 id="transfert" className="text-2xl">Sauvegarder ou reprendre ma progression</h2>
+      <p className="mt-3 max-w-measure text-[15px] text-ink-700">
+        Il n’y a pas de compte : vos TP validés et votre code sont gardés dans le navigateur de cet ordinateur seulement. Ces
+        boutons servent à les emporter avec vous, par exemple de la salle de TP à la maison.
+      </p>
+      <ol className="mt-4 max-w-measure list-decimal space-y-1 pl-5 text-[15px] text-ink-700">
+        <li>Avant de quitter ce poste, cliquez sur « Exporter » : un fichier ma-progression.json est téléchargé.</li>
+        <li>Gardez ce fichier (clé USB, e-mail à vous-même).</li>
+        <li>Sur l’autre poste, ouvrez cette page et cliquez sur « Importer », puis choisissez le fichier.</li>
+      </ol>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <button type="button" onClick={exportProgress} className="btn-primary">
+          Exporter ma progression
+        </button>
+        <label className="btn-quiet cursor-pointer focus-within:border-ink-900">
+          Importer un fichier
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => onImport(e.currentTarget)} />
+        </label>
+        <p role="status" className="text-[14px] text-ink-600">{message}</p>
+      </div>
+    </section>
     <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
       {(['python', 'c'] as Lang[]).map((lang) => {
         const list = byLang(lang);
@@ -64,23 +86,6 @@ export default function TpBoard() {
         );
       })}
     </div>
-
-    <section aria-labelledby="transfert" className="mt-16 border-t border-ink-900 pt-6">
-      <h2 id="transfert" className="text-2xl">Changer d’ordinateur</h2>
-      <p className="mt-2 max-w-measure text-[15px] text-ink-700">
-        Votre progression reste dans ce navigateur. Exportez-la dans un fichier, puis importez ce fichier sur l’autre poste.
-      </p>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        <button type="button" onClick={exportProgress} className="btn-primary">
-          Exporter ma progression
-        </button>
-        <label className="btn-quiet cursor-pointer focus-within:border-ink-900">
-          Importer un fichier
-          <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => onImport(e.currentTarget)} />
-        </label>
-        <p role="status" className="text-[14px] text-ink-600">{message}</p>
-      </div>
-    </section>
     </>
   );
 }
