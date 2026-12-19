@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Enonce from '@/components/Enonce';
 import { articles, frDate, getArticle } from '@/lib/articles';
 import { share } from '@/lib/share';
 
@@ -34,7 +35,9 @@ export default async function ArticlePage({ params }: Params) {
           <p className="num mt-4 text-[14px] text-ink-500">Ihababdelbasset Annaki, {frDate(a.date)}</p>
           <img src={`/og/article-${a.slug}.png`} alt="" width={1200} height={627} className="mt-8 w-full rounded-xl" />
           {a.blocks.map((b, i) =>
-            b.h ? (
+            b.enonce ? (
+              <Enonce key={i} parts={b.enonce} />
+            ) : b.h ? (
               <h2 key={i} className="mt-10 text-2xl">{b.h}</h2>
             ) : b.code ? (
               <pre key={i} className="mt-4 overflow-x-auto rounded-xl bg-ink-50 p-4 font-mono text-[14px]">{b.code}</pre>
