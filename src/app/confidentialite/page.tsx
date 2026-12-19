@@ -58,7 +58,7 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <h2 className={h2}>Responsable du site</h2>
+          <h2 id="mentions" className={h2}>Responsable du site</h2>
           <p className={p}>
             Ce site personnel est édité par Ihababdelbasset Annaki, qui est aussi responsable des traitements décrits ici.
             Contact : {mail}.
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
             propres règles.
           </p>
 
-          <h2 className={h2}>Vos droits (loi n° 09-08)</h2>
+          <h2 id="droits" className={h2}>Vos droits (loi n° 09-08)</h2>
           <p className={p}>
             La loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère
             personnel vous donne un droit d’accès (art. 7), de rectification (art. 8) et, pour des motifs légitimes,
@@ -138,7 +138,10 @@ export default function PrivacyPage() {
             ))}
           </div>
 
-          <h2 className={h2}>Propriété intellectuelle</h2>
+          <h2 id="propriete" className={h2}>Propriété intellectuelle</h2>
+          <p className={p}>
+            © {new Date().getFullYear()} Ihababdelbasset ANNAKI. Tous droits réservés.
+          </p>
           <p className={p}>
             Les cours, exercices et diapositives sont mis à disposition pour l’apprentissage personnel. Toute reprise ou diffusion
             demande l’accord de l’auteur. Les logiciels et bibliothèques utilisés restent soumis à leurs propres licences.
