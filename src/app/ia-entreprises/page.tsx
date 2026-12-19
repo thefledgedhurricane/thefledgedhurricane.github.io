@@ -3,6 +3,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { share } from '@/lib/share';
+import CopyButton from '@/components/CopyButton';
+import sectors from '../../../content/pme.json';
 import { sections, type Block } from './content';
 
 const title = 'الذكاء الاصطناعي للمقاولات الصغرى: دليل عملي';
@@ -33,6 +35,9 @@ function Item({ block }: { block: Block }) {
       <figure className="mt-4 rounded-xl border border-ink-200 p-4">
         {block.label && <figcaption className="text-[15px] font-semibold text-navy-700">{block.label}</figcaption>}
         <p className="mt-1 text-ink-900">{block.prompt}</p>
+        <div className="mt-2">
+          <CopyButton text={block.prompt} />
+        </div>
       </figure>
     );
   if ('cards' in block)
@@ -84,6 +89,89 @@ function Item({ block }: { block: Block }) {
   );
 }
 
+const lights = [
+  ['bg-emerald-50 border-emerald-500', '🟢', 'دعه يقوم بالعمل', 'أفكار، ترتيب نص، ترجمة أولية، صيغ Excel. خطأ صغير يُصلَح بسهولة.'],
+  ['bg-amber-50 border-amber-500', '🟡', 'هو يقترح وأنت تقرر', 'رسائل الزبائن، الإعلانات، عروض الأثمنة، التقارير. لا يخرج شيء دون مراجعتك.'],
+  ['bg-rose-50 border-rose-500', '🔴', 'الإنسان وحده', 'القرارات حول الأشخاص، الصحة، السلامة، القانون، الضرائب، التحويلات المالية.'],
+];
+
+const journey = [
+  ['📣', 'أن يعرفك الزبون', 'منشورات وإعلانات'],
+  ['💬', 'أن تجيبه', 'أجوبة متكررة وترجمة'],
+  ['🧾', 'أن تبيع', 'عرض ثمن واضح'],
+  ['📦', 'أن تسلّم', 'مواعيد ورسائل الحالة'],
+  ['🔁', 'أن يعود', 'تذكير لمن وافق'],
+  ['📊', 'أن تسيّر', 'مخزون وجداول ومحاضر'],
+];
+
+const Heading = ({ children }: { children: string }) => (
+  <h2 className="text-2xl leading-snug text-ink-900 lg:text-3xl" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+    {children}
+  </h2>
+);
+
+function Sectors() {
+  return (
+    <>
+      <section id="where" className="mt-14 scroll-mt-6">
+        <Heading>أين تُدخل الذكاء الاصطناعي في مقاولتك</Heading>
+        <p className="mt-3">اتبع رحلة الزبون، وابحث عن المحطة التي تضيّع فيها أكثر وقت.</p>
+        <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {journey.map(([icon, stage, help], i) => (
+            <li key={stage} className="rounded-2xl border border-ink-200 p-4">
+              <span className="text-3xl" aria-hidden>{icon}</span>
+              <span className="mt-1 block font-semibold text-ink-900">{i + 1}. {stage}</span>
+              <span className="block text-[15px] leading-relaxed">{help}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-6 space-y-3">
+          {lights.map(([tone, dot, title, text]) => (
+            <div key={title} className={`rounded-2xl border-s-8 p-4 ${tone}`}>
+              <p className="font-semibold text-ink-900"><span aria-hidden>{dot}</span> {title}</p>
+              <p className="text-[16px]">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="sectors" className="mt-14 scroll-mt-6">
+        <Heading>اختر نشاطك</Heading>
+        <p className="mt-3">لكل نشاط ثلاث مشاكل، وأين يساعدك الذكاء الاصطناعي، وطلب جاهز للنسخ. غيّر ما بين [ ].</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {sectors.map((s) => (
+            <li key={s.id}>
+              <a href={`#pme-${s.id}`} className="inline-block rounded-full border border-ink-200 px-4 py-1 text-[15px] hover:bg-ink-50">
+                <span aria-hidden>{s.icon}</span> {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {sectors.map((s) => (
+          <article key={s.id} id={`pme-${s.id}`} className="mt-8 scroll-mt-6 overflow-hidden rounded-2xl border border-ink-200">
+            <h3 className="bg-navy-900 px-5 py-3 text-xl text-paper" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+              <span aria-hidden>{s.icon}</span> {s.name}
+            </h3>
+            <ul>
+              {s.items.map(([problem, help, prompt]) => (
+                <li key={problem} className="border-b border-ink-200 p-5">
+                  <p className="font-semibold text-ink-900">المشكل: {problem}</p>
+                  <p>دور الذكاء الاصطناعي: {help}.</p>
+                  <p className="mt-3 rounded-xl bg-ink-50 p-4 text-[16px] text-ink-900">{prompt}</p>
+                  <div className="mt-2">
+                    <CopyButton text={prompt} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="bg-rose-50 px-5 py-3 text-[16px]"><strong>🔴 يبقى بيدك:</strong> {s.human}</p>
+          </article>
+        ))}
+      </section>
+    </>
+  );
+}
+
 export default function SmallBusinessAiGuide() {
   return (
     <>
@@ -98,15 +186,23 @@ export default function SmallBusinessAiGuide() {
           <Link href="/ia-entreprises/fr/" lang="fr" dir="ltr" className="text-[14px] text-navy-700 underline">
             Version courte en français
           </Link>
-          <h1 className="mt-6 text-3xl leading-snug text-ink-900 lg:text-5xl" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
-            {title}
-          </h1>
-          <p className="mt-6 text-[20px]">
-            هذا الدليل لصاحب محل أو ورشة أو تعاونية أو مقاولة صغيرة، حتى إن لم يستعمل هذه الأدوات من قبل. اقرأه بالترتيب، وجرّب بعد كل جزء.
-          </p>
+          <div className="mt-6 rounded-3xl bg-navy-900 p-7 text-paper lg:p-10">
+            <h1 className="text-3xl leading-snug lg:text-5xl" style={{ fontFamily: 'inherit', letterSpacing: 0, color: 'inherit' }}>
+              {title}
+            </h1>
+            <p className="mt-4 text-[19px]">
+              لصاحب محل أو ورشة أو تعاونية أو مكتب، حتى إن لم يستعمل هذه الأدوات من قبل. ابحث عن نشاطك، وانسخ طلباً، وجرّبه اليوم.
+            </p>
+            <p className="mt-6 flex flex-wrap gap-3">
+              <a href="#sectors" className="rounded-full bg-amber-400 px-6 py-2 font-semibold text-navy-900">اختر نشاطك</a>
+              <a href="#first" className="rounded-full border border-paper px-6 py-2">أول استعمال</a>
+            </p>
+          </div>
           <nav aria-label="فهرس الدليل" className="mt-8 rounded-xl border border-ink-200 p-5">
             <p className="font-semibold text-ink-900">الفهرس</p>
             <ul className="mt-2">
+              <li><a href="#where" className="text-navy-700 underline">أين تُدخل الذكاء الاصطناعي</a></li>
+              <li><a href="#sectors" className="text-navy-700 underline">أمثلة لـ16 نشاطاً</a></li>
               {sections.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="text-navy-700 underline">{s.title}</a>
@@ -114,6 +210,7 @@ export default function SmallBusinessAiGuide() {
               ))}
             </ul>
           </nav>
+          <Sectors />
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="mt-12 scroll-mt-6">
               <h2 className="text-2xl leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>{s.title}</h2>
