@@ -45,6 +45,10 @@ export default function TpGuide({ guide }: { guide: Guide }) {
             </table>
           </div>
           <p>
+            <strong>Bien nommer :</strong> le nom doit dire ce que la variable contient, sans relire l’énoncé. Demandez-vous :
+            quoi, de quoi, dans quelle unité ? « poids_kg » renseigne ; « p » oblige à deviner.
+          </p>
+          <p>
             <strong>Sorties :</strong> {guide.outputs.join(', ')}.
           </p>
         </Step>
@@ -57,7 +61,7 @@ export default function TpGuide({ guide }: { guide: Guide }) {
         </Step>
         <Step n={3} title="Écrire l’algorithme">
           <p>Essayez d’abord sur papier, puis comparez.</p>
-          <pre className={pre}>{guide.algorithm}</pre>
+          <pre className={pre.replace('whitespace-pre-wrap', 'whitespace-pre')}>{guide.algorithm}</pre>
         </Step>
         <Step n={4} title="Traduire : les éléments du langage">
           <p>Les exemples portent sur d’autres données : adaptez-les à votre problème.</p>

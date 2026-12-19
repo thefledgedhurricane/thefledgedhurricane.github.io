@@ -59,7 +59,7 @@ export const exercises: Exercise[] = [
       'Affichez leur somme, puis leur moyenne avec une décimale. Attention à la division entière.',
     ],
     example: 'Avec 7 et 5 :\nSomme : 12\nMoyenne : 6.0',
-    starter: cMain('    int a, b;\n    /* Lisez a et b, puis affichez les résultats. */'),
+    starter: cMain('    int premier_nombre, second_nombre;\n    /* Lisez les deux nombres, puis affichez les résultats. */'),
     tests: [
       { label: '7 et 5', stdin: '7\n5\n', expect: [n('12'), n('6\\.0')] },
       { label: '7 et 4', stdin: '7\n4\n', expect: [n('11'), n('5\\.5')] },
@@ -77,7 +77,7 @@ export const exercises: Exercise[] = [
       'Affichez seulement la mention, sans autre phrase contenant le mot « bien ».',
     ],
     example: '13 → Assez bien\n9.99 → Ajourné',
-    starter: cMain('    float note;\n    scanf("%f", &note);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
+    starter: cMain('    float note_sur_20;\n    scanf("%f", &note_sur_20);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '17', stdin: '17\n', expect: ['tr[eè]s bien'] },
       { label: '14', stdin: '14\n', expect: ['^(?![\\s\\S]*(tr[eè]s|assez))[\\s\\S]*bien'] },
@@ -96,7 +96,7 @@ export const exercises: Exercise[] = [
       'Affichez le résultat avec un switch. Une division par zéro affiche « Erreur ». Un autre opérateur affiche « inconnu ».',
     ],
     example: '8 * 3 → 24\n5 / 0 → Erreur',
-    starter: cMain('    int a, b;\n    char op;\n    scanf("%d %c %d", &a, &op, &b);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
+    starter: cMain('    int premier_nombre, second_nombre;\n    char operateur;\n    scanf("%d %c %d", &premier_nombre, &operateur, &second_nombre);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '8 * 3', stdin: '8 * 3\n', expect: [n('24')] },
       { label: '8 - 30', stdin: '8 - 30\n', expect: [n('-22')] },
@@ -111,12 +111,12 @@ export const exercises: Exercise[] = [
     tp: 'TP 9b',
     title: 'Nombres premiers et PGCD',
     statement: [
-      'Lisez trois entiers : une limite, a et b.',
+      'Lisez trois entiers : la borne des nombres premiers, puis les deux nombres du PGCD.',
       'Affichez les nombres premiers de 2 à la limite, sur une ligne, séparés par des espaces.',
-      'Affichez ensuite le PGCD de a et b (algorithme d’Euclide avec une boucle while).',
+      'Affichez ensuite le PGCD des deux derniers nombres (algorithme d’Euclide avec une boucle while).',
     ],
     example: 'Avec 20 48 18 :\n2 3 5 7 11 13 17 19\nPGCD = 6',
-    starter: cMain('    int limite, a, b;\n    scanf("%d %d %d", &limite, &a, &b);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
+    starter: cMain('    int borne_premiers, nombre1_pgcd, nombre2_pgcd;\n    scanf("%d %d %d", &borne_premiers, &nombre1_pgcd, &nombre2_pgcd);\n    /* La lecture des valeurs est déjà écrite : continuez en dessous. */'),
     tests: [
       { label: '20 48 18', stdin: '20 48 18\n', expect: ['(?<!\\d)2\\s+3\\s+5\\s+7\\s+11\\s+13\\s+17\\s+19(?!\\s*\\d)', n('6')] },
       { label: '11 100 75', stdin: '11 100 75\n', expect: ['(?<!\\d)2\\s+3\\s+5\\s+7\\s+11(?!\\s*\\d)', n('25')] },
@@ -129,10 +129,10 @@ export const exercises: Exercise[] = [
     title: 'Ma bibliothèque de fonctions',
     statement: [
       'Écrivez le fichier maths.c : quatre fonctions, sans main. Le programme de test est fourni.',
-      'est_premier(n) rend 1 ou 0, pgcd(a, b), factorielle(n) en long long, somme_chiffres(n).',
+      'est_premier(nombre) rend 1 ou 0, pgcd(premier_nombre, second_nombre), factorielle(nombre) en long long, somme_chiffres(nombre).',
     ],
     starter:
-      'int est_premier(int n) {\n    /* à vous */\n    return 0;\n}\n\nint pgcd(int a, int b) {\n    return 0;\n}\n\nlong long factorielle(int n) {\n    return 0;\n}\n\nint somme_chiffres(int n) {\n    return 0;\n}\n',
+      'int est_premier(int nombre) {\n    /* à vous */\n    return 0;\n}\n\nint pgcd(int premier_nombre, int second_nombre) {\n    return 0;\n}\n\nlong long factorielle(int nombre) {\n    return 0;\n}\n\nint somme_chiffres(int nombre_restant) {\n    return 0;\n}\n',
     harness: cHarness('int est_premier(int n);\nint pgcd(int a, int b);\nlong long factorielle(int n);\nint somme_chiffres(int n);', [
       ['est_premier(97) == 1', 'est_premier(97)'],
       ['est_premier(2) == 1', 'est_premier(2)'],
@@ -154,10 +154,10 @@ export const exercises: Exercise[] = [
     title: 'La récursivité',
     statement: [
       'Écrivez trois fonctions récursives, sans main et sans boucle. Le programme de test est fourni.',
-      'fact(n) en long long, fib(n) avec fib(0) = 0 et fib(1) = 1, pgcd(a, b).',
+      'fact(nombre) en long long, fib(rang) avec fib(0) = 0 et fib(1) = 1, pgcd(dividende, diviseur).',
     ],
     starter:
-      'long long fact(int n) {\n    /* à vous */\n    return 0;\n}\n\nint fib(int n) {\n    return 0;\n}\n\nint pgcd(int a, int b) {\n    return 0;\n}\n',
+      'long long fact(int nombre) {\n    /* à vous */\n    return 0;\n}\n\nint fib(int rang) {\n    return 0;\n}\n\nint pgcd(int dividende, int diviseur) {\n    return 0;\n}\n',
     harness: cHarness('long long fact(int n);\nint fib(int n);\nint pgcd(int a, int b);', [
       ['fact(13) == 6227020800LL', 'fact(13)'],
       ['fact(0) == 1', 'fact(0)'],
@@ -175,7 +175,7 @@ export const exercises: Exercise[] = [
     title: 'Bonjour, et dans dix ans',
     statement: ['Demandez un nom puis un âge.', 'Saluez la personne et affichez son âge dans 10 ans.'],
     example: 'Avec Sara et 19 :\nBonjour Sara ! Dans 10 ans : 29 ans.',
-    starter: '# Le nom est déjà lu : lisez l’âge, puis affichez la phrase.\nnom = input("Votre nom ? ")\n',
+    starter: '# Le nom est déjà lu : lisez l’âge, puis affichez la phrase.\nnom_personne = input("Votre nom ? ")\n',
     tests: [
       { label: 'Sara, 19', stdin: 'Sara\n19\n', expect: ['bonjour\\s+sara', n('29')] },
       { label: 'Yassine, 40', stdin: 'Yassine\n40\n', expect: ['bonjour\\s+yassine', n('50')] },
@@ -191,7 +191,7 @@ export const exercises: Exercise[] = [
       'Affichez l’IMC (poids divisé par la taille au carré) avec une décimale.',
     ],
     example: '70 et 1.75 → IMC : 22.9',
-    starter: '# Le poids est déjà lu : lisez la taille, puis affichez l’IMC.\npoids = float(input("Poids ? "))\n',
+    starter: '# Le poids est déjà lu : lisez la taille, puis affichez l’IMC.\npoids_kg = float(input("Poids ? "))\n',
     tests: [
       { label: '70 et 1.75', stdin: '70\n1.75\n', expect: [n('22\\.9')] },
       { label: '50 et 1.80', stdin: '50\n1.80\n', expect: [n('15\\.4')] },
@@ -208,7 +208,7 @@ export const exercises: Exercise[] = [
       'Affichez « Joueur 1 gagne », « Joueur 2 gagne » ou « Égalité ».',
     ],
     example: 'pierre, ciseaux → Joueur 1 gagne',
-    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\na = input()\nb = input()\n',
+    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\nchoix_joueur1 = input()\nchoix_joueur2 = input()\n',
     tests: [
       ['pierre', 'ciseaux', 'joueur 1'],
       ['feuille', 'pierre', 'joueur 1'],
@@ -224,11 +224,11 @@ export const exercises: Exercise[] = [
     tp: 'TP 12a',
     title: 'FizzBuzz',
     statement: [
-      'Lisez un entier n et affichez les nombres de 1 à n.',
+      'Lisez un entier (le dernier nombre) et affichez les nombres de 1 jusqu’à lui.',
       'Un multiple de 3 devient Fizz, un multiple de 5 devient Buzz, un multiple des deux devient FizzBuzz.',
     ],
     example: '15 → 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz',
-    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\nn = int(input())\n',
+    starter: '# La lecture des valeurs est déjà écrite : ajoutez votre code en dessous.\ndernier_nombre = int(input())\n',
     tests: [
       { label: 'n = 15', stdin: '15\n', expect: ['^\\s*1\\s+2\\s+fizz\\s+4\\s+buzz\\s+fizz\\s+7\\s+8\\s+fizz\\s+buzz\\s+11\\s+fizz\\s+13\\s+14\\s+fizzbuzz\\s*$'] },
       { label: 'n = 5', stdin: '5\n', expect: ['^\\s*1\\s+2\\s+fizz\\s+4\\s+buzz\\s*$'] },
@@ -241,9 +241,9 @@ export const exercises: Exercise[] = [
     title: 'Analyser des notes',
     statement: [
       'Écrivez trois fonctions qui reçoivent une liste de notes ou une note.',
-      'moyenne(notes), nb_admis(notes) (notes supérieures ou égales à 10), mention(note) : « Très bien », « Bien », « Assez bien », « Passable » ou « Ajourné ».',
+      'moyenne(notes_classe), nb_admis(notes_classe) (notes supérieures ou égales à 10), mention(note_etudiant) : « Très bien », « Bien », « Assez bien », « Passable » ou « Ajourné ».',
     ],
-    starter: 'def moyenne(notes):\n    pass\n\ndef nb_admis(notes):\n    pass\n\ndef mention(note):\n    pass\n',
+    starter: 'def moyenne(notes_classe):\n    pass\n\ndef nb_admis(notes_classe):\n    pass\n\ndef mention(note_etudiant):\n    pass\n',
     tests: [
       {
         label: 'les fonctions sur plusieurs listes',
@@ -265,9 +265,9 @@ print("TOUS LES TESTS PASSENT")`,
     title: 'Les générateurs',
     statement: [
       'Écrivez trois générateurs avec yield.',
-      'compte(n) produit 1 à n. carres() produit 1, 4, 9… sans fin. fibonacci() produit 0, 1, 1, 2, 3… sans fin.',
+      'compte(dernier_nombre) produit 1 à dernier_nombre. carres() produit 1, 4, 9… sans fin. fibonacci() produit 0, 1, 1, 2, 3… sans fin.',
     ],
-    starter: 'def compte(n):\n    pass\n\ndef carres():\n    pass\n\ndef fibonacci():\n    pass\n',
+    starter: 'def compte(dernier_nombre):\n    pass\n\ndef carres():\n    pass\n\ndef fibonacci():\n    pass\n',
     tests: [
       {
         label: 'les trois générateurs',

@@ -41,8 +41,8 @@
           {
             "t": "le prix unitaire",
             "role": "variable",
-            "note": "Variable d’entrée. Un prix peut avoir des centimes : type réel.",
-            "code": "Variables prix : Réel\n...\n  Lire(prix)"
+            "note": "Variable d’entrée. Un prix peut avoir des centimes : type réel. Nom : prix_unitaire. « prix » seul laisse un doute : prix d’un cahier ou de tout l’achat ?",
+            "code": "Variables prix_unitaire : Réel\n...\n  Lire(prix_unitaire)"
           },
           {
             "t": " et "
@@ -50,8 +50,8 @@
           {
             "t": "le nombre de cahiers achetés",
             "role": "variable",
-            "note": "Deuxième variable d’entrée. On compte des objets : type entier.",
-            "code": "Variables n : Entier\n...\n  Lire(n)"
+            "note": "Deuxième variable d’entrée. On compte des objets : type entier. Nom : nombre_cahiers. « n » seul ne dit pas ce que l’on compte.",
+            "code": "Variables nombre_cahiers : Entier\n...\n  Lire(nombre_cahiers)"
           },
           {
             "t": ". Si "
@@ -59,8 +59,8 @@
           {
             "t": "le total",
             "role": "variable",
-            "note": "Variable intermédiaire. L’énoncé la nomme sans demander de la calculer : c’est à vous d’ajouter l’instruction.",
-            "code": "Variables total : Réel\n...\n  total ← prix × n"
+            "note": "Variable intermédiaire. L’énoncé la nomme sans demander de la calculer : c’est à vous d’ajouter l’instruction. Nom : total_avant_remise, car un autre montant existe après la remise.",
+            "code": "Variables total_avant_remise : Réel\n...\n  total_avant_remise ← prix_unitaire × nombre_cahiers"
           },
           {
             "t": " "
@@ -69,7 +69,7 @@
             "t": "dépasse 200 DH",
             "role": "condition",
             "note": "Avec le « Si » qui précède, c’est une condition. « Dépasse » veut dire strictement supérieur : 200 DH ne donne pas de remise.",
-            "code": "Si total > 200 Alors\n  ...\nSinon\n  ...\nFinSi"
+            "code": "Si total_avant_remise > 200 Alors\n  ...\nSinon\n  ...\nFinSi"
           },
           {
             "t": ", la librairie "
@@ -95,8 +95,8 @@
           {
             "t": "le montant à payer",
             "role": "variable",
-            "note": "Variable de sortie. La remise de 10 % fixe sa valeur.",
-            "code": "Variables net : Réel\n...\n  net ← total × 0,9   // avec remise\n  net ← total         // sans remise\n  Écrire(net)"
+            "note": "Variable de sortie. La remise de 10 % fixe sa valeur. Nom : montant_a_payer, repris des mots de l’énoncé.",
+            "code": "Variables montant_a_payer : Réel\n...\n  montant_a_payer ← total_avant_remise × 0,9   // avec remise\n  montant_a_payer ← total_avant_remise           // sans remise\n  Écrire(montant_a_payer)"
           },
           {
             "t": "."
@@ -113,25 +113,37 @@
         "h": "Les variables, à part"
       },
       {
-        "code": "prix  : Réel     // entrée\nn     : Entier   // entrée\ntotal : Réel     // intermédiaire\nnet   : Réel     // sortie"
+        "code": "prix_unitaire      : Réel     // entrée\nnombre_cahiers     : Entier   // entrée\ntotal_avant_remise : Réel     // intermédiaire\nmontant_a_payer    : Réel     // sortie"
+      },
+      {
+        "h": "Bien nommer : le nom doit répondre à « de quoi ? »"
+      },
+      {
+        "p": "Une machine accepte n’importe quel nom. Le lecteur, lui, a besoin de savoir ce que la case contient sans remonter à l’énoncé. Avant de garder un nom, demandez : quoi, de quoi, dans quelle unité, à quel moment du calcul ?"
+      },
+      {
+        "code": "prix   → prix_unitaire\n         // le prix d’un cahier\nn      → nombre_cahiers\n         // ce que l’on compte\ntotal  → total_avant_remise\n         // le moment du calcul\nnet    → montant_a_payer\n         // le résultat demandé"
+      },
+      {
+        "p": "Écrivez les noms sans espace ni accent, avec des mots séparés par un tiret bas. Gardez la même écriture partout : pour l’ordinateur, deux orthographes font deux variables."
       },
       {
         "h": "Ce que l’énoncé ne dit pas"
       },
       {
-        "p": "Il faut un total avant de le comparer, mais aucune phrase ne demande de le calculer : total ← prix × n. Repérer ces étapes cachées fait partie de l’analyse."
+        "p": "Il faut un total avant de le comparer, mais aucune phrase ne demande de le calculer : total_avant_remise ← prix_unitaire × nombre_cahiers. Repérer ces étapes cachées fait partie de l’analyse."
       },
       {
         "h": "L’algorithme complet"
       },
       {
-        "code": "Algorithme Librairie\nVariables prix, total, net : Réel\n          n : Entier\nDébut\n  Lire(prix)\n  Lire(n)\n  total ← prix × n\n  Si total > 200 Alors\n    net ← total × 0,9\n  Sinon\n    net ← total\n  FinSi\n  Écrire(net)\nFin"
+        "code": "Algorithme Librairie\nVariables prix_unitaire      : Réel\n          nombre_cahiers     : Entier\n          total_avant_remise : Réel\n          montant_a_payer    : Réel\nDébut\n  Lire(prix_unitaire)\n  Lire(nombre_cahiers)\n  total_avant_remise ←\n      prix_unitaire × nombre_cahiers\n  Si total_avant_remise > 200 Alors\n    montant_a_payer ← total_avant_remise × 0,9\n  Sinon\n    montant_a_payer ← total_avant_remise\n  FinSi\n  Écrire(montant_a_payer)\nFin"
       },
       {
         "h": "La traduction en Python"
       },
       {
-        "code": "prix = float(input())\nn = int(input())\ntotal = prix * n\nif total > 200:\n    net = total * 0.9\nelse:\n    net = total\nprint(net)"
+        "code": "prix_unitaire = float(input())\nnombre_cahiers = int(input())\ntotal_avant_remise = prix_unitaire * nombre_cahiers\nif total_avant_remise > 200:\n    montant_a_payer = total_avant_remise * 0.9\nelse:\n    montant_a_payer = total_avant_remise\nprint(montant_a_payer)"
       },
       {
         "h": "Tester la frontière"
@@ -161,7 +173,7 @@
         "h": "1. Comprendre : ce qui entre, ce qui sort"
       },
       {
-        "p": "Nommez chaque donnée, son type et son rôle. Ici, deux entiers entrent. Deux résultats sortent : une somme entière et une moyenne réelle. Ce dernier mot, « réelle », évite déjà une erreur classique."
+        "p": "Nommez chaque donnée, son type et son rôle, avec un nom qui dit ce qu’elle contient : premier_nombre plutôt que a. Ici, deux entiers entrent. Deux résultats sortent : une somme entière et une moyenne réelle. Ce dernier mot, « réelle », évite déjà une erreur classique."
       },
       {
         "h": "2. Décomposer"
@@ -176,7 +188,7 @@
         "p": "Écrivez la solution en français structuré, sans syntaxe."
       },
       {
-        "code": "Algorithme SommeEtMoyenne\nVariables a, b, somme : Entier\n          moyenne : Réel\nDébut\n  Lire(a)\n  Lire(b)\n  somme ← a + b\n  moyenne ← somme / 2\n  Écrire(somme, moyenne)\nFin"
+        "code": "Algorithme SommeEtMoyenne\nVariables premier_nombre : Entier\n          second_nombre  : Entier\n          somme          : Entier\n          moyenne        : Réel\nDébut\n  Lire(premier_nombre)\n  Lire(second_nombre)\n  somme ← premier_nombre + second_nombre\n  moyenne ← somme / 2\n  Écrire(somme, moyenne)\nFin"
       },
       {
         "h": "4. Traduire dans le langage"
