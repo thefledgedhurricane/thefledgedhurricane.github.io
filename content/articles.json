@@ -3,17 +3,17 @@
     "slug": "etude-de-cas-lire-un-enonce",
     "title": "Étude de cas : lire un énoncé mot par mot",
     "date": "2026-12-19",
-    "description": "Un énoncé surligné fragment par fragment : repérer les entrées, la condition, le traitement et la sortie avant d’écrire le code.",
+    "description": "Un énoncé surligné : les verbes d’action donnent les instructions, les noms donnent les variables, puis vient l’algorithme.",
     "visual": [
-      "Contexte",
-      "Entrées",
+      "Verbes d’action",
+      "Variables",
       "Condition",
-      "Traitement",
-      "Sortie"
+      "Algorithme",
+      "Test"
     ],
     "blocks": [
       {
-        "p": "Un énoncé contient déjà presque tout le programme. Il faut savoir quels mots annoncent une variable, une condition ou un affichage. Lisez celui-ci, puis suivez les numéros."
+        "p": "Un énoncé contient déjà presque tout le programme. Cherchez séparément deux choses : les verbes d’action, qui donnent les instructions, et les noms des données, qui donnent les variables. Lisez celui-ci, puis suivez les numéros."
       },
       {
         "enonce": [
@@ -23,16 +23,25 @@
           {
             "t": "vend des cahiers",
             "role": "contexte",
-            "note": "Décor de l’histoire. Aucune variable ni instruction n’en découle.",
+            "note": "Décor de l’histoire. Ce verbe n’est pas une action demandée au programme.",
             "code": "// aucune ligne de pseudo-code"
           },
           {
             "t": ". Écrire un programme qui "
           },
           {
-            "t": "lit le prix unitaire",
-            "role": "entree",
-            "note": "« Lit » annonce une entrée. Un prix peut avoir des centimes : variable prix, de type réel.",
+            "t": "lit",
+            "role": "verbe",
+            "note": "Verbe d’action : il donne l’instruction de saisie. Il s’applique aux deux données qui suivent.",
+            "code": "Lire( )"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "le prix unitaire",
+            "role": "variable",
+            "note": "Variable d’entrée. Un prix peut avoir des centimes : type réel.",
             "code": "Variables prix : Réel\n...\n  Lire(prix)"
           },
           {
@@ -40,41 +49,71 @@
           },
           {
             "t": "le nombre de cahiers achetés",
-            "role": "entree",
-            "note": "Deuxième entrée. On compte des objets : variable n, de type entier.",
+            "role": "variable",
+            "note": "Deuxième variable d’entrée. On compte des objets : type entier.",
             "code": "Variables n : Entier\n...\n  Lire(n)"
           },
           {
-            "t": ". "
+            "t": ". Si "
           },
           {
-            "t": "Si le total dépasse 200 DH",
+            "t": "le total",
+            "role": "variable",
+            "note": "Variable intermédiaire. L’énoncé la nomme sans demander de la calculer : c’est à vous d’ajouter l’instruction.",
+            "code": "Variables total : Réel\n...\n  total ← prix × n"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "dépasse 200 DH",
             "role": "condition",
-            "note": "« Si » annonce une condition. « Dépasse » veut dire strictement supérieur : total > 200. Un total de 200 DH n’a pas de remise.",
+            "note": "Avec le « Si » qui précède, c’est une condition. « Dépasse » veut dire strictement supérieur : 200 DH ne donne pas de remise.",
             "code": "Si total > 200 Alors\n  ...\nSinon\n  ...\nFinSi"
           },
           {
             "t": ", la librairie "
           },
           {
-            "t": "accorde une remise de 10 %",
-            "role": "traitement",
-            "note": "Calcul fait seulement quand la condition est vraie : net ← total × 0,9. Sinon, net ← total.",
-            "code": "net ← total × 0,9      // quand la condition est vraie\nnet ← total            // sinon"
+            "t": "accorde",
+            "role": "verbe",
+            "note": "Verbe d’action : accorder une remise, c’est calculer un nouveau montant. Il donne une affectation.",
+            "code": "... ← ..."
           },
           {
-            "t": ". Le programme "
+            "t": " une remise de 10 %. Le programme "
           },
           {
-            "t": "affiche le montant à payer",
-            "role": "sortie",
-            "note": "« Affiche » annonce la sortie. Une seule valeur est demandée : net, de type réel.",
-            "code": "Écrire(net)"
+            "t": "affiche",
+            "role": "verbe",
+            "note": "Verbe d’action : il donne l’instruction de sortie.",
+            "code": "Écrire( )"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "le montant à payer",
+            "role": "variable",
+            "note": "Variable de sortie. La remise de 10 % fixe sa valeur.",
+            "code": "Variables net : Réel\n...\n  net ← total × 0,9   // avec remise\n  net ← total         // sans remise\n  Écrire(net)"
           },
           {
             "t": "."
           }
         ]
+      },
+      {
+        "h": "Les verbes d’action donnent les instructions"
+      },
+      {
+        "code": "lit      →  Lire( )\naccorde  →  affectation ←\naffiche  →  Écrire( )"
+      },
+      {
+        "h": "Les variables, à part"
+      },
+      {
+        "code": "prix  : Réel     // entrée\nn     : Entier   // entrée\ntotal : Réel     // intermédiaire\nnet   : Réel     // sortie"
       },
       {
         "h": "Ce que l’énoncé ne dit pas"

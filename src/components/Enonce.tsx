@@ -2,10 +2,9 @@ import type { Fragment, Role } from '@/lib/articles';
 
 const roles: Record<Role, [string, string]> = {
   contexte: ['Contexte', 'bg-slate-200'],
-  entree: ['Entrée', 'bg-sky-200'],
+  verbe: ['Verbe d’action', 'bg-violet-200'],
+  variable: ['Variable', 'bg-sky-200'],
   condition: ['Condition', 'bg-amber-200'],
-  traitement: ['Traitement', 'bg-violet-200'],
-  sortie: ['Sortie', 'bg-emerald-200'],
 };
 
 /** An exercise statement with numbered highlights, then what each highlighted fragment means. */
