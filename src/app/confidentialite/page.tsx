@@ -25,6 +25,20 @@ export default function PrivacyPage() {
         <div className="max-w-3xl">
           <h1 className="text-4xl lg:text-6xl">Confidentialité et mentions légales</h1>
 
+          <section aria-labelledby="essentiel" className="mt-10 rounded-2xl bg-navy-900 p-7 text-paper">
+            <h2 id="essentiel" className="text-2xl text-paper">
+              Ce site n’enregistre aucune donnée personnelle
+            </h2>
+            <p className="mt-3 text-navy-100">
+              Il n’a ni serveur applicatif, ni base de données, ni compte utilisateur, ni cookie, ni outil de mesure d’audience.
+              Votre progression, votre code et le nom écrit sur un certificat restent sur votre appareil.
+            </p>
+            <p className="mt-3 text-navy-100">
+              Deux cas ne dépendent pas du site lui-même : si vous envoyez un e-mail, votre message arrive dans la messagerie de
+              l’auteur ; et les services qui livrent les pages (GitHub, jsDelivr) voient votre adresse IP, comme sur tout site web.
+            </p>
+          </section>
+
           <h2 className={h2}>Responsable du site</h2>
           <p className={p}>
             Ce site personnel est édité par Ihababdelbasset Annaki, qui est aussi responsable des traitements décrits ici.
