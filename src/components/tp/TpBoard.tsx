@@ -4,12 +4,28 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { byLang, langName, TP_COURSE, type Lang } from '@/lib/tp';
 import { load, type Saved } from '@/lib/tp-run';
+import { exportProgress, importProgress } from '@/lib/progress-file';
 
 export default function TpBoard() {
   const [saved, setSaved] = useState<Saved>({});
+  const [message, setMessage] = useState('');
   useEffect(() => setSaved(load()), []);
 
+  async function onImport(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      await importProgress(file);
+      setSaved(load());
+      setMessage('Progression importée.');
+    } catch (e) {
+      setMessage((e as Error).message);
+    }
+    input.value = '';
+  }
+
   return (
+    <>
     <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
       {(['python', 'c'] as Lang[]).map((lang) => {
         const list = byLang(lang);
@@ -48,5 +64,23 @@ export default function TpBoard() {
         );
       })}
     </div>
+
+    <section aria-labelledby="transfert" className="mt-16 border-t border-ink-900 pt-6">
+      <h2 id="transfert" className="text-2xl">Changer d’ordinateur</h2>
+      <p className="mt-2 max-w-measure text-[15px] text-ink-700">
+        Votre progression reste dans ce navigateur. Exportez-la dans un fichier, puis importez ce fichier sur l’autre poste.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <button type="button" onClick={exportProgress} className="btn-primary">
+          Exporter ma progression
+        </button>
+        <label className="btn-quiet cursor-pointer focus-within:border-ink-900">
+          Importer un fichier
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => onImport(e.currentTarget)} />
+        </label>
+        <p role="status" className="text-[14px] text-ink-600">{message}</p>
+      </div>
+    </section>
+    </>
   );
 }

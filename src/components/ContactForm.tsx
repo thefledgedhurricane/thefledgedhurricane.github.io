@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-
-export const CONTACT_EMAIL = 'ihababdelbasset.annaki@gmail.com';
+import { CONTACT_EMAIL } from '@/lib/contact';
 
 const PROFILES = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ihababdelbasset-annaki/' },
@@ -52,6 +51,11 @@ export default function ContactForm() {
           </a>
         </p>
       </div>
+      <p className="max-w-md text-[13px] leading-relaxed text-navy-300">
+        Votre message et votre adresse e-mail servent seulement à vous répondre. Conformément à la loi 09-08, vous disposez d’un
+        droit d’accès, de rectification et d’opposition.{' '}
+        <a href="/confidentialite/" className="underline hover:text-paper">Politique de confidentialité</a>
+      </p>
       <ul className="flex flex-wrap gap-x-8 gap-y-2 border-t border-navy-700 pt-5 text-[15px]">
         {PROFILES.map((p) => (
           <li key={p.name}>

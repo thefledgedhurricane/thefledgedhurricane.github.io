@@ -28,7 +28,8 @@ par l'intégration Git de Netlify.
 
 Le formulaire de contact n'envoie rien lui-même : il ouvre la messagerie du visiteur avec l'objet et
 le message remplis (lien `mailto:`). L'adresse et les liens LinkedIn et GitHub sont dans
-`src/components/ContactForm.tsx`.
+`src/components/ContactForm.tsx` et `src/lib/contact.ts`. La page `/confidentialite/` (loi 09-08) affiche le
+récépissé CNDP dès que `CNDP_RECEIPT` est renseigné. L'export et l'import de progression sont dans`src/lib/progress-file.ts`.
 
 ## Cours complets
 

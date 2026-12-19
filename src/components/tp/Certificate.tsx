@@ -69,7 +69,8 @@ export default function Certificate({ lang }: { lang: Lang }) {
           Télécharger en PDF
         </button>
       </div>
-      <p className="mt-3 text-[14px] text-ink-500 print:hidden">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».</p>
+      <p className="mt-3 text-[14px] text-ink-500 print:hidden">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ». Votre nom reste dans ce navigateur : voir la{' '}
+        <Link href="/confidentialite/" className="underline">politique de confidentialité</Link>.</p>
 
       <article className="certificate mt-10 border-[10px] border-navy-900 bg-paper p-8 text-center sm:p-14">
         <p className="text-[15px] text-ink-600">Certificat de réussite</p>

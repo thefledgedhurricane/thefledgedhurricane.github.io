@@ -8,9 +8,12 @@ export default function Footer() {
         <p>
           {person.name}, {person.location}
         </p>
-        <div className="flex gap-8">
+        <div className="flex flex-wrap gap-x-8 gap-y-2">
           <Link href="/enseignement/" className="transition-colors hover:text-paper">
             Cours en ligne
+          </Link>
+          <Link href="/confidentialite/" className="transition-colors hover:text-paper">
+            Confidentialité et mentions légales
           </Link>
           <a href={person.github} className="transition-colors hover:text-paper" rel="me noopener">
             GitHub
