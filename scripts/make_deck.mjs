@@ -5,7 +5,7 @@ import QRCode from 'qrcode';
 
 const SITE = 'https://thefledgedhurricane.github.io';
 const EXERCISES = `${SITE}/ia-entreprises/exercices/`;
-const { blocks, exercises, quiz, families, sources } = JSON.parse(readFileSync('content/atelier.json', 'utf8'));
+const { blocks, exercises, quiz, families } = JSON.parse(readFileSync('content/atelier.json', 'utf8'));
 const checker = readFileSync('scripts/atelier_check.js', 'utf8');
 const qr = await QRCode.toString(EXERCISES, { type: 'svg', margin: 2, color: { dark: '#0d1f1d', light: '#ffffff' } });
 
@@ -41,9 +41,9 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Pr Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
+  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة فمدينة وجدة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Pr Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
   s(2, 'التيليفون', 'صور المربع وحل التمارين', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
-  s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>+4 ملايين</b>مقاولة فالمغرب، 97% منها صغيرة جدا، حسب تقرير الكونفدرالية ديالها (2026)</p><p><b>+3 شهور</b>تأخر الخلاص لي كيخنق السيولة، حسب نفس التقرير</p><p><b>التمويل</b>الضمانات لي كيطلبو الأبناك فوق طاقة بزاف ديال الصغار</p><p><b>65%</b>من المقاولات اشتكاو من تعقيد المساطر (مندوبية التخطيط، 2019)</p></div><p class="src">${sources.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' | ')}</p>`, 'هاد الأرقام منقولة من الصحافة: راجعها فالمصادر قبل الورشة.'),
+  s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تمارين، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
   s(5, 'الخريطة', 'شنو لي كيوجعك؟ صوتو', map, 'رفعو اليد لكل مشكل. بدا بالمشاكل لي خدات أكثر الأصوات: ضغط على المشكل باش تمشي ليه نيشان.', { id: 'map' }),
   arch(0.5, 'أولا: كيفاش تسول', 'الذكاء الاصطناعي بحال خدام جديد: سريع، ولكن ما عارف والو على المشروع ديالك', 'هادي 10 دقايق ديال الأساس.'),
   s(3, 'تمرين', 'كتب الطلب بحال ديما', `<p class="big">ختار مشكل من الخريطة وطلب المساعدة.</p>${tester('كتب هنا، بالدارجة ولا كيف ما بغيتي')}${timer(3)}`, 'كتب طلب ديال شي متطوع. العلامات كتبين شنو كاين وشنو ناقص: غير مساعدة، ماشي نقطة.'),
@@ -293,7 +293,7 @@ ol{margin:4px 0;padding-right:20px}
 .sheet{break-before:page}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding:4px 6px;height:12mm}th{background:var(--blue-t);height:auto}
 </style></head><body>
-<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Pr Ihababdelbasset ANNAKI</bdi></p></div>
+<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات بوجدة، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Pr Ihababdelbasset ANNAKI</bdi></p></div>
 <h2>كيفاش تسول الذكاء الاصطناعي</h2>
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
