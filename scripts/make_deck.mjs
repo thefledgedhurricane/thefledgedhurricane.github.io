@@ -44,7 +44,7 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Pr Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
+  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
   s(2, 'التيليفون', 'صور المربع وحل التمارين', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
   s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تمارين، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
   s(5, 'الخريطة', 'شنو لي كيوجعك؟ صوتو', map, 'رفعو اليد لكل مشكل. بدا بالمشاكل لي خدات أكثر الأصوات: ضغط على المشكل باش تمشي ليه نيشان.', { id: 'map' }),
@@ -118,7 +118,7 @@ const head = (title) => `<!doctype html>
 const secs = slides.flatMap((x, k) => (x.kind === 'sec' ? [k] : []));
 const foot = (k) => {
   const cur = secs.filter((n) => n <= k).length - 1;
-  return `<footer><span>ورشة المقاولات الصغيرة والصغيرة جدا · <bdi>Pr Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
+  return `<footer><span>ورشة المقاولات الصغيرة والصغيرة جدا · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
 };
 
 const deck = `${head('ورشة: المقاولات الصغيرة والصغيرة جدا، المشاكل والحلول')}
@@ -196,7 +196,7 @@ td i{display:grid;place-items:center;width:44px;height:44px;background:var(--blu
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible;background:#fff}section{display:flex!important;position:relative;top:0;left:0;right:0;width:1920px;height:1080px;box-shadow:none;border-radius:0;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#top,#bar,#note{display:none}}
 </style></head><body>
 <div id="stage">
-<div id="top"><span class="mark">IA</span><div><b>ورشة: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Pr Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div id="top"><span class="mark">IA</span><div><b>ورشة: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 ${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
 <div id="bar"><button id="prev" aria-label="لي فات">›</button><span id="info"></span><button id="next" aria-label="لي جاي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
@@ -263,7 +263,7 @@ details.p[open]{border-top:4px solid var(--c)}
 details.p summary{font-weight:700}
 main>.card h3{margin-bottom:6px}
 </style></head><body>
-<div class="top"><span class="mark">IA</span><div><b>ورشة المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Pr Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div class="top"><span class="mark">IA</span><div><b>ورشة المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 <main>
 <header><h1>المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول</h1><p>التمارين والحلول فالتيليفون ديالك</p></header>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي.</div>
@@ -298,7 +298,7 @@ ol{margin:4px 0;padding-right:20px}
 .sheet{break-before:page}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding:4px 6px;height:12mm}th{background:var(--blue-t);height:auto}
 </style></head><body>
-<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Pr Ihababdelbasset ANNAKI</bdi></p></div>
+<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Ihababdelbasset ANNAKI</bdi></p></div>
 <h2>كيفاش تسول الذكاء الاصطناعي</h2>
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
