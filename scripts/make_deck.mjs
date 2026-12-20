@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import QRCode from 'qrcode';
 
 const SITE = 'https://thefledgedhurricane.github.io';
-const EXERCISES = `${SITE}/ia-entreprises/exercices/`;
+const EXERCISES = `${SITE}/ia-entreprises/jarreb/`;
 const { blocks, exercises, quiz, families } = JSON.parse(readFileSync('content/atelier.json', 'utf8'));
 const checker = readFileSync('scripts/atelier_check.js', 'utf8');
 const qr = await QRCode.toString(EXERCISES, { type: 'svg', margin: 2, color: { dark: '#0d1f1d', light: '#ffffff' } });
@@ -44,18 +44,18 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
-  s(2, 'التيليفون', 'صور المربع وحل التمارين', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
-  s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تمارين، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
+  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">الورشة 1</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
+  s(2, 'التيليفون', 'صور المربع وتبع معانا', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
+  s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تطبيق مباشر، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
   s(5, 'الخريطة', 'شنو لي كيوجعك؟ صوتو', map, 'رفعو اليد لكل مشكل. بدا بالمشاكل لي خدات أكثر الأصوات: ضغط على المشكل باش تمشي ليه نيشان.', { id: 'map' }),
   arch(0.5, 'أولا: كيفاش تسول', 'الذكاء الاصطناعي بحال خدام جديد: سريع، ولكن ما عارف والو على المشروع ديالك', 'هادي 10 دقايق ديال الأساس.'),
-  s(3, 'تمرين', 'كتب الطلب بحال ديما', `<p class="big">ختار مشكل من الخريطة وطلب المساعدة.</p>${tester('كتب هنا، بالدارجة ولا كيف ما بغيتي')}${timer(3)}`, 'كتب طلب ديال شي متطوع. العلامات كتبين شنو كاين وشنو ناقص: غير مساعدة، ماشي نقطة.'),
+  s(3, 'جرب', 'كتب الطلب بحال ديما', `<p class="big">ختار مشكل من الخريطة وطلب المساعدة.</p>${tester('كتب هنا، بالدارجة ولا كيف ما بغيتي')}${timer(3)}`, 'كتب طلب ديال شي متطوع. العلامات كتبين شنو كاين وشنو ناقص: غير مساعدة، ماشي نقطة.'),
   s(3, 'القاعدة', 'سبعة ديال الحوايج', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطر بسطر. طلب من القاعة مثال لكل واحد.'),
   alert(1.5, 'ما تكتبش معلومات الناس', 'لا سمية الكليان، لا تيليفون، لا لاكارط، لا الحساب البنكي، لا الصحة، لا كلمة السر.', 'قراها بشوية. القانون 09-08 كيحمي المعطيات الشخصية.'),
   alert(1.5, 'الذكاء الاصطناعي كيخترع', 'كيعطيك ثمن ولا قانون ولا تاريخ غالط بكل ثقة. راجع قبل ما تصيفط ولا تمضي.', 'سول: شحال غيكلفك ثمن غالط تصيفط لـ50 كليان؟'),
   ...exercises.slice(0, 2).flatMap((c, i) => [
-    s(3, `تمرين ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<p class="demand">${c.bad}</p><p class="big"><b>كتب طلب حسن من هذا.</b></p>${timer(3)}`, 'ما تبينش التصحيح حتى يسالي الوقت.'),
-    s(2, `تمرين ${i + 1}: التصحيح`, 'شنو كان ناقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'قارن مع جوج أجوبة من القاعة.'),
+    s(3, `دابا نتا ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<p class="demand">${c.bad}</p><p class="big"><b>كتب طلب حسن من هذا.</b></p>${timer(3)}`, 'ما تبينش التصحيح حتى يسالي الوقت.'),
+    s(2, `دابا نتا ${i + 1}: الجواب`, 'شنو كان ناقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'قارن مع جوج أجوبة من القاعة.'),
   ]),
   ...problemSlides,
   s(4, 'لعبة', 'مزيان، ضعيف ولا خطير؟', `<div class="quiz">${quizCards()}</div>`, 'صوتو قبل ما تحل كل وحدة.'),
@@ -196,7 +196,7 @@ td i{display:grid;place-items:center;width:44px;height:44px;background:var(--blu
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible;background:#fff}section{display:flex!important;position:relative;top:0;left:0;right:0;width:1920px;height:1080px;box-shadow:none;border-radius:0;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#top,#bar,#note{display:none}}
 </style></head><body>
 <div id="stage">
-<div id="top"><span class="mark">IA</span><div><b>ورشة: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div id="top"><span class="mark">IA</span><div><b>الورشة 1: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 ${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
 <div id="bar"><button id="prev" aria-label="لي فات">›</button><span id="info"></span><button id="next" aria-label="لي جاي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
@@ -246,7 +246,7 @@ addEventListener('resize', fit); setInterval(tick, 30000); fit(); show((parseInt
 </script></body></html>
 `;
 
-const page = `${head('تمارين وحلول: المقاولات الصغيرة والصغيرة جدا')}
+const page = `${head('الورشة 1 فالتيليفون: المقاولات الصغيرة والصغيرة جدا')}
 <style>${base}
 body{font-size:17px;line-height:1.7}
 .top{background:#fff;box-shadow:0 1px 2px rgba(22,40,70,.14);display:flex;align-items:center;gap:12px;padding:10px 16px}
@@ -263,17 +263,17 @@ details.p[open]{border-top:4px solid var(--c)}
 details.p summary{font-weight:700}
 main>.card h3{margin-bottom:6px}
 </style></head><body>
-<div class="top"><span class="mark">IA</span><div><b>ورشة المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div class="top"><span class="mark">IA</span><div><b>الورشة 1: المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 <main>
-<header><h1>المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول</h1><p>التمارين والحلول فالتيليفون ديالك</p></header>
+<header><h1>المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول</h1><p>كلشي فالتيليفون ديالك: جرب، انسخ، وطبق</p></header>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي.</div>
 <h2>جرب الطلب ديالك</h2>
 <p>هاد الفحص كيقلب على شي كلمات فالتيليفون ديالك. ما كيتصيفط والو. غير كيعاونك.</p>
 ${tester('كتب الطلب ديالك هنا')}
 <h2>ختار المشكل ديالك</h2>
 ${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${f.words ? `<details class="p" style="--c:${f.color}"><summary>كلمات بالفرنسية فالتطبيقات</summary>${words(f)}</details>` : ''}${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيفاش تبدا</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix}</p><p><b>زيد قول ليه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
-<h2>تمارين</h2>
-${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>كتب طلب حسن منو:</b></p>${tester('الطلب ديالك')}<details><summary>شوف التصحيح</summary><p class="ko"><b>كان ناقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
+<h2>جرب بنفسك</h2>
+${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>كتب طلب حسن منو:</b></p>${tester('الطلب ديالك')}<details><summary>شوف الجواب</summary><p class="ko"><b>كان ناقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
 <h2>مزيان، ضعيف ولا خطير؟</h2>
 ${quizCards()}
 <p><a href="/ia-entreprises/kitab.pdf">حمل الكتيب للطبع (PDF)</a></p>
@@ -313,9 +313,12 @@ ${sheet('خطتي', 'مشكل واحد كل سيمانة.', ['المشكل', 'أ
 </body></html>
 `;
 
-for (const [dir, html] of [['presentation', deck], ['exercices', page], ['kitab', booklet]]) {
+for (const [dir, html] of [['presentation', deck], ['jarreb', page], ['kitab', booklet]]) {
   mkdirSync(`public/ia-entreprises/${dir}`, { recursive: true });
   writeFileSync(`public/ia-entreprises/${dir}/index.html`, html);
 }
 writeFileSync('public/ia-entreprises/qr-exercices.svg', qr);
+mkdirSync('public/ia-entreprises/exercices', { recursive: true });
+writeFileSync('public/ia-entreprises/exercices/index.html', `${head('الورشة 1 فالتيليفون')}<meta http-equiv="refresh" content="0; url=/ia-entreprises/jarreb/"><link rel="canonical" href="${EXERCISES}"></head><body><p><a href="/ia-entreprises/jarreb/">الورشة 1</a></p></body></html>
+`);
 console.log(slides.length, 'slides,', total, 'minutes');

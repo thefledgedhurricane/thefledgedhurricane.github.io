@@ -104,6 +104,46 @@ const journey = [
   ['أن تسيّر', 'مخزون وجداول ومحاضر'],
 ];
 
+/** One entry per workshop: add the next ones here. */
+const workshops = [
+  {
+    number: 1,
+    name: 'المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول',
+    about: 'الفلوس، الحساب، الكليان، السوشيال ميديا، السلعة، الخدامة والأوراق. بالدارجة، ومع أمثلة وطلبات واجدة للذكاء الاصطناعي.',
+    links: [
+      ['/ia-entreprises/presentation/', 'العرض'],
+      ['/ia-entreprises/jarreb/', 'فالتيليفون'],
+      ['/ia-entreprises/kitab.pdf', 'الكتيب (PDF)'],
+    ],
+  },
+];
+
+function Workshops() {
+  return (
+    <section id="workshops" className="mt-10 scroll-mt-6">
+      <Heading>الورشات</Heading>
+      {workshops.map((w) => (
+        <article key={w.number} className="mt-4 overflow-hidden rounded-2xl border border-ink-200">
+          <p className="bg-blue-700 px-5 py-2 font-semibold text-white">الورشة {w.number}</p>
+          <div className="p-5">
+            <h3 className="text-xl font-bold leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+              {w.name}
+            </h3>
+            <p className="mt-2 text-[16px]">{w.about}</p>
+            <p className="mt-4 flex flex-wrap gap-3">
+              {w.links.map(([href, label]) => (
+                <a key={href} href={href} className="rounded-full border border-blue-700 px-5 py-1 font-semibold text-blue-700 hover:bg-blue-50">
+                  {label}
+                </a>
+              ))}
+            </p>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 /** Guard rails added to every sector request. */
 const guard = ' لا تخترع أي ثمن أو تاريخ أو معلومة. إذا نقصك شيء، اسألني قبل أن تكتب.';
 
@@ -198,9 +238,10 @@ export default function SmallBusinessAiGuide() {
             <p className="mt-6 flex flex-wrap gap-3">
               <a href="#sectors" className="rounded-full bg-amber-400 px-6 py-2 font-semibold text-navy-900">اختر نشاطك</a>
               <a href="#first" className="rounded-full border border-paper px-6 py-2">أول استعمال</a>
-              <a href="/ia-entreprises/exercices/" className="rounded-full border border-paper px-6 py-2">مشاكل وحلول بالدارجة</a>
+              <a href="#workshops" className="rounded-full border border-paper px-6 py-2">الورشات</a>
             </p>
           </div>
+          <Workshops />
           <nav aria-label="فهرس الدليل" className="mt-8 rounded-xl border border-ink-200 p-5">
             <p className="font-semibold text-ink-900">الفهرس</p>
             <ul className="mt-2">
