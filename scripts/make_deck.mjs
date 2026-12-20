@@ -133,10 +133,10 @@ section .row.wide .card .prompt{font-size:32px}
 .actions{display:flex;gap:20px}
 .back{background:#efe4c4;color:var(--ink);padding:.3em 1.4em}
 .limit{background:#fbe9e7;border-right:14px solid var(--red);border-radius:12px;padding:12px 30px}
-.map{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .map>div{display:flex;flex-direction:column;gap:10px}
 .map h3{background:var(--c);color:#fff;text-align:center;border-radius:200px 200px 0 0;padding:26px 8px 6px;font-size:30px}
-.map button{background:#fff;border:2px solid var(--c);border-radius:12px;font-size:23px;line-height:1.35;padding:10px;color:var(--ink)}
+.map button{background:#fff;border:2px solid var(--c);border-radius:12px;font-size:21px;line-height:1.35;padding:10px;color:var(--ink)}
 .map button:hover,.map button:focus-visible{background:var(--c);color:#fff}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .facts p{background:#fff;border:2px solid #e6dcc3;border-radius:22px;padding:18px 34px}.facts b{display:block;font-size:66px;color:var(--red);line-height:1.4}
