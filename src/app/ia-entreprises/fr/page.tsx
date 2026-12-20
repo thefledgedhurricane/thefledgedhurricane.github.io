@@ -41,7 +41,7 @@ export default function SmallBusinessAiPage() {
       <main className="page py-16 lg:py-24">
         <div className="mx-auto max-w-2xl">
           <a href="/ia-entreprises/exercices/" className="mr-6 text-[15px] text-navy-700 underline">
-            Exercices : bien demander à l’IA
+            Problèmes et solutions, en darija
           </a>
           <Link href="/ia-entreprises/" lang="ar" className="text-[15px] text-navy-700 underline">
             الدليل المفصل بالعربية

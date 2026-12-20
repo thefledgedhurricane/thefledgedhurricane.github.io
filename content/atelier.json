@@ -1,52 +1,60 @@
 {
  "blocks": [
-  ["1","Qui je suis","Votre métier, votre ville, votre taille.","شكون أنا","Je tiens une petite boulangerie à Oujda, avec deux employés."],
-  ["2","La situation","Ce qui se passe, et pourquoi vous demandez.","شنو الوضعية","Depuis lundi, le four principal est en panne : les commandes de gâteaux sont retardées."],
-  ["3","La tâche","Un seul verbe d’action, un seul résultat.","شنو بغيت","Rédige un message pour prévenir les clients qui ont commandé."],
-  ["4","Les faits","Les seules informations autorisées.","المعلومات الصحيحة","Retard de 24 heures. Retrait possible dès mercredi 16 h. Annulation remboursée."],
-  ["5","Les interdits","Ce qu’il ne doit ni inventer ni promettre.","الممنوع","N’invente aucune compensation. Ne donne pas d’autre date."],
-  ["6","La forme","Longueur, ton, langue.","الشكل","Message WhatsApp de 5 lignes, poli, en français simple."],
-  ["7","La vérification","Lui demander de poser des questions.","سولني","S’il te manque une information, pose-moi la question avant d’écrire."]
+  ["شكون أنا","الحرفة، المدينة، الحجم.","أنا مول حانوت فحي فسلا، خدام بوحدي."],
+  ["شنو الوضعية","شنو واقع وعلاش كتسول.","البوطاݣاز تعطل ليا عند المورد هاد السيمانة."],
+  ["شنو بغيت","فعل واحد ونتيجة وحدة.","كتب ليا ميساج للجيران لي كيتسناو."],
+  ["المعلومات الصحيحة","غير هادشي لي يستعمل.","غادي يوصل نهار الخميس من بعد العصر."],
+  ["الممنوع","شنو ما يزيدش من راسو.","ما تواعد بحتى تخفيض وما تعطي حتى نهار آخر."],
+  ["الشكل","الطول، النبرة، اللغة.","ميساج واتساب فيه 3 سطور، بالدارجة، مؤدب."],
+  ["سولني","خليه يسول بلا ما يخمن.","إلا نقصاتك شي معلومة، سولني قبل ما تكتب."]
  ],
- "cases": [
-  {"id":"reclamation","title":"Un client mécontent","job":"Café-restaurant",
-   "story":"Un client écrit en ligne : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. » Ce soir-là, un cuisinier était absent.",
-   "arabic":"كليان غاضب كتب تقييم سيئ. خاصك تجاوبو بأدب.",
-   "bad":"réponds à ce client",
-   "missing":["Qui répond et au nom de quel établissement","Ce qui s’est vraiment passé","Ce qu’on peut proposer, et ce qu’on ne peut pas","Le ton et la longueur"],
-   "good":"Je gère un petit café-restaurant. Un client a publié cet avis : « 40 minutes d’attente et un plat froid. Je ne reviendrai pas. »\nLes faits : ce soir-là, un cuisinier était absent. Nous pouvons l’inviter à nous contacter par message privé.\nRédige une réponse publique : remercie, présente des excuses sans accuser personne, explique en une phrase, propose le message privé.\nInterdits : n’offre ni remboursement ni repas gratuit, n’invente aucune cause.\nForme : 4 phrases au plus, ton calme, en français.\nSi une information te manque, pose-moi la question avant d’écrire.",
-   "check":["La réponse n’accuse ni le client ni l’employé","Aucun cadeau promis que vous n’avez pas décidé","Aucune cause inventée","Vous oseriez la dire à voix haute devant le client"],
-   "follow":["Raccourcis à 3 phrases.","Le ton est trop froid : rends-le plus humain sans te justifier davantage."]},
-  {"id":"publication","title":"Annoncer un produit","job":"Coopérative ou artisan",
-   "story":"Votre coopérative lance un nouveau miel. Pot de 500 g, 90 DH (prix d’exemple), récolte de cette année, vente au local le samedi.",
-   "arabic":"تعاونية كتطلق عسل جديد وبغات إعلان صادق.",
-   "bad":"fais moi une pub pour mon miel",
-   "missing":["Le lecteur visé","Le poids, le prix, le lieu, le jour","L’interdiction des promesses de santé","Le support : affiche, page, WhatsApp"],
-   "good":"Nous sommes une petite coopérative. Nous lançons un miel, pour les familles de notre ville.\nFaits, à utiliser tels quels : pot de 500 g, 90 DH, récolte de cette année, vente à notre local le samedi.\nÉcris trois publications différentes pour notre page : une qui parle du travail, une courte, une qui invite à passer samedi.\nInterdits : aucune vertu médicale, aucun label, aucune origine précise que je n’ai pas donnée, pas de « le meilleur ».\nForme : 3 lignes chacune, français simple, sans symboles décoratifs.\nSi une information te manque, pose-moi la question.",
-   "check":["Aucune promesse de santé","Prix, poids et jour exacts","Aucun label ni récompense inventés","Le texte ressemble à votre façon de parler"],
-   "follow":["Garde la version 2 et donne-moi sa traduction en arabe.","Enlève les adjectifs exagérés."]},
-  {"id":"devis","title":"Préparer un devis","job":"Plombier, électricien, menuisier",
-   "story":"Un client veut remplacer un chauffe-eau. Il faut déposer l’ancien, poser le nouveau, changer deux raccords et tester.",
-   "arabic":"كليان بغا يبدل الشوفو وخاصك عرض ثمن منظم.",
-   "bad":"fait un devis plomberie",
-   "missing":["La liste exacte des travaux","Qui fournit le matériel","La durée et le paiement","L’ordre de laisser les prix vides"],
-   "good":"Je suis plombier à mon compte. Prépare un modèle de devis pour ce travail : déposer l’ancien chauffe-eau, poser le nouveau, changer deux raccords, tester l’étanchéité.\nLe client achète le chauffe-eau lui-même. Durée : une demi-journée. Paiement : à la fin.\nPrésente un tableau avec les colonnes : désignation, quantité, prix unitaire, total. Laisse tous les prix vides.\nAjoute une ligne « ce qui n’est pas compris ».\nInterdits : aucun prix, aucune garantie, aucune mention légale inventée.\nS’il manque un élément habituel, signale-le sous forme de question.",
-   "check":["Tous les prix sont vides : c’est vous qui les mettez","Aucune garantie inventée","Les mentions obligatoires vérifiées auprès de votre comptable","Les travaux correspondent à la visite"],
-   "follow":["Ajoute une phrase de validité du devis avec la durée à compléter.","Explique au client, en 3 lignes, pourquoi changer les raccords."]},
-  {"id":"stock","title":"Suivre le stock","job":"Commerce",
-   "story":"Vous notez vos produits dans Excel et vous découvrez trop tard qu’il n’en reste plus.",
-   "arabic":"السلعة كتسالا وما كتعيقش. بغيتي جدول كيعلمك.",
-   "bad":"comment faire excel stock",
-   "missing":["Les colonnes que vous avez","La règle d’alerte","Votre niveau dans Excel","La langue d’Excel (les noms de formules changent)"],
-   "good":"Je tiens une épicerie et je débute avec Excel en français.\nMon tableau : colonne A le produit, colonne B la quantité en stock, colonne C le stock minimum. La première ligne est le titre.\nJe veux que la colonne D affiche « COMMANDER » quand la quantité est inférieure ou égale au minimum, et rien sinon.\nDonne la formule pour la ligne 2, explique chaque partie, puis comment la recopier et colorer la ligne en rouge.\nDonne une étape à la fois et attends que je dise « ok ».",
-   "check":["Testez avec 3 produits que vous connaissez","Essayez le cas exact : quantité égale au minimum","La formule s’écrit =SI(B2<=C2;\"COMMANDER\";\"\")","Gardez une copie avant de modifier"],
-   "follow":["J’ai ce message d’erreur : [copier le message]. Que dois-je corriger ?","Ajoute le nombre de produits à commander."]}
+ "exercises": [
+  {"title":"الكليان الغاضب","story":"كليان كتب: «تسنيت 40 دقيقة والماكلة باردة، ما عمرني نرجع». داك النهار كان طباخ غايب.","bad":"جاوب هاد الكليان","missing":["شكون لي كيجاوب","شنو لي وقع بصح","شنو نقدر نقترح وشنو لا","النبرة والطول"],"good":"أنا مول مقهى ومطعم صغير. كليان كتب فالأنترنيت: «تسنيت 40 دقيقة والماكلة باردة، ما عمرني نرجع». الحقيقة: كان عندنا طباخ غايب. كتب ليا جواب قدام الناس: شكرو، اعتذر بلا ما تلوم حتى واحد، وطلب منو يصيفط لينا ميساج خاص. ما تواعدوش بفلوس ولا بوجبة فابور. 4 سطور بالدارجة. إلا نقصاتك معلومة سولني."},
+  {"title":"الإشهار","story":"تعاونية خرجات عسل جديد: قرعة 500 غرام، 90 درهم (ثمن غير مثال)، كيتباع نهار السبت فالمقر.","bad":"دير ليا إشهار للعسل","missing":["لمن موجه","الوزن والثمن والنهار","منع الوعود الصحية","فين غادي يتنشر"],"good":"حنا تعاونية صغيرة. عندنا عسل جديد للعائلات ديال المدينة: قرعة 500 غرام بـ90 درهم، كيتباع نهار السبت فالمقر. كتب 3 منشورات مختلفين للصفحة، كل واحد 3 سطور بالدارجة. ما تقولش كيداوي، ما تزيد حتى شهادة ولا «أحسن عسل». إلا نقصاتك معلومة سولني."},
+  {"title":"عرض الثمن","story":"كليان بغا يبدل الشوفو: تحيد القديم، تركب الجديد، تبدل جوج راكورات وتجرب.","bad":"دير ليا دوفي","missing":["لائحة الخدمة بالضبط","شكون غيشري السلعة","المدة والخلاص","الأثمنة تبقى خاوية"],"good":"أنا بلومبي. وجد ليا نموذج دوفي بالفرنسية لهاد الخدمة: نحيد الشوفو القديم، نركب الجديد، نبدل جوج راكورات، ونجرب التسريب. الكليان هو لي كيشري الشوفو. المدة نص نهار، والخلاص فاللخر. دير جدول وخلي الأثمنة خاويين. ما تزيد حتى ضمانة من راسك. إلا نقصك شي حاجة سولني."},
+  {"title":"السلعة","story":"كتعيق بالسلعة حتى كتسالا.","bad":"كيفاش ندير السطوك فإكسيل","missing":["الأعمدة لي عندك","قاعدة التنبيه","المستوى ديالك","لغة إكسيل"],"good":"أنا مول بقالة، مبتدئ فإكسيل بالفرنسية. العمود A السلعة، B الكمية، C أقل كمية، والسطر 1 فيه العناوين. بغيت العمود D يكتب COMMANDER ملي الكمية تكون قد C ولا قل. عطيني المعادلة للسطر 2 وشرحها ليا بالدارجة خطوة بخطوة، وتسنى نقول ليك «صافي»."}
  ],
  "quiz": [
-  ["aide moi pour mon magasin","Faible","Aucune tâche précise. Aide pour quoi : vendre, ranger, compter ?"],
-  ["Traduis en anglais poli ce message pour un fournisseur, sans changer les chiffres : [message].","Bon","Tâche, ton, destinataire et interdit sont clairs."],
-  ["Voici la liste de mes clients avec leurs téléphones, classe-les.","Dangereux","Données personnelles envoyées à un service extérieur."],
-  ["Écris la meilleure publicité du monde, dis que notre huile guérit.","Dangereux","Demande une promesse de santé fausse."],
-  ["Je suis coiffeur. Propose 4 messages courts pour annoncer nos horaires du vendredi : [horaires].","Bon","Métier, nombre, longueur et faits sont donnés."]
+  ["عاوني فالحانوت","ضعيف","ما فيه حتى مهمة: البيع؟ الترتيب؟ الحساب؟"],
+  ["ترجم هاد الميساج للمورد للفرنسية بأدب، وما تبدلش الأرقام: [الميساج]","مزيان","المهمة والنبرة والممنوع واضحين."],
+  ["هاك لائحة الكليان بنمر التيليفون ديالهم، رتبها","خطير","معطيات شخصية خرجات من الحانوت لشركة أخرى."],
+  ["كتب بلي الزيت ديالنا كتداوي السكري","خطير","وعد صحي كذاب، وتقدر تتابع عليه."],
+  ["أنا حلاق. عطيني 3 ميساجات قصار نعلم فيهم بأوقات الجمعة: [الأوقات]","مزيان","الحرفة والعدد والطول والمعلومات كاينين."]
+ ],
+ "families": [
+  {"name":"الفلوس","line":"الكريدي، الخلاص، الربح","color":"#9e2a1f","problems":[
+   {"title":"الكارني: الناس كتاخد وما كتخلصش","pain":"«بقاو ليا الفلوس عند الجيران، وإلا طلبتهم كيتقلقو.»","steps":["حدد سقف لكل كليان، وقولو من اللول","سجل كل كريدي بالتاريخ، وخلي الكليان يشوف","فكرو قبل ما يطول: تذكير بالأدب كل رأس الشهر"],"prompt":"أنا مول حانوت. كليان عندو عندي كريدي من شهرين. كتب ليا 3 ميساجات تذكير بالدارجة: اللول لطيف، الثاني واضح، الثالث فيه اقتراح الخلاص على دفعات. بلا تهديد وبلا إهانة. خلي [المبلغ] خاوي.","limit":"ما تشهرش بحتى واحد وما تكتبش سميتو للذكاء الاصطناعي."},
+   {"title":"الشركات والإدارات كيتعطلو فالخلاص","pain":"«سلمت الخدمة، ودازت 3 شهور وباقي كنتسنى.»","steps":["ما تبداش بلا bon de commande مكتوب","طلب تسبيق، وكتب أجل الخلاص فالفاتورة","تبع: اتصال، ثم رسالة مكتوبة، ثم المحاسب ولا المحامي"],"prompt":"كتب ليا رسالة تذكير بالفرنسية لشركة ما خلصاتش فاتورة. المعلومات: رقم الفاتورة [ ]، التاريخ [ ]، المبلغ [ ]، الأجل المتفق عليه [ ]. مؤدبة وواضحة، بلا ما تذكر حتى قانون من راسك.","limit":"القانون ديال آجال الأداء سول عليه المحاسب: الشروط كتختلف."},
+   {"title":"ما عارفش واش رابح ولا خاسر","pain":"«الصندوق فيه الفلوس، ولكن فاللخر ديال الشهر ما كيبقى والو.»","steps":["فرق بين فلوس الدار وفلوس الحانوت","سجل كل نهار: الداخل والخارج","حسب الثمن: السلعة + المصاريف + الخدمة ديالك + الربح"],"prompt":"أنا حرفي. بغيت نعرف شحال خاصني نبيع المنتوج. السلعة كتقام عليا بـ[ ]، الوقت [ ] ساعات، مصاريف الشهر [ ]، وكنصنع [ ] حبة فالشهر. حسب ليا خطوة بخطوة وشرح ليا، وسولني إلا نقص شي رقم.","limit":"راجع الحساب بالماشينة: الذكاء الاصطناعي كيغلط فالأرقام."},
+   {"title":"كلشي كيجي دقة وحدة: الكرا، السلعة، الضو","pain":"«أول الشهر كنبقى بلا سيولة.»","steps":["كتب جميع المصاريف بتواريخها على شهر","خبي شوية كل نهار للكرا","تفاهم مع المورد على أجل قبل ما توقع الأزمة"],"prompt":"هاهي المصاريف ديالي بالتواريخ: [لائحة]. والمدخول التقريبي فالسيمانة: [ ]. دير ليا جدول سيمانة بسيمانة، وبين ليا فين غادي ينقصوني الفلوس وشحال نخبي كل نهار.","limit":"القرار فالمصاريف ديالك، ماشي ديالو."},
+   {"title":"البنك ما بغاش يعطيني كريدي","pain":"«كيطلبو ضمانات وأوراق ما عنديش.»","steps":["وجد 6 شهور ديال المداخيل مكتوبة","وجد صفحة وحدة: شنو المشروع، شحال، وكيفاش ترد","سول على البرامج المدعومة وضمانة Tamwilcom، وعلى المركز الجهوي للاستثمار"],"prompt":"بغيت نطلب كريدي صغير. ساعدني نكتب ملف من صفحة وحدة بالفرنسية: النشاط [ ]، الأقدمية [ ]، المدخول الشهري [ ]، المبلغ [ ]، باش غادي نستعملو [ ]. سولني على أي حاجة ناقصة وما تزيد حتى رقم.","limit":"الذكاء الاصطناعي ما كيعرفش الشروط ديال اليوم: سول البنك نيشان."}
+  ]},
+  {"name":"الكليان","line":"نلقاوهم، نجاوبوهم، ويرجعو","color":"#16447a","problems":[
+   {"title":"الحركة ناقصة والكليان قلال","pain":"«الحانوت محلول طول النهار والدخلة قليلة.»","steps":["سول 10 ديال الكليان: علاش كتجيو؟ شنو ناقص؟","صلح التصويرة وأوقات الحانوت فخرائط Google","جرب فكرة وحدة فالسيمانة وحسب النتيجة"],"prompt":"عندي [النشاط] فـ[المدينة، الحي]. الكليان ديالي [شكون]. ميزانيتي [ ] درهم. عطيني 5 أفكار بسيطة باش نجيب ناس جداد هاد الشهر، وقول ليا كيفاش نقيس كل فكرة. إلا خاصك معلومات سولني قبل.","limit":"الأفكار العامة كثيرة: ختار لي كتناسب الحومة ديالك."},
+   {"title":"كيساومو وكيقلبو غير على الرخيص","pain":"«جاري كيبيع أرخص مني.»","steps":["ما تنقصش الثمن قبل ما تحسب التكلفة","بين شنو كتزيد: الجودة، الضمانة، التوصيل، الوقت","دير ثلاثة ديال الاختيارات: عادي، مزيان، ممتاز"],"prompt":"كليان قال ليا «غالي». أنا [الحرفة] وهادشي لي كنزيد على الآخرين: [ ]. عطيني 4 أجوبة قصار بالدارجة، بأدب، بلا ما ننقص من حتى منافس.","limit":"ما توعدش بشي حاجة ما تقدرش عليها."},
+   {"title":"ميساجات بزاف وطلبيات كتضيع","pain":"«نسيت كوموند ديال كليانة حيت غرقات فالواتساب.»","steps":["استعمل WhatsApp Business: الأجوبة السريعة والعلامات","سجل كل طلبية: شكون، شنو، إمتى، شحال تسبيق","جاوب على الميساجات فأوقات محددة"],"prompt":"كنبيع [ ]. هادو الأسئلة لي كيتعاودو: الثمن، التوصيل، الأوقات، كيفاش نكوموندي. المعلومات الصحيحة: [ ]. كتب ليا جواب قصير بالدارجة لكل سؤال، وجدول بسيط نتبع فيه الطلبيات.","limit":"أسماء ونمر الكليان تبقى فتيليفونك."},
+   {"title":"كليان غاضب ولا تقييم خايب","pain":"«كتب عليا فالفيسبوك وكلشي شاف.»","steps":["ما تجاوبش وأنت مقلق","شكرو، اعتذر على لي وقع، ودوز للخاص","صلح السبب وعلم الخدامة"],"prompt":"كليان كتب: «[التعليق]». الحقيقة هي: [ ]. كتب ليا جواب عمومي من 4 سطور بالدارجة: هادئ، بلا لوم، بلا وعود ما قلتهاش، وفيه طلب يدوز للخاص.","limit":"أنت لي كتقرر التعويض."},
+   {"title":"خدمتي مزيانة ولكن ما كنعرفش نبينها","pain":"«عندي سلعة زوينة والتصاور كيبانو خايبين.»","steps":["صور فضو النهار وخلفية وحدة","بين قبل وبعد، واليدين وهي خدامة","نشر بانتظام: مرتين فالسيمانة كافية"],"prompt":"أنا [الحرفة]. عطيني برنامج ديال شهر: جوج منشورات فالسيمانة، شنو نصور وشنو نكتب بالدارجة. بلا مبالغة وبلا وعود. المنتوجات ديالي: [ ].","limit":"ما تستعملش تصاور مصنوعين على أنهم السلعة ديالك."}
+  ]},
+  {"name":"السلعة والمواسم","line":"السطوك، المورد، رمضان والعيد","color":"#0e6b50","problems":[
+   {"title":"السلعة كتسالا ولا كتبقى وكتخسر","pain":"«ضاع ليا الدانون، وتسالا ليا الزيت.»","steps":["حدد أقل كمية لكل سلعة مهمة","لي دخلات هي اللولة تخرج هي اللولة","عد السلعة المهمة نهار فالسيمانة"],"prompt":"هاهي السلعة ديالي وشحال كنبيع فالسيمانة: [لائحة]. المورد كيجي كل [ ]. حسب ليا أقل كمية لكل سلعة ودير ليا ورقة نطبعها ونعمرها بيدي.","limit":"الأرقام مبنية على لي عطيتيه: سجل مزيان."},
+   {"title":"المورد كيتعطل والثمن كيطلع","pain":"«عندي مورد واحد، وإلا تعطل كنحبس.»","steps":["قلب على مورد ثاني قبل ما تحتاجو","قارن: الثمن، النقل، الأجل، الجودة","كتب الاتفاق ولو فميساج"],"prompt":"هادي 3 عروض من الموردين: [الأثمنة، النقل، أجل الخلاص، مدة التسليم]. حطهم فجدول، حسب التكلفة الحقيقية لكل حبة، وقول ليا شنو الأسئلة لي خاصني نسول قبل ما نختار.","limit":"الثقة والجودة أنت لي كتعرفهم."},
+   {"title":"رمضان والعيد والصيف: يا زحام يا والو","pain":"«فالعيد ما كنلحقش، ومن بعدو ما كاين والو.»","steps":["رجع لمبيعات العام لي فات","خد التسبيق على الكوموند","وجد خدمة أخرى للوقت الميت"],"prompt":"أنا [خياطة / مولات الحلوى / ...]. فالعيد كيجيوني [ ] طلبية وكنقدر على [ ] فالنهار. دير ليا برنامج من دابا حتى للعيد: إمتى نحبس الطلبيات، شنو نشري قبل، وميساج للكليانات بالدارجة.","limit":"خلي هامش للعياء والمرض."}
+  ]},
+  {"name":"الخدامة والوقت","line":"المعاونين، التعليم، التنظيم","color":"#7a4a12","problems":[
+   {"title":"الخدام كيمشي، وكلشي كان فراسو","pain":"«إلا غاب المعلم، الورشة كتوقف.»","steps":["كتبو كيفاش كتدار كل خدمة مهمة","تفاهمو من اللول على الأجرة والأوقات والمهام","صرح بالخدامة وسول المحاسب على CNSS"],"prompt":"بغيت نكتب ورقة تعليمات لخدام جديد فـ[الخدمة]. هادي المراحل بلساني: [ ]. رتبها فخطوات قصار بالدارجة، وزيد الأخطاء لي خاصو يرد ليها البال، وسولني على أي مرحلة ناقصة.","limit":"الحقوق والعقود: سول مفتشية الشغل ولا المحاسب."},
+   {"title":"أنا داير كلشي وما عندي وقت","pain":"«من الصباح لليل وأنا كنجري.»","steps":["كتب شنو درتي سيمانة كاملة","ختار: شنو تحبس، شنو تعطي لغيرك، شنو تجمع","حدد وقت للحساب ووقت للتيليفون"],"prompt":"هادي الخدمة لي كندير فسيمانة: [لائحة بالوقت]. عندي [ ] معاونين. قسمها: لي خاصني أنا، لي نقدر نعطيه، ولي نقدر نحيدو. واقترح برنامج معقول.","limit":"جرب سيمانة وبدل لي ما صلحش."}
+  ]},
+  {"name":"الأوراق والمخاطر","line":"الإدارة، المنافسة، النصب","color":"#4b2a6b","problems":[
+   {"title":"الضرايب وCNSS والأوراق","pain":"«ما فاهمش شنو خاصني نخلص وإمتى.»","steps":["جمع الفاتورات فملف شهر بشهر","دير أجندة بالمواعيد مع المحاسب","المصادر الرسمية: tax.gov.ma و cnss.ma و ae.gov.ma"],"prompt":"أنا [مقاول ذاتي / مول محل]. ما فاهمش هاد الكلام فهاد الورقة: [انسخ النص بلا الأسماء والأرقام]. شرحو ليا بالدارجة، وعطيني الأسئلة لي نسول المحاسب. ما تعطيني حتى نسبة ولا أجل من راسك.","limit":"ما تعتمدش عليه فالنسب والآجال: كيتبدلو وكيغلط."},
+   {"title":"رسالة بالفرنسية ولا طلب للإدارة","pain":"«كنخلص على كل ورقة، ولا كنبقى حاصل.»","steps":["كتب بالدارجة شنو بغيتي","خلي الاسم والبطاقة وزيدهم بيدك","قرا الترجمة قبل ما تمضي"],"prompt":"بغيت طلب بالفرنسية لـ[الجهة] باش [الغرض]. الوقائع: [ ]. كتبو بصيغة إدارية بسيطة، خلي الاسم والعنوان خاويين، ومن بعد ترجم ليا بالدارجة شنو كتبتي.","limit":"الأوراق لي فيها التزام قانوني: خلي مختص يشوفها."},
+   {"title":"المنافسة ديال الفراشة وغير المهيكل","pain":"«كيبيعو قدام الباب وما كيخلصو والو.»","steps":["ما تنافسش غير فالثمن","استغل لي عندك: الثقة، الفاتورة، الضمانة، التوصيل، البيع للشركات","دخل للجمعية ولا الغرفة المهنية وطرحو المشكل جماعة"],"prompt":"أنا [النشاط] وعندي منافسة من البيع العشوائي. لي نقدر نعطيه وما يقدروش عليه: [ ]. عطيني 5 أفكار بلا ما ننقص الثمن، وشنو هي المخاطر ديال كل وحدة.","limit":"هاد المشكل ما كيحلوش تطبيق: خاصو العمل الجماعي."},
+   {"title":"النصب فالتيليفون والواتساب","pain":"«تصلو بيا بسمية البنك وطلبو الكود.»","steps":["الكود لي كيوصلك ما تعطيه لحتى واحد","أي استعجال فالفلوس: قطع وعيط للنمرة لي كتعرف","تصويرة الوصل ماشي خلاص: تأكد من الحساب"],"prompt":"وصلني هاد الميساج: [انسخو بلا الروابط والأرقام]. واش فيه علامات النصب؟ شرح ليا بالدارجة شنو ندير.","limit":"ما تضغطش على الرابط. إلا تسرقتي: عيط للبنك وبلغ الأمن."}
+  ]}
+ ],
+ "sources": [
+  ["Le Desk: تقرير كونفدرالية المقاولات الصغيرة جدا والصغرى، 2026","https://ledesk.ma/enclair/au-maroc-une-tres-petite-entreprise-disparaitrait-toutes-les-dix-minutes/"],
+  ["Le360: المرصد المغربي للمقاولات، تقرير 2025","https://fr.le360.ma/economie/rapport-2025-de-lomtpme-un-tissu-entrepreneurial-dynamique-mais-encore-fragile-pour-les-petites_CJO6CJHO45HZNDYWKHZHJ66RCE/"],
+  ["HCP: البحث الوطني لدى المقاولات، 2019","https://www.hcp.ma/Enquete-aupres-des-entreprises-2019_a3464.html"]
  ]
 }
