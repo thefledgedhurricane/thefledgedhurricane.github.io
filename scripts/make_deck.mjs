@@ -22,9 +22,11 @@ const quizCards = () =>
     .map(([q, verdict, why]) => `<details class="q"><summary>«${esc(q)}»</summary><p><b class="${verdict === 'مزيان' ? 'ok' : 'ko'}">${verdict}.</b> ${why}</p></details>`)
     .join('');
 
-const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${tag('رد بالك')}<h1>${title}</h1><p class="big">${body}</p>`, note });
-const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${tag(label)}<h2>${title}</h2>${body}`, note, ...extra });
-const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `<div class="arch"><h1>${title}</h1><p class="big">${sub}</p></div>`, note, ...extra });
+const head2 = (title, label) => `<header class="s-head"><h2>${title}</h2>${tag(label)}</header>`;
+const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${head2(title, 'رد بالك')}<div class="warn"><span class="ico">!</span><p>${body}</p></div>`, note });
+const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${head2(title, label)}<div class="body">${body}</div>`, note, ...extra });
+const parts = (on) => `<div class="parts">${families.map((f) => `<span class="${f.name === on ? 'on' : ''}">${f.name}</span>`).join('')}</div>`;
+const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `${parts(title)}<h1>${title}</h1><p class="big">${sub}</p>`, note, ...extra });
 
 const problems = families.flatMap((f, fi) => f.problems.map((p, pi) => ({ ...p, family: f, id: `p${fi}-${pi}` })));
 const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"><h3>${f.name}</h3>${problems.filter((p) => p.family === f).map((p) => `<button class="go" data-go="${p.id}">${p.title}</button>`).join('')}</div>`).join('')}</div>`;
@@ -32,18 +34,18 @@ const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"
 const problemSlides = families.flatMap((f) => [
   arch(0.5, f.name, f.line, 'سول القاعة: شكون فيكم عندو هاد المشكل؟', { color: f.color }),
   ...problems.filter((p) => p.family === f).flatMap((p) => [
-    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.id, color: f.color }),
+    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.id, color: f.color }),
     s(1.5, f.name, 'فين يعاونك الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">رجع للخريطة</button></div><p class="limit"><b>رد البال:</b> ${p.limit}</p>`, 'بدل ما بين [ ] بمثال من القاعة، بلا سميات وبلا نمر.', { color: f.color }),
     s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>مثال على الجواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>صححو:</b> ${p.fix}</p><p class="demand r">زيد قول ليه: ${p.follow}</p>`, 'الجواب هنا مكتوب كمثال. إلا كانت الكونيكسيون، جرب الطلب مباشرة وقارنو.', { color: f.color }),
   ]),
 ]);
 
 const slides = [
-  { min: 1, kind: 'sec', html: `<div class="arch"><h1>مشاكل الحانوت<br>وكيفاش نحلوها</h1><p class="big">ورشة لمالين المقاولات الصغيرة، والذكاء الاصطناعي بلا تعقيد</p><p>إيهاب عبد الباسط أنكي</p></div>`, note: 'كاس أتاي ومرحبا. قول للناس: غادي نهضرو على مشاكلكم، ماشي على التكنولوجيا.' },
+  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">ورشة تطبيقية</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Pr Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
   s(2, 'التيليفون', 'صور المربع وحل التمارين', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
   s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>+4 ملايين</b>مقاولة فالمغرب، 97% منها صغيرة جدا، حسب تقرير الكونفدرالية ديالها (2026)</p><p><b>+3 شهور</b>تأخر الخلاص لي كيخنق السيولة، حسب نفس التقرير</p><p><b>التمويل</b>الضمانات لي كيطلبو الأبناك فوق طاقة بزاف ديال الصغار</p><p><b>65%</b>من المقاولات اشتكاو من تعقيد المساطر (مندوبية التخطيط، 2019)</p></div><p class="src">${sources.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' | ')}</p>`, 'هاد الأرقام منقولة من الصحافة: راجعها فالمصادر قبل الورشة.'),
   s(5, 'الخريطة', 'شنو لي كيوجعك؟ صوتو', map, 'رفعو اليد لكل مشكل. بدا بالمشاكل لي خدات أكثر الأصوات: ضغط على المشكل باش تمشي ليه نيشان.', { id: 'map' }),
-  arch(0.5, 'أولا: كيفاش تسول', 'الذكاء الاصطناعي بحال خدام جديد: سريع، ولكن ما عارف والو على حانوتك', 'هادي 10 دقايق ديال الأساس.'),
+  arch(0.5, 'أولا: كيفاش تسول', 'الذكاء الاصطناعي بحال خدام جديد: سريع، ولكن ما عارف والو على المشروع ديالك', 'هادي 10 دقايق ديال الأساس.'),
   s(3, 'تمرين', 'كتب الطلب بحال ديما', `<p class="big">ختار مشكل من الخريطة وطلب المساعدة.</p>${tester('كتب هنا، بالدارجة ولا كيف ما بغيتي')}${timer(3)}`, 'كتب طلب ديال شي متطوع. العلامات كتبين شنو كاين وشنو ناقص: غير مساعدة، ماشي نقطة.'),
   s(3, 'القاعدة', 'سبعة ديال الحوايج', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطر بسطر. طلب من القاعة مثال لكل واحد.'),
   alert(1.5, 'ما تكتبش معلومات الناس', 'لا سمية الكليان، لا تيليفون، لا لاكارط، لا الحساب البنكي، لا الصحة، لا كلمة السر.', 'قراها بشوية. القانون 09-08 كيحمي المعطيات الشخصية.'),
@@ -55,30 +57,32 @@ const slides = [
   ...problemSlides,
   s(4, 'لعبة', 'مزيان، ضعيف ولا خطير؟', `<div class="quiz">${quizCards()}</div>`, 'صوتو قبل ما تحل كل وحدة.'),
   s(2, 'قبل ما نمشيو', 'مشكل واحد، هاد السيمانة', card('<p class="big">المشكل لي غادي نخدم عليه: ………………</p><p class="big">أول خطوة، وإمتى: ………………</p><p class="big">كيفاش غنعرف بلي تحسن: ………………</p>'), 'هادي هي النتيجة الحقيقية ديال الورشة: كل واحد يخرج بخطوة.'),
-  { min: 5, kind: 'sec', html: `<div class="arch"><h1>أسئلتكم</h1><div class="qr small">${qr}</div>${url}</div>`, note: 'خلي المربع باين.' },
+  { min: 5, kind: 'sec', html: `<h1>أسئلتكم</h1><div class="qr small">${qr}</div>${url}`, note: 'خلي المربع باين.' },
 ];
 
 const total = slides.reduce((t, x) => t + x.min, 0);
 
-const zellige = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#10305c"/><g fill="#e8a12a"><rect x="22" y="22" width="36" height="36"/><rect x="22" y="22" width="36" height="36" transform="rotate(45 40 40)"/></g><g fill="#0e6b50"><rect x="29" y="29" width="22" height="22"/><rect x="29" y="29" width="22" height="22" transform="rotate(45 40 40)"/></g><circle cx="40" cy="40" r="7" fill="#fbf8f0"/><g fill="#fbf8f0"><path d="M0 0h10L0 10zM80 0H70l10 10zM0 80h10L0 70zM80 80H70l10-10z"/></g></svg>')}")`;
-
 const base = `
-:root{--bg:#fbf8f0;--ink:#14213d;--mut:#5b6478;--blue:#10305c;--green:#0e6b50;--saffron:#e8a12a;--red:#a8231b}
+:root{--ink:#1A2433;--ink-2:#44505F;--mut:#5B6877;--line:#D9DEE5;--line-2:#E8ECF1;--canvas:#EEF1F6;--surface:#fff;--btn:#E4E8EE;
+--blue:#0866FF;--blue-d:#0553D1;--blue-t:#E6EFFF;--green:#137C3A;--green-t:#E2F5E9;--amber:#8A5200;--amber-t:#FFF0CC;--amber-f:#F7B928;--red:#C4202B;--red-t:#FDE6E7;
+--shadow:0 1px 2px rgba(22,40,70,.12),0 8px 24px rgba(22,40,70,.08)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font-family:Figtree,"Segoe UI",system-ui,Tahoma,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
-.card{background:#fff;border:2px solid #e6dcc3;border-top:8px solid var(--c,var(--green));border-radius:6px 6px 22px 22px;padding:.8em 1.1em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--surface);border-radius:18px;padding:.8em 1.1em;box-shadow:var(--shadow)}
 .ok{color:var(--green)}.ko{color:var(--red)}.mut{color:var(--mut)}
-.demand{background:#f3ead2;border-radius:12px;padding:.5em .9em;margin:.5em 0}
+.demand{background:var(--amber-t);border-radius:14px;padding:.6em 1em;margin:.5em 0}
 .prompt{line-height:1.7}
-button{font:inherit;cursor:pointer;border:0;border-radius:99px}
-.copy{background:var(--blue);color:#fff;padding:.3em 1.4em;align-self:flex-start;font-weight:700}
-textarea{width:100%;font:inherit;border:2px solid #cbbd95;border-radius:14px;padding:.6em .9em;background:#fff;color:var(--ink);resize:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px}
+.copy{background:var(--blue);color:#fff;padding:.35em 1.4em;align-self:flex-start;font-weight:700}
+.copy:hover{background:var(--blue-d)}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;padding:.6em .9em;background:#fff;color:var(--ink);resize:none}
 .result{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
-.result span{border-radius:99px;padding:0 .8em;font-weight:700;font-size:.85em}
-.result .yes{background:#e3f3ec;color:var(--green)}.result .no{background:#fbe9e7;color:var(--red)}
+.result span{border-radius:999px;padding:0 .8em;font-weight:700;font-size:.85em}
+.result .yes{background:var(--green-t);color:var(--green)}.result .no{background:var(--red-t);color:var(--red)}
 .result .danger{flex-basis:100%;background:var(--red);color:#fff;border-radius:12px;padding:.4em .9em;font-size:1em}
-details.q{background:#fff;border:2px solid #e6dcc3;border-radius:14px;padding:.4em 1em;margin-bottom:.5em}
+details.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4em 1em;margin-bottom:.5em}
 summary{cursor:pointer}
 .qr svg{display:block;background:#fff;border-radius:18px}
 .mono{font-family:Consolas,monospace}
@@ -107,63 +111,90 @@ const head = (title) => `<!doctype html>
 <title>${title}</title>
 <meta property="og:title" content="${title}"><meta property="og:image" content="${SITE}/og/ia-entreprises.png"><meta name="twitter:card" content="summary_large_image">`;
 
-const deck = `${head('ورشة: مشاكل المقاولة الصغيرة وكيفاش نحلوها')}
+const secs = slides.flatMap((x, k) => (x.kind === 'sec' ? [k] : []));
+const foot = (k) => {
+  const cur = secs.filter((n) => n <= k).length - 1;
+  return `<footer><span>ورشة المقاولات الصغيرة والصغيرة جدا · <bdi>Pr Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
+};
+
+const deck = `${head('ورشة: المقاولات الصغيرة والصغيرة جدا، المشاكل والحلول')}
 <style>${base}
-html,body{height:100%;overflow:hidden;background:#0b2242}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-size:34px;line-height:1.5;background:var(--bg)}
-#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:${zellige} center/40px}
-section{position:absolute;inset:0;padding:40px 110px 130px;display:none;flex-direction:column;gap:20px}
-section.on{display:flex;animation:in .5s ease-out}
-@keyframes in{from{opacity:0}}
-h1{font-size:92px;line-height:1.3}h2{font-size:60px;line-height:1.35;color:var(--c,var(--blue))}h3{font-size:36px;color:var(--c,var(--blue))}
-.big{font-size:42px;line-height:1.55}
-.tag{align-self:flex-start;font-size:28px;font-weight:700;padding:0 26px;border-radius:99px;background:var(--c,var(--green));color:#fff}
-section.sec{align-items:center;justify-content:flex-end;padding-bottom:40px;text-align:center;background:${zellige} center/120px}
-.arch{width:1240px;height:1000px;background:var(--c,#0b2242);color:#fff;border:14px solid var(--saffron);border-bottom:0;border-radius:620px 620px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:120px 100px 40px}
-section.alert{justify-content:center;background:var(--red);color:#fff;border:24px solid #ffd23f}
-section.alert .tag{background:#ffd23f;color:#3a1200;font-size:44px}
-section.alert h1{font-size:108px}section.alert .big{font-size:52px}
-.row{display:flex;gap:30px}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:18px}
+html,body{height:100%;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-size:32px;line-height:1.45;background:var(--canvas)}
+#top{position:absolute;top:0;left:0;right:0;height:82px;background:#fff;box-shadow:0 1px 2px rgba(22,40,70,.14);display:flex;align-items:center;gap:18px;padding:0 30px;z-index:1}
+#top .mark{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+#top b{font-size:25px}#top small{display:block;color:var(--mut);font-size:18px;font-weight:500}
+section{position:absolute;top:112px;left:100px;right:100px;height:852px;background:#fff;box-shadow:var(--shadow);border-radius:8px;padding:44px 72px 76px;display:none;flex-direction:column;gap:20px;overflow:hidden}
+section.on{display:flex;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.s-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+h2{font-size:54px;line-height:1.3;font-weight:800}h3{font-size:32px;font-weight:800;color:var(--c,var(--blue))}
+.tag{flex:none;margin-top:14px;font-size:23px;font-weight:700;padding:2px 22px;border-radius:999px;background:var(--blue-t);color:var(--c,var(--blue))}
+.body{display:flex;flex-direction:column;gap:18px;min-height:0}
+.big{font-size:38px;line-height:1.55}
+footer{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:600;color:var(--mut)}
+.seg{display:flex;align-items:center;gap:5px}.seg i{width:20px;height:8px;border-radius:4px;background:var(--line)}.seg i.past{background:#9DB8E8}.seg i.cur{width:34px;background:var(--blue)}.seg b{margin-inline-start:14px;color:var(--ink-2)}
+section.cover{padding:0;flex-direction:row;gap:0}
+.cover .left{flex:0 0 1040px;background:var(--blue);color:#fff;padding:80px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.cover h1{font-size:76px;line-height:1.35;font-weight:800}.cover .left p{font-size:34px;color:#D3E3FF}
+.cover .right{flex:1;padding:80px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.chip{background:var(--blue-t);color:var(--blue-d);border-radius:999px;padding:4px 24px;font-weight:700;font-size:28px}
+.who{margin-top:56px;font-size:36px;font-weight:800}
+section.sec{background:var(--blue);color:#fff;justify-content:flex-end;padding:70px 90px 110px;gap:22px}
+section.sec h1{font-size:80px;line-height:1.3;font-weight:800}section.sec .big{color:#D3E3FF}
+.parts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:auto}.parts span{padding:4px 22px;border-radius:999px;background:rgba(255,255,255,.16);font-size:23px;font-weight:700}.parts span.on{background:#fff;color:var(--blue-d)}
+section.sec footer{color:#C3D8FF}section.sec .seg b{color:#fff}section.sec .seg i{background:rgba(255,255,255,.28)}section.sec .seg i.past{background:rgba(255,255,255,.6)}section.sec .seg i.cur{background:#fff}
+.warn{flex:1;background:var(--red-t);border:3px solid var(--red);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center;padding:40px 110px}
+.warn .ico{width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:96px;font-weight:800;line-height:1}
+.warn p{font-size:50px;line-height:1.6;font-weight:700}
+section.alert h2{color:var(--red)}section.alert .tag{background:var(--red);color:#fff;font-size:28px}
+.row{display:flex;gap:30px}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:16px}
 .row.wide>:first-child{flex:.55}
-.pain{font-size:44px;background:#fff;border-right:14px solid var(--c);border-radius:12px;padding:14px 30px}
-.steps{margin:0;padding-right:60px;font-size:40px;line-height:1.9}
-.steps li::marker{color:var(--c);font-weight:800}
-section .card .prompt{font-size:40px}
-section .row.wide .card .prompt{font-size:32px}
-.actions{display:flex;gap:20px}
-.back{background:#efe4c4;color:var(--ink);padding:.3em 1.4em}
-.limit{background:#fbe9e7;border-right:14px solid var(--red);border-radius:12px;padding:12px 30px}
+.pain{font-size:36px;background:var(--canvas);border-radius:16px;padding:16px 30px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.steps li{position:relative;padding-top:80px}
+.steps li::before{content:"";position:absolute;top:28px;right:70px;left:-22px;height:4px;background:var(--blue-t)}
+.steps li:last-child::before{display:none}
+.steps .no{position:absolute;top:0;right:0;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps p{font-size:32px;line-height:1.65}
+.body .card{border:1px solid var(--line-2)}
+.body .card .prompt{font-size:36px}
+.body .row.wide .card .prompt{font-size:28px}
+.actions{display:flex;gap:18px}
+.back{background:var(--btn);color:var(--ink);padding:.35em 1.4em;font-weight:700}
+.limit{background:var(--red-t);color:#7d0f18;border-radius:14px;padding:12px 30px}
 .map{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.map>div{display:flex;flex-direction:column;gap:10px}
-.map h3{background:var(--c);color:#fff;text-align:center;border-radius:200px 200px 0 0;padding:26px 8px 6px;font-size:30px}
-.map button{background:#fff;border:2px solid var(--c);border-radius:12px;font-size:21px;line-height:1.35;padding:10px;color:var(--ink)}
-.map button:hover,.map button:focus-visible{background:var(--c);color:#fff}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.facts p{background:#fff;border:2px solid #e6dcc3;border-radius:22px;padding:18px 34px}.facts b{display:block;font-size:66px;color:var(--red);line-height:1.4}
-.src{font-size:22px}.src a{color:var(--mut)}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:30px}
-td{padding:13px 18px;border-bottom:1px solid #e6dcc3}
-i{font-style:normal;display:grid;place-items:center;width:50px;height:50px;background:var(--green);color:#fff;font-weight:800;border-radius:50%}
-.miss{background:#fbe9e7;border-right:12px solid var(--red);border-radius:12px;padding:10px 22px}
-.demand{font-size:40px}
-.quiz details{font-size:30px}
-.tester textarea{height:210px}
-.timer{align-self:flex-start;background:var(--saffron);color:#2b1700;font-weight:800;font-size:44px;padding:0 44px}
+.map>div{display:flex;flex-direction:column;gap:9px}
+.map h3{background:var(--c);color:#fff;text-align:center;border-radius:12px;padding:10px 8px;font-size:25px}
+.map button{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px;font-size:20px;line-height:1.35;padding:9px;color:var(--ink)}
+.map button:hover,.map button:focus-visible{background:var(--blue-t)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.facts p{background:var(--canvas);border-radius:18px;padding:18px 34px}.facts b{display:block;font-size:60px;color:var(--blue);line-height:1.35}
+.src{font-size:20px}.src a{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:27px}
+td{padding:11px 18px;border-bottom:1px solid var(--line-2)}
+i{font-style:normal}
+td i{display:grid;place-items:center;width:44px;height:44px;background:var(--blue);color:#fff;font-weight:800;border-radius:50%}
+.miss{background:var(--red-t);color:#7d0f18;border-radius:12px;padding:10px 22px}
+.demand{font-size:34px}
+.quiz details{font-size:26px}
+.tester textarea{height:200px}
+.timer{align-self:flex-start;background:var(--amber-f);color:#2b1700;font-weight:800;font-size:40px;padding:0 40px}
 .timer.done{background:var(--red);color:#fff}
-.qr svg{width:520px;height:520px}.qr{flex:none!important}.qr.small svg{width:380px;height:380px}
-.mono{font-size:30px}
+.qr svg{width:480px;height:480px}.qr{flex:none!important}.qr.small svg{width:340px;height:340px}
+.mono{font-size:28px}
 .r{visibility:hidden}.r.shown{visibility:visible}
-#bar{position:absolute;z-index:1;left:110px;right:110px;bottom:52px;display:flex;align-items:center;gap:18px;font-size:20px;color:var(--mut)}
-#progress{flex:1;height:6px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden}#progress div{height:100%;background:var(--saffron)}
-#bar button{width:50px;height:50px;background:#fff;color:var(--ink);box-shadow:0 8px 20px -10px #0007}
-section.sec.on~#bar{color:#fff}
-#note{display:none;position:absolute;left:110px;right:110px;bottom:120px;background:#fffbea;color:#222;border-radius:18px;padding:22px 30px;font-size:30px;box-shadow:0 20px 60px #0006;z-index:2}
-@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible}#stage::after{display:none}section{display:flex!important;position:relative;width:1920px;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#bar,#note{display:none}}
+#bar{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;display:flex;align-items:center;gap:14px;background:#fff;box-shadow:var(--shadow);border-radius:999px;padding:10px 18px;font-size:20px;font-weight:700;color:var(--ink-2)}
+#bar button{width:54px;height:54px;background:var(--btn);color:var(--ink)}
+#info{min-width:330px;text-align:center}
+#note{display:none;position:absolute;left:100px;right:100px;bottom:120px;background:var(--amber-t);border-radius:18px;padding:22px 30px;font-size:30px;box-shadow:0 20px 60px #0004;z-index:2}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible;background:#fff}section{display:flex!important;position:relative;top:0;left:0;right:0;width:1920px;height:1080px;box-shadow:none;border-radius:0;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#top,#bar,#note{display:none}}
 </style></head><body>
 <div id="stage">
-${slides.map((x) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}</section>`).join('\n')}
+<div id="top"><span class="mark">IA</span><div><b>ورشة: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Pr Ihababdelbasset ANNAKI</bdi></small></div></div>
+${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
-<div id="bar"><span id="info"></span><div id="progress"><div></div></div><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button><button id="prev" aria-label="لي فات">›</button><button id="next" aria-label="لي جاي">‹</button></div>
+<div id="bar"><button id="prev" aria-label="لي فات">›</button><span id="info"></span><button id="next" aria-label="لي جاي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
 </div>
 <script>
 ${script}
@@ -181,8 +212,7 @@ function show(n) {
 function tick() {
   const planned = all.slice(0, i + 1).reduce((t, e) => t + +e.dataset.min, 0);
   const elapsed = start ? Math.floor((Date.now() - start) / 60000) : 0;
-  $('info').textContent = (i + 1) + ' / ' + all.length + ' | دازت ' + elapsed + ' من ' + planned + ' دقيقة';
-  $('progress').firstChild.style.width = ((i + 1) / all.length) * 100 + '%';
+  $('info').textContent = (i + 1) + ' / ' + all.length + ' | ' + elapsed + ' من ' + planned + ' دقيقة';
   note.textContent = all[i].dataset.note;
 }
 function next() { const hidden = all[i].querySelector('.r:not(.shown)'); hidden ? hidden.classList.add('shown') : show(i + 1); }
@@ -211,18 +241,26 @@ addEventListener('resize', fit); setInterval(tick, 30000); fit(); show((parseInt
 </script></body></html>
 `;
 
-const page = `${head('تمارين وحلول لمالين المقاولات الصغيرة')}
+const page = `${head('تمارين وحلول: المقاولات الصغيرة والصغيرة جدا')}
 <style>${base}
 body{font-size:17px;line-height:1.7}
-main{max-width:720px;margin:auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
-header{background:var(--blue);color:#fff;border:6px solid var(--saffron);border-bottom:0;border-radius:200px 200px 0 0;padding:64px 22px 22px;text-align:center}
-h1{font-size:30px}h2{font-size:24px;margin-top:22px;color:var(--c,var(--blue))}h3{font-size:19px}
-.alert{background:var(--red);color:#fff;border:6px solid #ffd23f;border-radius:18px;padding:18px;font-weight:800;font-size:19px}
+.top{background:#fff;box-shadow:0 1px 2px rgba(22,40,70,.14);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.mark{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.top b{font-size:15px;line-height:1.3}.top small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+main{max-width:720px;margin:auto;padding:18px 14px 60px;display:flex;flex-direction:column;gap:14px}
+header{background:var(--blue);color:#fff;border-radius:18px;padding:44px 22px 24px}
+h1{font-size:28px;line-height:1.45}header p{color:#D3E3FF;margin-top:8px}
+h2{font-size:21px;margin-top:20px;color:var(--c,var(--ink))}h3{font-size:18px}
+.alert{background:var(--red-t);color:#7d0f18;border:2px solid var(--red);border-radius:16px;padding:16px;font-weight:700}
 .tester textarea{height:140px}
-details.p{background:#fff;border:2px solid #e6dcc3;border-right:8px solid var(--c);border-radius:14px;padding:10px 14px}
+details.p{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+details.p[open]{border-top:4px solid var(--c)}
 details.p summary{font-weight:700}
-</style></head><body><main>
-<header><h1>مشاكل الحانوت وكيفاش نحلوها</h1><p>التمارين والحلول فالتيليفون ديالك</p></header>
+main>.card h3{margin-bottom:6px}
+</style></head><body>
+<div class="top"><span class="mark">IA</span><div><b>ورشة المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Pr Ihababdelbasset ANNAKI</bdi></small></div></div>
+<main>
+<header><h1>المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول</h1><p>التمارين والحلول فالتيليفون ديالك</p></header>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي.</div>
 <h2>جرب الطلب ديالك</h2>
 <p>هاد الفحص كيقلب على شي كلمات فالتيليفون ديالك. ما كيتصيفط والو. غير كيعاونك.</p>
@@ -241,21 +279,21 @@ ${quizCards()}
 const sheet = (title, hint, cols, rows = 16) =>
   `<section class="sheet"><h2>${title}</h2><p>${hint}</p><table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${`<tr>${'<td></td>'.repeat(cols.length)}</tr>`.repeat(rows)}</table></section>`;
 
-const booklet = `${head('الكتيب: مشاكل الحانوت وكيفاش نحلوها')}
+const booklet = `${head('الكتيب: المقاولات الصغيرة والصغيرة جدا، المشاكل والحلول')}
 <style>${base}
 @page{size:A4;margin:14mm 13mm}
 body{background:#fff;font-size:11.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-h1{font-size:30pt}h2{font-size:17pt;color:var(--c,var(--blue));border-bottom:3px solid var(--c,var(--saffron));margin-bottom:8px}h3{font-size:12.5pt}
-.cover{height:262mm;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;background:var(--blue);color:#fff;border:8px solid var(--saffron);border-radius:95mm 95mm 0 0;padding:20mm;break-after:page}
-.cover .qr svg{width:45mm;height:45mm;margin:auto}
-.alert{background:var(--red);color:#fff;border:5px solid #ffd23f;border-radius:10px;padding:10px 16px;font-weight:800;margin:10px 0}
-.problem{break-inside:avoid;border:1px solid #d8ccab;border-right:6px solid var(--c);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+h1{font-size:28pt;line-height:1.5}h2{font-size:17pt;color:var(--c,var(--ink));border-bottom:3px solid var(--c,var(--blue));margin-bottom:8px}h3{font-size:12.5pt}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;background:var(--blue);color:#fff;border-radius:6mm;padding:18mm;break-after:page}
+.cover .qr svg{width:42mm;height:42mm}
+.alert{background:var(--red-t);color:#7d0f18;border:3px solid var(--red);border-radius:10px;padding:10px 16px;font-weight:700;margin:10px 0}
+.problem{break-inside:avoid;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:8px 12px;margin-bottom:10px}
 .problem h3{color:var(--c)}
 ol{margin:4px 0;padding-right:20px}
 .sheet{break-before:page}
-table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:4px 6px;height:12mm}th{background:#f3ead2;height:auto}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding:4px 6px;height:12mm}th{background:var(--blue-t);height:auto}
 </style></head><body>
-<div class="cover"><h1>مشاكل الحانوت<br>وكيفاش نحلوها</h1><p>كتيب عملي لمالين المقاولات الصغيرة، بالدارجة</p><div class="qr">${qr}</div>${url}<p>إيهاب عبد الباسط أنكي</p></div>
+<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Pr Ihababdelbasset ANNAKI</bdi></p></div>
 <h2>كيفاش تسول الذكاء الاصطناعي</h2>
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
