@@ -11,10 +11,11 @@ export const metadata = { ...meta, openGraph: { ...meta.openGraph, locale: 'ar_M
 const categories: { name: string; about: string; workshop?: string; links?: string[][] }[] = [
   {
     name: 'المقاولات الصغيرة والصغيرة جدا',
-    about: 'المقاولات الصغرى والتحول الرقمي: الذكاء الاصطناعي رافعة للابتكار والتنافسية. محاور عملية مع أمثلة وطلبات جاهزة.',
-    workshop: 'ندوة جهوية، وجدة: الجمعة 25 دجنبر 2026',
+    about: 'الذكاء الاصطناعي للمقاولات الصغرى: محاور عملية مع أمثلة وطلبات جاهزة.',
+    workshop: 'حلول عملية للمشاكل اليومية',
     links: [
       ['/ia-entreprises/presentation/', 'العرض'],
+      ['/ia-entreprises/presentation.pdf', 'العرض (PDF)'],
       ['/ia-entreprises/jarreb/', 'على الهاتف'],
       ['/ia-entreprises/kitab.pdf', 'الملف (PDF)'],
       ['/ia-entreprises/tpe/', 'الدليل العملي'],

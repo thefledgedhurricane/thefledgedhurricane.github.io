@@ -54,7 +54,7 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية</p></div><div class="right"><span class="chip">ندوة جهوية</span><p class="org">الهيئة المغربية للمقاولات الصغرى، جهة الشرق</p><p class="when">الجمعة 25 دجنبر 2026 · 16:00<br>مقر مجلس جهة الشرق، وجدة</p><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'الترحيب بالحضور وشكر الجهة المنظمة، ثم التقديم.' },
+  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>الذكاء الاصطناعي للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p></div><div class="right"><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
   s(2, 'الهاتف', 'امسحوا الرمز للمتابعة على هواتفكم', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. افتحوا الكاميرا</p><p class="big">2. وجهوها نحو الرمز</p><p class="big">3. اضغطوا على الرابط</p>')}${url}</div></div>`, 'انتظر حتى يتمكن الحاضرون من الولوج.'),
   s(5, 'المحاور', 'اختاروا المواضيع التي تهمكم', map, 'اطلب من الحاضرين رفع اليد، وابدأ بالمواضيع الأكثر طلبا: اضغط على الموضوع للانتقال إليه.', { id: 'map' }),
   arch(0.5, 'أولا: كيف نخاطب الذكاء الاصطناعي', 'مثل مساعد جديد: سريع، لكنه لا يعرف شيئا عن مشروعك', 'عشر دقائق للأساسيات.'),
@@ -130,10 +130,10 @@ const head = (title) => `<!doctype html>
 const secs = slides.flatMap((x, k) => (x.kind === 'sec' ? [k] : []));
 const foot = (k) => {
   const cur = secs.filter((n) => n <= k).length - 1;
-  return `<footer><span>ندوة جهوية · المقاولات الصغرى والتحول الرقمي · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
+  return `<footer><span>الذكاء الاصطناعي للمقاولات الصغرى · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
 };
 
-const deck = `${head('المقاولات الصغرى والتحول الرقمي: الذكاء الاصطناعي رافعة للابتكار والتنافسية')}
+const deck = `${head('الذكاء الاصطناعي للمقاولات الصغرى: حلول عملية للمشاكل اليومية')}
 <style>${base}
 html,body{height:100%;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-size:32px;line-height:1.45;background:var(--canvas)}
@@ -258,7 +258,7 @@ section.on.sec>.big,section.on.cover .left>p,section.on.cover .right>:nth-child(
 @media print{section{box-shadow:none;border-radius:0}section,section *{animation:none!important;transition:none!important}.r{opacity:1;transform:none}svg.net{-webkit-mask:none;mask:none;opacity:.45}}
 </style></head><body>
 <div id="stage">
-<div id="top"><span class="mark">IA</span><div><b>المقاولات الصغرى والتحول الرقمي</b><small>الذكاء الاصطناعي رافعة للابتكار والتنافسية · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div id="top"><span class="mark">IA</span><div><b>الذكاء الاصطناعي للمقاولات الصغرى</b><small>حلول عملية للمشاكل اليومية · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 ${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
 <div id="bar"><button id="prev" aria-label="السابق">›</button><span id="info"></span><button id="next" aria-label="التالي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
@@ -308,7 +308,7 @@ addEventListener('resize', fit); setInterval(tick, 30000); fit(); show((parseInt
 </script></body></html>
 `;
 
-const page = `${head('المقاولات الصغرى والتحول الرقمي: على الهاتف')}
+const page = `${head('الذكاء الاصطناعي للمقاولات الصغرى: على الهاتف')}
 <style>${base}
 body{font-size:17px;line-height:1.7}
 .top{background:#fff;box-shadow:0 1px 2px rgba(22,40,70,.14);display:flex;align-items:center;gap:12px;padding:10px 16px}
@@ -325,9 +325,9 @@ details.p[open]{border-top:4px solid var(--c)}
 details.p summary{font-weight:700}
 main>.card h3{margin-bottom:6px}
 </style></head><body>
-<div class="top"><span class="mark">IA</span><div><b>المقاولات الصغرى والتحول الرقمي</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div class="top"><span class="mark">IA</span><div><b>الذكاء الاصطناعي للمقاولات الصغرى</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 <main>
-<header><h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية. ندوة جهوية، وجدة.</p></header>
+<header><h1>الذكاء الاصطناعي للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p></header>
 <div class="alert">لا تكتبوا اسم الزبون ولا هاتفه ولا بطاقته ولا حسابه البنكي.</div>
 <h2>جربوا طلبكم</h2>
 <p>هذا الفحص يبحث عن كلمات داخل هاتفكم فقط، ولا يرسل أي شيء. هو للمساعدة.</p>
@@ -346,7 +346,7 @@ ${quizCards()}
 const sheet = (title, hint, cols, rows = 16) =>
   `<section class="sheet"><h2>${title}</h2><p>${hint}</p><table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${`<tr>${'<td></td>'.repeat(cols.length)}</tr>`.repeat(rows)}</table></section>`;
 
-const booklet = `${head('الدليل العملي: المقاولات الصغرى والتحول الرقمي')}
+const booklet = `${head('الدليل العملي: الذكاء الاصطناعي للمقاولات الصغرى')}
 <style>${base}
 @page{size:A4;margin:14mm 13mm}
 body{background:#fff;font-size:11.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -360,7 +360,7 @@ ol{margin:4px 0;padding-right:20px}
 .sheet{break-before:page}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding:4px 6px;height:12mm}th{background:var(--blue-t);height:auto}
 </style></head><body>
-<div class="cover"><h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية</p><p>ندوة جهوية · الجمعة 25 دجنبر 2026 · 16:00 · مقر مجلس جهة الشرق، وجدة<br>الهيئة المغربية للمقاولات الصغرى، جهة الشرق</p><div class="qr">${qr}</div>${url}<p><bdi>Ihababdelbasset ANNAKI</bdi></p></div>
+<div class="cover"><h1>الذكاء الاصطناعي للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p><div class="qr">${qr}</div>${url}<p><bdi>Ihababdelbasset ANNAKI</bdi></p></div>
 <h2>كيف نخاطب الذكاء الاصطناعي</h2>
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
 <div class="alert">لا تكتبوا اسم الزبون ولا هاتفه ولا بطاقته ولا حسابه البنكي. وراجعوا كل رقم أو قانون قبل استعماله.</div>
@@ -381,6 +381,6 @@ for (const [dir, html] of [['presentation', deck], ['jarreb', page], ['kitab', b
 }
 writeFileSync('public/ia-entreprises/qr-exercices.svg', qr);
 mkdirSync('public/ia-entreprises/exercices', { recursive: true });
-writeFileSync('public/ia-entreprises/exercices/index.html', `${head('المقاولات الصغرى والتحول الرقمي')}<meta http-equiv="refresh" content="0; url=/ia-entreprises/jarreb/"><link rel="canonical" href="${EXERCISES}"></head><body><p><a href="/ia-entreprises/jarreb/">المقاولات الصغرى والتحول الرقمي</a></p></body></html>
+writeFileSync('public/ia-entreprises/exercices/index.html', `${head('الذكاء الاصطناعي للمقاولات الصغرى')}<meta http-equiv="refresh" content="0; url=/ia-entreprises/jarreb/"><link rel="canonical" href="${EXERCISES}"></head><body><p><a href="/ia-entreprises/jarreb/">الذكاء الاصطناعي للمقاولات الصغرى</a></p></body></html>
 `);
 console.log(slides.length, 'slides,', total, 'minutes');
