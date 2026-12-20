@@ -34,6 +34,7 @@ const problemSlides = families.flatMap((f) => [
   ...problems.filter((p) => p.family === f).flatMap((p) => [
     s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.id, color: f.color }),
     s(1.5, f.name, 'فين يعاونك الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">رجع للخريطة</button></div><p class="limit"><b>رد البال:</b> ${p.limit}</p>`, 'بدل ما بين [ ] بمثال من القاعة، بلا سميات وبلا نمر.', { color: f.color }),
+    s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>مثال على الجواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>صححو:</b> ${p.fix}</p><p class="demand r">زيد قول ليه: ${p.follow}</p>`, 'الجواب هنا مكتوب كمثال. إلا كانت الكونيكسيون، جرب الطلب مباشرة وقارنو.', { color: f.color }),
   ]),
 ]);
 
@@ -227,16 +228,49 @@ details.p summary{font-weight:700}
 <p>هاد الفحص كيقلب على شي كلمات فالتيليفون ديالك. ما كيتصيفط والو. غير كيعاونك.</p>
 ${tester('كتب الطلب ديالك هنا')}
 <h2>ختار المشكل ديالك</h2>
-${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p><ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p></details>`).join('')}`).join('')}
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p><ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix}</p><p><b>زيد قول ليه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
 <h2>تمارين</h2>
 ${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>كتب طلب حسن منو:</b></p>${tester('الطلب ديالك')}<details><summary>شوف التصحيح</summary><p class="ko"><b>كان ناقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
 <h2>مزيان، ضعيف ولا خطير؟</h2>
 ${quizCards()}
+<p><a href="/ia-entreprises/kitab.pdf">حمل الكتيب للطبع (PDF)</a></p>
 <p><a href="/ia-entreprises/">الدليل الكامل بالعربية</a></p>
 </main><script>${script}</script></body></html>
 `;
 
-for (const [dir, html] of [['presentation', deck], ['exercices', page]]) {
+const sheet = (title, hint, cols, rows = 16) =>
+  `<section class="sheet"><h2>${title}</h2><p>${hint}</p><table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${`<tr>${'<td></td>'.repeat(cols.length)}</tr>`.repeat(rows)}</table></section>`;
+
+const booklet = `${head('الكتيب: مشاكل الحانوت وكيفاش نحلوها')}
+<style>${base}
+@page{size:A4;margin:14mm 13mm}
+body{background:#fff;font-size:11.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h1{font-size:30pt}h2{font-size:17pt;color:var(--c,var(--blue));border-bottom:3px solid var(--c,var(--saffron));margin-bottom:8px}h3{font-size:12.5pt}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;background:var(--blue);color:#fff;border:8px solid var(--saffron);border-radius:95mm 95mm 0 0;padding:20mm;break-after:page}
+.cover .qr svg{width:45mm;height:45mm;margin:auto}
+.alert{background:var(--red);color:#fff;border:5px solid #ffd23f;border-radius:10px;padding:10px 16px;font-weight:800;margin:10px 0}
+.problem{break-inside:avoid;border:1px solid #d8ccab;border-right:6px solid var(--c);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.problem h3{color:var(--c)}
+ol{margin:4px 0;padding-right:20px}
+.sheet{break-before:page}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #777;padding:4px 6px;height:12mm}th{background:#f3ead2;height:auto}
+</style></head><body>
+<div class="cover"><h1>مشاكل الحانوت<br>وكيفاش نحلوها</h1><p>كتيب عملي لمالين المقاولات الصغيرة، بالدارجة</p><div class="qr">${qr}</div>${url}<p>إيهاب عبد الباسط أنكي</p></div>
+<h2>كيفاش تسول الذكاء الاصطناعي</h2>
+<ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
+<div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
+<p class="mut">الأمثلة والأجوبة هنا مكتوبين للتعليم. هاد الكتيب ما كيعوضش المحاسب ولا المحامي.</p>
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<div class="problem" style="--c:${f.color}"><h3>${p.title}</h3><p class="mut">${p.pain}</p><ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p><p><b>مثال:</b> ${p.ex}</p><p><b>جواب:</b> <bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix} <b>زيد قول ليه:</b> ${p.follow}</p><p class="ko"><b>رد البال:</b> ${p.limit}</p></div>`).join('')}`).join('')}
+${sheet('الكارني', 'بلا ما تصور هاد الورقة وتصيفطها لشي تطبيق.', ['الكليان', 'التاريخ', 'المبلغ', 'تخلص', 'الباقي'])}
+${sheet('الصندوق', 'كل نهار: شنو دخل وشنو خرج.', ['النهار', 'داخل', 'خارج', 'علاش', 'الباقي'])}
+${sheet('السلعة', 'إلا وصلات لأقل كمية، كوموندي.', ['السلعة', 'أقل كمية', 'دابا', 'المورد', 'نكوموندي'])}
+${sheet('الطلبيات', 'كل طلبية فسطر.', ['شكون', 'شنو', 'إمتى', 'التسبيق', 'تسلمات'])}
+${sheet('حساب الثمن', 'السلعة + المصاريف + خدمتك + الربح.', ['المنتوج', 'السلعة', 'المصاريف', 'الخدمة', 'الربح', 'الثمن'], 12)}
+${sheet('خطتي', 'مشكل واحد كل سيمانة.', ['المشكل', 'أول خطوة', 'إمتى', 'النتيجة'], 8)}
+</body></html>
+`;
+
+for (const [dir, html] of [['presentation', deck], ['exercices', page], ['kitab', booklet]]) {
   mkdirSync(`public/ia-entreprises/${dir}`, { recursive: true });
   writeFileSync(`public/ia-entreprises/${dir}/index.html`, html);
 }
