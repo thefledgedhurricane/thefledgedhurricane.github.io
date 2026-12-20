@@ -34,7 +34,8 @@ const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"
 const problemSlides = families.flatMap((f) => [
   arch(0.5, f.name, f.line, 'سول القاعة: شكون فيكم عندو هاد المشكل؟', { color: f.color }),
   ...problems.filter((p) => p.family === f).flatMap((p) => [
-    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.id, color: f.color }),
+    ...(p.how ? [s(3, f.name, `${p.title}: كيفاش تبدا`, `<p class="pain">${p.pain}</p><ol class="how">${p.how.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'وري كل خطوة فالتيليفون إلا قدرتي.', { id: p.id, color: f.color })] : []),
+    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.how ? '' : p.id, color: f.color }),
     s(1.5, f.name, 'فين يعاونك الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">رجع للخريطة</button></div><p class="limit"><b>رد البال:</b> ${p.limit}</p>`, 'بدل ما بين [ ] بمثال من القاعة، بلا سميات وبلا نمر.', { color: f.color }),
     s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>مثال على الجواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>صححو:</b> ${p.fix}</p><p class="demand r">زيد قول ليه: ${p.follow}</p>`, 'الجواب هنا مكتوب كمثال. إلا كانت الكونيكسيون، جرب الطلب مباشرة وقارنو.', { color: f.color }),
   ]),
@@ -151,6 +152,7 @@ section.alert h2{color:var(--red)}section.alert .tag{background:var(--red);color
 .row{display:flex;gap:30px}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:16px}
 .row.wide>:first-child{flex:.55}
 .pain{font-size:36px;background:var(--canvas);border-radius:16px;padding:16px 30px}
+.how{margin:0;padding-right:44px;font-size:33px;line-height:1.55;display:flex;flex-direction:column;gap:10px}.how li::marker{color:var(--c);font-weight:800}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .steps li{position:relative;padding-top:80px}
 .steps li::before{content:"";position:absolute;top:28px;right:70px;left:-22px;height:4px;background:var(--blue-t)}
@@ -163,10 +165,10 @@ section.alert h2{color:var(--red)}section.alert .tag{background:var(--red);color
 .actions{display:flex;gap:18px}
 .back{background:var(--btn);color:var(--ink);padding:.35em 1.4em;font-weight:700}
 .limit{background:var(--red-t);color:#7d0f18;border-radius:14px;padding:12px 30px}
-.map{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .map>div{display:flex;flex-direction:column;gap:9px}
 .map h3{background:var(--c);color:#fff;text-align:center;border-radius:12px;padding:10px 8px;font-size:25px}
-.map button{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px;font-size:20px;line-height:1.35;padding:9px;color:var(--ink)}
+.map button{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px;font-size:18px;line-height:1.35;padding:9px;color:var(--ink)}
 .map button:hover,.map button:focus-visible{background:var(--blue-t)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .facts p{background:var(--canvas);border-radius:18px;padding:18px 34px}.facts b{display:block;font-size:60px;color:var(--blue);line-height:1.35}
@@ -266,7 +268,7 @@ main>.card h3{margin-bottom:6px}
 <p>هاد الفحص كيقلب على شي كلمات فالتيليفون ديالك. ما كيتصيفط والو. غير كيعاونك.</p>
 ${tester('كتب الطلب ديالك هنا')}
 <h2>ختار المشكل ديالك</h2>
-${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p><ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix}</p><p><b>زيد قول ليه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيفاش تبدا</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix}</p><p><b>زيد قول ليه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
 <h2>تمارين</h2>
 ${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>كتب طلب حسن منو:</b></p>${tester('الطلب ديالك')}<details><summary>شوف التصحيح</summary><p class="ko"><b>كان ناقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
 <h2>مزيان، ضعيف ولا خطير؟</h2>
@@ -298,7 +300,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
 <div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
 <p class="mut">الأمثلة والأجوبة هنا مكتوبين للتعليم. هاد الكتيب ما كيعوضش المحاسب ولا المحامي.</p>
-${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<div class="problem" style="--c:${f.color}"><h3>${p.title}</h3><p class="mut">${p.pain}</p><ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p><p><b>مثال:</b> ${p.ex}</p><p><b>جواب:</b> <bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix} <b>زيد قول ليه:</b> ${p.follow}</p><p class="ko"><b>رد البال:</b> ${p.limit}</p></div>`).join('')}`).join('')}
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${problems.filter((p) => p.family === f).map((p) => `<div class="problem" style="--c:${f.color}"><h3>${p.title}</h3><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيفاش تبدا</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p><p><b>مثال:</b> ${p.ex}</p><p><b>جواب:</b> <bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix} <b>زيد قول ليه:</b> ${p.follow}</p><p class="ko"><b>رد البال:</b> ${p.limit}</p></div>`).join('')}`).join('')}
 ${sheet('الكارني', 'بلا ما تصور هاد الورقة وتصيفطها لشي تطبيق.', ['الكليان', 'التاريخ', 'المبلغ', 'تخلص', 'الباقي'])}
 ${sheet('الصندوق', 'كل نهار: شنو دخل وشنو خرج.', ['النهار', 'داخل', 'خارج', 'علاش', 'الباقي'])}
 ${sheet('السلعة', 'إلا وصلات لأقل كمية، كوموندي.', ['السلعة', 'أقل كمية', 'دابا', 'المورد', 'نكوموندي'])}
