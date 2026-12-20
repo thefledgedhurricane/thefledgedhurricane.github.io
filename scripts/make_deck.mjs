@@ -29,11 +29,11 @@ const tester = (placeholder) => `<div class="tester"><textarea dir="auto" placeh
 const url = `<p class="mono" dir="ltr">${EXERCISES.replace('https://', '')}</p>`;
 const quizCards = () =>
   quiz
-    .map(([q, verdict, why]) => `<details class="q"><summary>«${esc(q)}»</summary><p><b class="${verdict === 'مزيان' ? 'ok' : 'ko'}">${verdict}.</b> ${why}</p></details>`)
+    .map(([q, verdict, why]) => `<details class="q"><summary>«${esc(q)}»</summary><p><b class="${verdict === 'جيد' ? 'ok' : 'ko'}">${verdict}.</b> ${why}</p></details>`)
     .join('');
 
 const head2 = (title, label) => `<header class="s-head"><h2>${title}</h2>${tag(label)}</header>`;
-const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${head2(title, 'رد بالك')}<div class="warn"><span class="ico">!</span><p>${body}</p></div>`, note });
+const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${head2(title, 'تنبيه')}<div class="warn"><span class="ico">!</span><p>${body}</p></div>`, note });
 const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${head2(title, label)}<div class="body">${body}</div>`, note, ...extra });
 const parts = (on) => `<div class="parts">${families.map((f) => `<span class="${f.name === on ? 'on' : ''}">${f.name}</span>`).join('')}</div>`;
 const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `${net(1720, 852, 11 + title.length)}${parts(title)}<h1>${title}</h1><p class="big">${sub}</p>`, note, ...extra });
@@ -43,34 +43,34 @@ const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"
 
 const words = (f) => (f.words ? `<table class="words">${f.words.map(([fr, ar]) => `<tr><td><bdi>${fr}</bdi></td><td>${ar}</td></tr>`).join('')}</table>` : '');
 const problemSlides = families.flatMap((f) => [
-  arch(0.5, f.name, f.line, 'سول القاعة: شكون فيكم عندو هاد المشكل؟', { color: f.color }),
-  ...(f.words ? [s(2, f.name, 'كلمات بالفرنسية غادي تلقاها فالتطبيقات', `<div class="row">${[0, 1].map((h) => words({ words: f.words.slice(h * 7, h * 7 + 7) })).join('')}</div><p class="limit">الأسامي كتقدر تختلف شوية حسب النسخة ديال التطبيق ونوع التيليفون.</p>`, 'خلي الناس يحلو التطبيق ويقلبو على الكلمات.', { color: f.color })] : []),
+  arch(0.5, f.name, f.line, 'سؤال للحضور: من يعيش هذه الوضعية؟', { color: f.color }),
+  ...(f.words ? [s(2, f.name, 'كلمات بالفرنسية ستجدونها في التطبيقات', `<div class="row">${[0, 1].map((h) => words({ words: f.words.slice(h * 7, h * 7 + 7) })).join('')}</div><p class="limit">قد تختلف التسميات حسب نسخة التطبيق ونوع الهاتف.</p>`, 'دعوة الحاضرين إلى فتح التطبيق والبحث عن الكلمات.', { color: f.color })] : []),
   ...problems.filter((p) => p.family === f).flatMap((p) => [
-    ...(p.how ? [s(3, f.name, `${p.title}: كيفاش تبدا`, `<p class="pain">${p.pain}</p><ol class="how">${p.how.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'وري كل خطوة فالتيليفون إلا قدرتي.', { id: p.id, color: f.color })] : []),
-    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>شنو دير، حتى بلا ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'خلي الناس يحكيو كيفاش كيديرو دابا قبل ما تبين الخطوات.', { id: p.how ? '' : p.id, color: f.color }),
-    s(1.5, f.name, 'فين يعاونك الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">رجع للخريطة</button></div><p class="limit"><b>رد البال:</b> ${p.limit}</p>`, 'بدل ما بين [ ] بمثال من القاعة، بلا سميات وبلا نمر.', { color: f.color }),
-    s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>مثال على الجواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>صححو:</b> ${p.fix}</p><p class="demand r">زيد قول ليه: ${p.follow}</p>`, 'الجواب هنا مكتوب كمثال. إلا كانت الكونيكسيون، جرب الطلب مباشرة وقارنو.', { color: f.color }),
+    ...(p.how ? [s(3, f.name, `${p.title}: كيف تبدأ`, `<p class="pain">${p.pain}</p><ol class="how">${p.how.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'أظهر الخطوات على الهاتف إن أمكن.', { id: p.id, color: f.color })] : []),
+    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>خطوات عملية، حتى دون ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'استمع لتجارب الحاضرين قبل إظهار الخطوات.', { id: p.how ? '' : p.id, color: f.color }),
+    s(1.5, f.name, 'أين يساعدكم الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">العودة إلى المحاور</button></div><p class="limit"><b>انتباه:</b> ${p.limit}</p>`, 'عوض ما بين [ ] بمثال من الحضور، دون أسماء أو أرقام.', { color: f.color }),
+    s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>نموذج جواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>للتصحيح:</b> ${p.fix}</p><p class="demand r">ثم اطلب منه: ${p.follow}</p>`, 'الجواب مكتوب كمثال. يمكن تجربة الطلب مباشرة ومقارنته.', { color: f.color }),
   ]),
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
-  s(2, 'التيليفون', 'صور المربع وتبع معانا', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
-  s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تطبيق مباشر، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
-  s(5, 'الخريطة', 'ختارو المواضيع لي كتهمكم', map, 'رفعو اليد على المواضيع لي كتهمكم. بدا بلي خدا أكثر الأصوات: ضغط على الموضوع باش تمشي ليه نيشان.', { id: 'map' }),
-  arch(0.5, 'أولا: كيفاش تسول', 'الذكاء الاصطناعي بحال خدام جديد: سريع، ولكن ما عارف والو على المشروع ديالك', 'هادي 10 دقايق ديال الأساس.'),
-  s(3, 'جرب', 'كتب الطلب بحال ديما', `<p class="big">ختار مشكل من الخريطة وطلب المساعدة.</p>${tester('كتب هنا، بالدارجة ولا كيف ما بغيتي')}${timer(3)}`, 'كتب طلب ديال شي متطوع. العلامات كتبين شنو كاين وشنو ناقص: غير مساعدة، ماشي نقطة.'),
-  s(3, 'القاعدة', 'سبعة ديال الحوايج', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطر بسطر. طلب من القاعة مثال لكل واحد.'),
-  alert(1.5, 'ما تكتبش معلومات الناس', 'لا سمية الكليان، لا تيليفون، لا لاكارط، لا الحساب البنكي، لا الصحة، لا كلمة السر.', 'قراها بشوية. القانون 09-08 كيحمي المعطيات الشخصية.'),
-  alert(1.5, 'الذكاء الاصطناعي كيخترع', 'كيعطيك ثمن ولا قانون ولا تاريخ غالط بكل ثقة. راجع قبل ما تصيفط ولا تمضي.', 'سول: شحال غيكلفك ثمن غالط تصيفط لـ50 كليان؟'),
+  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية</p></div><div class="right"><span class="chip">ندوة جهوية</span><p class="org">الهيئة المغربية للمقاولات الصغرى، جهة الشرق</p><p class="when">الجمعة 25 دجنبر 2026 · 16:00<br>مقر مجلس جهة الشرق، وجدة</p><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'الترحيب بالحضور وشكر الجهة المنظمة، ثم التقديم.' },
+  s(2, 'الهاتف', 'امسحوا الرمز للمتابعة على هواتفكم', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. افتحوا الكاميرا</p><p class="big">2. وجهوها نحو الرمز</p><p class="big">3. اضغطوا على الرابط</p>')}${url}</div></div>`, 'انتظر حتى يتمكن الحاضرون من الولوج.'),
+  s(3, 'تقديم', 'أهداف اللقاء', `<div class="facts"><p><b>تشجيع الابتكار</b>استكشاف أفكار جديدة لتطوير العرض وخلق القيمة</p><p><b>تسريع الرقمنة</b>أدوات رقمية بسيطة للبيع والتواصل والتسيير</p><p><b>رفع التنافسية</b>فهم التكلفة والثمن والزبون لاتخاذ قرار أفضل</p><p><b>تعزيز الإنتاجية</b>ربح الوقت في المهام المتكررة بمساعدة الذكاء الاصطناعي</p></div>`, 'اربط الأهداف الأربعة بمحاور العرض.'),
+  s(5, 'المحاور', 'اختاروا المواضيع التي تهمكم', map, 'اطلب من الحاضرين رفع اليد، وابدأ بالمواضيع الأكثر طلبا: اضغط على الموضوع للانتقال إليه.', { id: 'map' }),
+  arch(0.5, 'أولا: كيف نخاطب الذكاء الاصطناعي', 'مثل مساعد جديد: سريع، لكنه لا يعرف شيئا عن مشروعك', 'عشر دقائق للأساسيات.'),
+  s(3, 'لنجرب', 'اكتبوا طلبا كما تفعلون عادة', `<p class="big">اختاروا موضوعا من المحاور واطلبوا المساعدة.</p>${tester('اكتب طلبك هنا')}${timer(3)}`, 'اكتب طلب أحد الحاضرين. العلامات تبين ما هو موجود وما ينقص.'),
+  s(3, 'القاعدة', 'سبعة عناصر للطلب الجيد', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطرا بسطر، مع مثال من الحاضرين.'),
+  alert(1.5, 'لا تكتبوا معطيات الأشخاص', 'لا اسم الزبون، ولا الهاتف، ولا البطاقة الوطنية، ولا الحساب البنكي، ولا المعلومات الصحية، ولا كلمة السر.', 'القانون 09-08 يحمي المعطيات الشخصية.'),
+  alert(1.5, 'الذكاء الاصطناعي قد يخترع', 'قد يعطي ثمنا أو قانونا أو تاريخا خاطئا بكل ثقة. راجعوا قبل الإرسال أو التوقيع.', 'سؤال للحضور: كم يكلف إرسال ثمن خاطئ إلى 50 زبونا؟'),
   ...exercises.slice(0, 2).flatMap((c, i) => [
-    s(3, `دابا نتا ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<p class="demand">${c.bad}</p><p class="big"><b>كتب طلب حسن من هذا.</b></p>${timer(3)}`, 'ما تبينش التصحيح حتى يسالي الوقت.'),
-    s(2, `دابا نتا ${i + 1}: الجواب`, 'شنو كان ناقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'قارن مع جوج أجوبة من القاعة.'),
+    s(3, `لنجرب ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<p class="demand">${c.bad}</p><p class="big"><b>كيف يمكن تحسين هذا الطلب؟</b></p>${timer(3)}`, 'لا تعرض الصيغة المقترحة قبل انتهاء الوقت.'),
+    s(2, `لنجرب ${i + 1}: المقترح`, 'ما الذي كان ينقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'قارن مع اقتراحات الحاضرين.'),
   ]),
   ...problemSlides,
-  s(4, 'لعبة', 'مزيان، ضعيف ولا خطير؟', `<div class="quiz">${quizCards()}</div>`, 'صوتو قبل ما تحل كل وحدة.'),
-  s(2, 'قبل ما نمشيو', 'مشكل واحد، هاد السيمانة', card('<p class="big">المشكل لي غادي نخدم عليه: ………………</p><p class="big">أول خطوة، وإمتى: ………………</p><p class="big">كيفاش غنعرف بلي تحسن: ………………</p>'), 'هادي هي النتيجة الحقيقية ديال الورشة: كل واحد يخرج بخطوة.'),
-  { min: 5, kind: 'sec', html: `${net(1720, 852, 29)}<h1>أسئلتكم</h1><div class="qr small">${qr}</div>${url}`, note: 'خلي المربع باين.' },
+  s(4, 'لنقيّم معا', 'طلب جيد، ضعيف أم خطير؟', `<div class="quiz">${quizCards()}</div>`, 'استطلع رأي الحاضرين قبل فتح كل جواب.'),
+  s(2, 'خلاصة', 'خطوة عملية هذا الأسبوع', card('<p class="big">الموضوع الذي سأشتغل عليه: ………………</p><p class="big">أول خطوة، ومتى: ………………</p><p class="big">كيف سأعرف أن الأمر تحسن: ………………</p>'), 'يغادر كل مشارك بخطوة واحدة واضحة.'),
+  { min: 5, kind: 'sec', html: `${net(1720, 852, 29)}<h1>شكرا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش</p><div class="qr small">${qr}</div>${url}`, note: 'اترك الرمز ظاهرا.' },
 ];
 
 const total = slides.reduce((t, x) => t + x.min, 0);
@@ -112,14 +112,14 @@ document.querySelectorAll('.tester').forEach((box) => {
   area.addEventListener('input', () => {
     const { found, dangers } = checkPrompt(area.value);
     out.innerHTML = area.value.trim()
-      ? (dangers.length ? '<span class="danger">حبس! فالنص ديالك ' + dangers.join('، ') + '. مسحو قبل ما تصيفطو.</span>' : '') +
+      ? (dangers.length ? '<span class="danger">توقف! في النص: ' + dangers.join('، ') + '. احذفه قبل الإرسال.</span>' : '') +
         found.map(([n, ok]) => '<span class="' + (ok ? 'yes' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + n + '</span>').join('')
       : '';
   });
 });
 document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
   await navigator.clipboard.writeText(b.dataset.copy);
-  const label = b.textContent; b.textContent = 'تنسخ ✓'; setTimeout(() => (b.textContent = label), 2000);
+  const label = b.textContent; b.textContent = 'تم النسخ ✓'; setTimeout(() => (b.textContent = label), 2000);
 }));
 `;
 
@@ -131,10 +131,10 @@ const head = (title) => `<!doctype html>
 const secs = slides.flatMap((x, k) => (x.kind === 'sec' ? [k] : []));
 const foot = (k) => {
   const cur = secs.filter((n) => n <= k).length - 1;
-  return `<footer><span>ورشة المقاولات الصغيرة والصغيرة جدا · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
+  return `<footer><span>ندوة جهوية · المقاولات الصغرى والتحول الرقمي · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
 };
 
-const deck = `${head('ورشة: المقاولات الصغيرة والصغيرة جدا، المشاكل والحلول')}
+const deck = `${head('المقاولات الصغرى والتحول الرقمي: الذكاء الاصطناعي رافعة للابتكار والتنافسية')}
 <style>${base}
 html,body{height:100%;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-size:32px;line-height:1.45;background:var(--canvas)}
@@ -208,6 +208,7 @@ td i{display:grid;place-items:center;width:44px;height:44px;background:var(--blu
 #note{display:none;position:absolute;left:100px;right:100px;bottom:120px;background:var(--amber-t);border-radius:18px;padding:22px 30px;font-size:30px;box-shadow:0 20px 60px #0004;z-index:2}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible;background:#fff}section{display:flex!important;position:relative;top:0;left:0;right:0;width:1920px;height:1080px;box-shadow:none;border-radius:0;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#top,#bar,#note{display:none}}
 /* vivid */
+.org{font-size:36px;font-weight:700;line-height:1.6;color:#0c2554;margin-top:24px}.when{font-size:29px;line-height:1.8;color:var(--ink-2)}.cover .who{margin-top:36px}
 #stage{background:radial-gradient(900px 600px at 8% 100%,rgba(8,102,255,.16),transparent 70%),radial-gradient(800px 500px at 96% 6%,rgba(8,102,255,.13),transparent 70%),radial-gradient(rgba(8,102,255,.16) 1.6px,transparent 2px) 0 0/30px 30px,#EEF3FC}
 #top{background:rgba(255,255,255,.92);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#0a3a99,#0866FF,#5aa2ff) 1}
 #top .mark{background:linear-gradient(135deg,#3b8bff,#0553D1);box-shadow:0 6px 18px rgba(8,102,255,.45)}
@@ -258,10 +259,10 @@ section.on.sec>.big,section.on.cover .left>p,section.on.cover .right>:nth-child(
 @media print{section{box-shadow:none;border-radius:0}section,section *{animation:none!important;transition:none!important}.r{opacity:1;transform:none}svg.net{-webkit-mask:none;mask:none;opacity:.45}}
 </style></head><body>
 <div id="stage">
-<div id="top"><span class="mark">IA</span><div><b>الورشة 1: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div id="top"><span class="mark">IA</span><div><b>المقاولات الصغرى والتحول الرقمي</b><small>الذكاء الاصطناعي رافعة للابتكار والتنافسية · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 ${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
-<div id="bar"><button id="prev" aria-label="لي فات">›</button><span id="info"></span><button id="next" aria-label="لي جاي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
+<div id="bar"><button id="prev" aria-label="السابق">›</button><span id="info"></span><button id="next" aria-label="التالي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
 </div>
 <script>
 ${script}
@@ -308,7 +309,7 @@ addEventListener('resize', fit); setInterval(tick, 30000); fit(); show((parseInt
 </script></body></html>
 `;
 
-const page = `${head('الورشة 1 فالتيليفون: المقاولات الصغيرة والصغيرة جدا')}
+const page = `${head('المقاولات الصغرى والتحول الرقمي: على الهاتف')}
 <style>${base}
 body{font-size:17px;line-height:1.7}
 .top{background:#fff;box-shadow:0 1px 2px rgba(22,40,70,.14);display:flex;align-items:center;gap:12px;padding:10px 16px}
@@ -325,20 +326,20 @@ details.p[open]{border-top:4px solid var(--c)}
 details.p summary{font-weight:700}
 main>.card h3{margin-bottom:6px}
 </style></head><body>
-<div class="top"><span class="mark">IA</span><div><b>الورشة 1: المقاولات الصغيرة والصغيرة جدا</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div class="top"><span class="mark">IA</span><div><b>المقاولات الصغرى والتحول الرقمي</b><small><bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
 <main>
-<header><h1>المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول</h1><p>كلشي فالتيليفون ديالك: جرب، انسخ، وطبق</p></header>
-<div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي.</div>
-<h2>جرب الطلب ديالك</h2>
-<p>هاد الفحص كيقلب على شي كلمات فالتيليفون ديالك. ما كيتصيفط والو. غير كيعاونك.</p>
-${tester('كتب الطلب ديالك هنا')}
-<h2>ختار المشكل ديالك</h2>
-${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${f.words ? `<details class="p" style="--c:${f.color}"><summary>كلمات بالفرنسية فالتطبيقات</summary>${words(f)}</details>` : ''}${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيفاش تبدا</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>رد البال:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix}</p><p><b>زيد قول ليه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
-<h2>جرب بنفسك</h2>
-${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>كتب طلب حسن منو:</b></p>${tester('الطلب ديالك')}<details><summary>شوف الجواب</summary><p class="ko"><b>كان ناقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
-<h2>مزيان، ضعيف ولا خطير؟</h2>
+<header><h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية. ندوة جهوية، وجدة.</p></header>
+<div class="alert">لا تكتبوا اسم الزبون ولا هاتفه ولا بطاقته ولا حسابه البنكي.</div>
+<h2>جربوا طلبكم</h2>
+<p>هذا الفحص يبحث عن كلمات داخل هاتفكم فقط، ولا يرسل أي شيء. هو للمساعدة.</p>
+${tester('اكتب طلبك هنا')}
+<h2>اختاروا الموضوع</h2>
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${f.words ? `<details class="p" style="--c:${f.color}"><summary>كلمات بالفرنسية في التطبيقات</summary>${words(f)}</details>` : ''}${problems.filter((p) => p.family === f).map((p) => `<details class="p" style="--c:${f.color}"><summary>${p.title}</summary><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيف تبدأ</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p>${copy(p.prompt)}<p class="ko"><b>انتباه:</b> ${p.limit}</p><p><b>مثال:</b> ${p.ex}</p><p class="demand"><bdi>${esc(p.answer)}</bdi></p><p><b>للتصحيح:</b> ${p.fix}</p><p><b>ثم اطلب منه:</b> ${p.follow}</p></details>`).join('')}`).join('')}
+<h2>جربوا بأنفسكم</h2>
+${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="demand">${c.bad}</p><p><b>اكتبوا صيغة أفضل:</b></p>${tester('طلبك')}<details><summary>المقترح</summary><p class="ko"><b>ما كان ينقص:</b></p>${list(c.missing)}<p class="prompt">${esc(c.good)}</p>${copy(c.good)}</details>`)).join('')}
+<h2>طلب جيد، ضعيف أم خطير؟</h2>
 ${quizCards()}
-<p><a href="/ia-entreprises/kitab.pdf">حمل الكتيب للطبع (PDF)</a></p>
+<p><a href="/ia-entreprises/kitab.pdf">تحميل الدليل للطباعة (PDF)</a></p>
 <p><a href="/ia-entreprises/tpe/">الدليل الكامل بالعربية</a></p>
 </main><script>${script}</script></body></html>
 `;
@@ -346,7 +347,7 @@ ${quizCards()}
 const sheet = (title, hint, cols, rows = 16) =>
   `<section class="sheet"><h2>${title}</h2><p>${hint}</p><table><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>${`<tr>${'<td></td>'.repeat(cols.length)}</tr>`.repeat(rows)}</table></section>`;
 
-const booklet = `${head('الكتيب: المقاولات الصغيرة والصغيرة جدا، المشاكل والحلول')}
+const booklet = `${head('الدليل العملي: المقاولات الصغرى والتحول الرقمي')}
 <style>${base}
 @page{size:A4;margin:14mm 13mm}
 body{background:#fff;font-size:11.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -360,18 +361,18 @@ ol{margin:4px 0;padding-right:20px}
 .sheet{break-before:page}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa3b0;padding:4px 6px;height:12mm}th{background:var(--blue-t);height:auto}
 </style></head><body>
-<div class="cover"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>كتيب عملي لأصحاب المقاولات، بالدارجة</p><div class="qr">${qr}</div>${url}<p><bdi>Ihababdelbasset ANNAKI</bdi></p></div>
-<h2>كيفاش تسول الذكاء الاصطناعي</h2>
+<div class="cover"><h1>المقاولات الصغرى والتحول الرقمي</h1><p>الذكاء الاصطناعي رافعة للابتكار والتنافسية</p><p>ندوة جهوية · الجمعة 25 دجنبر 2026 · 16:00 · مقر مجلس جهة الشرق، وجدة<br>الهيئة المغربية للمقاولات الصغرى، جهة الشرق</p><div class="qr">${qr}</div>${url}<p><bdi>Ihababdelbasset ANNAKI</bdi></p></div>
+<h2>كيف نخاطب الذكاء الاصطناعي</h2>
 <ol>${blocks.map(([n, what, ex]) => `<li><b>${n}:</b> ${what} <span class="mut">${ex}</span></li>`).join('')}</ol>
-<div class="alert">ما تكتبش سمية الكليان ولا التيليفون ولا لاكارط ولا الحساب البنكي. وراجع أي رقم ولا قانون قبل ما تستعملو.</div>
-<p class="mut">الأمثلة والأجوبة هنا مكتوبين للتعليم. هاد الكتيب ما كيعوضش المحاسب ولا المحامي.</p>
-${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${words(f)}${problems.filter((p) => p.family === f).map((p) => `<div class="problem" style="--c:${f.color}"><h3>${p.title}</h3><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيفاش تبدا</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p><p><b>مثال:</b> ${p.ex}</p><p><b>جواب:</b> <bdi>${esc(p.answer)}</bdi></p><p><b>صححو:</b> ${p.fix} <b>زيد قول ليه:</b> ${p.follow}</p><p class="ko"><b>رد البال:</b> ${p.limit}</p></div>`).join('')}`).join('')}
-${sheet('الكارني', 'بلا ما تصور هاد الورقة وتصيفطها لشي تطبيق.', ['الكليان', 'التاريخ', 'المبلغ', 'تخلص', 'الباقي'])}
-${sheet('الصندوق', 'كل نهار: شنو دخل وشنو خرج.', ['النهار', 'داخل', 'خارج', 'علاش', 'الباقي'])}
-${sheet('السلعة', 'إلا وصلات لأقل كمية، كوموندي.', ['السلعة', 'أقل كمية', 'دابا', 'المورد', 'نكوموندي'])}
-${sheet('الطلبيات', 'كل طلبية فسطر.', ['شكون', 'شنو', 'إمتى', 'التسبيق', 'تسلمات'])}
-${sheet('حساب الثمن', 'السلعة + المصاريف + خدمتك + الربح.', ['المنتوج', 'السلعة', 'المصاريف', 'الخدمة', 'الربح', 'الثمن'], 12)}
-${sheet('خطتي', 'مشكل واحد كل سيمانة.', ['المشكل', 'أول خطوة', 'إمتى', 'النتيجة'], 8)}
+<div class="alert">لا تكتبوا اسم الزبون ولا هاتفه ولا بطاقته ولا حسابه البنكي. وراجعوا كل رقم أو قانون قبل استعماله.</div>
+<p class="mut">الأمثلة والأجوبة للتوضيح فقط. هذا الدليل لا يعوض المحاسب ولا المحامي.</p>
+${families.map((f) => `<h2 style="--c:${f.color}">${f.name}</h2>${words(f)}${problems.filter((p) => p.family === f).map((p) => `<div class="problem" style="--c:${f.color}"><h3>${p.title}</h3><p class="mut">${p.pain}</p>${p.how ? `<p><b>كيف تبدأ</b></p>${list(p.how)}<p><b>نصائح</b></p>` : ''}<ol>${p.steps.map((x) => `<li>${x}</li>`).join('')}</ol><p class="demand">${esc(p.prompt)}</p><p><b>مثال:</b> ${p.ex}</p><p><b>الجواب:</b> <bdi>${esc(p.answer)}</bdi></p><p><b>للتصحيح:</b> ${p.fix} <b>ثم اطلب منه:</b> ${p.follow}</p><p class="ko"><b>انتباه:</b> ${p.limit}</p></div>`).join('')}`).join('')}
+${sheet('سجل الديون', 'لا تصوروا هذه الورقة لإرسالها إلى أي تطبيق.', ['الزبون', 'التاريخ', 'المبلغ', 'المؤدى', 'الباقي'])}
+${sheet('الصندوق', 'كل يوم: ما دخل وما خرج.', ['اليوم', 'الداخل', 'الخارج', 'السبب', 'الباقي'])}
+${sheet('السلعة', 'عند بلوغ الحد الأدنى يتم الطلب.', ['السلعة', 'الحد الأدنى', 'الموجود', 'المورد', 'الكمية المطلوبة'])}
+${sheet('الطلبيات', 'كل طلبية في سطر.', ['الزبون', 'الطلب', 'الموعد', 'التسبيق', 'التسليم'])}
+${sheet('حساب الثمن', 'السلعة + المصاريف + العمل + الربح.', ['المنتوج', 'السلعة', 'المصاريف', 'العمل', 'الربح', 'الثمن'], 12)}
+${sheet('خطتي', 'موضوع واحد كل أسبوع.', ['الموضوع', 'أول خطوة', 'الموعد', 'النتيجة'], 8)}
 </body></html>
 `;
 
@@ -381,6 +382,6 @@ for (const [dir, html] of [['presentation', deck], ['jarreb', page], ['kitab', b
 }
 writeFileSync('public/ia-entreprises/qr-exercices.svg', qr);
 mkdirSync('public/ia-entreprises/exercices', { recursive: true });
-writeFileSync('public/ia-entreprises/exercices/index.html', `${head('الورشة 1 فالتيليفون')}<meta http-equiv="refresh" content="0; url=/ia-entreprises/jarreb/"><link rel="canonical" href="${EXERCISES}"></head><body><p><a href="/ia-entreprises/jarreb/">الورشة 1</a></p></body></html>
+writeFileSync('public/ia-entreprises/exercices/index.html', `${head('المقاولات الصغرى والتحول الرقمي')}<meta http-equiv="refresh" content="0; url=/ia-entreprises/jarreb/"><link rel="canonical" href="${EXERCISES}"></head><body><p><a href="/ia-entreprises/jarreb/">المقاولات الصغرى والتحول الرقمي</a></p></body></html>
 `);
 console.log(slides.length, 'slides,', total, 'minutes');

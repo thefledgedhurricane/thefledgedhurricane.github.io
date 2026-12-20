@@ -198,7 +198,7 @@ export default function SmallBusinessAiGuide() {
             <p className="mt-6 flex flex-wrap gap-3">
               <a href="#sectors" className="rounded-full bg-amber-400 px-6 py-2 font-semibold text-navy-900">اختر نشاطك</a>
               <a href="#first" className="rounded-full border border-paper px-6 py-2">أول استعمال</a>
-              <a href="/ia-entreprises/" className="rounded-full border border-paper px-6 py-2">كل الورشات</a>
+              <a href="/ia-entreprises/" className="rounded-full border border-paper px-6 py-2">كل المحاور</a>
             </p>
           </div>
           <nav aria-label="فهرس الدليل" className="mt-8 rounded-xl border border-ink-200 p-5">
