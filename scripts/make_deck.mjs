@@ -277,7 +277,7 @@ ${exercises.map((c) => card(`<h3>${c.title}</h3><p>${c.story}</p><p class="deman
 <h2>مزيان، ضعيف ولا خطير؟</h2>
 ${quizCards()}
 <p><a href="/ia-entreprises/kitab.pdf">حمل الكتيب للطبع (PDF)</a></p>
-<p><a href="/ia-entreprises/">الدليل الكامل بالعربية</a></p>
+<p><a href="/ia-entreprises/tpe/">الدليل الكامل بالعربية</a></p>
 </main><script>${script}</script></body></html>
 `;
 
