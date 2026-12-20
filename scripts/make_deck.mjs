@@ -9,6 +9,16 @@ const { blocks, exercises, quiz, families } = JSON.parse(readFileSync('content/a
 const checker = readFileSync('scripts/atelier_check.js', 'utf8');
 const qr = await QRCode.toString(EXERCISES, { type: 'svg', margin: 2, color: { dark: '#0d1f1d', light: '#ffffff' } });
 
+// Deterministic network drawing for the blue panels.
+const net = (w, h, seed) => {
+  let r = seed;
+  const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const pts = [];
+  for (let y = 0; y <= h; y += 150) for (let x = 0; x <= w; x += 160) pts.push([Math.round(x + rnd() * 110 - 55), Math.round(y + rnd() * 100 - 50)]);
+  const lines = pts.flatMap((a, i) => pts.slice(i + 1).filter((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 205 && rnd() > 0.25).map((b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`));
+  const dots = pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 7 === 0 ? 7 : 3.5}"${i % 7 === 0 ? ` class="pulse" style="animation-delay:-${(i % 5) * 0.8}s"` : ''}/>`);
+  return `<svg class="net" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g>${lines.join('')}${dots.join('')}</g></svg>`;
+};
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tag = (s) => `<span class="tag">${s}</span>`;
 const card = (html, c = '') => `<div class="card ${c}">${html}</div>`;
@@ -26,7 +36,7 @@ const head2 = (title, label) => `<header class="s-head"><h2>${title}</h2>${tag(l
 const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${head2(title, 'رد بالك')}<div class="warn"><span class="ico">!</span><p>${body}</p></div>`, note });
 const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${head2(title, label)}<div class="body">${body}</div>`, note, ...extra });
 const parts = (on) => `<div class="parts">${families.map((f) => `<span class="${f.name === on ? 'on' : ''}">${f.name}</span>`).join('')}</div>`;
-const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `${parts(title)}<h1>${title}</h1><p class="big">${sub}</p>`, note, ...extra });
+const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `${net(1720, 852, 11 + title.length)}${parts(title)}<h1>${title}</h1><p class="big">${sub}</p>`, note, ...extra });
 
 const problems = families.flatMap((f, fi) => f.problems.map((p, pi) => ({ ...p, family: f, id: `p${fi}-${pi}` })));
 const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"><h3>${f.name}</h3>${problems.filter((p) => p.family === f).map((p) => `<button class="go" data-go="${p.id}">${p.title}</button>`).join('')}</div>`).join('')}</div>`;
@@ -44,7 +54,7 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left"><h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">وجدة</span><span class="chip">الورشة 1</span><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
+  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>المقاولات الصغيرة والصغيرة جدا<br>المشاكل والحلول</h1><p>ورشة عملية بالدارجة، والذكاء الاصطناعي بلا تعقيد</p></div><div class="right"><span class="chip">${families.length} محاور</span><span class="chip">${problems.length} مشكل</span><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'مرحبا بالجميع. غادي نهضرو على المشاكل لي كتعيشها المقاولة الصغيرة، وكيفاش نحلوها. ما كاين حتى حكم على حتى واحد.' },
   s(2, 'التيليفون', 'صور المربع وتبع معانا', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. حل الكاميرا</p><p class="big">2. وجهها للمربع</p><p class="big">3. ضغط على الرابط</p>')}${url}</div></div>`, 'تسنى حتى يدخل كلشي. لي ما قدرش يقعد مع جارو.'),
   s(3, 'البداية', 'علاش حنا هنا', `<div class="facts"><p><b>الأهمية</b>المقاولات الصغيرة والصغيرة جدا عندها دور كبير فالاقتصاد والتشغيل</p><p><b>الهدف</b>نتبادلو التجارب، ونلقاو حلول عملية لكل واحد</p><p><b>الطريقة</b>أمثلة بالأرقام، تطبيق مباشر، وطلبات جاهزة للذكاء الاصطناعي</p><p><b>الروح</b>ما كنحكمو على حتى واحد: كل تجربة فيها ما نتعلمو</p></div>`, 'خلي جوج ولا ثلاثة يقولو شنو كيتسناو من الورشة.'),
   s(5, 'الخريطة', 'شنو لي كيوجعك؟ صوتو', map, 'رفعو اليد لكل مشكل. بدا بالمشاكل لي خدات أكثر الأصوات: ضغط على المشكل باش تمشي ليه نيشان.', { id: 'map' }),
@@ -60,17 +70,20 @@ const slides = [
   ...problemSlides,
   s(4, 'لعبة', 'مزيان، ضعيف ولا خطير؟', `<div class="quiz">${quizCards()}</div>`, 'صوتو قبل ما تحل كل وحدة.'),
   s(2, 'قبل ما نمشيو', 'مشكل واحد، هاد السيمانة', card('<p class="big">المشكل لي غادي نخدم عليه: ………………</p><p class="big">أول خطوة، وإمتى: ………………</p><p class="big">كيفاش غنعرف بلي تحسن: ………………</p>'), 'هادي هي النتيجة الحقيقية ديال الورشة: كل واحد يخرج بخطوة.'),
-  { min: 5, kind: 'sec', html: `<h1>أسئلتكم</h1><div class="qr small">${qr}</div>${url}`, note: 'خلي المربع باين.' },
+  { min: 5, kind: 'sec', html: `${net(1720, 852, 29)}<h1>أسئلتكم</h1><div class="qr small">${qr}</div>${url}`, note: 'خلي المربع باين.' },
 ];
 
 const total = slides.reduce((t, x) => t + x.min, 0);
 
 const base = `
+@font-face{font-family:'Readex Pro';font-weight:200 700;font-display:swap;src:url(../../fonts/readex/arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:200 700;font-display:swap;src:url(../../fonts/readex/latin-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C4}
+@font-face{font-family:'Readex Pro';font-weight:200 700;font-display:swap;src:url(../../fonts/readex/latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
 :root{--ink:#1A2433;--ink-2:#44505F;--mut:#5B6877;--line:#D9DEE5;--line-2:#E8ECF1;--canvas:#EEF1F6;--surface:#fff;--btn:#E4E8EE;
 --blue:#0866FF;--blue-d:#0553D1;--blue-t:#E6EFFF;--green:#137C3A;--green-t:#E2F5E9;--amber:#8A5200;--amber-t:#FFF0CC;--amber-f:#F7B928;--red:#C4202B;--red-t:#FDE6E7;
 --shadow:0 1px 2px rgba(22,40,70,.12),0 8px 24px rgba(22,40,70,.08)}
 *{box-sizing:border-box}
-body{margin:0;font-family:Figtree,"Segoe UI",system-ui,Tahoma,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Readex Pro',"Segoe UI",system-ui,Tahoma,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card{background:var(--surface);border-radius:18px;padding:.8em 1.1em;box-shadow:var(--shadow)}
@@ -194,6 +207,55 @@ td i{display:grid;place-items:center;width:44px;height:44px;background:var(--blu
 #info{min-width:330px;text-align:center}
 #note{display:none;position:absolute;left:100px;right:100px;bottom:120px;background:var(--amber-t);border-radius:18px;padding:22px 30px;font-size:30px;box-shadow:0 20px 60px #0004;z-index:2}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible;background:#fff}section{display:flex!important;position:relative;top:0;left:0;right:0;width:1920px;height:1080px;box-shadow:none;border-radius:0;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.r{visibility:visible}#top,#bar,#note{display:none}}
+/* vivid */
+#stage{background:radial-gradient(900px 600px at 8% 100%,rgba(8,102,255,.16),transparent 70%),radial-gradient(800px 500px at 96% 6%,rgba(8,102,255,.13),transparent 70%),radial-gradient(rgba(8,102,255,.16) 1.6px,transparent 2px) 0 0/30px 30px,#EEF3FC}
+#top{background:rgba(255,255,255,.92);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#0a3a99,#0866FF,#5aa2ff) 1}
+#top .mark{background:linear-gradient(135deg,#3b8bff,#0553D1);box-shadow:0 6px 18px rgba(8,102,255,.45)}
+section{border-radius:26px;box-shadow:0 2px 4px rgba(10,58,153,.08),0 30px 60px -24px rgba(10,58,153,.38)}
+section.on{animation:none}
+section:not(.sec):not(.cover)::before{content:"";position:absolute;top:0;bottom:0;right:0;width:14px;background:linear-gradient(180deg,#5aa2ff,#0866FF 45%,#0a3a99)}
+section:not(.sec):not(.cover)::after{content:"";position:absolute;left:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(rgba(8,102,255,.22) 2px,transparent 2.5px) 0 0/26px 26px;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);pointer-events:none}
+section>*{position:relative}section>footer{position:absolute}
+h2{font-weight:700;color:#0c2554}.s-head h2::after{content:"";display:block;width:96px;height:7px;border-radius:9px;margin-top:6px;background:linear-gradient(270deg,#0866FF,#5aa2ff)}
+.tag{background:linear-gradient(135deg,var(--c,#0866FF),#0a3a99);color:#fff;box-shadow:0 8px 20px -8px var(--c,#0866FF)}
+.cover .left,section.sec{background:radial-gradient(700px 520px at 85% 8%,rgba(122,190,255,.55),transparent 65%),linear-gradient(140deg,#0866FF 0%,#0553D1 45%,#062a73 100%)}
+.cover .left{position:relative;overflow:hidden}.cover .left>*:not(svg),section.sec>*:not(svg):not(footer){position:relative;z-index:1}
+svg.net{position:absolute;inset:0;width:100%;height:100%;z-index:0;stroke:rgba(255,255,255,.2);stroke-width:1.4;fill:rgba(255,255,255,.6);-webkit-mask:linear-gradient(200deg,#000 25%,rgba(0,0,0,.2) 75%);mask:linear-gradient(200deg,#000 25%,rgba(0,0,0,.2) 75%)}
+svg.net g{animation:drift 24s ease-in-out infinite alternate}
+svg.net .pulse{fill:#bfe0ff;animation:pulse 4s ease-in-out infinite}
+@keyframes drift{to{transform:translate(-28px,18px)}}
+@keyframes pulse{50%{opacity:.25}}
+.cover h1{text-shadow:0 10px 34px rgba(3,20,60,.35)}
+.cover .right{background:radial-gradient(rgba(8,102,255,.17) 1.8px,transparent 2.2px) 0 0/28px 28px}
+.chip{background:#fff;box-shadow:0 10px 26px -12px rgba(8,102,255,.6);border:1px solid #cfe0ff}
+.who{color:#0c2554}
+.parts span{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}.parts span.on{box-shadow:0 10px 28px -8px rgba(0,0,0,.45)}
+.pain{background:linear-gradient(270deg,#e2edff,#f7faff);border-right:10px solid var(--c,#0866FF)}
+.steps .no{background:linear-gradient(135deg,#3b8bff,#0553D1);box-shadow:0 0 0 8px rgba(8,102,255,.14),0 10px 20px -8px #0553D1}
+.steps li::before{background:linear-gradient(270deg,#9cc4ff,#dbe9ff)}
+.steps p{background:#f5f9ff;border:1px solid #dbe8ff;border-radius:18px;padding:18px 22px;min-height:190px}
+.how li{background:#f5f9ff;border:1px solid #dbe8ff;border-radius:14px;padding:6px 18px}
+.body .card{background:linear-gradient(180deg,#fff,#f6f9ff);border:1px solid #d6e4ff;box-shadow:0 20px 40px -24px rgba(8,102,255,.55)}
+.facts p{background:linear-gradient(160deg,#eef4ff,#fff);border:1px solid #d6e4ff;border-top:8px solid #0866FF;box-shadow:0 18px 34px -24px rgba(8,102,255,.6)}
+.map h3{box-shadow:0 12px 22px -12px var(--c)}
+.map button{box-shadow:0 8px 18px -14px rgba(10,58,153,.7);transition:transform .2s,box-shadow .2s,background .2s}
+.map button:hover{transform:translateY(-3px);box-shadow:0 14px 24px -12px var(--c)}
+.copy{background:linear-gradient(135deg,#2b80ff,#0553D1);box-shadow:0 12px 24px -12px #0553D1}
+button{transition:transform .2s,box-shadow .2s,background .2s}button:active{transform:scale(.97)}
+.seg i{transition:width .35s,background .35s}
+#bar{border:1px solid #d6e4ff;box-shadow:0 16px 34px -18px rgba(10,58,153,.55)}
+/* motion */
+.r{visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility .5s}
+.r.shown{visibility:visible;opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+section.on{animation:enter .6s cubic-bezier(.16,1,.3,1) both}
+section.on>.s-head,section.on>.body>*,section.on .cover-item,section.on.sec>h1,section.on.sec>.big,section.on.cover .left>h1,section.on.cover .left>p,section.on.cover .right>*{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards}
+section.on>.body>:nth-child(1){animation-delay:.08s}section.on>.body>:nth-child(2){animation-delay:.16s}section.on>.body>:nth-child(3){animation-delay:.24s}section.on>.body>:nth-child(4){animation-delay:.32s}section.on>.body>:nth-child(5){animation-delay:.4s}
+section.on.sec>.big,section.on.cover .left>p,section.on.cover .right>:nth-child(2){animation-delay:.14s}section.on.cover .right>:nth-child(3){animation-delay:.22s}section.on.cover .right>:nth-child(4){animation-delay:.3s}
+}
+@keyframes enter{from{opacity:0;transform:translateX(-46px) scale(.985)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@media print{section{box-shadow:none;border-radius:0}section,section *{animation:none!important;transition:none!important}.r{opacity:1;transform:none}svg.net{-webkit-mask:none;mask:none;opacity:.45}}
 </style></head><body>
 <div id="stage">
 <div id="top"><span class="mark">IA</span><div><b>الورشة 1: المقاولات الصغيرة والصغيرة جدا</b><small>المشاكل والحلول · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
