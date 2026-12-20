@@ -104,39 +104,59 @@ const journey = [
   ['أن تسيّر', 'مخزون وجداول ومحاضر'],
 ];
 
-/** One entry per workshop: add the next ones here. */
-const workshops = [
+type Workshop = { name: string; links: string[][] };
+
+/** One entry per category: add each new workshop to its category's list. */
+const categories: { name: string; about: string; workshops: Workshop[] }[] = [
   {
-    number: 1,
-    name: 'المقاولات الصغيرة والصغيرة جدا: المشاكل والحلول',
+    name: 'المقاولات الصغيرة والصغيرة جدا',
     about: 'الفلوس، الحساب، الكليان، السوشيال ميديا، السلعة، الخدامة والأوراق. بالدارجة، ومع أمثلة وطلبات واجدة للذكاء الاصطناعي.',
-    links: [
-      ['/ia-entreprises/presentation/', 'العرض'],
-      ['/ia-entreprises/jarreb/', 'فالتيليفون'],
-      ['/ia-entreprises/kitab.pdf', 'الكتيب (PDF)'],
+    workshops: [
+      {
+        name: 'الورشة 1: المشاكل والحلول',
+        links: [
+          ['/ia-entreprises/presentation/', 'العرض'],
+          ['/ia-entreprises/jarreb/', 'فالتيليفون'],
+          ['/ia-entreprises/kitab.pdf', 'الكتيب (PDF)'],
+        ],
+      },
     ],
   },
+  { name: 'مشاريع الطلبة', about: 'من الفكرة لأول كليان، مع القراية وبميزانية صغيرة.', workshops: [] },
+  { name: 'مدخول إضافي', about: 'مشاريع صغيرة جنب الخدمة ولا القراية: كيفاش تختار، تجرب وتحسب.', workshops: [] },
+  { name: 'المقاولات المتوسطة', about: 'تنظيم الخدمة، المبيعات، المعطيات، وإدخال الذكاء الاصطناعي مع الفريق.', workshops: [] },
+  { name: 'المقاول الذاتي والخدمة الحرة', about: 'تلقى الكليان، تحسب الثمن، وتنظم الوقت والأوراق.', workshops: [] },
+  { name: 'التعاونيات', about: 'تعرف بالمنتوج المحلي، التغليف، البيع والتصدير.', workshops: [] },
+  { name: 'التجارة الإلكترونية', about: 'المتجر أونلاين، التوصيل، الخلاص، والإعلانات.', workshops: [] },
+  { name: 'الحماية من النصب فالأنترنيت', about: 'كيفاش تحمي الحسابات، الفلوس ومعلومات الكليان.', workshops: [] },
 ];
 
 function Workshops() {
   return (
     <section id="workshops" className="mt-10 scroll-mt-6">
       <Heading>الورشات</Heading>
-      {workshops.map((w) => (
-        <article key={w.number} className="mt-4 overflow-hidden rounded-2xl border border-ink-200">
-          <p className="bg-blue-700 px-5 py-2 font-semibold text-white">الورشة {w.number}</p>
+      {categories.map((c) => (
+        <article key={c.name} className="mt-4 overflow-hidden rounded-2xl border border-ink-200">
+          <p className="bg-navy-900 px-5 py-2 font-semibold text-paper">{c.name}</p>
           <div className="p-5">
-            <h3 className="text-xl font-bold leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
-              {w.name}
-            </h3>
-            <p className="mt-2 text-[16px]">{w.about}</p>
-            <p className="mt-4 flex flex-wrap gap-3">
-              {w.links.map(([href, label]) => (
-                <a key={href} href={href} className="rounded-full border border-blue-700 px-5 py-1 font-semibold text-blue-700 hover:bg-blue-50">
-                  {label}
-                </a>
-              ))}
-            </p>
+            <p className="text-[16px]">{c.about}</p>
+            {c.workshops.length === 0 && (
+              <p className="mt-3 inline-block rounded-full bg-ink-50 px-4 text-[15px] text-ink-500">قريبا</p>
+            )}
+            {c.workshops.map((w) => (
+              <div key={w.name} className="mt-4">
+                <h3 className="text-xl font-bold leading-snug text-ink-900" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+                  {w.name}
+                </h3>
+                <p className="mt-3 flex flex-wrap gap-3">
+                  {w.links.map(([href, label]) => (
+                    <a key={href} href={href} className="rounded-full border border-blue-700 px-5 py-1 font-semibold text-blue-700 hover:bg-blue-50">
+                      {label}
+                    </a>
+                  ))}
+                </p>
+              </div>
+            ))}
           </div>
         </article>
       ))}
@@ -229,7 +249,7 @@ export default function SmallBusinessAiGuide() {
             Version courte en français
           </Link>
           <div className="mt-6 rounded-3xl bg-navy-900 p-7 text-paper lg:p-10">
-            <h1 className="text-3xl leading-snug lg:text-5xl" style={{ fontFamily: 'inherit', letterSpacing: 0, color: 'inherit' }}>
+            <h1 className="text-3xl leading-snug lg:text-5xl" style={{ fontFamily: 'inherit', letterSpacing: 0, color: 'inherit', lineHeight: 1.5 }}>
               {title}
             </h1>
             <p className="mt-4 text-[19px]">
