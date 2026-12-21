@@ -9,7 +9,7 @@ import HeroName from '@/components/motion/HeroName';
 import Rows from '@/components/motion/Rows';
 import CountUp from '@/components/motion/CountUp';
 import Statement from '@/components/motion/Statement';
-import ResearchStory from '@/components/research/ResearchStory';
+import LearningMotion from '@/components/motion/LearningMotion';
 import ParticleWorld from '@/components/world/ParticleWorld';
 import PublicationsRecord from '@/components/PublicationsRecord';
 import { person, experience, education, publications, totalCitations, hIndex } from '@/lib/profile';
@@ -38,8 +38,8 @@ export default function Home() {
               <dl className="num mt-10 grid grid-cols-4 gap-5">
                 {[
                   { k: 'Publications', v: publications.length },
-                  { k: 'Citations', v: totalCitations },
-                  { k: 'Indice h', v: hIndex },
+                  { k: 'Citations Scopus', v: totalCitations },
+                  { k: 'Indice h Scopus', v: hIndex },
                   { k: 'Chapitres et leçons en ligne', v: totalLessons() + totalSessions() },
                 ].map((s) => (
                   <div key={s.k} className="border-t border-ink-200 pt-3">
@@ -64,7 +64,7 @@ export default function Home() {
 
         <div className="relative">
           <div data-world="none" className="hidden" />
-          <ResearchStory />
+          <LearningMotion />
         </div>
 
         {/* ——— Publications ——— */}

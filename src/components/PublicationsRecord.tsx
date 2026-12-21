@@ -134,7 +134,7 @@ export default function PublicationsRecord() {
           <li key={p.title} className={shown(p.topic) ? '' : 'hidden'}>
             <a
               href={publicationUrl(p)}
-              data-cursor={p.citations > 0 ? `Lire l’article, ${p.citations} citation${p.citations > 1 ? 's' : ''}` : 'Lire l’article'}
+              data-cursor="Lire l’article"
               onPointerEnter={() => setHovered(p.title)}
               onPointerLeave={() => setHovered(null)}
               className={`group grid grid-cols-12 gap-x-6 gap-y-1 py-6 transition-colors hover:bg-ink-50 ${
@@ -154,9 +154,6 @@ export default function PublicationsRecord() {
                   {p.venue}
                 </span>
                 <span className="mt-1 block text-[13px] text-ink-500">{labelOf[p.topic]}</span>
-              </span>
-              <span className="num col-span-10 col-start-3 text-[14px] text-ink-600 lg:col-span-1 lg:col-start-auto lg:text-right">
-                {p.citations > 0 ? `${p.citations} cit.` : ''}
               </span>
             </a>
           </li>

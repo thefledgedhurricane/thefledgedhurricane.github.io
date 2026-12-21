@@ -196,3 +196,10 @@ html.intro .intro-panel {
     margin: 10mm;
   }
 }
+
+/* Home page: signals running through a small network. */
+.net-signal { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 14; animation: net-run 3.6s linear infinite; }
+.net-node { transform-box: fill-box; transform-origin: center; animation: net-pulse 3.6s ease-in-out infinite; }
+@keyframes net-run { 0% { stroke-dashoffset: 14; } 30%, 100% { stroke-dashoffset: -100; } }
+@keyframes net-pulse { 0%, 30%, 100% { transform: scale(1); } 12% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .net-signal { display: none; } .net-node { animation: none; } }

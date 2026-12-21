@@ -45,7 +45,7 @@ S.section(
             ("D · Dangerous (Dangereux)", "S’entraîner sans risque vital : consignation haute tension, incendie, "
              "chirurgie d’urgence, manipulation chimique.", RED, "Erreur virtuelle à coût humain nul"),
             ("I · Impossible", "Changer d’échelle (molécule, urbanisme 1:1), incarner un autre corps, manipuler "
-             "instantanément les repères d’un labyrinthe clinique.", VIOLET, "Lois physiques paramétrables"),
+             "instantanément les repères d’un labyrinthe virtuel.", VIOLET, "Lois physiques paramétrables"),
             ("C · Counterproductive", "Éviter ce qui nuit en réel : couper des arbres pour apprendre l’élagage ou "
              "mobiliser un bloc opératoire stérile pour débuter.", AMBER, "Zéro blocage de l’outil réel"),
             ("E · Expensive / Rare", "Visiter un tombeau fermé au public, répéter 50 fois un geste sur un réacteur "
@@ -153,7 +153,7 @@ S.section(
                 ["Intime", "0 – 0,5 m", "Corps propre uniquement ; <b>zéro UI fixe</b> (conflit VAC extrême + gêne)"],
                 ["Personnelle", "0,5 – 1,2 m", "Saisie directe des mains, établi d’outils, objets manipulables"],
                 ["Sociale &amp; UI", "1,2 – 3,5 m", "<b>Zone d’or de lecture</b> (plan focal optique ~1,5–2 m) et avatars PNJ"],
-                ["Publique", "&gt; 3,5 m", "Architecture, horizon stable et amers d’orientation allocentriques"],
+                ["Publique", "&gt; 3,5 m", "Architecture, horizon stable et repères d’orientation"],
             ], cls="dense"),
             co("tip", "Éviter le « Gorilla Arm »", "Placer les outils fréquents légèrement sous l’épaule (−15° à −25° "
                "vertical) pour garder les coudes relâchés le long du buste.", tight=True),
@@ -732,10 +732,10 @@ S.section(
     "Projet de synthèse · Sujet C : Laboratoire VR & pipeline IA 6 DoF",
     cols(
         stack(
-            lead("<b>Objectif</b> : implémenter une tâche d’orientation spatiale en VR (type <em>Tapis Virtuel</em> ou "
-                 "arène à repères) couplée à un pipeline Python d’analyse cinématique et de clustering comportemental."),
+            lead("<b>Objectif</b> : implémenter un exercice d’évacuation en VR (salle à "
+                 "plusieurs issues) couplée à un pipeline Python d’analyse cinématique et de clustering comportemental."),
             co("def", "Spécifications techniques attendues", ul([
-                "<b>Scène VR</b> : générateur paramétrable d’essais (empan k = 3 à 6 ou essai sonde allocentrique) + <b>logger C# asynchrone sans GC</b> (tête + mains à 72/90 Hz dans le repère tâche).",
+                "<b>Scène VR</b> : générateur paramétrable d’essais (3 à 6 jalons, ou essai avec issue bloquée) + <b>logger C# asynchrone sans GC</b> (tête + mains à 72/90 Hz dans le repère tâche).",
                 "<b>Privacy-by-Design</b> : normalisation anthropométrique par la hauteur des yeux, notice de consentement et pseudonymisation dès l’export.",
                 "<b>Pipeline Python</b> : ré-échantillonnage uniforme 30 Hz (linéaire + <b>SLERP</b>), filtre <b>Savitzky-Golay</b>, calcul de <code>(L, T, v̄, ω̄, pauses, H)</code>, matrice <b>DTW</b> et clustering validé par silhouette.",
             ])),

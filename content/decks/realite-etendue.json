@@ -147,7 +147,7 @@
       "slides": 40,
       "part": "Facteurs humains, données et projet",
       "title": "XR, IA et analyse de trajectoires comportementales",
-      "summary": "Paradigmes de navigation spatiale en VR, acquisition et filtrage 6 DoF, cinématique tête/corps, entropie spatiale, alignement DTW, clustering non supervisé, auto-encodeurs temporels et IA embarquée",
+      "summary": "Scénarios d’entraînement en VR, acquisition et filtrage 6 DoF, cinématique tête/corps, entropie spatiale, alignement DTW, clustering non supervisé, auto-encodeurs temporels et IA embarquée",
       "sections": 34,
       "questions": 3,
       "corrections": 4,

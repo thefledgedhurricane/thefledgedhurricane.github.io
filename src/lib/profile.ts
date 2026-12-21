@@ -95,7 +95,6 @@ export type Publication = {
   kind: 'Article' | 'Conférence';
   /** Missing for papers whose DOI is not known yet: they link to a Google Scholar search instead. */
   doi?: string;
-  citations: number;
   authors: string;
   topic: Topic;
 };
@@ -115,7 +114,6 @@ export const publications: Publication[] = [
     title: 'Synergizing HR Analytics and Employer Branding: A Conceptual AI Framework for Sustainable Engineering Competitiveness',
     venue: 'International Conference on Artificial Intelligence for Sustainable…, 2026',
     kind: 'Conférence',
-    citations: 0,
     authors: 'Annaki I., Moussafir K.',
     topic: 'business',
   },
@@ -124,7 +122,6 @@ export const publications: Publication[] = [
     title: 'Choosing the Arena: A Systematic Review of Simulators for Deep Reinforcement Learning in Mobile Robot Navigation',
     venue: 'International Journal of Advanced Computer Science and Applications, vol. 16(12)',
     kind: 'Article',
-    citations: 2,
     authors: 'Haja Z., Kelmoua L., Annaki I., Berrich J., Bouchentouf T.',
     topic: 'rl',
   },
@@ -133,7 +130,6 @@ export const publications: Publication[] = [
     title: 'AI-Driven Marketing Co-Creation in Esports: A Digital Economy Perspective',
     venue: 'International Conference on Digital Technologies and Applications (ICDTA)',
     kind: 'Conférence',
-    citations: 0,
     authors: 'Moussafir K., Annaki I.',
     topic: 'business',
   },
@@ -143,7 +139,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 1397',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-90921-4_40',
-    citations: 0,
     authors: 'Annaki I., Rahmoune M.',
     topic: 'clustering',
   },
@@ -153,7 +148,6 @@ export const publications: Publication[] = [
     venue: 'International Journal of Advanced Computer Science and Applications, vol. 15(1)',
     kind: 'Article',
     doi: '10.14569/IJACSA.2024.01501118',
-    citations: 32,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M.',
     topic: 'deep',
   },
@@ -163,7 +157,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 669',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-29860-8_96',
-    citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Rahmoun N., Zaoui M., Castilla A., Berthoz A., Cohen B.',
     topic: 'clustering',
   },
@@ -173,7 +166,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 669',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-29860-8_98',
-    citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
     topic: 'clustering',
   },
@@ -183,7 +175,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Electrical Engineering, vol. 954',
     kind: 'Conférence',
     doi: '10.1007/978-981-19-6223-3_9',
-    citations: 2,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M.',
     topic: 'clustering',
   },
@@ -193,7 +184,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 668',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-29857-8_6',
-    citations: 2,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
     topic: 'deep',
   },
@@ -203,7 +193,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 669',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-29860-8_94',
-    citations: 0,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., Zaoui M., Castilla A., Berthoz A., Cohen B.',
     topic: 'deep',
   },
@@ -213,7 +202,6 @@ export const publications: Publication[] = [
     venue: 'E3S Web of Conferences, vol. 351',
     kind: 'Conférence',
     doi: '10.1051/e3sconf/202235101042',
-    citations: 8,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
     topic: 'clustering',
   },
@@ -223,7 +211,6 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 455',
     kind: 'Conférence',
     doi: '10.1007/978-3-031-02447-4_20',
-    citations: 9,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
     topic: 'clustering',
   },
@@ -233,16 +220,15 @@ export const publications: Publication[] = [
     venue: 'Lecture Notes in Networks and Systems, vol. 211',
     kind: 'Conférence',
     doi: '10.1007/978-3-030-73882-2_22',
-    citations: 10,
     authors: 'Annaki I., Rahmoune M., Bourhaleb M., et al.',
     topic: 'clustering',
   },
 ];
 
-// Sorted newest first; citation counts and h-index from Google Scholar (Dec. 2026).
+// Sorted newest first; totals and h-index from the Scopus author profile 57226350850 (Dec. 2026).
 publications.sort((a, b) => b.year - a.year);
 
-export const totalCitations = publications.reduce((sum, p) => sum + p.citations, 0);
+export const totalCitations = 77;
 export const hIndex = 4;
 
 export const publicationUrl = (p: Publication) =>

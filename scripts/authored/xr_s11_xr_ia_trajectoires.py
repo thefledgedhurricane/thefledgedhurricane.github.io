@@ -10,7 +10,7 @@ S = Session(
     "realite-etendue",
     "s11-xr-ia-analyse-comportementale",
     "XR, IA et analyse de trajectoires comportementales",
-    "Paradigmes de navigation spatiale en VR, acquisition et filtrage 6 DoF, cinématique tête/corps, entropie spatiale, alignement DTW, clustering non supervisé, auto-encodeurs temporels et IA embarquée",
+    "Scénarios d’entraînement en VR, acquisition et filtrage 6 DoF, cinématique tête/corps, entropie spatiale, alignement DTW, clustering non supervisé, auto-encodeurs temporels et IA embarquée",
     part="Facteurs humains, données et projet",
 )
 
@@ -18,44 +18,42 @@ S = Session(
 S.section(
     "Quand la réalité étendue rencontre l’apprentissage automatique",
     steps_row([
-        ("Paradigmes VR", "Morris virtuel, Tapis Virtuel, stratégies spatiales"),
+        ("Scénarios VR", "Évacuation, entrepôt, indicateurs de réussite"),
         ("Signal 6 DoF", "Logger C#, ré-échantillonnage SLERP, filtrage du bruit"),
         ("Descripteurs", "Tortuosité, cinématique de tête, entropie de Shannon"),
         ("Alignement DTW", "Programmation dynamique sur durées variables"),
         ("Clustering & IA", "Auto-encodeurs temporels, NPU &lt; 3 ms, LLM et 3DGS"),
     ])
     + co("key", "À la fin de la séance, vous saurez…", ul([
-        "concevoir un paradigme VR de <b>navigation spatiale</b> dissociant stratégies <b>égocentriques</b> et <b>allocentriques</b> ;",
+        "concevoir un <b>scénario d’entraînement VR mesurable</b> (évacuation, préparation de commandes) avec des critères de réussite ;",
         "acquérir, ré-échantillonner (linéaire + <b>SLERP</b>) et filtrer (<b>Savitzky-Golay</b>) une télémétrie 6 DoF avant dérivation ;",
         "calculer la <b>tortuosité</b>, la <b>vitesse angulaire quaternionique</b>, les <b>hésitations</b> et l’<b>entropie spatiale de Shannon</b> ;",
         "aligner deux trajectoires déphasées par <b>Dynamic Time Warping (DTW)</b> et découvrir des phénotypes par <b>clustering / espace latent</b> ;",
         "architecturer les briques d’<b>IA embarquée</b> (&lt; 3 ms NPU), d’<b>agents conversationnels</b> asynchrones et de capture <b>3D Gaussian Splatting</b>.",
     ])),
-    notes="Cette séance constitue un pont méthodologique majeur entre la réalité étendue, les neurosciences cognitives "
+    notes="Cette séance constitue un pont méthodologique majeur entre la réalité étendue "
     "et l’apprentissage automatique sur séries temporelles multivariées.",
 )
 
 # ==============================================================================================
-S.chapter("La VR comme instrument comportemental et neuropsychologique", "Validité écologique, contrôle expérimental et paradigmes de mémoire spatiale")
+S.chapter("La VR comme instrument d’observation du comportement", "Validité écologique, contrôle expérimental et scénarios d’entraînement")
 
 S.section(
     "Le dilemme validité écologique contre contrôle expérimental",
     cols(
         stack(
-            lead("Pendant des décennies, la neuropsychologie spatiale a dû choisir entre des tests de table très "
-                 "contrôlés mais artificiels et des parcours réels naturels mais impossibles à standardiser."),
+            lead("Évaluer un savoir-faire oblige souvent à choisir entre un exercice très contrôlé mais artificiel "
+                 "et une mise en situation réaliste mais impossible à reproduire à l’identique."),
             tbl(["Dispositif", "Espace moteur", "Contrôle des indices", "Mesure continue"], [
-                ["Blocs de Corsi (table)", "Péripersonnel (bras, 0,5 m)", "Élevé", "Score binaire seul"],
-                ["Parcours hospitalier réel", "Locomoteur (marche 3D)", "Faible (bruit, passants)", "Chronomètre manuel"],
-                ["Navigation écran 2D + souris", "Assis (sans vestibulaire)", "Total", "Clavier/souris seul"],
-                ["Arène VR 6 DoF en marche", "Locomoteur + vestibulaire", "Total &amp; programmable", "Tête/mains/regard 90 Hz"],
+                ["Questionnaire sur table", "Aucun déplacement", "Élevé", "Score final seul"],
+                ["Exercice réel sur site", "Locomoteur (marche 3D)", "Faible (bruit, passants)", "Chronomètre manuel"],
+                ["Simulation écran 2D + souris", "Assis (sans vestibulaire)", "Total", "Clavier/souris seul"],
+                ["Salle VR 6 DoF en marche", "Locomoteur + vestibulaire", "Total &amp; programmable", "Tête/mains/regard 90 Hz"],
             ], cls="dense", hl_rows=(3,)),
         ),
         stack(
-            co("def", "Dissociation mémoire de portée vs navigation", "Les études cliniques (Piccardi et al. ; Berthoz) "
-               "montrent que la mémoire visuospatiale dans l’<b>espace de préhension</b> (table) et dans l’<b>espace "
-               "locomoteur</b> (marche) reposent sur des réseaux partiellement distincts : un patient normal sur table "
-               "peut présenter un déficit sévère en navigation réelle !"),
+            co("def", "Savoir répondre n’est pas savoir agir", "Réussir sur écran ne garantit pas de réussir sur "
+               "place : la marche, les demi-tours et le regard mobilisent le corps et changent la performance."),
             co("tip", "La richesse de la trace continue", "Deux sujets ayant le <b>même score final</b> (cible atteinte) "
                "se distinguent finement par leur <b>cinématique</b> : latence d’initiation, balayage céphalique et détours.",
                tight=True),
@@ -67,81 +65,73 @@ S.section(
     "vestibulaire (otolithes + canaux) et proprioception podale — ce qu’un écran plat 2D ne peut jamais reproduire.",
 )
 
-# Paradigm layout diagram: Left half = Virtual Morris Arena, Right half = Virtual Carpet (Tapis Virtuel locomotor span)
-p_par = Plot(0, 10.6, 0, 5.0, w=500, h=260, pad=(14, 14, 14, 14), label="Paradigmes de Morris virtuel et du Tapis Virtuel")
-# Left: Virtual Morris Water Maze circle center (2.5, 2.5), radius 1.9
-circle_pts = [(2.5 + 1.9 * math.cos(2 * math.pi * k / 72), 2.5 + 1.9 * math.sin(2 * math.pi * k / 72)) for k in range(73)]
-p_par.line(circle_pts, NAVY, 2.2, step=1)
-p_par.text(2.5, 4.72, "Labyrinthe de Morris virtuel", size=12, anchor="middle", fill=NAVY, weight=700, step=1)
-# Distal landmarks around arena
-for lx, ly, lbl in [(2.5, 4.45, "▲ Montagne"), (4.48, 2.5, "■ Tour"), (0.52, 2.5, "● Soleil")]:
-    p_par.text(lx, ly, lbl, size=9.5, anchor="middle", fill=STEEL, weight=600, step=1)
-# Hidden platform & probe path
-p_par.rect(3.05, 3.05, 0.55, 0.55, GREEN, opacity=0.28, stroke=GREEN, step=1)
-p_par.text(3.32, 3.78, "cible cachée", size=9.5, anchor="middle", fill=GREEN, weight=600, step=1)
-p_par.dots([(1.35, 1.35)], RED, r=5, step=1)
-p_par.line([(1.35, 1.35), (1.8, 2.1), (2.4, 2.35), (2.85, 2.9), (3.32, 3.32)], RED, 2.2, arrow=True, step=1)
+# Scenario layout: left = evacuation room, right = order picking in a warehouse
+p_par = Plot(0, 10.6, 0, 5.0, w=500, h=260, pad=(14, 14, 14, 14), label="Scénarios d’évacuation et de préparation de commandes")
+p_par.rect(0.4, 0.5, 4.3, 3.8, CANVAS, opacity=0.6, stroke=NAVY, step=1)
+p_par.text(2.55, 4.72, "Évacuation d’une salle", size=12, anchor="middle", fill=NAVY, weight=700, step=1)
+p_par.rect(1.9, 1.7, 1.3, 1.2, STEEL, opacity=0.22, stroke=STEEL, step=1)
+p_par.text(2.55, 2.3, "obstacle", size=9.5, anchor="middle", fill=STEEL, weight=600, step=1)
+p_par.rect(4.0, 3.75, 0.7, 0.45, GREEN, opacity=0.35, stroke=GREEN, step=1)
+p_par.text(4.35, 3.45, "sortie", size=9.5, anchor="middle", fill=GREEN, weight=600, step=1)
+p_par.dots([(0.95, 0.95)], RED, r=5, step=1)
+p_par.line([(0.95, 0.95), (1.3, 2.4), (1.9, 3.4), (3.1, 3.7), (4.2, 3.95)], RED, 2.2, arrow=True, step=1)
 
-# Divider
 p_par.line([(5.2, 0.3), (5.2, 4.7)], LINE, 1.4, dash="4 4", step=1)
 
-# Right: Virtual Carpet (Tapis Virtuel / Walking Corsi Test) 4x4 grid of tiles from x=5.8..9.8, y=0.5..4.3
-p_par.text(7.9, 4.72, "Tapis Virtuel (empan locomoteur)", size=12, anchor="middle", fill=VIOLET, weight=700, step=2)
-seq_tiles = {(0, 0): "1", (2, 1): "2", (1, 3): "3", (3, 2): "4"}
-tile_centers = {}
+p_par.text(7.9, 4.72, "Préparation de commandes", size=12, anchor="middle", fill=VIOLET, weight=700, step=2)
+order = {(0, 0): "1", (2, 1): "2", (1, 3): "3", (3, 2): "4"}
+shelf = {}
 for gx in range(4):
     for gz in range(4):
         tx, ty = 5.95 + gx * 1.0, 0.55 + gz * 0.92
-        tile_centers[(gx, gz)] = (tx + 0.36, ty + 0.34)
-        is_seq = (gx, gz) in seq_tiles
-        p_par.rect(tx, ty, 0.72, 0.68, AMBER if is_seq else STEEL, opacity=0.30 if is_seq else 0.08,
-                   stroke=AMBER if is_seq else LINE, step=2)
-        if is_seq:
-            p_par.text(tx + 0.36, ty + 0.34, seq_tiles[(gx, gz)], size=11.5, anchor="middle", fill=INK, weight=700, step=2)
-seq_path = [tile_centers[(0, 0)], tile_centers[(2, 1)], tile_centers[(1, 3)], tile_centers[(3, 2)]]
-p_par.line(seq_path, VIOLET, 2.4, arrow=True, step=3)
+        shelf[(gx, gz)] = (tx + 0.36, ty + 0.34)
+        hit = (gx, gz) in order
+        p_par.rect(tx, ty, 0.72, 0.68, AMBER if hit else STEEL, opacity=0.30 if hit else 0.08,
+                   stroke=AMBER if hit else LINE, step=2)
+        if hit:
+            p_par.text(tx + 0.36, ty + 0.34, order[(gx, gz)], size=11.5, anchor="middle", fill=INK, weight=700, step=2)
+p_par.line([shelf[(0, 0)], shelf[(2, 1)], shelf[(1, 3)], shelf[(3, 2)]], VIOLET, 2.4, arrow=True, step=3)
 
 S.section(
-    "Paradigmes de navigation : Morris virtuel et Tapis Virtuel",
+    "Deux scénarios fil rouge : évacuation et préparation de commandes",
     cols(
         stack(
             p_par.svg(clip=False),
-            caption("Deux paradigmes complémentaires : recherche de cible invisible par repères distaux (Morris) et "
-                    "mémorisation séquentielle de dalles en marche réelle (Tapis Virtuel / Walking Corsi)."),
+            caption("Deux situations complémentaires : trouver une sortie malgré un obstacle, et visiter des rayons "
+                    "dans un ordre imposé."),
         ),
         stack(
             cards([
-                ("Morris Water Maze virtuel", "L’utilisateur apprend à retrouver une zone cible invisible au sol en "
-                 "triangulant des <b>amers distaux</b> (montagne, tour). Idéal pour tester la carte cognitive.", NAVY,
-                 "Mesures : erreur angulaire initiale, % temps quadrant"),
-                ("Tapis Virtuel (empan locomoteur)", "Adaptation locomotrice en VR des blocs de Corsi : une séquence de "
-                 "<b>k dalles</b> s’illumine au sol, puis le participant marche physiquement de dalle en dalle dans l’ordre "
-                 "(ou à rebours).", VIOLET,
-                 "Mesures : empan max, trajectoire inter-dalles, pauses"),
+                ("Évacuation en VR", "L’apprenant doit rejoindre une sortie ; d’un essai à l’autre on change le "
+                 "<b>point de départ</b> ou l’on <b>bloque une issue</b>.", NAVY,
+                 "Mesures : temps de réaction, trajet, demi-tours"),
+                ("Préparation de commandes", "L’apprenant visite une suite de <b>k rayons</b> affichée au départ, puis "
+                 "marche de l’un à l’autre dans l’ordre.", VIOLET,
+                 "Mesures : erreurs d’ordre, trajet entre rayons, pauses"),
             ], n=1, small=True),
         ),
         c="1.15fr 1fr",
     ),
     tag="Animé",
-    notes="Expliquer que dans le Tapis Virtuel en VR, on peut manipuler instantanément la présence de repères muraux, "
-    "faire pivoter le point de départ entre l’encodage et le rappel, et enregistrer toute la cinématique tête/pieds.",
+    notes="La VR permet de changer instantanément les repères, le point de départ ou les issues, tout en enregistrant "
+    "la cinématique de la tête et des mains.",
 )
 
 S.section(
-    "Stratégies égocentriques contre stratégies allocentriques",
+    "Suivre un itinéraire appris contre comprendre le plan",
     cols(
-        tbl(["Dimension", "Stratégie égocentrique (route)", "Stratégie allocentrique (carte)"], [
-            ["Référentiel spatial", "Centré sur le corps (gauche / droite / avant)", "Centré sur le monde (repères extérieurs)"],
-            ["Substrat neuronal majeur", "Striatum dorsal (noyau caudé)", "Hippocampe &amp; cortex entorhinal (cellules de lieu)"],
-            ["Comportement si nouveau départ", "Échec : reproduit l’ancienne séquence motrice", "Succès : calcule un raccourci inédit vers la cible"],
-            ["Signature cinématique VR", "Trajectoire stéréotypée le long des murs/couloirs", "Orientation angulaire initiale rapide + coupe directe"],
+        tbl(["Dimension", "Itinéraire appris", "Compréhension du plan"], [
+            ["Principe", "Répéter une suite d’actions (gauche, droite, tout droit)", "S’orienter par rapport aux repères du lieu"],
+            ["Si le chemin est bloqué", "Hésite ou revient sur ses pas", "Trouve un autre chemin"],
+            ["Signature dans les données", "Trajet presque identique à chaque essai", "Coup d’œil aux repères puis trajet direct"],
+            ["Intérêt en formation", "Suffit pour une tâche fixe", "Indispensable en situation imprévue"],
         ], cls="dense"),
         stack(
-            co("key", "L’essai sonde (Probe Trial) décisif", "Pendant l’apprentissage, les deux stratégies mènent au "
-               "même but ! Pour les départager en VR, on insère un <b>essai sonde</b> : on déplace le point de départ "
-               "(ou on supprime un repère local) et on mesure la direction choisie dès la première seconde."),
-            co("ex", "Intérêt clinique précoce", "Un repli rigide vers une stratégie purement égocentrique est l’un des "
-               "marqueurs comportementaux les plus précoces du vieillissement hippocampique pathologique.", tight=True),
+            co("key", "L’essai de contrôle décisif", "Pendant l’apprentissage, les deux façons de faire mènent au "
+               "même but. Pour les départager, on <b>bloque la sortie habituelle</b> ou l’on change le départ, et l’on "
+               "observe la première réaction."),
+            co("ex", "Conséquence pour la formation", "Un apprenant qui retourne vers la porte bloquée a mémorisé un "
+               "chemin, pas le bâtiment : il faut varier les départs et les issues.", tight=True),
         ),
         c="1.22fr 1fr",
     ),
@@ -388,7 +378,7 @@ S.section(
             eq("L = Σ<sub>k=1</sub><sup>N−1</sup> ‖p<sub>k</sub> − p<sub>k−1</sub>‖<sub>2</sub> &nbsp;&nbsp;|&nbsp;&nbsp; D = ‖p<sub>N−1</sub> − p<sub>0</sub>‖<sub>2</sub>"),
             eq("T = <sup>L</sup>⁄<sub>D</sub> ≥ 1 &nbsp;&nbsp;(rectitude S = <sup>1</sup>⁄<sub>T</sub> ∈ (0, 1])"),
             co("def", "Écart latéral normalisé (Path Error)", "Quand le parcours idéal passe par plusieurs jalons "
-               "(comme les dalles 1 → 2 → 3 → 4 du Tapis Virtuel), on mesure aussi l’<b>aire ou la distance orthogonale "
+               "(comme les rayons 1 → 2 → 3 → 4 d’une préparation de commandes), on mesure aussi l’<b>aire ou la distance orthogonale "
                "moyenne e<sub>⊥</sub></b> à la polyligne optimale.", tight=True),
             co("warn", "Cas d’une boucle fermée (D → 0)", "Si la tâche ramène le participant à son point de départ, "
                "<b>D ≈ 0</b> fait diverger T : calculer alors T <b>segment par segment</b> entre cibles successives.",
@@ -525,7 +515,7 @@ S.section(
 
 S.exercise(
     2, "Calculer tortuosité, pauses et entropie de Shannon à la main",
-    qbox("Un participant réalise un essai de <b>8 secondes</b> sur un Tapis Virtuel découpé en <b>4 quadrants</b> "
+    qbox("Un participant réalise un essai de <b>8 secondes</b> d’évacuation dans une salle découpée en <b>4 quadrants</b> "
          "(Q₁ à Q₄). Poses clés : départ <b>(0, 0)</b> à t = 0 → <b>(0, 3)</b> à t = 3 s → arrêt sur place en "
          "<b>(0, 3)</b> jusqu’à t = 5 s → arrivée <b>(4, 3)</b> à t = 8 s. Temps passé par quadrant : "
          "<b>τ₁ = 4 s</b>, <b>τ₂ = 2 s</b>, <b>τ₃ = 2 s</b>, <b>τ₄ = 0 s</b>.")
@@ -784,7 +774,7 @@ S.section(
     ),
     tag="Cours",
     notes="Lien direct avec le cours d’IA (auto-encodeurs et représentations latentes) : c’est aujourd’hui l’état de "
-    "l’art pour analyser sans biais a priori des cohortes cliniques en navigation VR (ex. Tapis Virtuel).",
+    "l’art pour analyser sans biais a priori des cohortes d’apprenants en entraînement VR.",
 )
 
 # Simulated 2D latent space of 72 VR navigation trials (3 phenotypes + 4 DBSCAN outliers) with actual computed silhouette score!
@@ -830,8 +820,8 @@ S.section(
         stack(
             p_lat.svg(),
             legend([
-                (NAVY, "C1 : Allocentriques directs", "o"),
-                (GREEN, "C2 : Égocentriques jalons", "o"),
+                (NAVY, "C1 : Directs", "o"),
+                (GREEN, "C2 : Suivent les jalons", "o"),
                 (AMBER, "C3 : Hésitants / errants", "o"),
                 (RED, "Bruit DBSCAN (−1)", "o"),
             ]),
@@ -841,9 +831,9 @@ S.section(
                "Sur 76 essais projetés par l’encodeur temporel, trois stratégies émergent naturellement et 4 essais "
                "atypiques (casque retiré, perte tracking) sont écartés par DBSCAN."),
             tbl(["Phénotype découvert", "T moyen", "Pauses", "H<sub>norm</sub>", "Lecture cognitive"], [
-                ["C1 · Direct (bleu)", "1,09", "4 %", "0,34", "Carte cognitive allocentrique stable"],
-                ["C2 · Jalons (vert)", "1,38", "11 %", "0,55", "Route égocentrique le long des repères"],
-                ["C3 · Hésitant (ambre)", "1,94", "34 %", "0,83", "Surcharge mémorielle + balayage VTE"],
+                ["C1 · Direct (bleu)", "1,09", "4 %", "0,34", "Connaît le plan du lieu"],
+                ["C2 · Jalons (vert)", "1,38", "11 %", "0,55", "Suit un itinéraire appris"],
+                ["C3 · Hésitant (ambre)", "1,94", "34 %", "0,83", "Perdu, cherche des repères"],
             ], cls="dense c"),
         ),
         c="1.06fr 1.06fr",
@@ -867,7 +857,7 @@ S.section(
             co("warn", "Validation croisée par participant (Leave-Subjects-Out)", ul([
                 "Ne <b>jamais</b> mélanger les essais d’un même individu entre entraînement de l’auto-encodeur et test !",
                 "Comme vu en séance 10 (Nair et al.), un réseau trop profond pourrait regrouper la <b>taille/démarche biométrique</b> du sujet au lieu de sa stratégie spatiale.",
-                "<b>Contrôle</b> : vérifier que chaque cluster contient des participants variés (âge/taille) et que le phénotype évolue logiquement avec la difficulté (empan k = 3 → 7).",
+                "<b>Contrôle</b> : vérifier que chaque cluster contient des participants variés (âge/taille) et que le phénotype évolue logiquement avec la difficulté (scénarios de difficulté croissante).",
             ])),
         ),
         c="1fr 1.1fr",
@@ -940,19 +930,19 @@ S.vote(
 )
 
 S.exercise(
-    4, "Concevoir un pipeline complet d’analyse du Tapis Virtuel",
-    qbox("Un laboratoire hospitalier recueille <b>200 essais</b> sur le paradigme du <em>Tapis Virtuel</em> en casque "
-         "autonome (45 sujets × 4–5 niveaux d’empan, durées de 8 à 35 s, fréquence nominale 72 Hz avec quelques chutes "
-         "à 36 Hz). Objectif : identifier des profils de stratégie locomotrice tout en respectant le RGPD.")
+    4, "Concevoir un pipeline complet d’analyse d’un exercice d’évacuation",
+    qbox("Un centre de formation recueille <b>200 essais</b> d’un exercice d’<em>évacuation</em> en casque "
+         "autonome (45 stagiaires × 4–5 scénarios, durées de 8 à 35 s, fréquence nominale 72 Hz avec quelques chutes "
+         "à 36 Hz). Objectif : identifier des profils de déplacement tout en respectant le RGPD.")
     + ul([
         "Détaillez les <b>4 briques séquentielles</b> du pipeline (de la journalisation C# sur le casque jusqu’à la validation des clusters en Python).",
-        "Précisez comment vous évitez : (a) les pics de vitesse dus aux chutes à 36 Hz, (b) la ré-identification biométrique des patients, et (c) le sur-apprentissage à l’individu.",
+        "Précisez comment vous évitez : (a) les pics de vitesse dus aux chutes à 36 Hz, (b) la ré-identification biométrique des participants, et (c) le sur-apprentissage à l’individu.",
     ]),
     corr([
-        "<b>1. Acquisition &amp; Privacy-by-Design</b> : logger C# asynchrone (struct ring-buffer, <code>unscaledTimeAsDouble</code>) dans le repère du Tapis ; normaliser par la stature du patient et ré-échantillonner à <b>25–30 Hz</b> (linéaire + SLERP) avant export pseudonymisé.",
+        "<b>1. Acquisition &amp; Privacy-by-Design</b> : logger C# asynchrone (struct ring-buffer, <code>unscaledTimeAsDouble</code>) dans le repère de la salle ; normaliser par la stature du participant et ré-échantillonner à <b>25–30 Hz</b> (linéaire + SLERP) avant export pseudonymisé.",
         "<b>2. Filtrage sans déphasage</b> : l’interpolation sur grille uniforme corrige les sauts 72 → 36 Hz, puis un filtre <b>Savitzky-Golay / Butterworth 6 Hz</b> nettoie le jitter avant dérivation de v(t) et ω(t).",
-        "<b>3. Représentation</b> : extraire conjointement les descripteurs interprétables (T par segment inter-dalles, pauses ≥ 0,3 s, Δψ tête-marche, entropie H) et la matrice de distances <b>DTW</b> normalisée (ou un espace latent d’auto-encodeur 1D).",
-        "<b>4. Clustering &amp; validation inter-sujets</b> : clustering hiérarchique / DBSCAN, sélection par <b>coefficient de silhouette</b>, et validation croisée <em>GroupKFold par patient</em> pour vérifier que les clusters reflètent la stratégie spatiale et non la taille/démarche personnelle.",
+        "<b>3. Représentation</b> : extraire conjointement les descripteurs interprétables (T par segment entre jalons, pauses ≥ 0,3 s, Δψ tête-marche, entropie H) et la matrice de distances <b>DTW</b> normalisée (ou un espace latent d’auto-encodeur 1D).",
+        "<b>4. Clustering &amp; validation inter-sujets</b> : clustering hiérarchique / DBSCAN, sélection par <b>coefficient de silhouette</b>, et validation croisée <em>GroupKFold par participant</em> pour vérifier que les clusters reflètent la stratégie spatiale et non la taille/démarche personnelle.",
     ], "Logger async local + normalisation stature → Grille 30 Hz (SLERP) + filtre 6 Hz → Descripteurs/DTW/auto-encodeur → Clustering validé hors-sujet."),
     minutes=12,
 )
@@ -962,7 +952,7 @@ S.section(
     "Synthèse de la séance",
     cols(
         tbl(["Étape du pipeline", "Outil mathématique / algorithmique", "Piège évité"], [
-            ["Paradigme VR", "Morris virtuel, Tapis Virtuel, essais sondes", "Confusion mémoire sur table vs navigation 3D"],
+            ["Scénario VR", "Évacuation, entrepôt, essais de contrôle", "Confondre réponse sur écran et action sur place"],
             ["Prétraitement 6 DoF", "Repère tâche, grille 30 Hz + SLERP, Savitzky-Golay", "Explosion du bruit σ<sub>v</sub> = √2 σ<sub>x</sub>/Δt et sauts Euler"],
             ["Descripteurs", "Tortuosité T = L/D, ω quaternionique, pauses, entropie H", "Réduire un parcours riche à un simple score 0/1"],
             ["Comparaison séries", "DTW multivarié + bande de Sakoe-Chiba |i − j| ≤ w", "Fausse distance élevée due à une simple pause initiale"],
