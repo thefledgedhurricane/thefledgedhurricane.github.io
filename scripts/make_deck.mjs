@@ -54,21 +54,18 @@ const problemSlides = families.flatMap((f) => [
 ]);
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left">${net(1040, 852, 7)}<h1>الذكاء الاصطناعي للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p></div><div class="right"><p class="who"><bdi>Ihababdelbasset ANNAKI</bdi></p><p class="mut">إيهاب عبد الباسط عناقي</p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
-  s(2, 'الهاتف', 'امسحوا الرمز للمتابعة على هواتفكم', `<div class="row"><div class="qr">${qr}</div><div class="col">${card('<p class="big">1. افتحوا الكاميرا</p><p class="big">2. وجهوها نحو الرمز</p><p class="big">3. اضغطوا على الرابط</p>')}${url}</div></div>`, 'انتظر حتى يتمكن الحاضرون من الولوج.'),
-  s(5, 'المحاور', 'اختاروا المواضيع التي تهمكم', map, 'اطلب من الحاضرين رفع اليد، وابدأ بالمواضيع الأكثر طلبا: اضغط على الموضوع للانتقال إليه.', { id: 'map' }),
+  { min: 1, kind: 'cover', html: `<div class="left">${net(1920, 1000, 7)}<h1>الذكاء الاصطناعي<br>للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p><p class="by"><bdi>Ihababdelbasset ANNAKI</bdi></p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
+  s(5, 'المحاور', 'محاور العرض', map, 'اضغط على الموضوع للانتقال إليه.', { id: 'map' }),
   arch(0.5, 'أولا: كيف نخاطب الذكاء الاصطناعي', 'مثل مساعد جديد: سريع، لكنه لا يعرف شيئا عن مشروعك', 'عشر دقائق للأساسيات.'),
-  s(3, 'لنجرب', 'اكتبوا طلبا كما تفعلون عادة', `<p class="big">اختاروا موضوعا من المحاور واطلبوا المساعدة.</p>${tester('اكتب طلبك هنا')}${timer(3)}`, 'اكتب طلب أحد الحاضرين. العلامات تبين ما هو موجود وما ينقص.'),
   s(3, 'القاعدة', 'سبعة عناصر للطلب الجيد', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطرا بسطر، مع مثال من الحاضرين.'),
   alert(1.5, 'لا تكتبوا معطيات الأشخاص', 'لا اسم الزبون، ولا الهاتف، ولا البطاقة الوطنية، ولا الحساب البنكي، ولا المعلومات الصحية، ولا كلمة السر.', 'القانون 09-08 يحمي المعطيات الشخصية.'),
   alert(1.5, 'الذكاء الاصطناعي قد يخترع', 'قد يعطي ثمنا أو قانونا أو تاريخا خاطئا بكل ثقة. راجعوا قبل الإرسال أو التوقيع.', 'سؤال للحضور: كم يكلف إرسال ثمن خاطئ إلى 50 زبونا؟'),
   ...exercises.slice(0, 2).flatMap((c, i) => [
-    s(3, `لنجرب ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<p class="demand">${c.bad}</p><p class="big"><b>كيف يمكن تحسين هذا الطلب؟</b></p>${timer(3)}`, 'لا تعرض الصيغة المقترحة قبل انتهاء الوقت.'),
-    s(2, `لنجرب ${i + 1}: المقترح`, 'ما الذي كان ينقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'قارن مع اقتراحات الحاضرين.'),
+    s(3, `مثال ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<h3>طلب ضعيف</h3><p class="demand">${c.bad}</p>`, 'بين ما ينقص في هذا الطلب.'),
+    s(2, `مثال ${i + 1}: طلب أفضل`, 'ما الذي كان ينقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'اقرأ الطلب المحسن.'),
   ]),
   ...problemSlides,
-  s(4, 'لنقيّم معا', 'طلب جيد، ضعيف أم خطير؟', `<div class="quiz">${quizCards()}</div>`, 'استطلع رأي الحاضرين قبل فتح كل جواب.'),
-  s(2, 'خلاصة', 'خطوة عملية هذا الأسبوع', card('<p class="big">الموضوع الذي سأشتغل عليه: ………………</p><p class="big">أول خطوة، ومتى: ………………</p><p class="big">كيف سأعرف أن الأمر تحسن: ………………</p>'), 'يغادر كل مشارك بخطوة واحدة واضحة.'),
+  s(4, 'أمثلة', 'طلب جيد، ضعيف أم خطير؟', `<table>${quiz.map(([q, verdict, why]) => `<tr class="r"><td>«${esc(q)}»</td><td><b class="${verdict === 'جيد' ? 'ok' : 'ko'}">${verdict}</b></td><td class="mut">${why}</td></tr>`).join('')}</table>`, 'سطرا بسطر.'),
   { min: 5, kind: 'sec', html: `${net(1720, 852, 29)}<h1>شكرا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش</p><div class="qr small">${qr}</div>${url}`, note: 'اترك الرمز ظاهرا.' },
 ];
 
@@ -229,6 +226,7 @@ svg.net .pulse{fill:#bfe0ff;animation:pulse 4s ease-in-out infinite}
 .cover .right{background:radial-gradient(rgba(8,102,255,.17) 1.8px,transparent 2.2px) 0 0/28px 28px}
 .chip{background:#fff;box-shadow:0 10px 26px -12px rgba(8,102,255,.6);border:1px solid #cfe0ff}
 .who{color:#0c2554}
+.cover .left{flex:1;justify-content:center;padding:120px}.cover h1{font-size:136px;line-height:1.3}.cover .left p{font-size:46px}.cover .left p.by{position:absolute;bottom:48px;left:80px;font-size:26px;color:#D3E3FF}
 .parts span{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}.parts span.on{box-shadow:0 10px 28px -8px rgba(0,0,0,.45)}
 .pain{background:linear-gradient(270deg,#e2edff,#f7faff);border-right:10px solid var(--c,#0866FF)}
 .steps .no{background:linear-gradient(135deg,#3b8bff,#0553D1);box-shadow:0 0 0 8px rgba(8,102,255,.14),0 10px 20px -8px #0553D1}
@@ -279,7 +277,7 @@ function show(n) {
 function tick() {
   const planned = all.slice(0, i + 1).reduce((t, e) => t + +e.dataset.min, 0);
   const elapsed = start ? Math.floor((Date.now() - start) / 60000) : 0;
-  $('info').textContent = (i + 1) + ' / ' + all.length + ' | ' + elapsed + ' من ' + planned + ' دقيقة';
+  $('info').textContent = (i + 1) + ' / ' + all.length + '';
   note.textContent = all[i].dataset.note;
 }
 function next() { const hidden = all[i].querySelector('.r:not(.shown)'); hidden ? hidden.classList.add('shown') : show(i + 1); }
