@@ -5,6 +5,22 @@ import QRCode from 'qrcode';
 
 const SITE = 'https://thefledgedhurricane.github.io';
 const EXERCISES = `${SITE}/ia-entreprises/jarreb/`;
+// 30-minute talk: one slide per family. Every use case is listed with what to ask the AI;
+// one of them (MODELS) is worked through beside the list. Full prompts: phone page and guide.
+const TITLE = 'منهجية وطرق استخدام وتوظيف الذكاء الاصطناعي في المقاولة';
+const SUBTITLE = 'نماذج عملية';
+const SPEAKER = 'ايهاب عبد الباسط عناقي';
+const SPEAKER_ROLE = 'أستاذ محاضر متخصص في الذكاء الاصطناعي بجامعة محمد الأول بوجدة';
+const MODELS = ['p0-2', 'p1-0', 'p2-0', 'p3-7', 'p4-0', 'p5-0', 'p6-3'];
+const ASKS = [
+  ['3 رسائل تذكير مهذبة', 'رسالة حول فاتورة حل أجلها', 'حساب التكلفة والثمن المناسب', 'جدول المصاريف أسبوعا بأسبوع', 'ملف من صفحة واحدة', 'أسئلة ووثائق للمحامي', 'اتفاق بسيط يراجعه مختص'],
+  ['جدول الرصيد لأربعة أسابيع', 'رقم المبيعات الذي يجنب الخسارة', 'الربح الصافي وطريقة توزيعه', 'مقارنة محلين في جدول', '3 طرق لبلوغ العتبة', 'مدة الاسترجاع والمخاطر'],
+  ['5 أفكار لاستقطاب الزبناء', 'أجوبة على «الثمن مرتفع»', 'أجوبة جاهزة وجدول للطلبيات', 'جواب علني هادئ', 'برنامج منشورات لشهر', 'الربح الحقيقي بعد المرجوعات'],
+  ['ترحيب، غياب، أجوبة سريعة', 'برنامج أسبوعين من المنشورات', 'عنوان ووصف صادق للمنتوج', '3 صيغ لمنشور محلي', 'الجمهور والنص وقياس الربح', '10 أفكار من 20 ثانية', 'خطة بث دقيقة بدقيقة', 'ما ينجح وما أوقفه'],
+  ['الحد الأدنى لكل سلعة', 'مقارنة عروض الموردين', 'برنامج الطلبيات إلى يوم العيد'],
+  ['ورقة تعليمات لعامل جديد', 'ما أقوم به، ما أفوضه، ما أحذفه', 'أسئلة الاتفاق بين الشركاء'],
+  ['شرح مبسط وأسئلة للمحاسب', 'طلب إداري بالعربية الفصحى', '5 أفكار دون تخفيض الثمن', 'كشف علامات الاحتيال'],
+];
 const { blocks, exercises, quiz, families } = JSON.parse(readFileSync('content/atelier.json', 'utf8'));
 const checker = readFileSync('scripts/atelier_check.js', 'utf8');
 const qr = await QRCode.toString(EXERCISES, { type: 'svg', margin: 2, color: { dark: '#0d1f1d', light: '#ffffff' } });
@@ -33,40 +49,47 @@ const quizCards = () =>
     .join('');
 
 const head2 = (title, label) => `<header class="s-head"><h2>${title}</h2>${tag(label)}</header>`;
-const alert = (min, title, body, note) => ({ min, kind: 'alert', html: `${head2(title, 'تنبيه')}<div class="warn"><span class="ico">!</span><p>${body}</p></div>`, note });
 const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${head2(title, label)}<div class="body">${body}</div>`, note, ...extra });
-const parts = (on) => `<div class="parts">${families.map((f) => `<span class="${f.name === on ? 'on' : ''}">${f.name}</span>`).join('')}</div>`;
-const arch = (min, title, sub, note, extra = {}) => ({ min, kind: 'sec', html: `${net(1720, 852, 11 + title.length)}${parts(title)}<h1>${title}</h1><p class="big">${sub}</p>`, note, ...extra });
-
 const problems = families.flatMap((f, fi) => f.problems.map((p, pi) => ({ ...p, family: f, id: `p${fi}-${pi}` })));
-const map = `<div class="map">${families.map((f) => `<div style="--c:${f.color}"><h3>${f.name}</h3>${problems.filter((p) => p.family === f).map((p) => `<button class="go" data-go="${p.id}">${p.title}</button>`).join('')}</div>`).join('')}</div>`;
-
 const words = (f) => (f.words ? `<table class="words">${f.words.map(([fr, ar]) => `<tr><td><bdi>${fr}</bdi></td><td>${ar}</td></tr>`).join('')}</table>` : '');
-const problemSlides = families.flatMap((f) => [
-  arch(0.5, f.name, f.line, 'سؤال للحضور: من يعيش هذه الوضعية؟', { color: f.color }),
-  ...(f.words ? [s(2, f.name, 'كلمات بالفرنسية ستجدونها في التطبيقات', `<div class="row">${[0, 1].map((h) => words({ words: f.words.slice(h * 7, h * 7 + 7) })).join('')}</div><p class="limit">قد تختلف التسميات حسب نسخة التطبيق ونوع الهاتف.</p>`, 'دعوة الحاضرين إلى فتح التطبيق والبحث عن الكلمات.', { color: f.color })] : []),
-  ...problems.filter((p) => p.family === f).flatMap((p) => [
-    ...(p.how ? [s(3, f.name, `${p.title}: كيف تبدأ`, `<p class="pain">${p.pain}</p><ol class="how">${p.how.map((x) => `<li class="r">${x}</li>`).join('')}</ol>`, 'أظهر الخطوات على الهاتف إن أمكن.', { id: p.id, color: f.color })] : []),
-    s(1.5, f.name, p.title, `<p class="pain">${p.pain}</p><h3>خطوات عملية، حتى دون ذكاء اصطناعي</h3><ol class="steps">${p.steps.map((x, k) => `<li class="r"><span class="no">${k + 1}</span><p>${x}</p></li>`).join('')}</ol>`, 'استمع لتجارب الحاضرين قبل إظهار الخطوات.', { id: p.how ? '' : p.id, color: f.color }),
-    s(1.5, f.name, 'أين يساعدكم الذكاء الاصطناعي', `${card(`<p class="prompt">${esc(p.prompt)}</p>`)}<div class="actions">${copy(p.prompt)}<button class="go back" data-go="map">العودة إلى المحاور</button></div><p class="limit"><b>انتباه:</b> ${p.limit}</p>`, 'عوض ما بين [ ] بمثال من الحضور، دون أسماء أو أرقام.', { color: f.color }),
-    s(1.5, f.name, 'مثال بالأرقام', `<p class="pain">${p.ex}</p><h3>نموذج جواب</h3>${card(`<p class="big"><bdi>${esc(p.answer)}</bdi></p>`, 'r')}<p class="limit r"><b>للتصحيح:</b> ${p.fix}</p><p class="demand r">ثم اطلب منه: ${p.follow}</p>`, 'الجواب مكتوب كمثال. يمكن تجربة الطلب مباشرة ومقارنته.', { color: f.color }),
-  ]),
-]);
+// Short case name: what comes before the colon, except for TikTok, where the colon tells two cases apart.
+const caseName = (p) => (p.title.startsWith('تيك توك') ? p.title : p.title.split(':')[0]);
+const axisSlides = families.map((f, fi) => {
+  const cases = problems.filter((p) => p.family === f);
+  const m = cases.find((p) => p.id === MODELS[fi]);
+  if (!m || cases.length !== ASKS[fi].length) throw new Error(`MODELS / ASKS out of step with atelier.json: ${f.name}`);
+  return s(2, `المحور ${fi + 1} / ${families.length}`, f.name, `<div class="axis"><table><tr><th>الحالة</th><th>ماذا نطلب من الذكاء الاصطناعي</th></tr>${cases.map((p, k) => `<tr${p === m ? ' class="pick"' : ''}><td><b>${caseName(p)}</b></td><td>${ASKS[fi][k]}</td></tr>`).join('')}</table><div class="col r"><h3>نموذج: ${caseName(m)}</h3><p class="pain">${esc(m.ex)}</p>${card(`<p><bdi>${esc(m.answer)}</bdi></p>`)}<p class="limit"><b>للمراجعة:</b> ${m.fix}</p></div></div>`, 'اذكر الحالات بسرعة، ثم اشرح النموذج.', { id: `axis-${fi}`, color: f.color, start: true });
+});
+
+const complaint = exercises[0];
+const table = (rows, headers) => `<table>${headers ? `<tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr>` : ''}${rows.map(([a, ...rest]) => `<tr class="r"><td><b>${a}</b></td>${rest.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 
 const slides = [
-  { min: 1, kind: 'cover', html: `<div class="left">${net(1920, 1000, 7)}<h1>الذكاء الاصطناعي<br>للمقاولات الصغرى</h1><p>حلول عملية للمشاكل اليومية</p><p class="by"><bdi>Ihababdelbasset ANNAKI</bdi></p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
-  s(5, 'المحاور', 'محاور العرض', map, 'اضغط على الموضوع للانتقال إليه.', { id: 'map' }),
-  arch(0.5, 'أولا: كيف نخاطب الذكاء الاصطناعي', 'مثل مساعد جديد: سريع، لكنه لا يعرف شيئا عن مشروعك', 'عشر دقائق للأساسيات.'),
-  s(3, 'القاعدة', 'سبعة عناصر للطلب الجيد', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطرا بسطر، مع مثال من الحاضرين.'),
-  alert(1.5, 'لا تكتبوا معطيات الأشخاص', 'لا اسم الزبون، ولا الهاتف، ولا البطاقة الوطنية، ولا الحساب البنكي، ولا المعلومات الصحية، ولا كلمة السر.', 'القانون 09-08 يحمي المعطيات الشخصية.'),
-  alert(1.5, 'الذكاء الاصطناعي قد يخترع', 'قد يعطي ثمنا أو قانونا أو تاريخا خاطئا بكل ثقة. راجعوا قبل الإرسال أو التوقيع.', 'سؤال للحضور: كم يكلف إرسال ثمن خاطئ إلى 50 زبونا؟'),
-  ...exercises.slice(0, 2).flatMap((c, i) => [
-    s(3, `مثال ${i + 1}`, c.title, `${card(`<p class="big">${c.story}</p>`)}<h3>طلب ضعيف</h3><p class="demand">${c.bad}</p>`, 'بين ما ينقص في هذا الطلب.'),
-    s(2, `مثال ${i + 1}: طلب أفضل`, 'ما الذي كان ينقص', `<div class="row wide"><div class="col">${c.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col">${card(`<p class="prompt">${esc(c.good)}</p>`, 'r')}${copy(c.good)}</div></div>`, 'اقرأ الطلب المحسن.'),
-  ]),
-  ...problemSlides,
-  s(4, 'أمثلة', 'طلب جيد، ضعيف أم خطير؟', `<table>${quiz.map(([q, verdict, why]) => `<tr class="r"><td>«${esc(q)}»</td><td><b class="${verdict === 'جيد' ? 'ok' : 'ko'}">${verdict}</b></td><td class="mut">${why}</td></tr>`).join('')}</table>`, 'سطرا بسطر.'),
-  { min: 5, kind: 'sec', html: `${net(1720, 852, 29)}<h1>شكرا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش</p><div class="qr small">${qr}</div>${url}`, note: 'اترك الرمز ظاهرا.' },
+  { min: 0.5, kind: 'cover', html: `<div class="left">${net(1920, 1000, 7)}<h1>${TITLE}</h1><p>${SUBTITLE}</p><p class="by"><b>${SPEAKER}</b>${SPEAKER_ROLE}</p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
+  s(1, 'المحاور', 'محاور العرض', `<div class="agenda"><button class="go" data-go="method"><b>المنهجية</b>اختيار المهمة، كتابة الطلب، ومراجعة الجواب</button><button class="go" data-go="uses"><b>طرق الاستخدام</b>الكتابة، الشرح، الحساب، التنظيم، التحليل</button></div><h3>نماذج عملية: ${families.length} محاور و${problems.length} حالة</h3><div class="axes">${families.map((f, i) => `<button class="go" data-go="axis-${i}" style="--c:${f.color}"><b>${f.name}</b>${f.line}</button>`).join('')}</div>`, 'اضغط على المحور للانتقال إليه.'),
+
+  s(1.5, 'المنهجية', 'اختر المهمة المناسبة أولا', `<ol class="how">${['تتكرر كثيرا', 'تعتمد على الكتابة أو القراءة', 'يمكن تصحيح الخطأ فيها قبل أن يصل إلى الزبون', 'لا تحتاج إلى معطيات شخصية'].map((x) => `<li class="r">${x}</li>`).join('')}</ol><div class="row"><p class="fit r"><b>بداية جيدة:</b> الرد على الأسئلة المتكررة للزبناء</p><p class="limit r"><b>بداية سيئة:</b> حساب أجور العمال</p></div>`, 'اطلب من الحضور مثالا لمهمة تتكرر كل أسبوع.', { id: 'method', start: true }),
+  s(3, 'المنهجية', 'سبعة عناصر للطلب الجيد', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطرا بسطر.'),
+  s(2.5, 'المنهجية', `مثال: ${complaint.title}`, `<p class="pain">${complaint.story}</p><div class="row wide"><div class="col"><h3>طلب ضعيف</h3><p class="demand">${complaint.bad}</p>${complaint.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col"><h3>طلب أفضل</h3>${card(`<p class="prompt">${esc(complaint.good)}</p>`, 'r')}${copy(complaint.good)}</div></div>`, 'بين ما ينقص في الطلب الضعيف، ثم اقرأ الطلب المحسن.'),
+  { min: 1.5, kind: 'alert', html: `${head2('قاعدتان قبل كل استعمال', 'تنبيه')}<div class="row rules"><div class="warn"><h3>لا تكتبوا معطيات الأشخاص</h3><p>لا اسم الزبون، ولا الهاتف، ولا البطاقة الوطنية، ولا الحساب البنكي، ولا كلمة السر.</p></div><div class="warn"><h3>الذكاء الاصطناعي قد يخترع</h3><p>قد يعطي ثمنا أو قانونا أو تاريخا خاطئا بكل ثقة. راجعوا قبل الإرسال أو التوقيع.</p></div></div>`, note: 'القانون 09-08 يحمي المعطيات الشخصية.' },
+
+  s(1.5, 'طرق الاستخدام', 'خمسة استعمالات داخل المقاولة', table([
+    ['الكتابة', 'رسائل الزبناء، المنشورات، الطلبات الإدارية', 'جواب مهذب على شكاية'],
+    ['الشرح', 'تبسيط وثيقة أو إشعار', 'أسئلة أطرحها على المحاسب'],
+    ['الحساب', 'التكلفة، الثمن، المخزون', 'الحد الأدنى لكل سلعة'],
+    ['التنظيم', 'جداول، لوائح، أوراق تعليمات', 'ورقة عمل لعامل جديد'],
+    ['التحليل', 'مقارنة أرقام الشهر', 'أي قناة تجلب الطلبيات؟'],
+  ], ['الاستعمال', 'المجال', 'مثال']), 'اسأل: أي استعمال ينفعك هذا الأسبوع؟', { kind: 'grid', id: 'uses', start: true }),
+
+  ...axisSlides,
+
+  s(1.5, 'التطبيق', 'خطة ثلاثين يوما', table([
+    ['1', 'اختر مهمة واحدة، واحسب الوقت الذي تأخذه اليوم', 'كتبت المهمة ووقتها'],
+    ['2', 'جرب ربع ساعة كل يوم، دون أسماء', 'ثلاثة طلبات تعطي جوابا جيدا'],
+    ['3', 'اكتب قواعدك: من يستعمل، من يراجع، ما الممنوع', 'ورقة واحدة يعرفها كل العاملين'],
+    ['4', 'قارن الوقت والأخطاء والتكلفة', 'قررت: أستمر، أو أعدل، أو أتوقف'],
+  ], ['الأسبوع', 'ماذا تفعل', 'كيف تعرف أنك نجحت']), 'مهمة واحدة فقط في الشهر الأول.', { kind: 'grid', start: true }),
+  { min: 3, kind: 'sec', start: true, html: `${net(1720, 852, 29)}<h1>شكرا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش · كل المواضيع والطلبات الجاهزة على الهاتف</p><div class="qr small">${qr}</div>${url}`, note: 'اترك الرمز ظاهرا.' },
 ];
 
 const total = slides.reduce((t, x) => t + x.min, 0);
@@ -124,13 +147,13 @@ const head = (title) => `<!doctype html>
 <title>${title}</title>
 <meta property="og:title" content="${title}"><meta property="og:image" content="${SITE}/og/ia-entreprises.png"><meta name="twitter:card" content="summary_large_image">`;
 
-const secs = slides.flatMap((x, k) => (x.kind === 'sec' ? [k] : []));
+const secs = slides.flatMap((x, k) => (x.start ? [k] : []));
 const foot = (k) => {
   const cur = secs.filter((n) => n <= k).length - 1;
-  return `<footer><span>الذكاء الاصطناعي للمقاولات الصغرى · <bdi>Ihababdelbasset ANNAKI</bdi></span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
+  return `<footer><span>${TITLE} · ${SPEAKER}</span><span class="seg">${secs.map((_, j) => `<i class="${j < cur ? 'past' : j === cur ? 'cur' : ''}"></i>`).join('')}<b dir="ltr">${k + 1} / ${slides.length}</b></span></footer>`;
 };
 
-const deck = `${head('الذكاء الاصطناعي للمقاولات الصغرى: حلول عملية للمشاكل اليومية')}
+const deck = `${head(`${TITLE}: ${SUBTITLE}`)}
 <style>${base}
 html,body{height:100%;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-size:32px;line-height:1.45;background:var(--canvas)}
@@ -177,11 +200,6 @@ section.alert h2{color:var(--red)}section.alert .tag{background:var(--red);color
 .actions{display:flex;gap:18px}
 .back{background:var(--btn);color:var(--ink);padding:.35em 1.4em;font-weight:700}
 .limit{background:var(--red-t);color:#7d0f18;border-radius:14px;padding:12px 30px}
-.map{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.map>div{display:flex;flex-direction:column;gap:9px}
-.map h3{background:var(--c);color:#fff;text-align:center;border-radius:12px;padding:10px 8px;font-size:25px}
-.map button{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px;font-size:18px;line-height:1.35;padding:9px;color:var(--ink)}
-.map button:hover,.map button:focus-visible{background:var(--blue-t)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .facts p{background:var(--canvas);border-radius:18px;padding:18px 34px}.facts b{display:block;font-size:60px;color:var(--blue);line-height:1.35}
 .src{font-size:20px}.src a{color:var(--mut)}
@@ -226,7 +244,7 @@ svg.net .pulse{fill:#bfe0ff;animation:pulse 4s ease-in-out infinite}
 .cover .right{background:radial-gradient(rgba(8,102,255,.17) 1.8px,transparent 2.2px) 0 0/28px 28px}
 .chip{background:#fff;box-shadow:0 10px 26px -12px rgba(8,102,255,.6);border:1px solid #cfe0ff}
 .who{color:#0c2554}
-.cover .left{flex:1;justify-content:center;padding:120px}.cover h1{font-size:136px;line-height:1.3}.cover .left p{font-size:46px}.cover .left p.by{position:absolute;bottom:48px;left:80px;font-size:26px;color:#D3E3FF}
+.cover .left{flex:1;justify-content:center;padding:120px}.cover h1{font-size:112px;line-height:1.4;max-width:1500px;text-wrap:balance}.cover .left p{font-size:46px}.cover .left p.by{margin-top:50px;font-size:34px;line-height:1.6;color:#D3E3FF}.cover .by b{display:block;font-size:48px;color:#fff}
 .parts span{backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}.parts span.on{box-shadow:0 10px 28px -8px rgba(0,0,0,.45)}
 .pain{background:linear-gradient(270deg,#e2edff,#f7faff);border-right:10px solid var(--c,#0866FF)}
 .steps .no{background:linear-gradient(135deg,#3b8bff,#0553D1);box-shadow:0 0 0 8px rgba(8,102,255,.14),0 10px 20px -8px #0553D1}
@@ -235,13 +253,18 @@ svg.net .pulse{fill:#bfe0ff;animation:pulse 4s ease-in-out infinite}
 .how li{background:#f5f9ff;border:1px solid #dbe8ff;border-radius:14px;padding:6px 18px}
 .body .card{background:linear-gradient(180deg,#fff,#f6f9ff);border:1px solid #d6e4ff;box-shadow:0 20px 40px -24px rgba(8,102,255,.55)}
 .facts p{background:linear-gradient(160deg,#eef4ff,#fff);border:1px solid #d6e4ff;border-top:8px solid #0866FF;box-shadow:0 18px 34px -24px rgba(8,102,255,.6)}
-.map h3{box-shadow:0 12px 22px -12px var(--c)}
-.map button{box-shadow:0 8px 18px -14px rgba(10,58,153,.7);transition:transform .2s,box-shadow .2s,background .2s}
-.map button:hover{transform:translateY(-3px);box-shadow:0 14px 24px -12px var(--c)}
 .copy{background:linear-gradient(135deg,#2b80ff,#0553D1);box-shadow:0 12px 24px -12px #0553D1}
 button{transition:transform .2s,box-shadow .2s,background .2s}button:active{transform:scale(.97)}
 .seg i{transition:width .35s,background .35s}
 #bar{border:1px solid #d6e4ff;box-shadow:0 16px 34px -18px rgba(10,58,153,.55)}
+th{text-align:start;padding:8px 18px;font-size:25px;color:var(--blue-d);border-bottom:3px solid var(--blue-t)}
+.axis{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}.axis table{font-size:28px}.axis td{padding:15px 10px;line-height:1.4}.axis .pick td{background:var(--blue-t)}.axis .pain{font-size:31px;padding:16px 24px}.axis .card{padding:20px 26px;font-size:34px;line-height:1.6}.axis .limit{font-size:29px;padding:14px 24px}
+.grid table{font-size:36px}.grid td{padding:24px 18px}.grid th{font-size:30px}
+.agenda,.axes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.axes{grid-template-columns:repeat(4,1fr)}
+.agenda button,.axes button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;background:#f5f9ff;border:1px solid #dbe8ff;border-top:7px solid var(--c,var(--blue));border-radius:18px;padding:22px 26px;font-size:28px;line-height:1.5;color:var(--ink)}
+.agenda button:hover,.axes button:hover{background:var(--blue-t)}.agenda b,.axes b{font-size:37px;color:#0c2554}
+.fit{background:var(--green-t);color:#0c4d24;border-radius:14px;padding:12px 30px}
+.rules{flex:1}.rules .warn{gap:28px;padding:40px 60px}.rules h3{font-size:46px;color:var(--red)}.rules .warn p{font-size:38px}
 /* motion */
 .r{visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility .5s}
 .r.shown{visibility:visible;opacity:1;transform:none}
@@ -253,10 +276,10 @@ section.on.sec>.big,section.on.cover .left>p,section.on.cover .right>:nth-child(
 }
 @keyframes enter{from{opacity:0;transform:translateX(-46px) scale(.985)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
-@media print{section{box-shadow:none;border-radius:0}section,section *{animation:none!important;transition:none!important}.r{opacity:1;transform:none}svg.net{-webkit-mask:none;mask:none;opacity:.45}}
+@media print{section{box-shadow:none;border-radius:0}section,section *{animation:none!important;transition:none!important}.r{visibility:visible;opacity:1;transform:none}svg.net{-webkit-mask:none;mask:none;opacity:.45}}
 </style></head><body>
 <div id="stage">
-<div id="top"><span class="mark">IA</span><div><b>الذكاء الاصطناعي للمقاولات الصغرى</b><small>حلول عملية للمشاكل اليومية · <bdi>Ihababdelbasset ANNAKI</bdi></small></div></div>
+<div id="top"><span class="mark">IA</span><div><b>${TITLE}</b><small>${SUBTITLE} · ${SPEAKER}</small></div></div>
 ${slides.map((x, k) => `<section class="${x.kind}" id="${x.id || ''}" style="${x.color ? `--c:${x.color}` : ''}" data-min="${x.min}" data-note="${esc(x.note)}">${x.html}${x.kind === 'cover' ? '' : foot(k)}</section>`).join('\n')}
 <div id="note"></div>
 <div id="bar"><button id="prev" aria-label="السابق">›</button><span id="info"></span><button id="next" aria-label="التالي">‹</button><button id="notes" title="Notes (N)">N</button><button id="full" title="Plein écran (F)">⛶</button></div>
