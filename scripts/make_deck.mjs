@@ -5,21 +5,69 @@ import QRCode from 'qrcode';
 
 const SITE = 'https://thefledgedhurricane.github.io';
 const EXERCISES = `${SITE}/ia-entreprises/jarreb/`;
-// 30-minute talk: one slide per family. Every use case is listed with what to ask the AI;
-// one of them (MODELS) is worked through beside the list. Full prompts: phone page and guide.
+// 30-minute talk, in standard Arabic: one slide per axis. Every use case is listed with what to ask the AI;
+// one of them (pick) is worked through beside the list. All examples follow one business, a small café-restaurant.
+// The full prompts and the administration family are in content/atelier.json (phone page and guide).
 const TITLE = 'منهجية وطرق استخدام وتوظيف الذكاء الاصطناعي في المقاولة';
 const SUBTITLE = 'نماذج عملية';
 const SPEAKER = 'ايهاب عبد الباسط عناقي';
 const SPEAKER_ROLE = 'أستاذ محاضر متخصص في الذكاء الاصطناعي بجامعة محمد الأول بوجدة';
-const MODELS = ['p0-2', 'p1-0', 'p2-0', 'p3-7', 'p4-0', 'p5-0', 'p6-3'];
-const ASKS = [
-  ['3 رسائل تذكير مهذبة', 'رسالة حول فاتورة حل أجلها', 'حساب التكلفة والثمن المناسب', 'جدول المصاريف أسبوعا بأسبوع', 'ملف من صفحة واحدة', 'أسئلة ووثائق للمحامي', 'اتفاق بسيط يراجعه مختص'],
-  ['جدول الرصيد لأربعة أسابيع', 'رقم المبيعات الذي يجنب الخسارة', 'الربح الصافي وطريقة توزيعه', 'مقارنة محلين في جدول', '3 طرق لبلوغ العتبة', 'مدة الاسترجاع والمخاطر'],
-  ['5 أفكار لاستقطاب الزبناء', 'أجوبة على «الثمن مرتفع»', 'أجوبة جاهزة وجدول للطلبيات', 'جواب علني هادئ', 'برنامج منشورات لشهر', 'الربح الحقيقي بعد المرجوعات'],
-  ['ترحيب، غياب، أجوبة سريعة', 'برنامج أسبوعين من المنشورات', 'عنوان ووصف صادق للمنتوج', '3 صيغ لمنشور محلي', 'الجمهور والنص وقياس الربح', '10 أفكار من 20 ثانية', 'خطة بث دقيقة بدقيقة', 'ما ينجح وما أوقفه'],
-  ['الحد الأدنى لكل سلعة', 'مقارنة عروض الموردين', 'برنامج الطلبيات إلى يوم العيد'],
-  ['ورقة تعليمات لعامل جديد', 'ما أقوم به، ما أفوضه، ما أحذفه', 'أسئلة الاتفاق بين الشركاء'],
-  ['شرح مبسط وأسئلة للمحاسب', 'طلب إداري بالعربية الفصحى', '5 أفكار دون تخفيض الثمن', 'كشف علامات الاحتيال'],
+const AXES = [
+  { name: 'المالية', line: 'الديون، الفواتير، التسعير', color: '#C4202B', pick: 2, cases: [
+    ['البيع بالدين', '3 رسائل تذكير مهذبة'],
+    ['متابعة تحصيل الفواتير', 'رسالة بشأن فاتورة حلّ أجلها'],
+    ['هل أنا رابح أم خاسر؟', 'حساب التكلفة والسعر المناسب'],
+    ['تراكم المصاريف في وقت واحد', 'جدول أسبوعي للمصاريف'],
+    ['طلب تمويل من البنك', 'ملف من صفحة واحدة'],
+    ['كراء المحل والعقد', 'أسئلة ووثائق للمحامي'],
+    ['الأداء بالشيك والكمبيالة', 'اتفاق بسيط يراجعه مختص'],
+  ], ex: 'طبق في المقهى: المواد 18 درهمًا، والعمل 6 دراهم، ومصاريف الشهر 9000 درهم موزعة على 1500 طبق.', answer: 'التكلفة: 18 + 6 + 6 = 30 درهمًا. إذا بعت الطبق بـ40 درهمًا، فربحك 10 دراهم.', fix: 'أعد الحساب بنفسك، وأضف قيمة الطعام المهدر.' },
+  { name: 'الحساب والتوسع', line: 'السيولة، الربح، الموقع، الخسارة', color: '#0866FF', pick: 0, cases: [
+    ['نقص السيولة (cash-flow)', 'جدول الرصيد لأربعة أسابيع'],
+    ['حساب المصاريف', 'رقم المبيعات الذي يجنّبك الخسارة'],
+    ['حساب الربح وتوزيعه', 'الربح الصافي وطريقة توزيعه'],
+    ['اختيار موقع المشروع', 'مقارنة بين محلين في جدول'],
+    ['مشروع خاسر', '3 طرق لبلوغ نقطة التعادل'],
+    ['مشروع رابح يريد التوسع', 'مدة استرجاع المبلغ والمخاطر'],
+  ], ex: 'في صندوق المقهى 8000 درهم. الأسبوع الأول: المداخيل 6000 والمصاريف 9000. الأسبوع الثاني: المداخيل 4000 والمصاريف 10000.', answer: 'الرصيد 5000 درهم، ثم عجز قدره 1000 درهم في الأسبوع الثاني. أجّل مصروفًا أو قسّطه.', fix: 'أعد الجمع بنفسك، وأضف ما نسيته، مثل الكهرباء والنقل.' },
+  { name: 'الزبائن', line: 'الاستقطاب، التواصل، الوفاء', color: '#0B4FC4', pick: 0, cases: [
+    ['ضعف الإقبال وقلة الزبائن', '5 أفكار لاستقطاب الزبائن'],
+    ['مقارنة الزبائن للأسعار', 'أجوبة عن عبارة «السعر مرتفع»'],
+    ['كثرة الرسائل وضياع الطلبيات', 'أجوبة جاهزة وجدول للطلبيات'],
+    ['شكوى زبون أو تقييم سلبي', 'جواب علني هادئ'],
+    ['التعريف بخدمة جيدة', 'برنامج منشورات لشهر'],
+    ['البيع عبر الإنترنت والتوصيل', 'الربح الحقيقي بعد احتساب المرتجعات'],
+  ], ex: 'يمتلئ المقهى صباحًا، ويقل زبائنه بعد الظهر.', answer: '1. عرض قهوة وحلوى بعد الظهر. 2. الحجز عبر واتساب. 3. نشر صورة طبق اليوم.', fix: 'اختر فكرة واحدة، وقارن نتائج أسبوعين قبلها وأسبوعين بعدها.' },
+  { name: 'التواصل الاجتماعي', line: 'واتساب، فيسبوك، تيك توك، الإعلانات', color: '#B4235A', pick: 7, cases: [
+    ['واتساب Business', 'رسالة ترحيب وأجوبة سريعة'],
+    ['صفحة فيسبوك وإنستغرام', 'برنامج منشورات لأسبوعين'],
+    ['فيسبوك Marketplace', 'عنوان ووصف صادق للمنتج'],
+    ['مجموعات فيسبوك', '3 صيغ لمنشور محلي'],
+    ['الإعلانات المدفوعة (Meta Ads)', 'الجمهور والنص وقياس الربح'],
+    ['مقاطع تيك توك القصيرة', '10 أفكار لمقاطع من 20 ثانية'],
+    ['البث المباشر على تيك توك', 'خطة مفصلة للبث'],
+    ['قياس نتائج المنشورات', 'ما ينجح وما ينبغي إيقافه'],
+  ], ex: 'المقهى على واتساب: 40 رسالة و15 طلبية. وعلى تيك توك: 3000 مشاهدة وطلبية واحدة.', answer: 'واتساب هو قناة البيع: 37.5% من الرسائل تحولت إلى طلبيات. وجّه متابعي تيك توك إلى واتساب.', fix: 'أعد الحساب بنفسك: 15 ÷ 40 = 37.5%.' },
+  { name: 'السلع والمواسم', line: 'المخزون، الموردون، رمضان والأعياد', color: '#137C3A', pick: 0, cases: [
+    ['نفاد السلع أو تلفها', 'الحد الأدنى لكل سلعة'],
+    ['تأخر التوريد وتغير الأسعار', 'مقارنة بين عروض الموردين'],
+    ['ضغط المواسم ثم الركود', 'برنامج الطلبيات حتى يوم العيد'],
+  ], ex: 'يستهلك المقهى 70 لترًا من الحليب أسبوعيًا، ويأتي المورد مرة واحدة في الأسبوع.', answer: 'الحد الأدنى 100 لتر: استهلاك أسبوع، مع احتياطي لثلاثة أيام.', fix: 'يتغير الاستهلاك في رمضان، فعدّل الرقم.' },
+  { name: 'العاملون والوقت', line: 'المساعدون، التكوين، التنظيم', color: '#8A5200', pick: 0, cases: [
+    ['ضياع الخبرة بمغادرة العامل', 'ورقة تعليمات لعامل جديد'],
+    ['كثرة المهام وضيق الوقت', 'ما أنجزه وما أفوّضه وما أحذفه'],
+    ['الشريك والعائلة في المشروع', 'أسئلة الاتفاق بين الشركاء'],
+  ], ex: 'إذا غاب النادل المسؤول، فلا أحد يعرف خطوات فتح المقهى.', answer: '1. تشغيل الآلة. 2. تجربة فنجان. 3. عدّ نقود الصندوق. 4. التحقق من الحليب.', fix: 'اطلب من العامل المتمرس تصحيح الخطوات.' },
+];
+// The seven steps of a good request: [step, how to start the sentence, why, its line in the example request].
+const STEPS = [
+  ['عرّف بمشروعك', '«لديّ [النشاط] في [المدينة]...»', 'ليناسب الجواب حجم مشروعك', 'لديّ مقهى ومطعم صغير.'],
+  ['اشرح ما حدث', '«المشكلة هي...»', 'ليفهم الوضعية قبل أن يجيب', 'كتب زبون: «انتظرت 40 دقيقة وكان الطعام باردًا».'],
+  ['اطلب شيئًا واحدًا', '«اكتب لي...» أو «احسب لي...»', 'لتحصل على نتيجة جاهزة', 'اكتب لي جوابًا علنيًا عن تعليقه.'],
+  ['قدّم الحقائق', '«المعلومات الصحيحة هي...»', 'كي لا يختلق معلومات', 'السبب: كان أحد الطباخين غائبًا في ذلك اليوم.'],
+  ['ضع حدودًا', '«لا تذكر...» أو «لا تَعِد بـ...»', 'كي لا يلزمك بما لا تريد', 'لا تَعِد بمبلغ ولا بوجبة مجانية، ولا تلُم أحدًا.'],
+  ['حدّد الشكل', '«في 4 أسطر، وبنبرة...»', 'ليكون الجواب جاهزًا للإرسال', 'ليكن الجواب في 4 أسطر، وبنبرة هادئة ومهذبة.'],
+  ['اطلب منه أن يسألك', '«إذا نقصتك معلومة، فاسألني»', 'كي يسأل بدل أن يخمّن', 'إذا نقصتك معلومة، فاسألني قبل أن تكتب.'],
 ];
 const { blocks, exercises, quiz, families } = JSON.parse(readFileSync('content/atelier.json', 'utf8'));
 const checker = readFileSync('scripts/atelier_check.js', 'utf8');
@@ -52,44 +100,39 @@ const head2 = (title, label) => `<header class="s-head"><h2>${title}</h2>${tag(l
 const s = (min, label, title, body, note, extra = {}) => ({ min, kind: '', html: `${head2(title, label)}<div class="body">${body}</div>`, note, ...extra });
 const problems = families.flatMap((f, fi) => f.problems.map((p, pi) => ({ ...p, family: f, id: `p${fi}-${pi}` })));
 const words = (f) => (f.words ? `<table class="words">${f.words.map(([fr, ar]) => `<tr><td><bdi>${fr}</bdi></td><td>${ar}</td></tr>`).join('')}</table>` : '');
-// Short case name: what comes before the colon, except for TikTok, where the colon tells two cases apart.
-const caseName = (p) => (p.title.startsWith('تيك توك') ? p.title : p.title.split(':')[0]);
-const axisSlides = families.map((f, fi) => {
-  const cases = problems.filter((p) => p.family === f);
-  const m = cases.find((p) => p.id === MODELS[fi]);
-  if (!m || cases.length !== ASKS[fi].length) throw new Error(`MODELS / ASKS out of step with atelier.json: ${f.name}`);
-  return s(2, `المحور ${fi + 1} / ${families.length}`, f.name, `<div class="axis"><table><tr><th>الحالة</th><th>ماذا نطلب من الذكاء الاصطناعي</th></tr>${cases.map((p, k) => `<tr${p === m ? ' class="pick"' : ''}><td><b>${caseName(p)}</b></td><td>${ASKS[fi][k]}</td></tr>`).join('')}</table><div class="col r"><h3>نموذج: ${caseName(m)}</h3><p class="pain">${esc(m.ex)}</p>${card(`<p><bdi>${esc(m.answer)}</bdi></p>`)}<p class="limit"><b>للمراجعة:</b> ${m.fix}</p></div></div>`, 'اذكر الحالات بسرعة، ثم اشرح النموذج.', { id: `axis-${fi}`, color: f.color, start: true });
-});
+const caseCount = AXES.reduce((n, a) => n + a.cases.length, 0);
+const axisSlides = AXES.map((a, i) => s(2, `المحور ${i + 1} / ${AXES.length}`, a.name, `<div class="axis"><table><tr><th>الحالة</th><th>ماذا نطلب من الذكاء الاصطناعي؟</th></tr>${a.cases.map(([name, ask], k) => `<tr${k === a.pick ? ' class="pick"' : ''}><td><b>${name}</b></td><td>${ask}</td></tr>`).join('')}</table><div class="col r"><h3>نموذج: ${a.cases[a.pick][0]}</h3><p class="pain">${a.ex}</p>${card(`<p>«${a.answer}»</p>`)}<p class="limit"><b>للمراجعة:</b> ${a.fix}</p></div></div>`, 'اذكر الحالات بإيجاز، ثم اشرح النموذج.', { id: `axis-${i}`, color: a.color, start: true }));
 
-const complaint = exercises[0];
+const goodPrompt = STEPS.map((x) => x[3]).join(' ');
 const table = (rows, headers) => `<table>${headers ? `<tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr>` : ''}${rows.map(([a, ...rest]) => `<tr class="r"><td><b>${a}</b></td>${rest.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 
 const slides = [
   { min: 0.5, kind: 'cover', html: `<div class="left">${net(1920, 1000, 7)}<h1>${TITLE}</h1><p>${SUBTITLE}</p><p class="by"><b>${SPEAKER}</b>${SPEAKER_ROLE}</p></div>`, note: 'الترحيب بالحضور ثم التقديم.' },
-  s(1, 'المحاور', 'محاور العرض', `<div class="agenda"><button class="go" data-go="method"><b>المنهجية</b>اختيار المهمة، كتابة الطلب، ومراجعة الجواب</button><button class="go" data-go="uses"><b>طرق الاستخدام</b>الكتابة، الشرح، الحساب، التنظيم، التحليل</button></div><h3>نماذج عملية: ${families.length} محاور و${problems.length} حالة</h3><div class="axes">${families.map((f, i) => `<button class="go" data-go="axis-${i}" style="--c:${f.color}"><b>${f.name}</b>${f.line}</button>`).join('')}</div>`, 'اضغط على المحور للانتقال إليه.'),
+  s(1, 'المحاور', 'محاور العرض', `<div class="agenda"><button class="go" data-go="method"><b>المنهجية</b>اختيار المهمة، وكتابة الطلب، وتحسين الجواب</button><button class="go" data-go="uses"><b>طرق الاستخدام</b>الكتابة، الشرح، الحساب، التنظيم، التحليل</button></div><h3>نماذج عملية: ${AXES.length} محاور و${caseCount} حالة</h3><div class="axes">${AXES.map((a, i) => `<button class="go" data-go="axis-${i}" style="--c:${a.color}"><b>${a.name}</b>${a.line}</button>`).join('')}</div>`, 'اضغط على المحور للانتقال إليه.'),
 
-  s(1.5, 'المنهجية', 'اختر المهمة المناسبة أولا', `<ol class="how">${['تتكرر كثيرا', 'تعتمد على الكتابة أو القراءة', 'يمكن تصحيح الخطأ فيها قبل أن يصل إلى الزبون', 'لا تحتاج إلى معطيات شخصية'].map((x) => `<li class="r">${x}</li>`).join('')}</ol><div class="row"><p class="fit r"><b>بداية جيدة:</b> الرد على الأسئلة المتكررة للزبناء</p><p class="limit r"><b>بداية سيئة:</b> حساب أجور العمال</p></div>`, 'اطلب من الحضور مثالا لمهمة تتكرر كل أسبوع.', { id: 'method', start: true }),
-  s(3, 'المنهجية', 'سبعة عناصر للطلب الجيد', `<table>${blocks.map(([n, what, ex], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${n}</b></td><td>${what}</td><td class="mut">${ex}</td></tr>`).join('')}</table>`, 'سطرا بسطر.'),
-  s(2.5, 'المنهجية', `مثال: ${complaint.title}`, `<p class="pain">${complaint.story}</p><div class="row wide"><div class="col"><h3>طلب ضعيف</h3><p class="demand">${complaint.bad}</p>${complaint.missing.map((m) => `<p class="miss r">${m}</p>`).join('')}</div><div class="col"><h3>طلب أفضل</h3>${card(`<p class="prompt">${esc(complaint.good)}</p>`, 'r')}${copy(complaint.good)}</div></div>`, 'بين ما ينقص في الطلب الضعيف، ثم اقرأ الطلب المحسن.'),
-  { min: 1.5, kind: 'alert', html: `${head2('قاعدتان قبل كل استعمال', 'تنبيه')}<div class="row rules"><div class="warn"><h3>لا تكتبوا معطيات الأشخاص</h3><p>لا اسم الزبون، ولا الهاتف، ولا البطاقة الوطنية، ولا الحساب البنكي، ولا كلمة السر.</p></div><div class="warn"><h3>الذكاء الاصطناعي قد يخترع</h3><p>قد يعطي ثمنا أو قانونا أو تاريخا خاطئا بكل ثقة. راجعوا قبل الإرسال أو التوقيع.</p></div></div>`, note: 'القانون 09-08 يحمي المعطيات الشخصية.' },
+  s(1.5, 'المنهجية', 'اختر المهمة المناسبة أولًا', `<ol class="how">${['مهمة تتكرر كثيرًا', 'مهمة تعتمد على الكتابة أو القراءة', 'مهمة يمكن تصحيح الخطأ فيها قبل أن يصل إلى الزبون', 'مهمة لا تحتاج إلى معطيات شخصية'].map((x) => `<li class="r">${x}</li>`).join('')}</ol><div class="row"><p class="fit r"><b>بداية جيدة:</b> الإجابة عن أسئلة الزبائن المتكررة</p><p class="limit r"><b>بداية سيئة:</b> حساب أجور العمال</p></div>`, 'اطلب من الحضور مثالًا لمهمة تتكرر كل أسبوع.', { id: 'method', start: true }),
+  s(3, 'المنهجية', 'كيف تكتب طلبًا جيدًا؟ سبع خطوات', `<table><tr><th></th><th>الخطوة</th><th>ابدأ هكذا</th><th>لماذا؟</th></tr>${STEPS.map(([step, start, why], i) => `<tr class="r"><td><i>${i + 1}</i></td><td><b>${step}</b></td><td>${start}</td><td class="mut">${why}</td></tr>`).join('')}</table>`, 'لكل خطوة: بداية الجملة، ثم السبب.', { kind: 'seven' }),
+  s(3, 'المنهجية', 'نبني الطلب سطرًا بسطر', `<div class="row"><p class="demand"><b>طلب ضعيف:</b> أجب هذا الزبون</p>${copy(goodPrompt)}</div>${card(STEPS.map(([step, , , line], i) => `<p class="line r"><i>${i + 1}</i><b>${step}</b><span>${line}</span></p>`).join(''))}`, 'مثال واحد: تعليق سلبي على المقهى. كل سطر يطبق خطوة من الشريحة السابقة.', { kind: 'build' }),
+  s(2, 'المنهجية', 'الجواب الأول ليس الأخير', `<div class="row"><div class="col"><h3>جواب الذكاء الاصطناعي</h3>${card('<p>«شكرًا على رأيك، ونعتذر عن طول الانتظار وعن الطعام البارد. كان فريقنا ناقصًا في ذلك اليوم. راسلنا على الخاص، فرضاك يهمنا.»</p>')}<p class="limit r"><b>راجع:</b> هل كل ما فيه صحيح؟ وهل تستطيع الوفاء به؟</p></div><div class="col"><h3>ثم حسّنه بطلب قصير</h3>${['اختصر الجواب.', 'اجعل النبرة أكثر ودًّا.', 'أعطني صيغتين لأختار بينهما.', 'ما المعلومات التي تنقصك؟'].map((x) => `<p class="fit r">«${x}»</p>`).join('')}</div></div>`, 'لا نعيد الطلب من البداية، بل نصحح الجواب في المحادثة نفسها.', { kind: 'improve' }),
+  { min: 1.5, kind: 'alert', html: `${head2('قاعدتان قبل كل استعمال', 'تنبيه')}<div class="row rules"><div class="warn"><h3>لا تكتبوا معطيات شخصية</h3><p>لا اسم الزبون، ولا رقم هاتفه أو بطاقته الوطنية أو حسابه البنكي، ولا أي كلمة مرور.</p></div><div class="warn"><h3>قد يختلق الذكاء الاصطناعي معلومات</h3><p>قد يعطيكم سعرًا أو قانونًا أو تاريخًا خاطئًا بكل ثقة. راجعوا الجواب قبل الإرسال أو التوقيع.</p></div></div>`, note: 'القانون 09-08 يحمي المعطيات الشخصية.' },
 
   s(1.5, 'طرق الاستخدام', 'خمسة استعمالات داخل المقاولة', table([
-    ['الكتابة', 'رسائل الزبناء، المنشورات، الطلبات الإدارية', 'جواب مهذب على شكاية'],
+    ['الكتابة', 'رسائل الزبائن، والمنشورات، والطلبات الإدارية', 'جواب مهذب عن شكوى'],
     ['الشرح', 'تبسيط وثيقة أو إشعار', 'أسئلة أطرحها على المحاسب'],
-    ['الحساب', 'التكلفة، الثمن، المخزون', 'الحد الأدنى لكل سلعة'],
-    ['التنظيم', 'جداول، لوائح، أوراق تعليمات', 'ورقة عمل لعامل جديد'],
+    ['الحساب', 'التكلفة، والسعر، والمخزون', 'الحد الأدنى لكل سلعة'],
+    ['التنظيم', 'الجداول، واللوائح، وأوراق التعليمات', 'ورقة عمل لعامل جديد'],
     ['التحليل', 'مقارنة أرقام الشهر', 'أي قناة تجلب الطلبيات؟'],
-  ], ['الاستعمال', 'المجال', 'مثال']), 'اسأل: أي استعمال ينفعك هذا الأسبوع؟', { kind: 'grid', id: 'uses', start: true }),
+  ], ['الاستعمال', 'المجال', 'مثال']), 'اسأل الحضور: أي استعمال يفيدكم هذا الأسبوع؟', { kind: 'grid', id: 'uses', start: true }),
 
   ...axisSlides,
 
-  s(1.5, 'التطبيق', 'خطة ثلاثين يوما', table([
-    ['1', 'اختر مهمة واحدة، واحسب الوقت الذي تأخذه اليوم', 'كتبت المهمة ووقتها'],
-    ['2', 'جرب ربع ساعة كل يوم، دون أسماء', 'ثلاثة طلبات تعطي جوابا جيدا'],
-    ['3', 'اكتب قواعدك: من يستعمل، من يراجع، ما الممنوع', 'ورقة واحدة يعرفها كل العاملين'],
-    ['4', 'قارن الوقت والأخطاء والتكلفة', 'قررت: أستمر، أو أعدل، أو أتوقف'],
-  ], ['الأسبوع', 'ماذا تفعل', 'كيف تعرف أنك نجحت']), 'مهمة واحدة فقط في الشهر الأول.', { kind: 'grid', start: true }),
-  { min: 3, kind: 'sec', start: true, html: `${net(1720, 852, 29)}<h1>شكرا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش · كل المواضيع والطلبات الجاهزة على الهاتف</p><div class="qr small">${qr}</div>${url}`, note: 'اترك الرمز ظاهرا.' },
+  s(1.5, 'التطبيق', 'خطة ثلاثين يومًا', table([
+    ['1', 'اختر مهمة واحدة، واحسب الوقت الذي تستغرقه اليوم', 'دوّنت المهمة ومدتها'],
+    ['2', 'خصص للتجربة ربع ساعة يوميًا، دون ذكر أسماء', 'لديك ثلاثة طلبات تعطي جوابًا جيدًا'],
+    ['3', 'اكتب قواعدك: من يستعمل؟ من يراجع؟ ما الممنوع؟', 'لديك ورقة واحدة يعرفها كل العاملين'],
+    ['4', 'قارن الوقت والأخطاء والتكلفة', 'قررت أن تستمر أو تعدّل أو تتوقف'],
+  ], ['الأسبوع', 'ماذا تفعل؟', 'كيف تعرف أنك نجحت؟']), 'مهمة واحدة فقط في الشهر الأول.', { kind: 'grid', start: true }),
+  { min: 2.5, kind: 'sec', start: true, html: `${net(1720, 852, 29)}<h1>شكرًا على حسن إصغائكم</h1><p class="big">الأسئلة والنقاش</p>`, note: 'الأسئلة والنقاش.' },
 ];
 
 const total = slides.reduce((t, x) => t + x.min, 0);
@@ -260,9 +303,12 @@ button{transition:transform .2s,box-shadow .2s,background .2s}button:active{tran
 th{text-align:start;padding:8px 18px;font-size:25px;color:var(--blue-d);border-bottom:3px solid var(--blue-t)}
 .axis{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}.axis table{font-size:28px}.axis td{padding:15px 10px;line-height:1.4}.axis .pick td{background:var(--blue-t)}.axis .pain{font-size:31px;padding:16px 24px}.axis .card{padding:20px 26px;font-size:34px;line-height:1.6}.axis .limit{font-size:29px;padding:14px 24px}
 .grid table{font-size:36px}.grid td{padding:24px 18px}.grid th{font-size:30px}
-.agenda,.axes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.axes{grid-template-columns:repeat(4,1fr)}
+.agenda,.axes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.axes{grid-template-columns:repeat(3,1fr)}
 .agenda button,.axes button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;background:#f5f9ff;border:1px solid #dbe8ff;border-top:7px solid var(--c,var(--blue));border-radius:18px;padding:22px 26px;font-size:28px;line-height:1.5;color:var(--ink)}
 .agenda button:hover,.axes button:hover{background:var(--blue-t)}.agenda b,.axes b{font-size:37px;color:#0c2554}
+.seven table{font-size:31px}.seven td{padding:14px 18px}
+.build .card{padding:14px 30px}.build .demand{margin:0}.build .row{align-items:center}.build .copy{flex:none;align-self:center}.line{display:grid;grid-template-columns:44px 330px 1fr;gap:22px;align-items:center;font-size:32px;padding:7px 0;border-bottom:1px solid var(--line-2)}.line:last-child{border:0}.line i{display:grid;place-items:center;width:44px;height:44px;background:var(--blue);color:#fff;font-weight:800;border-radius:50%;font-size:26px}.line b{color:var(--blue-d)}
+.improve .card{font-size:38px;line-height:1.7;padding:26px 34px}.improve h3{font-size:36px}.improve .limit,.improve .fit{font-size:34px;padding:18px 30px}.improve .row{gap:44px}
 .fit{background:var(--green-t);color:#0c4d24;border-radius:14px;padding:12px 30px}
 .rules{flex:1}.rules .warn{gap:28px;padding:40px 60px}.rules h3{font-size:46px;color:var(--red)}.rules .warn p{font-size:38px}
 /* motion */
