@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/3c0xnm88qw59c.css","style"]
+:HL["/_next/static/media/ded494f396ddea9f-s.p.3j3x29wbycqkn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/1-ud3rnh89_r6.css","style"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"lesson","t":"d","k":"s09-aa-svm-knn-arbres","s":["tp"]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":{"n":"course","t":"d","k":"intelligence-artificielle","s":[]},"h":393312,"c":"$Q3"}]]
+1:[["children",{"s":"enseignement","h":262240,"c":"$Q2"}]]
+0:{"b":"S4fSyeppoBfwAzLWmVXnI","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
