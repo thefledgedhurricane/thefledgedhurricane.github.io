@@ -700,7 +700,7 @@ def geo_plot(region, opt, title, colour):
     p.raw(f'<path d="M' + "L".join(f"{p.sx(x):.1f},{p.sy(y):.1f}" for x, y in region[::30]) +
           f'Z" fill="{colour}" fill-opacity="0.12" stroke="{colour}" stroke-width="2"/>')
     p.dots([cvec], INK, r=4.5)
-    p.text(cvec[0] + 0.1, cvec[1] + 0.22, "moindres carrés", size=12, fill=INK2)
+    p.text(cvec[0], cvec[1] + 0.22, "moindres carrés", size=12, fill=INK2, anchor="middle")
     lv = fq(*opt)
     for i, f in enumerate((0.15, 0.4, 0.7, 1.0), 1):
         p.line(ellipse(lv * f), STEEL, 1.6, step=i, dash="4 4" if f < 1 else None)

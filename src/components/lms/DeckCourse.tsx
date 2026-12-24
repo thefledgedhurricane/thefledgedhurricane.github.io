@@ -24,8 +24,8 @@ export function useSessionProgress(course: DeckCourse) {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** The PDF of a chapter: its slides, or its reading version. */
-const pdfOf = (course: DeckCourse, s: Session) => (s.deck || s.pdf ? `/pdf/${course.id}/${s.slug}.pdf` : null);
+/** The PDF of a chapter's slides, when the chapter has a deck. */
+const pdfOf = (course: DeckCourse, s: Session) => (s.deck ? `/pdf/${course.id}/${s.slug}.pdf` : null);
 
 function save(blob: Blob, name: string) {
   const a = document.createElement('a');
