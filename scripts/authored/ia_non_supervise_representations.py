@@ -4,6 +4,7 @@ import math
 
 from kit import (AMBER, GREEN, INK, INK2, INK3, LINE, NAVY, RED, STEEL, VIOLET, Plot, Rng, Session, caption, cards,
                  co, code, cols, corr, eq, legend, lead, num, qbox, stack, steps_row, tbl, ul)
+from mathml import eqm, tex
 
 S = Session(
     "intelligence-artificielle",
@@ -312,7 +313,7 @@ S.section(
         stack(p.svg(), caption("Cent valeurs tirées de deux gaussiennes (μ = 2 et 5,5). EM part de deux "
                                "composantes presque superposées et les sépare en quelques itérations.")),
         stack(
-            eq("p(x) = Σ<sub>k</sub> π<sub>k</sub> · 𝒩(x ; μ<sub>k</sub>, σ<sub>k</sub>)"),
+            eqm(r"p(x) = \sum_k \pi_k \cdot \cN(x \,;\, \mu_k , \sigma_k)"),
             tbl(["Itération", "μ₁", "μ₂", "π₁"],
                 [[str(it), num(hist[it][0][0]), num(hist[it][0][1]), num(hist[it][2][0])] for it in shown],
                 cls="c", steps=[1, 2, 3, 4]),
@@ -329,11 +330,10 @@ S.section(
     cols(
         stack(
             co("def", "Étape E (espérance)", "Pour chaque point, la <b>responsabilité</b> de chaque composante : "
-               "r<sub>ik</sub> = π<sub>k</sub> 𝒩(x<sub>i</sub> ; μ<sub>k</sub>, σ<sub>k</sub>) / Σ<sub>j</sub> "
-               "π<sub>j</sub> 𝒩(x<sub>i</sub> ; μ<sub>j</sub>, σ<sub>j</sub>)."),
-            co("def", "Étape M (maximisation)", "Ré-estimer chaque composante avec ces poids : N<sub>k</sub> = "
-               "Σ r<sub>ik</sub>, μ<sub>k</sub> = Σ r<sub>ik</sub> x<sub>i</sub> / N<sub>k</sub>, π<sub>k</sub> = "
-               "N<sub>k</sub> / n, et σ<sub>k</sub> de même."),
+               + tex(r"r_{ik} = \frac{\pi_k \, \cN(x_i \,;\, \mu_k , \sigma_k)}{\sum_j \pi_j \, \cN(x_i \,;\, \mu_j , \sigma_j)}") + "."),
+            co("def", "Étape M (maximisation)", "Ré-estimer chaque composante avec ces poids : "
+               + tex(r"N_k = \sum_i r_{ik}") + ", " + tex(r"\mu_k = \frac{1}{N_k} \sum_i r_{ik}\, x_i") + ", "
+               + tex(r"\pi_k = \frac{N_k}{n}") + ", et σ<sub>k</sub> de même."),
         ),
         stack(
             co("key", "k-means en version souple", "k-means affecte chaque point à <b>un</b> centre (0 ou 1) ; EM le "
@@ -426,8 +426,8 @@ S.section(
         stack(nn_diagram(), caption("Un réseau qui doit reproduire son entrée en passant par un goulot étroit : le "
                                     "<b>code</b> z, de petite dimension.")),
         stack(
-            eq("z = f<sub>θ</sub>(x)  puis  x̂ = g<sub>φ</sub>(z)"),
-            eq("perte = ‖x − x̂‖²"),
+            eqm(r"z = f_\theta(x) \quad \hat{x} = g_\phi(z)"),
+            eqm(r"\text{perte} = \| x - \hat{x} \|^2"),
             co("key", "Pourquoi ça marche", "Pour reconstruire x à partir de deux nombres, le réseau doit trouver ce qui "
                "<b>compte</b> dans les données. Aucune étiquette n’est nécessaire : la cible est l’entrée elle-même "
                "(apprentissage auto-supervisé)."),
@@ -547,7 +547,7 @@ S.section(
     "La table de DTW",
     cols(
         stack(
-            eq("D(i, j) = |a<sub>i</sub> − b<sub>j</sub>| + min( D(i−1, j), D(i, j−1), D(i−1, j−1) )"),
+            eqm(r"D(i,j) = |a_i - b_j| + \min \left( D(i-1,j) \,;\, D(i,j-1) \,;\, D(i-1,j-1) \right)", "xs"),
             tbl([""] + [f"b = {v}" for v in ts_b], rows, cls="c", steps=list(range(1, 7)),
                 hl_rows=[]),
             caption("En gras : le chemin d’alignement optimal, retrouvé en remontant depuis la case (6, 6)."),

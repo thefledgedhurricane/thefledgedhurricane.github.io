@@ -5,6 +5,7 @@ import math
 from kit import (AMBER, CANVAS, GREEN, INK, INK2, INK3, LINE, NAVY, RED, STEEL, VIOLET, Plot, Rng, Session,
                  caption, cards, co, code, cols, corr, eq, esc, legend, lead, lstsq, mse, num, qbox, reveal, stack,
                  steps_row, tbl, traced_code, ul)
+from mathml import eqm, tex
 
 S = Session(
     "intelligence-artificielle",
@@ -43,7 +44,7 @@ S.section(
         stack(
             lead("Le prix d’un appartement ne dépend pas que de sa surface. On ajoute des variables, et le modèle "
                  "reste une <b>somme pondérée</b>."),
-            eq("ŷ = w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + … + w<sub>p</sub>x<sub>p</sub>"),
+            eqm(r"\hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \dots + w_p x_p"),
             co("def", "Lire les poids", "<p><b>w<sub>j</sub></b> est la variation de ŷ quand x<sub>j</sub> augmente "
                "de 1, <b>les autres variables restant fixes</b>. C’est un effet « toutes choses égales par ailleurs ».</p>"),
         ),
@@ -109,10 +110,10 @@ S.section(
                     "Le produit ligne × poids donne une prédiction."),
         ),
         stack(
-            eq("ŷ = X w", step=1),
+            eqm(r"\hat{\b{y}} = \b{X}\,\b{w}", "", step=1),
             co("def", "Les dimensions", "<p><b>X</b> : n × (p + 1), une ligne par exemple, une colonne par variable "
                "plus la colonne de 1.<br><b>w</b> : (p + 1) × 1.<br><b>ŷ, y</b> : n × 1.</p>", tight=True),
-            eq("MSE(w) = <sup>1</sup>⁄<sub>n</sub> ‖ y − Xw ‖²", step=4),
+            eqm(r"\text{MSE}(\b{w}) = \frac{1}{n}\,\|\b{y} - \b{X}\b{w}\|^2", step=4),
         ),
         c="1.1fr 1fr",
     ),
@@ -127,9 +128,9 @@ S.section(
         stack(
             lead("Comme en dimension 1, on annule la dérivée de l’erreur. Le calcul tient en trois lignes."),
             corr([
-                "Gradient de la MSE : ∇MSE(w) = −<sup>2</sup>⁄<sub>n</sub> Xᵀ (y − Xw).",
-                "On l’annule : Xᵀ X w = Xᵀ y. Ce sont les <b>équations normales</b>.",
-                "Si XᵀX est inversible : <b>w* = (XᵀX)⁻¹ Xᵀ y</b>.",
+                "Gradient de la MSE : " + tex(r"\nabla\text{MSE}(\b{w}) = -\frac{2}{n}\,\b{X}^\T(\b{y} - \b{X}\b{w})") + ".",
+                "On l’annule : " + tex(r"\b{X}^\T\b{X}\,\b{w} = \b{X}^\T\b{y}") + ". Ce sont les <b>équations normales</b>.",
+                "Si XᵀX est inversible : " + tex(r"\b{w}^* = (\b{X}^\T\b{X})^{-1}\,\b{X}^\T\b{y}") + ".",
             ]),
         ),
         stack(
@@ -150,11 +151,12 @@ S.section(
         stack(
             qbox(f"<b>Données :</b> x = 1, 2, 3, 4 et y = 2, 3, 5, 6. On cherche ŷ = w₀ + w₁x."),
             tbl(["Étape", "Calcul", "Résultat"], [
-                ["XᵀX", "[[n, Σx], [Σx, Σx²]]", "[[4, 10], [10, 30]]"],
-                ["Xᵀy", "[Σy, Σxy]", "[16, 47]"],
+                ["XᵀX", tex(r"\mat{n & \sum x \\ \sum x & \sum x^2}"), tex(r"\mat{4 & 10 \\ 10 & 30}")],
+                ["Xᵀy", tex(r"\mat{\sum y \\ \sum x y}"), tex(r"\mat{16 \\ 47}")],
                 ["det", "4 × 30 − 10 × 10", "20"],
-                ["(XᵀX)⁻¹", "<sup>1</sup>⁄<sub>20</sub> [[30, −10], [−10, 4]]", "…"],
-                ["w*", "<sup>1</sup>⁄<sub>20</sub> [30·16 − 10·47, −10·16 + 4·47]", f"[{num(w_hand[0])} ; {num(w_hand[1])}]"],
+                ["(XᵀX)⁻¹", "diagonale échangée, signes changés", tex(r"\frac{1}{20}\mat{30 & -10 \\ -10 & 4}")],
+                ["w*", tex(r"\frac{1}{20}\mat{30 \times 16 - 10 \times 47 \\ -10 \times 16 + 4 \times 47}"),
+                 tex(rf"\mat{{{num(w_hand[0])} \\ {num(w_hand[1])}}}")],
             ], cls="c", steps=[1, 2, 3, 4, 5]),
         ),
         stack(
@@ -178,9 +180,9 @@ S.exercise(
     + ul(["Calculez XᵀX et Xᵀy.", "Inversez XᵀX (matrice 2 × 2 : échanger la diagonale, changer le signe "
           "des autres termes, diviser par le déterminant).", "Déduisez w₀ et w₁, puis la prédiction pour x = 5."]),
     corr([
-        "XᵀX = [[4, 6], [6, 14]] et Xᵀy = [14, 0 + 3 + 8 + 18] = [14, 29].",
-        "det = 4 × 14 − 6 × 6 = 20, donc (XᵀX)⁻¹ = <sup>1</sup>⁄<sub>20</sub> [[14, −6], [−6, 4]].",
-        "w = <sup>1</sup>⁄<sub>20</sub> [14·14 − 6·29, −6·14 + 4·29] = <sup>1</sup>⁄<sub>20</sub> [22, 32] = [1,1 ; 1,6].",
+        tex(r"\b{X}^\T\b{X} = \mat{4 & 6 \\ 6 & 14}") + " et " + tex(r"\b{X}^\T\b{y} = \mat{14 \\ 0+3+8+18} = \mat{14 \\ 29}") + ".",
+        "det = 4 × 14 − 6 × 6 = 20, donc " + tex(r"(\b{X}^\T\b{X})^{-1} = \frac{1}{20}\mat{14 & -6 \\ -6 & 4}") + ".",
+        tex(r"\b{w} = \frac{1}{20}\mat{14 \times 14 - 6 \times 29 \\ -6 \times 14 + 4 \times 29} = \frac{1}{20}\mat{22 \\ 32} = \mat{1,1 \\ 1,6}") + ".",
     ], "ŷ = 1,1 + 1,6x, et pour x = 5 : ŷ = 9,1.")
     + code("""import numpy as np
 
@@ -252,7 +254,7 @@ S.section(
     "Standardiser : la recette",
     cols(
         stack(
-            eq("z = <sup>(x − μ)</sup>⁄<sub>σ</sub>"),
+            eqm(r"z = \frac{x - \mu}{\sigma}", ""),
             lead("Chaque variable est centrée (moyenne 0) et réduite (écart-type 1). Les courbes de niveau de l’erreur "
                  "deviennent plus rondes, et un seul taux α convient à toutes les directions."),
         ),
@@ -396,7 +398,7 @@ S.section(
     cols(
         stack(
             lead("Une droite ne suit pas une courbe. Astuce : on ajoute x², x³… comme de <b>nouvelles variables</b>."),
-            eq("ŷ = w<sub>0</sub> + w<sub>1</sub>x + w<sub>2</sub>x² + … + w<sub>d</sub>x<sup>d</sup>"),
+            eqm(r"\hat{y} = w_0 + w_1 x + w_2 x^2 + \dots + w_d x^d"),
             co("key", "Toujours une régression linéaire", "Le modèle est non linéaire en x mais <b>linéaire en w</b> : "
                "les moindres carrés et l’équation normale s’appliquent tels quels, avec X = [1, x, x², …, x<sup>d</sup>]."),
         ),
@@ -505,7 +507,7 @@ S.section(
         dart,
         cols(
             stack(
-                eq("E[(y − ŷ)²] = biais² + variance + bruit"),
+                eqm(r"\text{erreur moyenne} = \text{biais}^2 + \text{variance} + \text{bruit}"),
                 ul(["<b>Biais</b> : l’erreur moyenne d’un modèle trop rigide, qui se trompe de la même façon quel que "
                     "soit l’échantillon (degré 1).",
                     "<b>Variance</b> : la sensibilité du modèle à l’échantillon ; un autre tirage donnerait une courbe "
@@ -544,8 +546,8 @@ S.section(
         stack(
             lead("Un polynôme qui sur-apprend a des coefficients <b>énormes</b> qui se compensent. On ajoute à l’erreur "
                  "un terme qui coûte d’autant plus que les poids sont grands."),
-            eq("J(w) = MSE(w) + λ ‖w‖²", step=1),
-            eq("w* = (XᵀX + λI)⁻¹ Xᵀy", step=2),
+            eqm(r"J(\b{w}) = \text{MSE}(\b{w}) + \lambda \sum_j w_j^2", step=1),
+            eqm(r"\b{w}^* = (\b{X}^\T\b{X} + \lambda\b{I})^{-1}\,\b{X}^\T\b{y}", step=2),
         ),
         stack(
             co("def", "Ridge (pénalité L2)", "λ ≥ 0 règle la force de la pénalité. λ = 0 : moindres carrés ordinaires. "
@@ -635,7 +637,7 @@ for j in range(5):
 S.section(
     "Lasso : des coefficients exactement nuls",
     stack(
-        eq("J(w) = MSE(w) + λ Σ |w<sub>j</sub>|"),
+        eqm(r"J(\b{w}) = \text{MSE}(\b{w}) + \lambda \sum_j |w_j|"),
         cols(path_plot(ridge_paths, "Ridge (L2)"), path_plot(lasso_paths, "Lasso (L1)")),
         legend([(c, nme, "line") for c, nme in zip(colours, names)]),
         co("key", "La différence qui compte", "Ridge rapproche tous les poids de 0 sans jamais les y amener. Lasso les "
@@ -727,7 +729,7 @@ S.section(
     "Elastic Net, et le choix de λ",
     cols(
         stack(
-            eq("J(w) = MSE + λ [ ρ Σ|w<sub>j</sub>| + (1 − ρ) Σ w<sub>j</sub>² ]"),
+            eqm(r"J(\b{w}) = \text{MSE}(\b{w}) + \lambda \left[ \rho \sum_j |w_j| + (1 - \rho) \sum_j w_j^2 \right]"),
             tbl(["", "Ridge", "Lasso", "Elastic Net"], [
                 ["Pénalité", "L2", "L1", "mélange"],
                 ["Poids nuls", "non", "oui", "oui"],
@@ -814,7 +816,7 @@ S.section(
         stack(
             co("def", "Interaction", "Le terme x₁·x₂ laisse l’effet de x₁ dépendre de x₂ : un mètre carré de plus "
                "ne vaut pas la même chose au centre et en périphérie."),
-            eq("ŷ = w₀ + w₁·surface + w₂·centre + w₃·surface·centre"),
+            eqm(r"\hat{y} = w_0 + w_1 \cdot \text{surface} + w_2 \cdot \text{centre} + w_3 \cdot \text{surface} \cdot \text{centre}", "xs"),
         ),
     ),
     tag="Cours",

@@ -4,6 +4,7 @@ import math
 
 from kit import (AMBER, GREEN, INK, INK2, INK3, LINE, NAVY, RED, STEEL, VIOLET, Plot, Rng, Session, caption, cards,
                  co, code, cols, corr, eq, legend, lead, num, qbox, stack, steps_row, tbl, ul)
+from mathml import eqm
 
 S = Session(
     "intelligence-artificielle",
@@ -42,7 +43,7 @@ S.section(
     "Le théorème de Bayes",
     cols(
         stack(
-            eq("P(A | B) = <sup>P(B | A) · P(A)</sup>⁄<sub>P(B)</sub>"),
+            eqm(r"P(A \,|\, B) = \frac{P(B \,|\, A) \cdot P(A)}{P(B)}", ""),
             qbox("<b>Dépistage.</b> Une maladie touche 1 % de la population. Le test détecte 99 % des malades, mais "
                  "donne un résultat positif à tort chez 5 % des personnes saines. Votre test est positif : quelle est "
                  "la probabilité d’être malade ?"),
@@ -68,9 +69,9 @@ S.section(
     "Du théorème au classifieur",
     cols(
         stack(
-            eq("P(y | x<sub>1</sub>, …, x<sub>p</sub>) ∝ P(y) · P(x<sub>1</sub>, …, x<sub>p</sub> | y)", step=1),
-            eq("≈ P(y) · Π<sub>j</sub> P(x<sub>j</sub> | y)", step=2),
-            eq("ŷ = argmax<sub>y</sub> [ log P(y) + Σ<sub>j</sub> log P(x<sub>j</sub> | y) ]", step=3),
+            eqm(r"P(y \,|\, x_1 , \dots , x_p) \propto P(y) \cdot P(x_1 , \dots , x_p \,|\, y)", step=1),
+            eqm(r"\approx P(y) \cdot \prod_j P(x_j \,|\, y)", step=2),
+            eqm(r"\hat{y} = \text{argmax}_y \left[ \log P(y) + \sum_j \log P(x_j \,|\, y) \right]", step=3),
         ),
         stack(
             co("def", "L’hypothèse naïve", "Sachant la classe, les variables sont supposées <b>indépendantes</b>. "
@@ -233,7 +234,7 @@ S.section(
                 ["Tirage bootstrap", " ".join(str(d) for d in draws)],
                 ["Exemples jamais tirés (out-of-bag)", " ".join(str(i) for i in range(1, 11) if i not in uniq)],
             ], cls="c", steps=[1, 2]),
-            eq("P(un exemple est tiré au moins une fois) = 1 − (1 − 1/n)<sup>n</sup> → 1 − 1/e ≈ 63,2 %", step=3),
+            eqm(r"P(\text{exemple tiré au moins une fois}) = 1 - \left( 1 - \frac{1}{n} \right)^n \to 1 - \frac{1}{e} \approx 63,2 \, %", "xs", step=3),
         ),
         stack(
             co("ex", "Ce tirage", f"{len(uniq)} exemples distincts sur 10 ; certains apparaissent deux fois ou plus.",
@@ -325,11 +326,11 @@ S.section(
         caption("Dix points, des « souches » (arbres d’une seule question x &lt; seuil). La taille d’un point est "
                 "son poids : les points mal classés grossissent au tour suivant."),
         cols(stack(
-            eq("ε<sub>t</sub> = Σ poids des points mal classés"),
-            eq("α<sub>t</sub> = ½ ln ( (1 − ε<sub>t</sub>) / ε<sub>t</sub> )"),
+            eqm(r"\varepsilon_t = \sum_{\text{mal classés}} w_i", "xs"),
+            eqm(r"\alpha_t = \frac{1}{2} \ln \left( \frac{1 - \varepsilon_t}{\varepsilon_t} \right)", "xs"),
         ), stack(
-            eq("w<sub>i</sub> ← w<sub>i</sub> · e<sup>−α<sub>t</sub> y<sub>i</sub> h<sub>t</sub>(x<sub>i</sub>)</sup>, puis normaliser"),
-            eq("H(x) = signe( Σ<sub>t</sub> α<sub>t</sub> h<sub>t</sub>(x) )"),
+            eqm(r"w_i \leftarrow w_i \cdot e^{-\alpha_t\, y_i\, h_t(x_i)} \text{, puis normaliser}", "xs"),
+            eqm(r"H(x) = \text{signe} \left( \sum_t \alpha_t \, h_t(x) \right)", "xs"),
         )),
         co("ex", "Résultat", f"Chaque souche seule se trompe sur au moins 2 points. Leur vote pondéré après 3 "
            f"tours classe correctement {acc_final} points sur 10.", tight=True),
@@ -353,7 +354,7 @@ S.section(
                 f"{sum(p_ != y for p_, y in zip(r0['pred'], ys))} points : ε₁ = {num(r0['err'], 2)}.",
                 f"α₁ = ½ ln(0,8 / 0,2) = ½ ln 4 ≈ {num(r0['alpha'], 3)}.",
                 f"Mal classés : 0,1 × e<sup>α</sup> = 0,2 ; bien classés : 0,1 × e<sup>−α</sup> = 0,05. Après "
-                f"normalisation (somme 1,2) : {num(0.2 / 1.2, 3)} et {num(0.05 / 1.2, 3)}.",
+                f"normalisation (somme 2 × 0,2 + 8 × 0,05 = 0,8) : {num(0.2 / 0.8, 3)} et {num(0.05 / 0.8, 4)}.",
                 "Les deux points mal classés pèsent maintenant la moitié du total : la prochaine souche devra s’en "
                 "occuper.",
             ]),
@@ -428,9 +429,9 @@ S.section(
         p.svg(), caption("Quarante points, des souches de régression, taux d’apprentissage 0,3. Chaque nouvel "
                          "arbre est ajusté sur les <b>résidus</b> du modèle courant."),
         cols(
-            eq("F<sub>0</sub>(x) = moyenne des y", step=1),
-            eq("r<sub>i</sub> = y<sub>i</sub> − F<sub>m−1</sub>(x<sub>i</sub>)", step=2),
-            eq("F<sub>m</sub>(x) = F<sub>m−1</sub>(x) + η · h<sub>m</sub>(x)", step=3),
+            eqm(r"F_0(x) = \bar{y} \text{ (la moyenne des y)}", step=1),
+            eqm(r"r_i = y_i - F_{m-1}(x_i)", step=2),
+            eqm(r"F_m(x) = F_{m-1}(x) + \eta \cdot h_m(x)", step=3),
             c="1fr 1fr 1fr",
         ),
         cols(

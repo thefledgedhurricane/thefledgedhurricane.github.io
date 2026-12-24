@@ -346,6 +346,9 @@
     display: inline-block;
     max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 3px;
+    scrollbar-width: none;
     vertical-align: middle;
   }
   .lx .steps,

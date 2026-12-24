@@ -5,6 +5,7 @@ import math
 from kit import (AMBER, GREEN, INK, INK2, INK3, LINE, NAVY, RED, STEEL, VIOLET, Plot, Rng, Session, caption, cards,
                  co, code, cols, corr, eq, legend, lead, log_loss, logistic_fit, num, qbox, sigmoid, softmax, stack,
                  steps_row, tbl, traced_code, ul)
+from mathml import eqm
 
 S = Session(
     "intelligence-artificielle",
@@ -97,7 +98,7 @@ S.section(
     cols(
         stack(p.svg()),
         stack(
-            eq("σ(z) = <sup>1</sup>⁄<sub>1 + e<sup>−z</sup></sub>"),
+            eqm(r"\sigma(z) = \frac{1}{1 + e^{-z}}", ""),
             ul(["σ(z) est toujours entre 0 et 1 ;", "σ(0) = 0,5 ;", "σ(−z) = 1 − σ(z) : la courbe est symétrique ;",
                 "σ′(z) = σ(z)·(1 − σ(z)), une dérivée qu’on calcule sans effort."]),
         ),
@@ -110,9 +111,9 @@ S.section(
     "Le modèle logistique",
     cols(
         stack(
-            eq("z = w<sub>0</sub> + w<sub>1</sub>x<sub>1</sub> + … + w<sub>p</sub>x<sub>p</sub>", step=1),
-            eq("p = P(y = 1 | x) = σ(z)", step=2),
-            eq("ŷ = 1 si p ≥ 0,5, c’est-à-dire si z ≥ 0", step=3),
+            eqm(r"z = w_0 + w_1 x_1 + \dots + w_p x_p", step=1),
+            eqm(r"p = P(y = 1 \,|\, x) = \sigma(z)", step=2),
+            eqm(r"\hat{y} = 1 \text{ si } p \ge 0,5 \text{, c’est-à-dire si } z \ge 0", step=3),
         ),
         stack(
             co("def", "Deux étages", "Une combinaison linéaire, comme en régression, puis la sigmoïde qui la "
@@ -200,7 +201,7 @@ S.section(
     cols(
         stack(p.svg()),
         stack(
-            eq("J(w) = −<sup>1</sup>⁄<sub>n</sub> Σ [ y log p + (1 − y) log(1 − p) ]"),
+            eqm(r"J(\b{w}) = -\frac{1}{n} \sum_i \left[ y_i \log p_i + (1 - y_i) \log(1 - p_i) \right]", "xs"),
             co("def", "Lire la formule", "Pour un exemple positif, le coût est −log p : nul si p = 1, infini si p → 0. "
                "Le modèle est puni d’autant plus qu’il se trompe <b>avec assurance</b>."),
             co("warn", "Pourquoi pas la MSE ?", "Avec la sigmoïde, la MSE n’est plus convexe : la descente peut "
@@ -217,8 +218,8 @@ S.section(
     "Le gradient : une forme déjà connue",
     cols(
         stack(
-            eq("∂J/∂w<sub>j</sub> = <sup>1</sup>⁄<sub>n</sub> Σ (p<sub>i</sub> − y<sub>i</sub>) x<sub>ij</sub>"),
-            eq("w ← w − α · <sup>1</sup>⁄<sub>n</sub> Xᵀ(p − y)"),
+            eqm(r"\frac{\partial J}{\partial w_j} = \frac{1}{n} \sum_i (p_i - y_i)\, x_{ij}"),
+            eqm(r"\b{w} \leftarrow \b{w} - \alpha \, \frac{1}{n}\,\b{X}^\T(\b{p} - \b{y})"),
         ),
         stack(
             co("key", "La même mise à jour qu’en régression linéaire", "On remplace seulement la prédiction ŷ = Xw par "
@@ -362,7 +363,7 @@ S.section(
     "Lire un coefficient : les cotes",
     cols(
         stack(
-            eq("cote = <sup>p</sup>⁄<sub>1 − p</sub>   et   log(cote) = z = w<sub>0</sub> + Σ w<sub>j</sub>x<sub>j</sub>"),
+            eqm(r"\text{cote} = \frac{p}{1 - p} \quad \log(\text{cote}) = z = w_0 + \sum_j w_j x_j"),
             co("def", "La cote (odds)", "p = 0,8 donne une cote de 4 : « 4 contre 1 ». La régression logistique est "
                "linéaire sur le <b>logarithme de la cote</b>."),
         ),
@@ -381,7 +382,7 @@ S.section(
     "Régulariser la régression logistique",
     cols(
         stack(
-            eq("J(w) = entropie croisée + λ ‖w‖²"),
+            eqm(r"J(\b{w}) = \text{entropie croisée} + \lambda \sum_j w_j^2"),
             ul(["mêmes pénalités qu’en régression : <b>L2</b> (par défaut), <b>L1</b> pour sélectionner des variables, "
                 "ou Elastic Net ;",
                 "scikit-learn règle l’inverse de la pénalité : <b>C = 1/λ</b>. Petit C : modèle très régularisé ;",
@@ -485,7 +486,7 @@ S.section(
         stack(p.svg(), caption("Trois classes, une région par classe, séparées par des segments de droite. "
                                "Modèle softmax entraîné par descente de gradient.")),
         stack(
-            eq("p<sub>k</sub> = <sup>e<sup>z<sub>k</sub></sup></sup>⁄<sub>Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></sub>"),
+            eqm(r"p_k = \frac{e^{z_k}}{\sum_j e^{z_j}}", ""),
             co("def", "Un score par classe", "Chaque classe k a ses propres poids et un score z<sub>k</sub>. La softmax "
                "transforme les K scores en K probabilités positives de somme 1. On prédit la classe la plus probable."),
             co("ex", "Exemple", f"Scores (2 ; 1 ; 0,1) → probabilités ({num(sm[0], 3)} ; {num(sm[1], 3)} ; "

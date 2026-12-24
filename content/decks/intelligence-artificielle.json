@@ -96,10 +96,11 @@
       "title": "Apprentissage supervisé : la régression",
       "summary": "Types d’apprentissage, régression linéaire, moindres carrés, descente de gradient",
       "slides": 57,
-      "sections": 49,
+      "sections": 54,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 8,
@@ -109,10 +110,11 @@
       "title": "Régression approfondie : optimiser et régulariser",
       "summary": "Régression multiple en matrices, mise à l’échelle, descente stochastique, sur-apprentissage, Ridge, Lasso et Elastic Net",
       "part": "Apprentissage supervisé",
-      "sections": 31,
+      "sections": 38,
       "questions": 0,
       "corrections": 4,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 9,
@@ -122,10 +124,11 @@
       "title": "Classification (1) : la régression logistique",
       "summary": "Sigmoïde, frontière de décision, entropie croisée, gradient, seuil, cotes et classification multiclasse (softmax)",
       "part": "Apprentissage supervisé",
-      "sections": 25,
+      "sections": 30,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 10,
@@ -135,10 +138,11 @@
       "title": "Classification (2) : KNN, arbres, SVM",
       "summary": "Voisins, arbres de décision, marges et noyaux, forêts aléatoires",
       "slides": 46,
-      "sections": 39,
+      "sections": 44,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 11,
@@ -148,10 +152,11 @@
       "title": "Classification (3) : Bayes naïf et méthodes d’ensemble",
       "summary": "Théorème de Bayes, classifieur naïf et lissage de Laplace, bagging et forêts aléatoires, AdaBoost, gradient boosting, classes déséquilibrées",
       "part": "Apprentissage supervisé",
-      "sections": 23,
+      "sections": 29,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 12,
@@ -161,10 +166,11 @@
       "title": "Évaluation des modèles",
       "summary": "Métriques, validation croisée, surapprentissage",
       "slides": 47,
-      "sections": 40,
+      "sections": 45,
       "questions": 0,
       "corrections": 6,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 13,
@@ -174,10 +180,11 @@
       "title": "Non supervisé (1) : k-means, ACP, anomalies",
       "summary": "Clustering par k-means, réduction de dimension, détection d’anomalies",
       "slides": 43,
-      "sections": 37,
+      "sections": 43,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     },
     {
       "n": 14,
@@ -187,10 +194,11 @@
       "title": "Non supervisé (2) : clustering avancé et représentations",
       "summary": "Clustering hiérarchique, DBSCAN, mélanges gaussiens et EM, t-SNE et UMAP, auto-encodeurs et espaces latents, clustering de séries temporelles avec DTW",
       "part": "Apprentissage non supervisé",
-      "sections": 22,
+      "sections": 28,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180
+      "minutes": 180,
+      "pdf": "reading"
     }
   ]
 }
