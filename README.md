@@ -93,7 +93,8 @@ python scripts/ia_essentiel.py
 python scripts/make_pdfs.py 4 pdf/intelligence-artificielle
 ```
 
-Le PDF de ces chapitres est leur page de lecture (`"pdf": "reading"`, voir `scripts/reading_pdf.py`), pas leurs diapositives.
+La première commande met aussi à jour les diapositives (`scripts/ia_slides.py`) : présentation complète pour les chapitres
+écrits pour le site, diapositives insérées dans la présentation d’origine pour les autres. La seconde imprime les PDF.
 
 Le cours complet de réalité étendue (`realite-etendue`, 12 séances réparties en 4 parties) est
 écrit avec cette boîte à outils (`scripts/authored/xr_s*.py`) et compilé à la fois en pages de

@@ -79,7 +79,7 @@ hand(R, "Exercice 2 · Comparer deux droites", "L’erreur d’une droite sur tr
 hand(R, "Calcul à la main sur nos six points", "La meilleure droite sur trois points",
      "Les mêmes trois élèves : (1 ; 2), (2 ; 7), (3 ; 6). Moyennes : "
      + t(r"\bar{x} = \frac{1+2+3}{3} = 2") + " et " + t(r"\bar{y} = \frac{2+7+6}{3} = 5") + ".",
-     tbl(["x", "y", "x − x̄", "y − ȳ", "produit", "(x − x̄)²"],
+     tbl(["x", "y", t(r"x - \bar{x}"), t(r"y - \bar{y}"), "produit", t(r"(x - \bar{x})^2")],
          [["1", "2", "−1", "−3", "3", "1"], ["2", "7", "0", "2", "0", "0"], ["3", "6", "1", "1", "1", "1"],
           ["<b>Somme</b>", "", "", "", "<b>4</b>", "<b>2</b>"]], cls="c"),
      ["La pente : somme des produits divisée par somme des carrés, " + t(r"w = \frac{4}{2} = 2") + ".",
@@ -539,6 +539,7 @@ hand(P, "Exercice 3 · DTW à la main", "Une petite table DTW",
 # ---------------------------------------------------------------- flat formulas and leftovers
 _NEXT = "Apprentissage non supervisé (1) : k-means, ACP et détection d’anomalies."
 _REPLACE = [
+    ("vue en chapitre précédent", "vue au chapitre précédent"),
     # Operations research left the course: next chapter, teacher's notes, course map.
     ("Introduction à la recherche opérationnelle : modélisation et programmation linéaire (méthode graphique).", _NEXT),
     ("Annoncer le chapitre 12 : introduction à la recherche opérationnelle : modéliser un problème d’optimisation et le "
@@ -610,6 +611,7 @@ _FLAT = {" ".join(k.split()): v for k, v in _EQ.items()}
 
 def enrich(slug: str, blocks: list) -> list:
     """Blocks of a chapter, with « l'essentiel » inserted. Running it twice changes nothing."""
+    from ia_slides import renumber
     out = [dict(b) for b in blocks if not b["id"].startswith(PREFIX)]
     for b in out:
         for k in ("html", "notes"):
@@ -617,6 +619,7 @@ def enrich(slug: str, blocks: list) -> list:
                 b[k] = clean(b[k])
                 for old, new in _NUMBERS:
                     b[k] = b[k].replace(old, new)
+                b[k] = renumber(slug, b[k])
     used = set()
     for before, block in EXTRA.get(slug, []):
         if before is None:
@@ -634,12 +637,16 @@ def enrich(slug: str, blocks: list) -> list:
 
 
 def main():
+    from ia_slides import PILLS, slides
     from online_terms import online
     index = ROOT / "content" / "decks" / f"{COURSE}.json"
     course = json.loads(index.read_text(encoding="utf-8"))
     for s in course["sessions"]:
         f = ROOT / "content" / "decks" / COURSE / f"{s['slug']}.json"
-        if s["deck"]:
+        if s["slug"] in PILLS:
+            src = ROOT / "content" / "authored" / COURSE / f"{s['slug']}.json"
+            blocks = json.loads(online(src.read_text(encoding="utf-8")))["blocks"]
+        else:
             blocks = json.loads(f.read_text(encoding="utf-8"))["blocks"]
             deck = ROOT / "public" / s["deck"].lstrip("/")
             old = deck.read_text(encoding="utf-8")
@@ -647,17 +654,16 @@ def main():
             if new != old:
                 deck.write_text(new, encoding="utf-8", newline="\n")
                 print("diapositives mises à jour :", s["slug"])
-        else:
-            src = ROOT / "content" / "authored" / COURSE / f"{s['slug']}.json"
-            blocks = json.loads(online(src.read_text(encoding="utf-8")))["blocks"]
         blocks = enrich(s["slug"], blocks)
         f.write_text(json.dumps({"blocks": blocks}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if s["slug"] in EXTRA:
-            s["pdf"] = "reading"  # its PDF is the reading version, see make_pdfs.py
+            s["deck"] = f"/cours/{COURSE}/{s['slug']}.html"
+            s["slides"] = slides(course, s, blocks)
+            s.pop("pdf", None)
         s["sections"] = sum(1 for b in blocks if b["kind"] != "chapter")
         s["questions"] = sum(1 for b in blocks if b["kind"] == "quiz")
         s["corrections"] = sum(1 for b in blocks if b.get("folded"))
-        print(f"{s['slug']}: {s['sections']} sections, {len(EXTRA.get(s['slug'], []))} ajoutées")
+        print(f"{s['slug']}: {s['sections']} sections, {len(EXTRA.get(s['slug'], []))} ajoutées, {s['slides']} diapositives")
     index.write_text(json.dumps(course, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
 

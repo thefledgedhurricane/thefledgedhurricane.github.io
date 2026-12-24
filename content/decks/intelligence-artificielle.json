@@ -95,40 +95,37 @@
       "part": "Apprentissage supervisé",
       "title": "Apprentissage supervisé : la régression",
       "summary": "Types d’apprentissage, régression linéaire, moindres carrés, descente de gradient",
-      "slides": 57,
+      "slides": 62,
       "sections": 54,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 8,
       "slug": "regression-approfondie",
-      "deck": null,
-      "slides": 0,
+      "deck": "/cours/intelligence-artificielle/regression-approfondie.html",
+      "slides": 44,
       "title": "Régression approfondie : optimiser et régulariser",
       "summary": "Régression multiple en matrices, mise à l’échelle, descente stochastique, sur-apprentissage, Ridge, Lasso et Elastic Net",
       "part": "Apprentissage supervisé",
       "sections": 38,
       "questions": 0,
       "corrections": 4,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 9,
       "slug": "classification-regression-logistique",
-      "deck": null,
-      "slides": 0,
+      "deck": "/cours/intelligence-artificielle/classification-regression-logistique.html",
+      "slides": 35,
       "title": "Classification (1) : la régression logistique",
       "summary": "Sigmoïde, frontière de décision, entropie croisée, gradient, seuil, cotes et classification multiclasse (softmax)",
       "part": "Apprentissage supervisé",
       "sections": 30,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 10,
@@ -137,26 +134,24 @@
       "part": "Apprentissage supervisé",
       "title": "Classification (2) : KNN, arbres, SVM",
       "summary": "Voisins, arbres de décision, marges et noyaux, forêts aléatoires",
-      "slides": 46,
+      "slides": 51,
       "sections": 44,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 11,
       "slug": "classification-bayes-ensembles",
-      "deck": null,
-      "slides": 0,
+      "deck": "/cours/intelligence-artificielle/classification-bayes-ensembles.html",
+      "slides": 35,
       "title": "Classification (3) : Bayes naïf et méthodes d’ensemble",
       "summary": "Théorème de Bayes, classifieur naïf et lissage de Laplace, bagging et forêts aléatoires, AdaBoost, gradient boosting, classes déséquilibrées",
       "part": "Apprentissage supervisé",
       "sections": 29,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 12,
@@ -165,12 +160,11 @@
       "part": "Apprentissage supervisé",
       "title": "Évaluation des modèles",
       "summary": "Métriques, validation croisée, surapprentissage",
-      "slides": 47,
+      "slides": 52,
       "sections": 45,
       "questions": 0,
       "corrections": 6,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 13,
@@ -179,26 +173,24 @@
       "part": "Apprentissage non supervisé",
       "title": "Non supervisé (1) : k-means, ACP, anomalies",
       "summary": "Clustering par k-means, réduction de dimension, détection d’anomalies",
-      "slides": 43,
+      "slides": 49,
       "sections": 43,
       "questions": 0,
       "corrections": 5,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     },
     {
       "n": 14,
       "slug": "non-supervise-representations",
-      "deck": null,
-      "slides": 0,
+      "deck": "/cours/intelligence-artificielle/non-supervise-representations.html",
+      "slides": 35,
       "title": "Non supervisé (2) : clustering avancé et représentations",
       "summary": "Clustering hiérarchique, DBSCAN, mélanges gaussiens et EM, t-SNE et UMAP, auto-encodeurs et espaces latents, clustering de séries temporelles avec DTW",
       "part": "Apprentissage non supervisé",
       "sections": 28,
       "questions": 2,
       "corrections": 3,
-      "minutes": 180,
-      "pdf": "reading"
+      "minutes": 180
     }
   ]
 }
