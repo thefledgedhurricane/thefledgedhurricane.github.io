@@ -16,6 +16,7 @@ import unicodedata
 from pathlib import Path
 
 from deck_lessons import deck_css, drop_exam_slides, extract_blocks
+import ia_essentiel
 from online_terms import chapters, leftover_dates, online
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -404,6 +405,8 @@ def main(src_root: str):
                 deck = deck.replace(row["title"], new_title)
             # Online: no timetable, no dates, no logo, chapters rather than class sessions.
             deck = online(deck)
+            if c["id"] == ia_essentiel.COURSE:
+                deck = ia_essentiel.clean(deck)
             for left in leftover_dates(DATA_URI.sub("", deck)):
                 print(f"  ! date ou horaire restant ({slug}) : {left.strip()}")
             slug = new_slug or slug
@@ -433,12 +436,15 @@ def main(src_root: str):
         sessions = []
         for n, slug in enumerate(order, start=1):
             blocks = found[slug]["blocks"]
+            if c["id"] == ia_essentiel.COURSE:
+                blocks = ia_essentiel.enrich(slug, blocks)
             (lessons_dir / f"{slug}.json").write_text(
                 json.dumps({"blocks": blocks}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
             )
             sessions.append({
                 "n": n,
                 **found[slug]["meta"],
+                **({"pdf": "reading"} if c["id"] == ia_essentiel.COURSE and slug in ia_essentiel.EXTRA else {}),
                 "sections": sum(1 for b in blocks if b["kind"] != "chapter"),
                 "questions": sum(1 for b in blocks if b["kind"] == "quiz"),
                 "corrections": sum(1 for b in blocks if b.get("folded")),

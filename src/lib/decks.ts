@@ -15,6 +15,8 @@ export type Session = {
   slug: string;
   /** Path of the slide deck under public/; null for sessions written for the site. */
   deck: string | null;
+  /** The PDF is printed from the reading version rather than from the slides. */
+  pdf?: 'reading';
   part: string;
   title: string;
   summary: string;

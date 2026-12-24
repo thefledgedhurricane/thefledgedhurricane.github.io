@@ -83,6 +83,18 @@ python ia_bayes_ensembles.py
 python ia_non_supervise_representations.py
 ```
 
+Les chapitres d’apprentissage automatique du cours d’IA (de la régression linéaire à la fin) reçoivent en plus une
+section « L’essentiel en mots simples » et des calculs à la main avant les exercices. Tout est dans
+`scripts/ia_essentiel.py`, appelé par l’import ; les formules s’écrivent en LaTeX simplifié
+(`scripts/authored/mathml.py`). Après une modification :
+
+```
+python scripts/ia_essentiel.py
+python scripts/make_pdfs.py 4 pdf/intelligence-artificielle
+```
+
+Le PDF de ces chapitres est leur page de lecture (`"pdf": "reading"`, voir `scripts/reading_pdf.py`), pas leurs diapositives.
+
 Le cours complet de réalité étendue (`realite-etendue`, 12 séances réparties en 4 parties) est
 écrit avec cette boîte à outils (`scripts/authored/xr_s*.py`) et compilé à la fois en pages de
 lecture (`content/decks/realite-etendue/`) et en diapositives interactives
