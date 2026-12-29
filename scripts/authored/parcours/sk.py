@@ -328,7 +328,7 @@ def fichier(src, name, size="xs", lang=None):
 # --- Supabase -----------------------------------------------------------------------------
 # Trois conteneurs locaux : PostgreSQL (parcours-db), PostgREST (55431) et le service Auth (55433).
 # Un relais leur donne les adresses /rest/v1 et /auth/v1 d’un vrai projet.
-_SECRET = "parcours-secret-de-demonstration-32-caracteres-min"
+# PARCOURS_SUPA_CLE : la clé de signature donnée aux conteneurs à leur création.
 _RELAIS = """
 import http from 'node:http';
 import { SignJWT } from 'jose';
@@ -339,11 +339,11 @@ const s = http.createServer((q, r) => {
   q.pipe(http.request({ port: cible[base], host: '127.0.0.1', method: q.method, path: q.url.slice(base.length) || '/', headers }, (x) => { r.writeHead(x.statusCode, x.headers); x.pipe(r); }));
 });
 await new Promise((ok) => s.listen(0, '127.0.0.1', ok));
-const cle = (role) => new SignJWT({ role }).setProtectedHeader({ alg: 'HS256' }).setIssuedAt().setExpirationTime('1h').sign(new TextEncoder().encode('%s'));
+const cle = (role) => new SignJWT({ role }).setProtectedHeader({ alg: 'HS256' }).setIssuedAt().setExpirationTime('1h').sign(new TextEncoder().encode(process.env.PARCOURS_SUPA_CLE));
 process.env.SUPABASE_URL = `http://127.0.0.1:${s.address().port}`;
 process.env.SUPABASE_PUBLISHABLE_KEY = await cle('anon');
 process.env.SUPABASE_SECRET_KEY = await cle('service_role');
-""" % _SECRET
+"""
 
 
 def _psql(texte, name, ok=False):
@@ -366,6 +366,8 @@ def supa(src, name, prep="", size="xs", files=None, cache=""):
     files = files or {}
 
     def go(env, d):
+        if not os.environ.get("PARCOURS_SUPA_CLE"):
+            raise SystemExit(f"{name} : définir PARCOURS_SUPA_CLE, la clé de signature des conteneurs, pour l’exécuter")
         with open(Path(tempfile.gettempdir()) / "parcours-supa.lock", "w") as verrou:
             fcntl.flock(verrou, fcntl.LOCK_EX)
             _remet_a_zero(prep, name)

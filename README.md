@@ -133,7 +133,7 @@ Les sorties affichées sous les programmes sont celles d’une vraie exécution,
 modification d’un exemple, définir `PARCOURS_PY` (un Python avec numpy, pandas, scipy, scikit-learn et torch) avant
 la construction. Pour les cours web, définir `PARCOURS_WEB`, un dossier où sont installés les paquets npm cités en tête
 de `wk.py` ; `PARCOURS_JAVA` et `PARCOURS_NEXT` servent aux cours Spring Boot et Next.js (voir `sk.py`), et les
-exemples Supabase demandent Docker. Les longues sections sont réparties sur plusieurs diapositives d’après la hauteur réelle des blocs,
+exemples Supabase demandent Docker et `PARCOURS_SUPA_CLE`, la clé de signature des conteneurs. Les longues sections sont réparties sur plusieurs diapositives d’après la hauteur réelle des blocs,
 mesurée par Chrome et gardée dans `heights.json`.
 
 ## TP corrigés et certificats
