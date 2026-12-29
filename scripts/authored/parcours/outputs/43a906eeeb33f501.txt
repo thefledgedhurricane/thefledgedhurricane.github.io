@@ -1,0 +1,7 @@
+artisan | produit        |    prix
+--------+----------------+--------
+Khadija | Tapis berbère  | 2400.00
+Youssef | Sac en cuir    |  450.00
+Amina   | Théière gravée |  320.00
+Brahim  | Boîte en thuya |  130.00
+(4 lignes)

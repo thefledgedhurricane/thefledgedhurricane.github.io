@@ -1,0 +1,4 @@
+ajoute    1 × Bol
+ajoute    2 × Bol
+ajoute    2 × Bol, 1 × Sac
+quantite  1 × Sac

@@ -1,10 +1,10 @@
 """
-Construit les cours écrits pour les parcours (mathématiques, machine learning, deep learning) :
+Construit les cours écrits pour les parcours (IA : maths, ml, dl ; web : bdd, back, react) :
   - content/decks/<cours>.json et content/decks/<cours>/<chapitre>.json  (pages de lecture)
   - public/cours/<cours>/<chapitre>.html                                 (mode présentation)
   - content/quizzes/<cours>.json                                         (quiz de fin de chapitre)
 
-    python scripts/build_parcours.py [maths|ml|dl ...]
+    python scripts/build_parcours.py [maths|ml|dl|bdd|back|react ...]
 
 Un chapitre est un fichier scripts/authored/parcours/<dossier>/cNN_*.py qui définit S (la séance)
 et QUIZ (les questions). Les autres cours du site ne sont ni lus ni modifiés. Ensuite :
@@ -73,7 +73,54 @@ COURSES = {
             "modèles préentraînés."
         ),
     },
+    "bdd": {
+        "id": "bases-de-donnees-sql",
+        "title": "Bases de données et SQL",
+        "level": "debutant",
+        "hoursPerSession": 3,
+        "prerequisites": [
+            "Savoir programmer : variables, conditions, fonctions",
+            "Aucune connaissance de SQL",
+        ],
+        "description": (
+            "Les bases de données relationnelles avec PostgreSQL, sur la base d’une boutique en ligne : interroger, joindre, "
+            "agréger, concevoir un schéma avec ses contraintes, écrire des transactions sûres, puis lire un plan d’exécution "
+            "et poser les bons index. Chaque résultat affiché vient d’une vraie exécution."
+        ),
+    },
+    "back": {
+        "id": "developpement-back-end-api",
+        "title": "Développement back-end et API",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": [
+            "JavaScript : fonctions, objets, tableaux, promesses et modules",
+            "HTTP et les formulaires, vus dans Développement web : les bases",
+            "SQL : jointures, contraintes et transactions",
+        ],
+        "description": (
+            "Une API construite de bout en bout avec Node.js, Express et PostgreSQL : routes, conception REST, validation, "
+            "accès à la base, connexion et droits, tests, sécurité et mise en service."
+        ),
+    },
+    "react": {
+        "id": "react-typescript",
+        "title": "React et TypeScript",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": [
+            "HTML, CSS et JavaScript",
+            "Les premiers pas avec React, vus dans Développement web : les bases",
+            "Savoir ce qu’est une API HTTP",
+        ],
+        "description": (
+            "Une application web complète avec React et TypeScript : types, composants, état, effets, routage, données du "
+            "serveur, formulaires accessibles, tests d’interface, vitesse et publication."
+        ),
+    },
 }
+# Mentions de la couverture du mode présentation : (parcours, outil).
+COVER = {"bdd": ("Parcours web", "PostgreSQL"), "back": ("Parcours web", "Node.js"), "react": ("Parcours web", "TypeScript")}
 
 
 def quiz(slug, items):
@@ -119,6 +166,7 @@ def build(key):
         d.mkdir(parents=True, exist_ok=True)
         for old in d.glob(pat):
             old.unlink()
+    cover, tool = COVER.get(key, ("Parcours IA", "Python"))
     sessions, quizzes = [], {}
     loaded = [load(f) for f in files]
     heights = paginate.measure([u for _, g in loaded for b in g["S"].blocks if b["kind"] == "section"
@@ -132,7 +180,7 @@ def build(key):
         deck = public / f"{S.slug}.html"
         slides = render_deck(c["title"], n, len(files), {"session": S.meta, "blocks": paginate.paginate(blocks, heights)}, deck)
         page = deck.read_text(encoding="utf-8")
-        page = page.replace("Réalité étendue (XR)", "Parcours IA").replace("Labo XR", "Python")
+        page = page.replace("Réalité étendue (XR)", cover).replace("Labo XR", tool)
         page = page.replace("</head>", paginate.FIT_CSS + "\n</head>", 1)
         deck.write_text(online(page), encoding="utf-8", newline="\n")
         dump(decks / c["id"] / f"{S.slug}.json", {"blocks": blocks}, separators=(",", ":"))

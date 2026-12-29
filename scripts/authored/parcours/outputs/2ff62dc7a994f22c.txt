@@ -1,0 +1,3 @@
+objets.ts ligne 12, TS2540 : Cannot assign to 'id' because it is a read-only property.
+objets.ts ligne 13, TS2741 : Property 'artisan' is missing in type '{ id: number; nom: string; prix: number; }' but required in type 'Produit'.
+objets.ts ligne 14, TS2353 : Object literal may only specify known properties, and 'pirx' does not exist in type 'Produit'.

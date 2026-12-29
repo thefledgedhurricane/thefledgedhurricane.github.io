@@ -1,0 +1,6 @@
+✔ gratuit à partir de 500 dirhams
+✔ payant juste en dessous
+✔ tarif réduit à Fès
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0

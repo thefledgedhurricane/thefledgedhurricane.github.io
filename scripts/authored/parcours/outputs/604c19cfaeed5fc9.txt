@@ -1,0 +1,4 @@
+true { nom: 'Vase bleu', prix: 90, stock: 0 }
+nom : Au moins 2 caractères
+prix : Un nombre est attendu
+(objet) : Unrecognized key: "artisan_id"

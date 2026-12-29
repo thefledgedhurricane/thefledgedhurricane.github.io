@@ -1,0 +1,4 @@
+POST /clients  →  201
+  {"id":5,"nom":"Sara"}
+POST /clients  (une seconde fois)  →  409
+  {"title":"Cette valeur existe déjà","status":409}

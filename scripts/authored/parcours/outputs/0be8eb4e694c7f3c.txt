@@ -1,0 +1,2 @@
+SIGTERM reçu : plus de nouvelle connexion
+requêtes finies, base fermée, arrêt

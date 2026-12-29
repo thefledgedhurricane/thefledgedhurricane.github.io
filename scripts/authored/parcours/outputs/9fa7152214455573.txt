@@ -1,0 +1,8 @@
+GET /produits?max=100  →  200
+  [{"id":2,"nom":"Bol bleu de Fès","prix":60}]
+GET /produits/1  →  200
+  {"id":1,"nom":"Tajine émaillé","prix":180}
+GET /produits/9  →  404
+  {"erreur":"Produit introuvable"}
+GET /panier  →  404
+  {"erreur":"Adresse inconnue"}

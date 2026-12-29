@@ -1,0 +1,6 @@
+1. début
+2. dans commander, avant await
+3. fin du programme principal
+4. promesse
+4 bis. après await
+5. minuterie

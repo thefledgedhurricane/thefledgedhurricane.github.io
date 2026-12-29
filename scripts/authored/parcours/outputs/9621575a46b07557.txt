@@ -1,0 +1,5 @@
+ERREUR : new row for relation "produits" violates check constraint "produits_prix_check"
+ERREUR : insert or update on table "produits" violates foreign key constraint "produits_artisan_id_fkey"
+ERREUR : duplicate key value violates unique constraint "clients_email_key"
+ERREUR : null value in column "nom" of relation "produits" violates not-null constraint
+ERREUR : update or delete on table "artisans" violates foreign key constraint "produits_artisan_id_fkey" on table "produits"

@@ -1,0 +1,5 @@
+GET /jour  →  200
+  {"ouvert":true}
+GET /nuit  →  503
+  retry-after: 3600
+  {"erreur":"Ouvert de 9 h à 18 h"}

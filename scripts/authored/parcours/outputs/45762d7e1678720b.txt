@@ -1,0 +1,1 @@
+inconnu.ts ligne 2, TS18046 : 'x' is of type 'unknown'.

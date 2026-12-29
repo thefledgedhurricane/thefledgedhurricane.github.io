@@ -1,0 +1,118 @@
+{
+  "id": "developpement-back-end-api",
+  "title": "Développement back-end et API",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "JavaScript : fonctions, objets, tableaux, promesses et modules",
+    "HTTP et les formulaires, vus dans Développement web : les bases",
+    "SQL : jointures, contraintes et transactions"
+  ],
+  "description": "Une API construite de bout en bout avec Node.js, Express et PostgreSQL : routes, conception REST, validation, accès à la base, connexion et droits, tests, sécurité et mise en service.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-node-et-http",
+      "deck": "/cours/developpement-back-end-api/c01-node-et-http.html",
+      "slides": 28,
+      "part": "Construire une API",
+      "title": "Node.js et le serveur HTTP",
+      "summary": "Ce que fait un serveur, la boucle d’événements et un premier serveur sans bibliothèque",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-express",
+      "deck": "/cours/developpement-back-end-api/c02-express.html",
+      "slides": 27,
+      "part": "Construire une API",
+      "title": "Express : routes et middlewares",
+      "summary": "Déclarer des routes, enchaîner des middlewares et ranger le code en couches",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-concevoir-une-api-rest",
+      "deck": "/cours/developpement-back-end-api/c03-concevoir-une-api-rest.html",
+      "slides": 28,
+      "part": "Construire une API",
+      "title": "Concevoir une API REST",
+      "summary": "Ressources, méthodes, codes de statut, pagination, versions et documentation",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-valider-et-traiter-les-erreurs",
+      "deck": "/cours/developpement-back-end-api/c04-valider-et-traiter-les-erreurs.html",
+      "slides": 25,
+      "part": "Construire une API",
+      "title": "Valider et traiter les erreurs",
+      "summary": "Contrôler chaque entrée avec Zod et répondre proprement quand quelque chose échoue",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-relier-la-base-de-donnees",
+      "deck": "/cours/developpement-back-end-api/c05-relier-la-base-de-donnees.html",
+      "slides": 28,
+      "part": "Données et sécurité",
+      "title": "Relier la base de données",
+      "summary": "Pool de connexions, requêtes paramétrées, dépôts et transactions",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-authentification-et-droits",
+      "deck": "/cours/developpement-back-end-api/c06-authentification-et-droits.html",
+      "slides": 27,
+      "part": "Données et sécurité",
+      "title": "Authentification et droits",
+      "summary": "Mots de passe hachés, sessions, jetons et contrôle d’accès",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-tester-l-api",
+      "deck": "/cours/developpement-back-end-api/c07-tester-l-api.html",
+      "slides": 28,
+      "part": "Mettre en service",
+      "title": "Tester l’API",
+      "summary": "Tests unitaires, tests d’intégration avec une vraie base et cas d’erreur",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-securiser-et-mettre-en-service",
+      "deck": "/cours/developpement-back-end-api/c08-securiser-et-mettre-en-service.html",
+      "slides": 30,
+      "part": "Mettre en service",
+      "title": "Sécuriser et mettre en service",
+      "summary": "CORS, limites, cache, journaux, conteneur, déploiement et surveillance",
+      "sections": 20,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

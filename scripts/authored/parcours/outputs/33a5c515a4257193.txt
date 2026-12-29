@@ -1,0 +1,10 @@
+CREATE
+Aggregate (actual time=2.721..2.750 rows=1.00 loops=1)
+  ->  Bitmap Heap Scan on visites (actual time=0.495..2.375 rows=250.00 loops=1)
+        Recheck Cond: (produit_id = 100)
+        Heap Blocks: exact=250
+        ->  Bitmap Index Scan on visites_produit_idx (actual time=0.111..0.112 rows=250.00 loops=1)
+              Index Cond: (produit_id = 100)
+              Index Searches: 1
+Planning Time: 2.457 ms
+Execution Time: 2.880 ms

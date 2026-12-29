@@ -1,0 +1,2 @@
+Bouton.tsx ligne 12, TS2322 : Type '"rouge"' is not assignable to type '"discret" | "principal" | undefined'.
+Bouton.tsx ligne 13, TS2741 : Property 'onClick' is missing in type '{ children: string; }' but required in type 'BoutonProps'.

@@ -1,0 +1,6 @@
+POST /avant  →  200
+  {"recu":null}
+POST /apres  →  200
+  {"recu":{"a":1}}
+GET /trop-tard  →  404
+  {"erreur":"Adresse inconnue"}

@@ -1,0 +1,5 @@
+a_corriger.ts ligne 4, TS2322 : Type '(string | null)[]' is not assignable to type 'string[]'.
+  Type 'string | null' is not assignable to type 'string'.
+    Type 'null' is not assignable to type 'string'.
+a_corriger.ts ligne 6, TS18048 : 'nadia' is possibly 'undefined'.
+a_corriger.ts ligne 6, TS18047 : 'nadia.ville' is possibly 'null'.

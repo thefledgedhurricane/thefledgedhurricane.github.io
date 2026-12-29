@@ -1,0 +1,9 @@
+BEGIN
+INSERT : 1 ligne
+INSERT : 1 ligne
+UPDATE : 1 ligne
+COMMIT
+stock
+-----
+    4
+(1 ligne)

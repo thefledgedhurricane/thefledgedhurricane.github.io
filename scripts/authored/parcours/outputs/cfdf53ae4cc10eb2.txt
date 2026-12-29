@@ -1,0 +1,2 @@
+sans cookie : Un instant… → <a href="/connexion?retour=/mes-commandes">Connectez-vous</a>
+avec cookie : Un instant… → <h1>Mes commandes</h1><button>Se déconnecter</button>

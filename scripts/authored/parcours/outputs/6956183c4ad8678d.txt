@@ -1,0 +1,2 @@
+bouton désactivé : true
+onChercher reçoit : tapis

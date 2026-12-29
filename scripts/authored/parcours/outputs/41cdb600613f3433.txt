@@ -1,0 +1,17 @@
+GET /produits  →  200
+  [{"id":1,"nom":"Tajine émaillé","prix":180},{"id":2,"nom":"Bol bleu de Fès","prix":60}]
+GET /produits/2  →  200
+  {"id":2,"nom":"Bol bleu de Fès","prix":60}
+GET /produits/7  →  404
+  {"erreur":"Produit introuvable"}
+GET /panier  →  404
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /panier</pre>
+</body>
+</html>

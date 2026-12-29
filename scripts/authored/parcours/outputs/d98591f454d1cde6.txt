@@ -1,0 +1,1 @@
+fiche.ts ligne 3, TS2551 : Property 'artisant' does not exist on type '{ nom: string; artisan: { nom: string; }; }'. Did you mean 'artisan'?

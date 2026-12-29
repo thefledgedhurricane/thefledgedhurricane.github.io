@@ -1,0 +1,11 @@
+ERREUR : column "slug" of relation "produits" contains null values
+ALTER
+UPDATE : 8 lignes
+ALTER
+ALTER
+id | slug
+---+----------------
+ 1 | tajine-émaillé
+ 2 | bol-bleu-de-fès
+ 3 | sac-en-cuir
+(3 lignes)

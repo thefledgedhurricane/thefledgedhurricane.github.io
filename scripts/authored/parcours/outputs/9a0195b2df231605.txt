@@ -1,0 +1,2 @@
+absent.ts ligne 4, TS18048 : 'p.description' is possibly 'undefined'.
+absent.ts ligne 12, TS2532 : Object is possibly 'undefined'.

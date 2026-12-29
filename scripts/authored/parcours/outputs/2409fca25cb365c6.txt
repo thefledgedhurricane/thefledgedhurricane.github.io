@@ -1,0 +1,5 @@
+Seq Scan on visites (actual time=7.706..59.924 rows=40.00 loops=1)
+  Filter: (client_id = 42)
+  Rows Removed by Filter: 199960
+Planning Time: 0.578 ms
+Execution Time: 60.552 ms

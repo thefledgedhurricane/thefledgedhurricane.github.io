@@ -1,0 +1,3 @@
+trop court   : Au moins 10 caractères | saisie gardée : Beau
+réseau coupé : Connexion perdue, réessayez | saisie gardée : Beau tajine, bien emballé
+réussi       : Merci pour votre avis !

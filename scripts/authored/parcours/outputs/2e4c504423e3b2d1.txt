@@ -1,0 +1,1 @@
+paiement.ts ligne 11, TS2322 : Type '{ mode: "virement"; reference: string; }' is not assignable to type 'never'.

@@ -1,0 +1,3 @@
+?page=abc → q=(vide), page=1
+?page=2 → q=(vide), page=2
+?q=sac → q=sac, page=1

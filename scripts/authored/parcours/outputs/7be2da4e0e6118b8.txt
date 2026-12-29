@@ -1,0 +1,4 @@
+parties : 3
+lisible par tous : artisan
+vérifié, client 2
+refusé : ERR_JWS_SIGNATURE_VERIFICATION_FAILED

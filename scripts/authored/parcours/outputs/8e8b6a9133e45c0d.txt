@@ -1,0 +1,10 @@
+nom            |    prix | artisan_id
+---------------+---------+-----------
+Tapis berbère  | 2400.00 |          3
+Sac en cuir    |  450.00 |          2
+Théière gravée |  320.00 |          1
+Coussin tissé  |  220.00 |          3
+(4 lignes)
+ERREUR : new row for relation "produits" violates check constraint "produits_stock_check"
+Index Scan using produits_pkey on produits  (cost=0.15..8.17 rows=1 width=64)
+  Index Cond: (id = 3)

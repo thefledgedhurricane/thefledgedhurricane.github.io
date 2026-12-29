@@ -1,0 +1,4 @@
+nom           |    prix
+--------------+--------
+Tapis berbère | 2400.00
+(1 ligne)

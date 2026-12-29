@@ -1,0 +1,3 @@
+réseau : GET /api/produits?q=tapis
+<p>… résultat(s)</p><p>Chargement…</p>
+<p>1 résultat(s)</p><ul><li>Tapis berbère</li></ul>

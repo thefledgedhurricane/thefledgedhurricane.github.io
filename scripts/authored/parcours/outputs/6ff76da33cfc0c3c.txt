@@ -1,0 +1,9 @@
+BEGIN
+INSERT : 1 ligne
+ERREUR : new row for relation "produits" violates check constraint "produits_stock_check"
+ERREUR : current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+commandes
+---------
+        5
+(1 ligne)

@@ -1,0 +1,5 @@
+nom   | commandes | depense | panier_moyen
+------+-----------+---------+-------------
+Nadia |         2 | 3240.00 |      1620.00
+Omar  |         2 | 1070.00 |       535.00
+(2 lignes)

@@ -1,0 +1,4 @@
+artisan | voisin | ville
+--------+--------+------
+Amina   | Salma  | Fès
+(1 ligne)

@@ -1,0 +1,6 @@
+Aggregate (actual time=35.454..35.551 rows=1.00 loops=1)
+  ->  Seq Scan on visites (actual time=0.353..34.964 rows=250.00 loops=1)
+        Filter: (produit_id = 100)
+        Rows Removed by Filter: 199750
+Planning Time: 0.445 ms
+Execution Time: 35.759 ms

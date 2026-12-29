@@ -1,0 +1,1 @@
+deriver.ts ligne 8, TS2741 : Property 'stock' is missing in type '{ nom: string; prix: number; }' but required in type 'NouveauProduit'.

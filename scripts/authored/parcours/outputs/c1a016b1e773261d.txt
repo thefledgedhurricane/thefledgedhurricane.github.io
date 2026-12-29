@@ -1,0 +1,4 @@
+nom           |   prix | etat
+--------------+--------+---------
+Coussin tissé | 220.00 | en stock
+(1 ligne)

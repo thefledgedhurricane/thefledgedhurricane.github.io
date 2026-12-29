@@ -1,0 +1,1 @@
+ERREUR : column "produits.nom" must appear in the GROUP BY clause or be used in an aggregate function

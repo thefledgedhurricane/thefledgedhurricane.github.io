@@ -1,0 +1,10 @@
+id | passee_le  | livraison_prevue | mois
+---+------------+------------------+-----
+ 3 | 2025-10-05 | 2025-10-12       |   10
+ 4 | 2025-10-18 | 2025-10-25       |   10
+(2 lignes)
+initiale | lettres | lieu
+---------+---------+-----------------
+A        |       5 | Fès, Maroc
+Y        |       7 | Marrakech, Maroc
+(2 lignes)

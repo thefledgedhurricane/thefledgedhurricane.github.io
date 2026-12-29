@@ -1,0 +1,4 @@
+longueur | differents
+---------+-----------
+      36 | true
+(1 ligne)

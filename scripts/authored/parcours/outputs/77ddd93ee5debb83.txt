@@ -1,0 +1,12 @@
+[
+  {
+    id: 1,
+    statut: 'livrée',
+    lignes: [ '4 × Bol bleu de Fès', '2 × Tajine émaillé' ]
+  },
+  {
+    id: 3,
+    statut: 'payée',
+    lignes: [ '2 × Boîte en thuya', '1 × Tapis berbère' ]
+  }
+]

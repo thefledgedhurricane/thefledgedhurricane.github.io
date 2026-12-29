@@ -1,0 +1,6 @@
+passee_le  | nom            | quantite | statut
+-----------+----------------+----------+-----------
+2025-11-01 | Coussin tissé  |        2 | en attente
+2025-11-01 | Tajine émaillé |        1 | en attente
+2025-09-10 | Sac en cuir    |        1 | livrée
+(3 lignes)

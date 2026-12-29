@@ -1,0 +1,7 @@
+nom             |   prix | prix_ttc
+----------------+--------+---------
+Bol bleu de Fès |  60.00 |  72.0000
+Boîte en thuya  | 130.00 | 156.0000
+Babouches       | 150.00 | 180.0000
+Tajine émaillé  | 180.00 | 216.0000
+(4 lignes)

@@ -1,0 +1,5 @@
+nom            | artisan
+---------------+--------
+Théière gravée | Amina
+Babouches      | Youssef
+(2 lignes)

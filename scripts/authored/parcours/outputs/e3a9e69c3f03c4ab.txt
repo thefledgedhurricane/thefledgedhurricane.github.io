@@ -1,0 +1,15 @@
+nom   | inscrit_le
+------+-----------
+Salma | 2025-06-30
+Amina | 2025-01-15
+(2 lignes)
+nom            |   prix | stock
+---------------+--------+------
+Boîte en thuya | 130.00 |    15
+Tajine émaillé | 180.00 |    12
+Coussin tissé  | 220.00 |     9
+(3 lignes)
+nom
+--------------
+Théière gravée
+(1 ligne)

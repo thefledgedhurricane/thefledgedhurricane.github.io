@@ -1,0 +1,5 @@
+nom           |    prix | stock
+--------------+---------+------
+Tapis berbère | 2400.00 |     2
+Coussin tissé |  220.00 |     9
+(2 lignes)

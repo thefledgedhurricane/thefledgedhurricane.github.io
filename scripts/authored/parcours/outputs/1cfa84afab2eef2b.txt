@@ -1,0 +1,12 @@
+GET /categories  →  200
+  cache-control: public, max-age=300
+  etag: W/"1a-bgSzVoecYbEzmA2C1wTfFZ8m99U"
+  ["Poterie","Cuir","Tapis"]
+GET /categories  (copie déjà gardée)  →  200
+  cache-control: public, max-age=300
+  etag: W/"1a-bgSzVoecYbEzmA2C1wTfFZ8m99U"
+  ["Poterie","Cuir","Tapis"]
+GET /mes-commandes  →  200
+  cache-control: private, no-store
+  etag: W/"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w"
+  []

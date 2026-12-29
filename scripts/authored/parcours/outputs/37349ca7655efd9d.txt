@@ -1,0 +1,2 @@
+✓ solide.test.tsx > confirme la commande
+Tests  1 passed (1)

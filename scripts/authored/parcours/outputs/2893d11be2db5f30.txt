@@ -1,0 +1,3 @@
+accepté
+lignes : Le panier est vide
+lignes : Un produit apparaît deux fois

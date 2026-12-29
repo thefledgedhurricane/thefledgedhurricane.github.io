@@ -1,0 +1,7 @@
+POST /commandes  →  201
+  location: /commandes/1
+  {"id":1,"produit":3}
+POST /commandes  (nouvel essai)  →  200
+  {"id":1,"produit":3}
+GET /commandes  →  200
+  {"total":1}

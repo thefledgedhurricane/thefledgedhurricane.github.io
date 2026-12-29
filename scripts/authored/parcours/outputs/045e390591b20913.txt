@@ -1,0 +1,8 @@
+UPDATE : 1 ligne
+stock
+-----
+    0
+(1 ligne)
+stock
+-----
+(0 ligne)

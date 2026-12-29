@@ -1,0 +1,9 @@
+CREATE
+Bitmap Heap Scan on visites (actual time=0.517..1.037 rows=40.00 loops=1)
+  Recheck Cond: (client_id = 42)
+  Heap Blocks: exact=40
+  ->  Bitmap Index Scan on visites_client_idx (actual time=0.112..0.113 rows=40.00 loops=1)
+        Index Cond: (client_id = 42)
+        Index Searches: 1
+Planning Time: 0.759 ms
+Execution Time: 1.336 ms

@@ -1,0 +1,6 @@
+PATCH /produits/4  →  200
+  {"id":4,"prix":95}
+PATCH /produits/4  →  422
+  {"title":"Valeurs refusées","status":422,"erreurs":[{"champ":"prix","message":"Le prix doit être positif"}]}
+PATCH /produits/abc  →  422
+  {"title":"Valeurs refusées","status":422,"erreurs":[{"champ":"id","message":"Un nombre est attendu"}]}

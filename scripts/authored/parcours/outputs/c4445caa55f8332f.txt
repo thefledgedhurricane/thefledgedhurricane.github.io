@@ -1,0 +1,12 @@
+egal | different | est_null
+-----+-----------+---------
+NULL |      NULL | true
+(1 ligne)
+nom
+---
+(0 ligne)
+nom
+-------
+Youssef
+Salma
+(2 lignes)

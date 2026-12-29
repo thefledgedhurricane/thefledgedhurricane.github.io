@@ -1,0 +1,14 @@
+nom     | produit
+--------+---------------
+Amina   | Théière gravée
+Youssef | Sac en cuir
+Khadija | Tapis berbère
+(3 lignes)
+nom     | produit
+--------+---------------
+Amina   | Théière gravée
+Youssef | Sac en cuir
+Khadija | Tapis berbère
+Brahim  | NULL
+Salma   | NULL
+(5 lignes)

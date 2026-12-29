@@ -1,0 +1,4 @@
+"3" → 3
+"" → Un nombre entier est attendu
+"2.5" → Un nombre entier est attendu
+"40" → De 1 à 10 pièces

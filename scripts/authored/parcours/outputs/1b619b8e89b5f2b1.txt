@@ -1,0 +1,2 @@
+POST /essai/42?page=2  →  200
+  {"params":{"id":"42"},"query":{"page":"2"},"body":{"nom":"Vase","prix":90}}

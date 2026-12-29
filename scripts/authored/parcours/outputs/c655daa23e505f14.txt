@@ -1,0 +1,8 @@
+POST /connexion  (essai 1)  →  401
+  Unauthorized
+POST /connexion  (essai 2)  →  401
+  Unauthorized
+POST /connexion  (essai 3)  →  401
+  Unauthorized
+POST /connexion  (essai 4)  →  429
+  {"title":"Trop d'essais, attendez un peu"}

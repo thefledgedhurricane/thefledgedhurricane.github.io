@@ -1,0 +1,12 @@
+artisan | produit
+--------+----------------
+Amina   | Tajine émaillé
+Amina   | Bol bleu de Fès
+Amina   | Théière gravée
+Youssef | Sac en cuir
+Youssef | Babouches
+Khadija | Tapis berbère
+Khadija | Coussin tissé
+Brahim  | Boîte en thuya
+Salma   | NULL
+(9 lignes)

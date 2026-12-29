@@ -1,0 +1,2 @@
+prix : 60.00 | type réel : string
+avec 10 dirhams de port : 60.0010

@@ -17,6 +17,7 @@ from pathlib import Path
 STORE = Path(__file__).resolve().parent / "heights.json"
 GAP = 20         # espace entre deux blocs (.s-body)
 SQUEEZE = 1.1    # le lecteur réduit une diapositive un peu trop pleine ; au-delà, on coupe
+TIGHT = 1.28     # réduction acceptée pour éviter une diapositive presque vide
 CODE_LINES = 25  # lignes de code au plus par diapositive
 # Le cadre .panel coupe déjà ce qui dépasse : .s-body doit rester visible quand le lecteur le réduit.
 FIT_CSS = "<style>.s-body { overflow: visible; } .s-body > * { flex-shrink: 0; }</style>"
@@ -121,25 +122,45 @@ def _renumber(html):
     return html, steps[-1] - low
 
 
+def _cut(us, H, limit):
+    """Coupe en pages d’au plus `limit` pixels ; rend les pages et leur hauteur."""
+    pages, cur, used = [], [], 0
+    for i, u in enumerate(us):
+        h = H[key(u)]
+        # Une phrase d’introduction ou une légende ne reste pas séparée de son bloc.
+        follow = H[key(us[i + 1])] if u.startswith('<p class="lead"') and i + 1 < len(us) else 0
+        tail = u.startswith('<p class="cap"')
+        if cur and used + GAP + h + (GAP + follow if follow else 0) > limit * (1.08 if tail else 1):
+            pages.append((cur, used))
+            cur, used = [], 0
+        used += h + (GAP if cur else 0)
+        cur.append(u)
+    return pages + [(cur, used)]
+
+
+def _pages(us, H):
+    """Le moins de diapositives possible, sans en laisser une presque vide, et de hauteurs proches."""
+    avail = H["avail"]
+    best = _cut(us, H, avail * SQUEEZE)
+    if len(best) > 1 and min(h for _, h in best) < avail * .4:
+        tight = _cut(us, H, avail * TIGHT)
+        if len(tight) < len(best):
+            best = tight
+    if len(best) > 1:  # à nombre de pages égal, la limite la plus basse équilibre les hauteurs
+        for k in range(50, int(SQUEEZE * 100), 5):
+            even = _cut(us, H, avail * k / 100)
+            if len(even) == len(best) and max(h for _, h in even) <= max(max(h for _, h in best), avail * SQUEEZE):
+                return [p for p, _ in even]
+    return [p for p, _ in best]
+
+
 def paginate(blocks, H):
-    limit, out = H["avail"] * SQUEEZE, []
+    out = []
     for b in blocks:
         if b["kind"] != "section":
             out.append(b)
             continue
-        pages, cur, used = [], [], 0
-        us = units(b["html"])
-        for i, u in enumerate(us):
-            h = H[key(u)]
-            # Une phrase d’introduction ou une légende ne reste pas séparée de son bloc.
-            follow = H[key(us[i + 1])] if u.startswith('<p class="lead"') and i + 1 < len(us) else 0
-            tail = u.startswith('<p class="cap"')
-            if cur and used + GAP + h + (GAP + follow if follow else 0) > limit * (1.08 if tail else 1):
-                pages.append(cur)
-                cur, used = [], 0
-            cur.append(u)
-            used += h + (GAP if used else 0)
-        pages.append(cur)
+        pages = _pages(units(b["html"]), H)
         for i, p in enumerate(pages, 1):
             html, steps = _renumber("".join(p))
             out.append({**b, "html": html, "steps": steps, "notes": b["notes"] if i == 1 else "",

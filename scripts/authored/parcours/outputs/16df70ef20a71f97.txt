@@ -1,0 +1,4 @@
+id | statut | nom            | quantite
+---+--------+----------------+---------
+ 3 | payée  | Boîte en thuya |        2
+(1 ligne)

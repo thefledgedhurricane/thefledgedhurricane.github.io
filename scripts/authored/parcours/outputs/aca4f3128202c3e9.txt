@@ -1,0 +1,8 @@
+CREATE
+Limit (actual rows=10.00 loops=1)
+  ->  Index Scan using visites_client_date_idx on visites (actual rows=10.00 loops=1)
+        Index Cond: (client_id = 42)
+        Index Searches: 1
+Aggregate
+  ->  Seq Scan on visites
+        Filter: (vue_le = '2025-03-01 00:00:00+00'::timestamp with time zone)
