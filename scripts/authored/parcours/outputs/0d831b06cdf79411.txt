@@ -1,0 +1,4 @@
+seuil trouvé sur la validation : 0.18   (théorie : 0.11)
+gain sur le test, seuil 0,50      :  23100 DH
+gain sur le test, seuil théorique :  29020 DH
+gain sur le test, seuil trouvé    :  29180 DH

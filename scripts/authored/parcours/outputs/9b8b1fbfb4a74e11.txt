@@ -1,0 +1,2 @@
+dense         12010 paramètres   test 0.972   test décalé 0.468
+convolution   14378 paramètres   test 0.976   test décalé 0.833

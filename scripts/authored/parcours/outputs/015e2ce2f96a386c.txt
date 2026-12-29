@@ -1,0 +1,5 @@
+taille : (3, 4)  type : torch.float32
+moyenne par colonne : [4.0, 5.0, 6.0, 7.0]
+diffusion (3,4) + (4,) : [10.0, 21.0, 32.0, 43.0]
+produit (3,4) @ (4,2)  : (3, 2)
+images : (32, 2352)

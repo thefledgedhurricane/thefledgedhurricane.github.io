@@ -1,0 +1,2 @@
+plis aléatoires : 0.93
+plis par patient: 0.5

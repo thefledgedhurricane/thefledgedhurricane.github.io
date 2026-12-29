@@ -1,0 +1,978 @@
+{
+ "c01-vecteurs-normes-similarite": [
+  {
+   "id": "c01-vecteurs-normes-similarite-q1",
+   "question": "Quelle est la norme L2 du vecteur (6 ; 8) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "14"
+    },
+    {
+     "id": "C",
+     "text": "48"
+    },
+    {
+     "id": "D",
+     "text": "100"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "√(36 + 64) = √100 = 10. La norme L1 vaudrait 14."
+  },
+  {
+   "id": "c01-vecteurs-normes-similarite-q2",
+   "question": "Deux vecteurs non nuls ont un produit scalaire égal à 0. Que peut-on dire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’un des deux est nul"
+    },
+    {
+     "id": "B",
+     "text": "Ils sont orthogonaux"
+    },
+    {
+     "id": "C",
+     "text": "Ils sont opposés"
+    },
+    {
+     "id": "D",
+     "text": "Ils sont égaux"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le cosinus de leur angle est nul : l’angle vaut 90°."
+  },
+  {
+   "id": "c01-vecteurs-normes-similarite-q3",
+   "question": "Que devient cos(u, v) si l’on remplace v par 10 v ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il devient égal à 1"
+    },
+    {
+     "id": "B",
+     "text": "Il est multiplié par 10"
+    },
+    {
+     "id": "C",
+     "text": "Il ne change pas"
+    },
+    {
+     "id": "D",
+     "text": "Il est divisé par 10"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le facteur 10 apparaît au numérateur et au dénominateur : il se simplifie."
+  },
+  {
+   "id": "c01-vecteurs-normes-similarite-q4",
+   "question": "Pourquoi met-on les variables à l’échelle avant de calculer des distances ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour qu’une variable aux grandes valeurs ne domine pas les autres"
+    },
+    {
+     "id": "B",
+     "text": "Parce que NumPy l’exige"
+    },
+    {
+     "id": "C",
+     "text": "Pour réduire le nombre de variables"
+    },
+    {
+     "id": "D",
+     "text": "Pour rendre les distances négatives"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une variable en grands nombres pèse davantage dans la somme des carrés, sans être plus importante."
+  },
+  {
+   "id": "c01-vecteurs-normes-similarite-q5",
+   "question": "Avec w = (2 ; −1), b = 3 et x = (4 ; 5), que vaut w · x + b ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "6"
+    },
+    {
+     "id": "C",
+     "text": "16"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "2×4 − 1×5 + 3 = 8 − 5 + 3 = 6."
+  }
+ ],
+ "c02-matrices-transformations": [
+  {
+   "id": "c02-matrices-transformations-q1",
+   "question": "Quelle est la taille du produit d’une matrice 5 × 3 par une matrice 3 × 2 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 × 2"
+    },
+    {
+     "id": "B",
+     "text": "3 × 3"
+    },
+    {
+     "id": "C",
+     "text": "Le produit est impossible"
+    },
+    {
+     "id": "D",
+     "text": "2 × 5"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les dimensions intérieures (3) coïncident ; restent les dimensions extérieures."
+  },
+  {
+   "id": "c02-matrices-transformations-q2",
+   "question": "Que représente la première colonne d’une matrice 2 × 2 vue comme transformation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’image du vecteur (1 ; 0)"
+    },
+    {
+     "id": "B",
+     "text": "La longueur du premier axe"
+    },
+    {
+     "id": "C",
+     "text": "Le déterminant"
+    },
+    {
+     "id": "D",
+     "text": "Le point fixe"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Multiplier la matrice par (1 ; 0) extrait sa première colonne."
+  },
+  {
+   "id": "c02-matrices-transformations-q3",
+   "question": "Que vaut le déterminant de la matrice (2 4 ; 1 2) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "4"
+    },
+    {
+     "id": "C",
+     "text": "−8"
+    },
+    {
+     "id": "D",
+     "text": "8"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "2×2 − 4×1 = 0 : les colonnes sont proportionnelles, la matrice n’est pas inversible."
+  },
+  {
+   "id": "c02-matrices-transformations-q4",
+   "question": "À quoi est égale la transposée de AB ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "BA"
+    },
+    {
+     "id": "B",
+     "text": "AᵀBᵀ"
+    },
+    {
+     "id": "C",
+     "text": "BᵀAᵀ"
+    },
+    {
+     "id": "D",
+     "text": "AB"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La transposition inverse l’ordre des facteurs."
+  },
+  {
+   "id": "c02-matrices-transformations-q5",
+   "question": "Dans une matrice de données X de taille 1000 × 12, que représente 12 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de prédictions"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre de caractéristiques"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre d’exemples"
+    },
+    {
+     "id": "D",
+     "text": "Le nombre de classes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Par convention, une ligne par exemple et une colonne par caractéristique."
+  }
+ ],
+ "c03-valeurs-propres-svd": [
+  {
+   "id": "c03-valeurs-propres-svd-q1",
+   "question": "Que signifie Av = 4v pour un vecteur v non nul ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "v est un vecteur propre de valeur propre 4"
+    },
+    {
+     "id": "B",
+     "text": "A est la matrice identité"
+    },
+    {
+     "id": "C",
+     "text": "Le déterminant de A vaut 4"
+    },
+    {
+     "id": "D",
+     "text": "v est tourné de 4 degrés"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La matrice multiplie v par 4 sans changer sa droite."
+  },
+  {
+   "id": "c03-valeurs-propres-svd-q2",
+   "question": "Les valeurs propres d’une matrice 2 × 2 sont 6 et 1. Que valent sa trace et son déterminant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 et 6"
+    },
+    {
+     "id": "B",
+     "text": "6 et 7"
+    },
+    {
+     "id": "C",
+     "text": "7 et 6"
+    },
+    {
+     "id": "D",
+     "text": "7 et 1"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Trace = somme = 7 ; déterminant = produit = 6."
+  },
+  {
+   "id": "c03-valeurs-propres-svd-q3",
+   "question": "Que représente la plus grande valeur propre de la matrice de covariance ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La variance le long du premier axe principal"
+    },
+    {
+     "id": "B",
+     "text": "La moyenne des données"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre de variables"
+    },
+    {
+     "id": "D",
+     "text": "L’erreur de reconstruction"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Chaque valeur propre est la variance des données projetées sur l’axe correspondant."
+  },
+  {
+   "id": "c03-valeurs-propres-svd-q4",
+   "question": "Pourquoi standardiser avant une ACP sur des variables en mètres et en dirhams ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour rendre la matrice inversible"
+    },
+    {
+     "id": "B",
+     "text": "Pour supprimer la moyenne de la cible"
+    },
+    {
+     "id": "C",
+     "text": "Pour accélérer le calcul"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter que la variable aux plus grandes valeurs ne dicte les axes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’ACP cherche la variance maximale, et la variance dépend des unités."
+  },
+  {
+   "id": "c03-valeurs-propres-svd-q5",
+   "question": "À quelles matrices s’applique la SVD ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seulement aux matrices inversibles"
+    },
+    {
+     "id": "B",
+     "text": "Seulement aux matrices symétriques"
+    },
+    {
+     "id": "C",
+     "text": "À toutes les matrices réelles"
+    },
+    {
+     "id": "D",
+     "text": "Seulement aux matrices carrées"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Contrairement à la diagonalisation, elle existe toujours, même pour une matrice rectangulaire."
+  }
+ ],
+ "c04-derivees-gradient": [
+  {
+   "id": "c04-derivees-gradient-q1",
+   "question": "Quelle est la dérivée de f(x) = 5x³ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "15x²"
+    },
+    {
+     "id": "B",
+     "text": "15x³"
+    },
+    {
+     "id": "C",
+     "text": "3x²"
+    },
+    {
+     "id": "D",
+     "text": "5x²"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On multiplie par l’exposant et on le diminue de 1 : 5 × 3 × x²."
+  },
+  {
+   "id": "c04-derivees-gradient-q2",
+   "question": "Quelle est la valeur maximale de la dérivée de la sigmoïde ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle n’a pas de maximum"
+    },
+    {
+     "id": "B",
+     "text": "0,5"
+    },
+    {
+     "id": "C",
+     "text": "1"
+    },
+    {
+     "id": "D",
+     "text": "0,25"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle vaut σ(1 − σ), maximal pour σ = 0,5, donc 0,25."
+  },
+  {
+   "id": "c04-derivees-gradient-q3",
+   "question": "Pour f(x ; y) = xy², que vaut ∂f/∂y ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "x"
+    },
+    {
+     "id": "B",
+     "text": "2y"
+    },
+    {
+     "id": "C",
+     "text": "y²"
+    },
+    {
+     "id": "D",
+     "text": "2xy"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "x est traité comme une constante : la dérivée de y² est 2y."
+  },
+  {
+   "id": "c04-derivees-gradient-q4",
+   "question": "Dans quelle direction pointe le gradient ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vers l’origine"
+    },
+    {
+     "id": "B",
+     "text": "Vers la plus forte augmentation locale"
+    },
+    {
+     "id": "C",
+     "text": "Le long de la ligne de niveau"
+    },
+    {
+     "id": "D",
+     "text": "Vers le minimum exact"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est une information locale : son opposé donne la descente la plus rapide au départ du point."
+  },
+  {
+   "id": "c04-derivees-gradient-q5",
+   "question": "À quoi servent les différences finies ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À vérifier un gradient calculé par une formule"
+    },
+    {
+     "id": "B",
+     "text": "À normaliser les données"
+    },
+    {
+     "id": "C",
+     "text": "À entraîner de grands réseaux plus vite"
+    },
+    {
+     "id": "D",
+     "text": "À choisir le nombre de couches"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elles sont simples et fiables, mais trop coûteuses quand il y a beaucoup de paramètres."
+  }
+ ],
+ "c05-regle-chaine-descente-gradient": [
+  {
+   "id": "c05-regle-chaine-descente-gradient-q1",
+   "question": "Quelle est la dérivée de (2x − 5)² ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2(2x − 5)"
+    },
+    {
+     "id": "B",
+     "text": "4x"
+    },
+    {
+     "id": "C",
+     "text": "(2x − 5)"
+    },
+    {
+     "id": "D",
+     "text": "4(2x − 5)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "2u × u′ avec u′ = 2, soit 4(2x − 5)."
+  },
+  {
+   "id": "c05-regle-chaine-descente-gradient-q2",
+   "question": "Avec J(w) = w², w = 5 et η = 0,1, que vaut w après un pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "6"
+    },
+    {
+     "id": "D",
+     "text": "4,5"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La pente vaut 10 ; 5 − 0,1 × 10 = 4."
+  },
+  {
+   "id": "c05-regle-chaine-descente-gradient-q3",
+   "question": "L’erreur baisse, mais extrêmement lentement. Quelle est la première hypothèse ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Taux d’apprentissage trop petit"
+    },
+    {
+     "id": "B",
+     "text": "Fonction convexe"
+    },
+    {
+     "id": "C",
+     "text": "Taux d’apprentissage trop grand"
+    },
+    {
+     "id": "D",
+     "text": "Trop de données"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Des pas trop courts progressent dans la bonne direction, mais lentement."
+  },
+  {
+   "id": "c05-regle-chaine-descente-gradient-q4",
+   "question": "Avec 6 000 exemples et des mini-lots de 60, combien de pas compte une époque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "60"
+    },
+    {
+     "id": "B",
+     "text": "100"
+    },
+    {
+     "id": "C",
+     "text": "6 000"
+    },
+    {
+     "id": "D",
+     "text": "360"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "6 000 / 60 = 100 pas."
+  },
+  {
+   "id": "c05-regle-chaine-descente-gradient-q5",
+   "question": "Que garantit la convexité d’une fonction d’erreur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que tout minimum local est global"
+    },
+    {
+     "id": "B",
+     "text": "Que n’importe quel η convient"
+    },
+    {
+     "id": "C",
+     "text": "Un seul pas suffit"
+    },
+    {
+     "id": "D",
+     "text": "Une erreur finale nulle"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle n’empêche ni une erreur finale positive, ni une divergence si η est trop grand."
+  }
+ ],
+ "c06-probabilites-bayes": [
+  {
+   "id": "c06-probabilites-bayes-q1",
+   "question": "Sur 200 e-mails, 50 sont des spams et 30 de ces spams contiennent un lien. Que vaut P(lien | spam) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,60"
+    },
+    {
+     "id": "B",
+     "text": "0,15"
+    },
+    {
+     "id": "C",
+     "text": "0,30"
+    },
+    {
+     "id": "D",
+     "text": "0,25"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On se limite aux 50 spams : 30 / 50 = 0,60."
+  },
+  {
+   "id": "c06-probabilites-bayes-q2",
+   "question": "Pourquoi un test fiable peut-il donner surtout de faux positifs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que P(A|B) = P(B|A)"
+    },
+    {
+     "id": "B",
+     "text": "Parce que le test est mal programmé"
+    },
+    {
+     "id": "C",
+     "text": "Parce que l’événement recherché est rare"
+    },
+    {
+     "id": "D",
+     "text": "Parce que la variance est nulle"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un petit taux d’erreur appliqué à un très grand groupe produit beaucoup de fausses alertes."
+  },
+  {
+   "id": "c06-probabilites-bayes-q3",
+   "question": "X vaut 0 ou 10 avec la même probabilité. Que valent l’espérance et l’écart-type ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0 et 10"
+    },
+    {
+     "id": "B",
+     "text": "5 et 5"
+    },
+    {
+     "id": "C",
+     "text": "10 et 5"
+    },
+    {
+     "id": "D",
+     "text": "5 et 25"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La moyenne est 5 et les deux valeurs sont à distance 5 ; la variance vaut 25."
+  },
+  {
+   "id": "c06-probabilites-bayes-q4",
+   "question": "Dans une loi normale, quelle part des valeurs est à moins de deux écarts-types de la moyenne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "50 %"
+    },
+    {
+     "id": "B",
+     "text": "100 %"
+    },
+    {
+     "id": "C",
+     "text": "95 %"
+    },
+    {
+     "id": "D",
+     "text": "68 %"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Environ 95 % ; à un écart-type, environ 68 %."
+  },
+  {
+   "id": "c06-probabilites-bayes-q5",
+   "question": "Que devient la variance si l’on multiplie une variable par 3 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle est multipliée par 3"
+    },
+    {
+     "id": "B",
+     "text": "Elle est divisée par 3"
+    },
+    {
+     "id": "C",
+     "text": "Elle ne change pas"
+    },
+    {
+     "id": "D",
+     "text": "Elle est multipliée par 9"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Var(aX) = a² Var(X)."
+  }
+ ],
+ "c07-estimation-vraisemblance": [
+  {
+   "id": "c07-estimation-vraisemblance-q1",
+   "question": "Pour diviser par 3 la largeur d’un intervalle de confiance, il faut multiplier la taille de l’échantillon par…",
+   "options": [
+    {
+     "id": "A",
+     "text": "9"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "27"
+    },
+    {
+     "id": "D",
+     "text": "6"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La marge est proportionnelle à 1/√n : il faut n multiplié par 3² = 9."
+  },
+  {
+   "id": "c07-estimation-vraisemblance-q2",
+   "question": "On observe 12 succès sur 40 essais. Quelle est l’estimation du maximum de vraisemblance ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,40"
+    },
+    {
+     "id": "B",
+     "text": "0,12"
+    },
+    {
+     "id": "C",
+     "text": "0,50"
+    },
+    {
+     "id": "D",
+     "text": "0,30"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Pour une loi de Bernoulli, c’est la proportion observée : 12 / 40."
+  },
+  {
+   "id": "c07-estimation-vraisemblance-q3",
+   "question": "Pourquoi maximise-t-on le logarithme de la vraisemblance ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour changer un produit en somme et éviter les nombres minuscules"
+    },
+    {
+     "id": "B",
+     "text": "Pour supprimer le biais"
+    },
+    {
+     "id": "C",
+     "text": "Pour déplacer le maximum"
+    },
+    {
+     "id": "D",
+     "text": "Pour rendre les probabilités négatives"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le logarithme est croissant : le maximum reste au même endroit."
+  },
+  {
+   "id": "c07-estimation-vraisemblance-q4",
+   "question": "Quelle hypothèse conduit à l’erreur quadratique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des variables indépendantes"
+    },
+    {
+     "id": "B",
+     "text": "Une cible binaire"
+    },
+    {
+     "id": "C",
+     "text": "Des classes équilibrées"
+    },
+    {
+     "id": "D",
+     "text": "Un bruit normal de variance constante"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La log-vraisemblance d’une loi normale contient le carré de l’écart à la moyenne."
+  },
+  {
+   "id": "c07-estimation-vraisemblance-q5",
+   "question": "Pourquoi divise-t-on par n − 1 dans la variance d’un échantillon ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour retirer le premier exemple"
+    },
+    {
+     "id": "B",
+     "text": "Par convention, sans effet"
+    },
+    {
+     "id": "C",
+     "text": "Pour corriger le biais dû à l’usage de la moyenne de l’échantillon"
+    },
+    {
+     "id": "D",
+     "text": "Pour réduire la variance"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les écarts à x̄ sont en moyenne trop petits ; n − 1 compense."
+  }
+ ],
+ "c08-entropie-information": [
+  {
+   "id": "c08-entropie-information-q1",
+   "question": "Combien de bits d’information apporte un événement de probabilité 1/16 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "8"
+    },
+    {
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "id": "C",
+     "text": "16"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "−log₂(1/16) = 4."
+  },
+  {
+   "id": "c08-entropie-information-q2",
+   "question": "Quelle distribution sur 4 issues a la plus grande entropie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(1 ; 0 ; 0 ; 0)"
+    },
+    {
+     "id": "B",
+     "text": "(0,5 ; 0,5 ; 0 ; 0)"
+    },
+    {
+     "id": "C",
+     "text": "(0,7 ; 0,1 ; 0,1 ; 0,1)"
+    },
+    {
+     "id": "D",
+     "text": "(0,25 ; 0,25 ; 0,25 ; 0,25)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’entropie est maximale quand toutes les issues sont également probables."
+  },
+  {
+   "id": "c08-entropie-information-q3",
+   "question": "La bonne classe reçoit une probabilité de 0,5. Quel est le coût en nats ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,5"
+    },
+    {
+     "id": "B",
+     "text": "1"
+    },
+    {
+     "id": "C",
+     "text": "0,693"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "−ln 0,5 = ln 2 ≈ 0,693."
+  },
+  {
+   "id": "c08-entropie-information-q4",
+   "question": "Quelle affirmation sur la divergence KL est juste ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle est symétrique"
+    },
+    {
+     "id": "B",
+     "text": "Elle peut être négative"
+    },
+    {
+     "id": "C",
+     "text": "Elle est nulle seulement si les deux lois sont égales"
+    },
+    {
+     "id": "D",
+     "text": "Elle vaut toujours moins de 1"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Elle est positive ou nulle, non symétrique et peut être infinie."
+  },
+  {
+   "id": "c08-entropie-information-q5",
+   "question": "Un modèle de langage a une perplexité de 50. Comment l’interpréter ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il se trompe 50 % du temps"
+    },
+    {
+     "id": "B",
+     "text": "Il connaît 50 mots"
+    },
+    {
+     "id": "C",
+     "text": "Son entropie croisée vaut 50"
+    },
+    {
+     "id": "D",
+     "text": "Il hésite en moyenne comme entre 50 tokens équiprobables"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La perplexité est l’exponentielle de l’entropie croisée moyenne ; plus elle est basse, mieux c’est."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ia-machine-learning",
+  "title": "Intelligence artificielle et machine learning",
+  "subtitle": "Des fondations mathématiques au deep learning",
+  "description": "Un chemin complet pour comprendre les modèles d’IA et savoir les construire : Python, les mathématiques utiles, les algorithmes d’apprentissage, la conduite d’un projet, puis les réseaux de neurones jusqu’aux transformers. Chaque étape est un cours que l’on peut aussi suivre seul.",
+  "level": "Débutant à avancé",
+  "outcomes": [
+    "Lire et vérifier les formules d’un modèle, à la main puis avec NumPy",
+    "Choisir, entraîner et évaluer un algorithme d’apprentissage",
+    "Conduire un projet de machine learning sans fuite de données",
+    "Construire et entraîner des réseaux de neurones avec PyTorch",
+    "Expliquer comment fonctionnent un transformer et un modèle de langage"
+  ],
+  "stages": [
+    { "title": "Les outils", "goal": "Programmer en Python et manipuler des tableaux avec NumPy et pandas.", "course": "python" },
+    { "title": "Les fondations mathématiques", "goal": "Comprendre les vecteurs, le gradient et les probabilités qui sont derrière chaque modèle.", "course": "mathematiques-pour-ia" },
+    { "title": "Les algorithmes d’apprentissage", "goal": "Étudier les modèles classiques, de la régression linéaire au clustering.", "course": "intelligence-artificielle", "from": 7, "to": 14 },
+    { "title": "Les projets de machine learning", "goal": "Passer de l’algorithme au projet : données, validation, réglage et mise en service.", "course": "machine-learning-pratique" },
+    { "title": "Le deep learning", "goal": "Construire des réseaux de neurones, des perceptrons aux transformers.", "course": "deep-learning" }
+  ]
+}

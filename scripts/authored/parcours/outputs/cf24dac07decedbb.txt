@@ -1,0 +1,3 @@
+cos(chat, chien) = 0.99
+cos(voiture, camion) = 1.00
+cos(chat, camion) = -0.00

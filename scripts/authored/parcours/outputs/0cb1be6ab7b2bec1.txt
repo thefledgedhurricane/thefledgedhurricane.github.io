@@ -1,0 +1,4 @@
+valeurs propres : [1. 3.]
+valeurs singulières : [13.08  7.01  1.55  1.14]
+erreur maximale au rang 2 : 0.7
+énergie gardée : 0.984

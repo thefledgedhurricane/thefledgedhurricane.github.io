@@ -1,0 +1,3 @@
+même loi          : 0.003
+moyenne +10 DH    : 0.038
+moyenne +40 DH    : 0.603

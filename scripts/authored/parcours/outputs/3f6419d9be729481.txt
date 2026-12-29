@@ -1,0 +1,2 @@
+d'origine    85002 poids   normal 0.97   couché 0.10
+avec LoRA     4392 poids   normal 0.60   couché 0.91

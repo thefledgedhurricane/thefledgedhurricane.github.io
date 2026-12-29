@@ -1,0 +1,1100 @@
+{
+ "c01-du-neurone-au-reseau": [
+  {
+   "id": "c01-du-neurone-au-reseau-q1",
+   "question": "Combien de paramètres a une couche dense de 10 entrées et 5 neurones ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "15"
+    },
+    {
+     "id": "B",
+     "text": "60"
+    },
+    {
+     "id": "C",
+     "text": "55"
+    },
+    {
+     "id": "D",
+     "text": "50"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "10 × 5 poids + 5 biais = 55."
+  },
+  {
+   "id": "c01-du-neurone-au-reseau-q2",
+   "question": "Pourquoi un neurone seul ne résout-il pas le XOR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La sigmoïde est trop lente"
+    },
+    {
+     "id": "B",
+     "text": "Il ne peut pas recevoir deux entrées"
+    },
+    {
+     "id": "C",
+     "text": "Sa frontière est une droite"
+    },
+    {
+     "id": "D",
+     "text": "Il a trop de paramètres"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Aucune droite ne sépare les deux classes du XOR."
+  },
+  {
+   "id": "c01-du-neurone-au-reseau-q3",
+   "question": "Quelle activation choisir par défaut dans les couches cachées d’un réseau dense ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ReLU"
+    },
+    {
+     "id": "B",
+     "text": "Sigmoïde"
+    },
+    {
+     "id": "C",
+     "text": "Softmax"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Son calcul est simple et son gradient vaut 1 pour les valeurs positives."
+  },
+  {
+   "id": "c01-du-neurone-au-reseau-q4",
+   "question": "Quelle sortie pour classer une photo dans une seule classe parmi 20 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 neurones avec ReLU"
+    },
+    {
+     "id": "B",
+     "text": "1 neurone linéaire"
+    },
+    {
+     "id": "C",
+     "text": "1 neurone avec sigmoïde"
+    },
+    {
+     "id": "D",
+     "text": "20 neurones avec softmax"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Softmax donne 20 probabilités de somme 1."
+  },
+  {
+   "id": "c01-du-neurone-au-reseau-q5",
+   "question": "Que garantit le théorème d’approximation universelle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que l’entraînement trouvera toujours la solution"
+    },
+    {
+     "id": "B",
+     "text": "Qu’un réseau assez large peut approcher une fonction continue sur un domaine borné"
+    },
+    {
+     "id": "C",
+     "text": "Que la profondeur est inutile"
+    },
+    {
+     "id": "D",
+     "text": "Qu’un réseau ne sur-apprend jamais"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il parle d’existence, pas d’apprentissage ni de taille raisonnable."
+  }
+ ],
+ "c02-retropropagation": [
+  {
+   "id": "c02-retropropagation-q1",
+   "question": "Quel est l’avantage de la rétropropagation sur les différences finies ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle ne demande pas de dérivées"
+    },
+    {
+     "id": "B",
+     "text": "Elle donne tous les gradients pour quelques fois le coût d’un passage avant"
+    },
+    {
+     "id": "C",
+     "text": "Elle supprime le sur-apprentissage"
+    },
+    {
+     "id": "D",
+     "text": "Elle trouve le minimum global"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les différences finies demandent des passages supplémentaires pour chaque poids."
+  },
+  {
+   "id": "c02-retropropagation-q2",
+   "question": "Dans f = a × b avec a = 5 et b = −2, le gradient reçu vaut 3. Quel gradient va vers a ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "−2"
+    },
+    {
+     "id": "B",
+     "text": "15"
+    },
+    {
+     "id": "C",
+     "text": "−6"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On multiplie par l’autre entrée : 3 × (−2) = −6."
+  },
+  {
+   "id": "c02-retropropagation-q3",
+   "question": "Une valeur est utilisée à deux endroits du graphe. Que fait-on de ses gradients ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On prend leur moyenne"
+    },
+    {
+     "id": "B",
+     "text": "On garde le plus grand"
+    },
+    {
+     "id": "C",
+     "text": "On les additionne"
+    },
+    {
+     "id": "D",
+     "text": "On les multiplie"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est la règle de la chaîne à plusieurs chemins."
+  },
+  {
+   "id": "c02-retropropagation-q4",
+   "question": "Softmax donne (0,7 ; 0,2 ; 0,1) et la bonne classe est la première. Quel est le gradient par rapport aux scores ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(0,3 ; 0,2 ; 0,1)"
+    },
+    {
+     "id": "B",
+     "text": "(0,7 ; 0,2 ; 0,1)"
+    },
+    {
+     "id": "C",
+     "text": "(1 ; 0 ; 0)"
+    },
+    {
+     "id": "D",
+     "text": "(−0,3 ; 0,2 ; 0,1)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Probabilités − réponses = (0,7 − 1 ; 0,2 ; 0,1)."
+  },
+  {
+   "id": "c02-retropropagation-q5",
+   "question": "Un réseau n’arrive pas à apprendre 20 exemples par cœur. Que soupçonner ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur dans le code ou un mauvais réglage"
+    },
+    {
+     "id": "B",
+     "text": "Une régularisation trop faible"
+    },
+    {
+     "id": "C",
+     "text": "Une fuite de données"
+    },
+    {
+     "id": "D",
+     "text": "Un manque de données"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sur 20 exemples, un réseau correct doit pouvoir atteindre une erreur presque nulle."
+  }
+ ],
+ "c03-entrainer-un-reseau": [
+  {
+   "id": "c03-entrainer-un-reseau-q1",
+   "question": "Quelle initialisation convient à des couches ReLU ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Variance égale à 100"
+    },
+    {
+     "id": "B",
+     "text": "Tous les poids à 0"
+    },
+    {
+     "id": "C",
+     "text": "He : variance 2 / nombre d’entrées"
+    },
+    {
+     "id": "D",
+     "text": "Tous les poids à 1"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le facteur 2 compense la moitié des signaux annulés par ReLU."
+  },
+  {
+   "id": "c03-entrainer-un-reseau-q2",
+   "question": "Que fait le dropout pendant la prédiction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il éteint la moitié des neurones"
+    },
+    {
+     "id": "B",
+     "text": "Rien : tous les neurones sont actifs"
+    },
+    {
+     "id": "C",
+     "text": "Il supprime les biais"
+    },
+    {
+     "id": "D",
+     "text": "Il double le taux d’apprentissage"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il n’agit qu’à l’entraînement."
+  },
+  {
+   "id": "c03-entrainer-un-reseau-q3",
+   "question": "Qu’apporte Adam par rapport à SGD ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une absence de taux d’apprentissage"
+    },
+    {
+     "id": "B",
+     "text": "La garantie du minimum global"
+    },
+    {
+     "id": "C",
+     "text": "Un pas adapté à chaque paramètre"
+    },
+    {
+     "id": "D",
+     "text": "Un réseau plus petit"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il divise par une estimation de l’amplitude récente de chaque gradient."
+  },
+  {
+   "id": "c03-entrainer-un-reseau-q4",
+   "question": "Pourquoi une connexion résiduelle aide-t-elle un réseau profond ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle supprime les poids"
+    },
+    {
+     "id": "B",
+     "text": "Elle réduit le nombre de données"
+    },
+    {
+     "id": "C",
+     "text": "Elle remplace l’activation"
+    },
+    {
+     "id": "D",
+     "text": "Elle offre au gradient un chemin direct"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La dérivée de h + F(h) contient toujours le terme 1."
+  },
+  {
+   "id": "c03-entrainer-un-reseau-q5",
+   "question": "Quelle normalisation ne dépend pas des autres exemples du lot ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "LayerNorm"
+    },
+    {
+     "id": "B",
+     "text": "Les deux"
+    },
+    {
+     "id": "C",
+     "text": "Aucune"
+    },
+    {
+     "id": "D",
+     "text": "BatchNorm"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "LayerNorm utilise seulement les valeurs de l’exemple lui-même."
+  }
+ ],
+ "c04-pytorch": [
+  {
+   "id": "c04-pytorch-q1",
+   "question": "Pourquoi appeler zero_grad() à chaque pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour réinitialiser les poids"
+    },
+    {
+     "id": "B",
+     "text": "Pour passer en mode évaluation"
+    },
+    {
+     "id": "C",
+     "text": "Parce que PyTorch additionne les gradients successifs"
+    },
+    {
+     "id": "D",
+     "text": "Pour vider le lot"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans remise à zéro, le pas utiliserait aussi les gradients des lots précédents."
+  },
+  {
+   "id": "c04-pytorch-q2",
+   "question": "Que doit recevoir nn.CrossEntropyLoss ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des probabilités après softmax"
+    },
+    {
+     "id": "B",
+     "text": "Des valeurs entre −1 et 1"
+    },
+    {
+     "id": "C",
+     "text": "Des scores bruts"
+    },
+    {
+     "id": "D",
+     "text": "Des classes prédites"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Elle applique elle-même log-softmax, de façon numériquement stable."
+  },
+  {
+   "id": "c04-pytorch-q3",
+   "question": "Quelle est la taille de (8, 1, 28, 28) après flatten(1) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "(8, 784)"
+    },
+    {
+     "id": "B",
+     "text": "(8, 28, 28)"
+    },
+    {
+     "id": "C",
+     "text": "(1, 784)"
+    },
+    {
+     "id": "D",
+     "text": "(6272,)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La première dimension, celle du lot, est conservée : 1 × 28 × 28 = 784."
+  },
+  {
+   "id": "c04-pytorch-q4",
+   "question": "À quoi sert torch.no_grad() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À mettre les gradients à zéro"
+    },
+    {
+     "id": "B",
+     "text": "À désactiver le dropout"
+    },
+    {
+     "id": "C",
+     "text": "À arrêter l’entraînement"
+    },
+    {
+     "id": "D",
+     "text": "À éviter de construire le graphe pendant la prédiction"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Cela économise mémoire et temps. Le dropout, lui, dépend de eval()."
+  },
+  {
+   "id": "c04-pytorch-q5",
+   "question": "Que contient state_dict() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le graphe de calcul"
+    },
+    {
+     "id": "B",
+     "text": "Les paramètres et tampons du modèle"
+    },
+    {
+     "id": "C",
+     "text": "Les données d’entraînement"
+    },
+    {
+     "id": "D",
+     "text": "Le code du modèle"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il faut recréer l’architecture avant de recharger ces valeurs."
+  }
+ ],
+ "c05-reseaux-de-convolution": [
+  {
+   "id": "c05-reseaux-de-convolution-q1",
+   "question": "Combien de paramètres ont 32 filtres 3 × 3 sur une image à 3 canaux, biais compris ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "864"
+    },
+    {
+     "id": "B",
+     "text": "320"
+    },
+    {
+     "id": "C",
+     "text": "288"
+    },
+    {
+     "id": "D",
+     "text": "896"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "32 × (3 × 3 × 3 + 1) = 32 × 28 = 896."
+  },
+  {
+   "id": "c05-reseaux-de-convolution-q2",
+   "question": "Quelle est la sortie pour n = 28, k = 5, p = 0, s = 1 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "24"
+    },
+    {
+     "id": "B",
+     "text": "26"
+    },
+    {
+     "id": "C",
+     "text": "28"
+    },
+    {
+     "id": "D",
+     "text": "23"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "(28 − 5) / 1 + 1 = 24."
+  },
+  {
+   "id": "c05-reseaux-de-convolution-q3",
+   "question": "Que signifie « poids partagés » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Deux réseaux partagent un fichier"
+    },
+    {
+     "id": "B",
+     "text": "Tous les filtres sont identiques"
+    },
+    {
+     "id": "C",
+     "text": "Les biais sont nuls"
+    },
+    {
+     "id": "D",
+     "text": "Le même filtre est appliqué à toutes les positions"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est ce qui réduit les paramètres et permet de reconnaître un motif partout."
+  },
+  {
+   "id": "c05-reseaux-de-convolution-q4",
+   "question": "Quel est le champ récepteur de deux convolutions 3 × 3 successives (pas de 1) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 × 5"
+    },
+    {
+     "id": "B",
+     "text": "3 × 3"
+    },
+    {
+     "id": "C",
+     "text": "9 × 9"
+    },
+    {
+     "id": "D",
+     "text": "6 × 6"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Chaque couche ajoute un pixel de chaque côté."
+  },
+  {
+   "id": "c05-reseaux-de-convolution-q5",
+   "question": "Vous avez 300 photos de feuilles malades. Par quoi commencer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un modèle préentraîné gelé, avec une nouvelle dernière couche"
+    },
+    {
+     "id": "B",
+     "text": "Un ResNet entraîné depuis zéro"
+    },
+    {
+     "id": "C",
+     "text": "Un modèle de langage"
+    },
+    {
+     "id": "D",
+     "text": "Un réseau dense sur les pixels"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "300 images ne suffisent pas à apprendre de bons filtres ; ceux d’ImageNet se réutilisent bien."
+  }
+ ],
+ "c06-sequences-plongements-lstm": [
+  {
+   "id": "c06-sequences-plongements-lstm-q1",
+   "question": "Qu’est-ce qu’une couche de plongement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une fonction d’activation"
+    },
+    {
+     "id": "B",
+     "text": "Un tableau de vecteurs appris, un par token"
+    },
+    {
+     "id": "C",
+     "text": "Une liste de mots interdits"
+    },
+    {
+     "id": "D",
+     "text": "Un filtre de convolution"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Lire le vecteur d’un token revient à prendre une ligne de ce tableau."
+  },
+  {
+   "id": "c06-sequences-plongements-lstm-q2",
+   "question": "Pourquoi un RNN simple oublie-t-il le début d’une longue suite ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le gradient est multiplié à chaque pas et devient presque nul"
+    },
+    {
+     "id": "B",
+     "text": "Il n’a pas de biais"
+    },
+    {
+     "id": "C",
+     "text": "Il lit la suite à l’envers"
+    },
+    {
+     "id": "D",
+     "text": "Il a trop de paramètres"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un produit de nombreux facteurs inférieurs à 1 tend vers zéro."
+  },
+  {
+   "id": "c06-sequences-plongements-lstm-q3",
+   "question": "Dans un LSTM, c = 4, oubli 0,5, entrée 1, nouveauté −1. Que vaut la nouvelle mémoire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "1"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "−1"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "0,5 × 4 + 1 × (−1) = 1."
+  },
+  {
+   "id": "c06-sequences-plongements-lstm-q4",
+   "question": "À quoi sert le masque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À cacher des données privées"
+    },
+    {
+     "id": "B",
+     "text": "À accélérer la carte graphique"
+    },
+    {
+     "id": "C",
+     "text": "À ignorer les positions de remplissage"
+    },
+    {
+     "id": "D",
+     "text": "À augmenter le vocabulaire"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans lui, le modèle apprendrait sur des positions qui n’existent pas."
+  },
+  {
+   "id": "c06-sequences-plongements-lstm-q5",
+   "question": "Quelle référence simple utiliser pour prévoir la température de demain ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Zéro"
+    },
+    {
+     "id": "B",
+     "text": "La température d’aujourd’hui"
+    },
+    {
+     "id": "C",
+     "text": "Un LSTM à trois couches"
+    },
+    {
+     "id": "D",
+     "text": "Un transformer"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Cette prévision « naïve » est souvent étonnamment difficile à battre."
+  }
+ ],
+ "c07-attention-transformers": [
+  {
+   "id": "c07-attention-transformers-q1",
+   "question": "Que valent, en somme, les poids d’attention d’un token ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "d"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre de têtes"
+    },
+    {
+     "id": "C",
+     "text": "0"
+    },
+    {
+     "id": "D",
+     "text": "1"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Ils viennent d’un softmax."
+  },
+  {
+   "id": "c07-attention-transformers-q2",
+   "question": "Pourquoi divise-t-on les scores par √d ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter un softmax trop concentré quand d est grand"
+    },
+    {
+     "id": "B",
+     "text": "Pour cacher le futur"
+    },
+    {
+     "id": "C",
+     "text": "Pour réduire la mémoire"
+    },
+    {
+     "id": "D",
+     "text": "Pour ajouter les positions"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La variance du produit scalaire augmente avec la dimension."
+  },
+  {
+   "id": "c07-attention-transformers-q3",
+   "question": "Que se passe-t-il sans information de position ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien"
+    },
+    {
+     "id": "B",
+     "text": "Le modèle ne distingue pas l’ordre des tokens"
+    },
+    {
+     "id": "C",
+     "text": "Le modèle devient causal"
+    },
+    {
+     "id": "D",
+     "text": "Le vocabulaire diminue"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Permuter les entrées permuterait simplement les sorties (sans masque)."
+  },
+  {
+   "id": "c07-attention-transformers-q4",
+   "question": "La longueur d’un texte passe de 1 000 à 4 000 tokens. Le nombre de scores d’attention est multiplié par…",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "16"
+    },
+    {
+     "id": "C",
+     "text": "8"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il est proportionnel au carré de la longueur : 4² = 16."
+  },
+  {
+   "id": "c07-attention-transformers-q5",
+   "question": "Quelle famille choisir pour classer des avis clients ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un décodeur sans entraînement"
+    },
+    {
+     "id": "B",
+     "text": "Un modèle de diffusion"
+    },
+    {
+     "id": "C",
+     "text": "Un réseau de convolution pour images"
+    },
+    {
+     "id": "D",
+     "text": "Un encodeur comme CamemBERT"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un encodeur lit la phrase dans les deux sens et produit une bonne représentation à classer."
+  }
+ ],
+ "c08-modeles-generatifs": [
+  {
+   "id": "c08-modeles-generatifs-q1",
+   "question": "Que doit prédire le réseau d’un modèle de diffusion classique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le bruit ajouté"
+    },
+    {
+     "id": "B",
+     "text": "La classe de l’image"
+    },
+    {
+     "id": "C",
+     "text": "Le token suivant"
+    },
+    {
+     "id": "D",
+     "text": "Le nombre de pas"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La perte est l’erreur quadratique entre le bruit réel et le bruit prédit."
+  },
+  {
+   "id": "c08-modeles-generatifs-q2",
+   "question": "À quoi sert le terme KL dans un VAE ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À tromper le discriminateur"
+    },
+    {
+     "id": "B",
+     "text": "À garder les codes proches d’une loi normale simple"
+    },
+    {
+     "id": "C",
+     "text": "À rendre les images plus nettes"
+    },
+    {
+     "id": "D",
+     "text": "À réduire la taille des images"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il permet de tirer un code au hasard et d’obtenir une donnée plausible."
+  },
+  {
+   "id": "c08-modeles-generatifs-q3",
+   "question": "À l’équilibre idéal d’un GAN, que répond le discriminateur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,5 pour tout"
+    },
+    {
+     "id": "B",
+     "text": "Il s’arrête"
+    },
+    {
+     "id": "C",
+     "text": "1 pour tout"
+    },
+    {
+     "id": "D",
+     "text": "0 pour tout"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il ne peut plus distinguer le vrai du faux."
+  },
+  {
+   "id": "c08-modeles-generatifs-q4",
+   "question": "Pourquoi la diffusion latente est-elle plus rapide ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle n’a pas besoin de données"
+    },
+    {
+     "id": "B",
+     "text": "Elle travaille sur une représentation compressée"
+    },
+    {
+     "id": "C",
+     "text": "Elle n’utilise pas de réseau"
+    },
+    {
+     "id": "D",
+     "text": "Elle fait un seul pas"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le débruitage se fait sur un code bien plus petit que l’image."
+  },
+  {
+   "id": "c08-modeles-generatifs-q5",
+   "question": "Comment utiliser un auto-encodeur pour détecter des anomalies ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En mesurant l’erreur de reconstruction"
+    },
+    {
+     "id": "B",
+     "text": "En supprimant le décodeur"
+    },
+    {
+     "id": "C",
+     "text": "En regardant la taille du code"
+    },
+    {
+     "id": "D",
+     "text": "En l’entraînant seulement sur des anomalies"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Entraîné sur le normal, il reconstruit mal ce qu’il n’a jamais vu."
+  }
+ ],
+ "c09-adapter-modeles-preentraines": [
+  {
+   "id": "c09-adapter-modeles-preentraines-q1",
+   "question": "Quelle méthode essayer en premier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un nouveau modèle entraîné de zéro"
+    },
+    {
+     "id": "B",
+     "text": "Le fine-tuning complet"
+    },
+    {
+     "id": "C",
+     "text": "La quantification"
+    },
+    {
+     "id": "D",
+     "text": "Une consigne claire avec des exemples"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle est immédiate, peu coûteuse et sert de référence pour la suite."
+  },
+  {
+   "id": "c09-adapter-modeles-preentraines-q2",
+   "question": "Que fait LoRA ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il gèle W et apprend une correction de rang faible"
+    },
+    {
+     "id": "B",
+     "text": "Il cherche des documents"
+    },
+    {
+     "id": "C",
+     "text": "Il augmente le vocabulaire"
+    },
+    {
+     "id": "D",
+     "text": "Il supprime des couches"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La correction BA contient très peu de paramètres."
+  },
+  {
+   "id": "c09-adapter-modeles-preentraines-q3",
+   "question": "Pourquoi initialiser B à zéro dans LoRA ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour bloquer le gradient"
+    },
+    {
+     "id": "B",
+     "text": "Pour que le modèle adapté soit identique à l’original au départ"
+    },
+    {
+     "id": "C",
+     "text": "Pour accélérer la prédiction"
+    },
+    {
+     "id": "D",
+     "text": "Pour économiser la mémoire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "BA = 0 au début. A étant non nulle, B reçoit bien un gradient."
+  },
+  {
+   "id": "c09-adapter-modeles-preentraines-q4",
+   "question": "Un RAG répond avec assurance alors qu’aucun passage n’est pertinent. Que manque-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un discriminateur"
+    },
+    {
+     "id": "B",
+     "text": "Une température plus élevée"
+    },
+    {
+     "id": "C",
+     "text": "Un score minimum et une consigne de refus"
+    },
+    {
+     "id": "D",
+     "text": "Plus de couches"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La recherche renvoie toujours quelque chose : il faut savoir l’écarter."
+  },
+  {
+   "id": "c09-adapter-modeles-preentraines-q5",
+   "question": "Comment savoir si un changement de consigne améliore le système ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En rejouant un même jeu de cas d’évaluation"
+    },
+    {
+     "id": "B",
+     "text": "En essayant une question"
+    },
+    {
+     "id": "C",
+     "text": "En regardant la longueur des réponses"
+    },
+    {
+     "id": "D",
+     "text": "En demandant au modèle s’il va mieux"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Seule une comparaison sur les mêmes cas est fiable."
+  }
+ ]
+}

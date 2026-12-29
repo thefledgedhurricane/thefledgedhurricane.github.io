@@ -1,0 +1,5 @@
+logistique  AUC 0.699 ± 0.010
+forêt       AUC 0.889 ± 0.010
+boosting    AUC 0.891 ± 0.008
+test, boosting par défaut : 0.908
+test, boosting réglé      : 0.908

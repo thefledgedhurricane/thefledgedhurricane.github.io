@@ -1,0 +1,117 @@
+{
+  "id": "mathematiques-pour-ia",
+  "title": "Mathématiques pour l’intelligence artificielle",
+  "level": "debutant",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Les mathématiques du lycée : fonctions, équations, puissances",
+    "Quelques bases de Python : variables, listes, boucles, fonctions"
+  ],
+  "description": "Les mathématiques dont l’apprentissage automatique se sert vraiment, avec des calculs à la main et leur version NumPy : vecteurs et matrices, valeurs propres et SVD, dérivées et gradient, optimisation, probabilités, vraisemblance et théorie de l’information.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-vecteurs-normes-similarite",
+      "deck": "/cours/mathematiques-pour-ia/c01-vecteurs-normes-similarite.html",
+      "slides": 19,
+      "part": "Algèbre linéaire",
+      "title": "Vecteurs, normes et similarité",
+      "summary": "Représenter des données par des vecteurs, mesurer des longueurs et des distances, comparer avec le produit scalaire et le cosinus",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-matrices-transformations",
+      "deck": "/cours/mathematiques-pour-ia/c02-matrices-transformations.html",
+      "slides": 20,
+      "part": "Algèbre linéaire",
+      "title": "Matrices et transformations linéaires",
+      "summary": "Lire une matrice comme un tableau de données ou une transformation, multiplier sans erreur de dimensions, inverser et résoudre un système",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-valeurs-propres-svd",
+      "deck": "/cours/mathematiques-pour-ia/c03-valeurs-propres-svd.html",
+      "slides": 20,
+      "part": "Algèbre linéaire",
+      "title": "Valeurs propres, SVD et réduction de dimension",
+      "summary": "Trouver les directions importantes d’une transformation ou d’un nuage de points, et résumer des données avec peu de nombres",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-derivees-gradient",
+      "deck": "/cours/mathematiques-pour-ia/c04-derivees-gradient.html",
+      "slides": 21,
+      "part": "Analyse et optimisation",
+      "title": "Dérivées, dérivées partielles et gradient",
+      "summary": "Mesurer l’effet d’un petit changement, avec une puis plusieurs variables, et lire la direction de plus forte montée",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-regle-chaine-descente-gradient",
+      "deck": "/cours/mathematiques-pour-ia/c05-regle-chaine-descente-gradient.html",
+      "slides": 21,
+      "part": "Analyse et optimisation",
+      "title": "Règle de la chaîne et descente de gradient",
+      "summary": "Dériver une fonction composée, descendre vers un minimum pas à pas et choisir le taux d’apprentissage",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-probabilites-bayes",
+      "deck": "/cours/mathematiques-pour-ia/c06-probabilites-bayes.html",
+      "slides": 21,
+      "part": "Probabilités et information",
+      "title": "Probabilités, variables aléatoires et Bayes",
+      "summary": "Raisonner avec l’incertitude : probabilités conditionnelles, théorème de Bayes, espérance, variance et lois usuelles",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-estimation-vraisemblance",
+      "deck": "/cours/mathematiques-pour-ia/c07-estimation-vraisemblance.html",
+      "slides": 19,
+      "part": "Probabilités et information",
+      "title": "Estimation et maximum de vraisemblance",
+      "summary": "Passer d’un échantillon à une conclusion : estimation, biais, intervalle de confiance et vraisemblance, l’origine des fonctions de coût",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-entropie-information",
+      "deck": "/cours/mathematiques-pour-ia/c08-entropie-information.html",
+      "slides": 18,
+      "part": "Probabilités et information",
+      "title": "Entropie, entropie croisée et divergence KL",
+      "summary": "Mesurer la surprise et l’incertitude, puis comparer deux distributions : la base des coûts de classification et des modèles de langage",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+dJ/dw1 = 24.0   dJ/dw2 = 4.0
+second passage : dJ/dw1 = 48.0

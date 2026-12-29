@@ -3,9 +3,10 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { courses, levelLabel } from '@/lib/courses';
+import { parcours, stepCount } from '@/lib/parcours';
 import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 
-export const metadata = share('cours', 'Cours en ligne', 'Six cours complets et six parcours guidés avec quiz, en accès libre.');
+export const metadata = share('cours', 'Cours en ligne', 'Un grand parcours en IA, neuf cours complets et six parcours guidés avec quiz, en accès libre.');
 
 export default function TeachingPage() {
   return (
@@ -25,6 +26,34 @@ export default function TeachingPage() {
             <p className="mt-4">Votre progression est enregistrée dans ce navigateur, sans compte.</p>
           </div>
         </div>
+
+        <section aria-labelledby="grands-parcours" className="mt-24">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-navy-900 pb-4">
+            <h2 id="grands-parcours" className="text-3xl">Grands parcours</h2>
+            <p className="text-[15px] text-ink-600">Plusieurs cours réunis dans l’ordre, des bases au niveau avancé</p>
+          </div>
+          <ul className="ledger">
+            {parcours.map((p) => (
+              <li key={p.id}>
+                <Link href={`/enseignement/parcours/${p.id}/`} data-title={p.title} className="group grid gap-3 py-8 lg:grid-cols-12 lg:gap-8">
+                  <span className="lg:col-span-5">
+                    <span className="block text-[28px] leading-tight text-navy-900 transition-colors group-hover:text-steel-700">
+                      {p.title}
+                    </span>
+                    <span className="mt-1 block text-[15px] text-ink-600">{p.subtitle}</span>
+                  </span>
+                  <span className="text-[15px] text-ink-700 lg:col-span-4">{p.description}</span>
+                  <span className="num text-[14px] text-ink-600 lg:col-span-3 lg:text-right">
+                    {p.level}
+                    <br className="hidden lg:block" />
+                    <span className="lg:hidden">, </span>
+                    {p.stages.length} étapes, {stepCount(p)} chapitres et leçons
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section aria-labelledby="complets" className="mt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-navy-900 pb-4">

@@ -1,0 +1,8 @@
+{
+ "modele": "risque-2027-01",
+ "auc_cv": 0.995,
+ "n": 569,
+ "donnees": "6b202a2072f9",
+ "sklearn": "1.10.0"
+}
+identique après rechargement : True

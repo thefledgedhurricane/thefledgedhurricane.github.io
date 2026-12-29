@@ -1,0 +1,6 @@
+   50 exemples   entraînement 1.000   validation 0.742
+  100 exemples   entraînement 1.000   validation 0.828
+  200 exemples   entraînement 1.000   validation 0.877
+  400 exemples   entraînement 1.000   validation 0.911
+  800 exemples   entraînement 1.000   validation 0.918
+ 1400 exemples   entraînement 0.999   validation 0.920

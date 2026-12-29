@@ -1,0 +1,6 @@
+Combien de jours pour retourner un article ?
+   0.53  Un article peut être retourné dans les 14 jours suivant la livraison.
+À quelle heure ouvre le magasin ?
+   0.58  Le magasin d'Oujda ouvre de 9 h à 19 h, sauf le dimanche.
+Avez-vous des vélos électriques ?
+   0.08  Un article peut être retourné dans les 14 jours suivant la livraison.
