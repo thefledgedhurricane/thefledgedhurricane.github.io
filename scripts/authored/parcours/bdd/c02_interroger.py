@@ -106,6 +106,6 @@ QUIZ = [
     ("Pourquoi WHERE ne peut-il pas utiliser un alias du SELECT ?", ["Les alias sont réservés aux tables", "WHERE est évalué avant SELECT", "Il faut des guillemets", "C’est possible"], 1, "L’ordre logique est FROM, WHERE, SELECT, ORDER BY, LIMIT."),
     ("Que garde nom LIKE 'B%' ?", ["Les noms qui contiennent B", "Les noms qui commencent par B", "Les noms qui finissent par B", "Le nom exact B%"], 1, "% remplace une suite quelconque de caractères, ici après le B."),
     ("Comment lire a OR b AND c ?", ["(a OR b) AND c", "a OR (b AND c)", "Cela dépend des données", "C’est une erreur"], 1, "AND est prioritaire sur OR."),
-    ("Pourquoi ajouter id à ORDER BY prix ?", ["Pour aller plus vite", "Pour départager les prix égaux et garder des pages stables", "Parce que id est obligatoire", "Pour trier à l’envers"], 1, "Avec des prix égaux, l’ordre serait libre et un produit pourrait changer de page."),
+    ("Pourquoi ajouter id à ORDER BY prix ?", ["Pour aller plus vite", "Pour départager les prix égaux et garder des pages stables", "Parce que id est obligatoire", "Pour que PostgreSQL utilise l’index de la clé primaire"], 1, "Avec des prix égaux, l’ordre serait libre et un produit pourrait changer de page."),
     ("Quelle fonction remplace NULL par une autre valeur ?", ["length", "coalesce", "nullif", "left"], 1, "coalesce rend le premier de ses arguments qui n’est pas NULL."),
 ]

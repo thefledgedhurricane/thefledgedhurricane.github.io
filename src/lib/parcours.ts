@@ -1,4 +1,5 @@
 import iaMachineLearning from '../../content/parcours/ia-machine-learning.json';
+import webFullStack from '../../content/parcours/developpement-web-full-stack.json';
 import { getCourse, levelLabel } from './courses';
 import { deckLevelLabel, getDeckCourse } from './decks';
 
@@ -14,6 +15,10 @@ type RawParcours = {
   description: string;
   level: string;
   outcomes: string[];
+  /** What a reader should know before the first stage. */
+  before: string;
+  /** The projects built along the way. */
+  build: { title: string; text: string }[];
   stages: RawStage[];
 };
 
@@ -25,6 +30,7 @@ export type Stage = {
   /** Set when the stage uses only some chapters of the course. */
   range: string | null;
   unit: 'chapitres' | 'leçons';
+  hours: number;
   steps: Step[];
 };
 export type Parcours = Omit<RawParcours, 'stages'> & { stages: Stage[] };
@@ -42,6 +48,7 @@ function resolve(s: RawStage): Stage {
       course: { id: deck.id, title: deck.title, level: deckLevelLabel[deck.level] },
       range: steps.length < deck.sessions.length ? `chapitres ${from} à ${to}` : null,
       unit: 'chapitres',
+      hours: steps.length * deck.hoursPerSession,
       steps,
     };
   }
@@ -53,11 +60,13 @@ function resolve(s: RawStage): Stage {
     course: { id: course.id, title: course.title, level: levelLabel[course.level] },
     range: null,
     unit: 'leçons',
+    hours: course.estimatedHours,
     steps: course.lessons.map((l, i) => ({ slug: l.id, title: l.title, n: i + 1 })),
   };
 }
 
-export const parcours: Parcours[] = [iaMachineLearning].map((p: RawParcours) => ({ ...p, stages: p.stages.map(resolve) }));
+export const parcours: Parcours[] = [iaMachineLearning, webFullStack].map((p: RawParcours) => ({ ...p, stages: p.stages.map(resolve) }));
 
 export const getParcours = (id: string) => parcours.find((p) => p.id === id);
 export const stepCount = (p: Parcours) => p.stages.reduce((n, s) => n + s.steps.length, 0);
+export const totalHours = (p: Parcours) => p.stages.reduce((n, s) => n + s.hours, 0);

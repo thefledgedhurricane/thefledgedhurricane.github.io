@@ -139,11 +139,6 @@ def types(src, name, size="sm", files=None):
     return code(src, name, out=text, size=size, lang="tsx")
 
 
-def project(step, items, result):
-    """Étape du projet fil rouge, à la fin de chaque chapitre."""
-    return pk.lead(step) + pk.corr(items, animate=False) + pk.co("ex", "Vous avez réussi si…", result)
-
-
 # --- serveurs d’exemple -------------------------------------------------------------------
 # Programme caché : lance l’application Express de l’exemple et affiche chaque échange.
 VISITE = """

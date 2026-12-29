@@ -51,6 +51,12 @@ def demo(src: str, name: str, size: str = "sm") -> str:
     return code(src, name, out=f.read_text(encoding="utf-8").rstrip("\n"), size=size)
 
 
+def project(step, items, result):
+    """Étape du projet fil rouge, à la fin de chaque chapitre."""
+    from kit import co, corr, lead
+    return lead(step) + corr(items, animate=False) + co("ex", "Vous avez réussi si…", result)
+
+
 def prune():
     """Retire les sorties qui ne servent plus à aucun chapitre."""
     for f in _STORE.glob("*.txt"):

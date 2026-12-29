@@ -70,12 +70,26 @@ S.vote("Comparer deux modèles", "Sur 100 exemples de test, le modèle A obtient
 S.exercise(1, "Intervalle de confiance", "<p>Un temps de réponse a une moyenne de 120 ms et un écart-type de 30 ms sur 225 mesures. Donnez l’intervalle à 95 % de la moyenne.</p>", corr(["Erreur type : 30 / √225 = 30 / 15 = 2 ms", "Marge : 1,96 × 2 ≈ 3,9 ms"], "[116,1 ; 123,9] ms"), 5)
 S.exercise(2, "Maximum de vraisemblance", "<p>Des durées entre deux pannes suivent la loi exponentielle de densité λe<sup>−λx</sup>. On observe 2, 4 et 6 jours. Estimez λ.</p>",
     corr(["ℓ(λ) = 3 ln λ − λ(2 + 4 + 6) = 3 ln λ − 12λ", "ℓ′(λ) = 3/λ − 12 = 0"], "λ̂ = 0,25, l’inverse de la durée moyenne (4 jours)"), 8)
+S.exercise(3, "L’incertitude par rééchantillonnage", "<p>Vous avez mesuré 12 temps de réponse. Estimez un intervalle de confiance à 95 % pour la médiane : retirez 12 valeurs avec remise, calculez la médiane, recommencez 10 000 fois.</p>", demo('''
+import numpy as np
+
+temps = np.array([92, 98, 101, 105, 110, 112, 118, 121, 130, 142, 180, 310])
+rng = np.random.default_rng(0)
+tirages = rng.choice(temps, size=(10_000, len(temps)), replace=True)
+
+for nom, f in [("moyenne", np.mean), ("médiane", np.median)]:
+    bas, haut = np.percentile(f(tirages, axis=1), [2.5, 97.5])
+    print(f"{nom} : {f(temps):.1f}   intervalle à 95 % : [{bas:.1f} ; {haut:.1f}]")
+''', "bootstrap.py", size="sm")
+    + co("key", "À retenir", "Cette méthode, le <i>bootstrap</i>, marche pour presque toute mesure, même sans formule. Une seule valeur extrême, 310, élargit beaucoup l’intervalle de la moyenne ; la médiane y résiste mieux."), 12)
+S.section("Projet · étape 7", project("Mesurez l’incertitude de vos résultats.", ['Écrivez <code>bootstrap(donnees, statistique, n)</code>.', 'Appliquez-la à l’exactitude d’un modèle sur 200 exemples de test.', 'Comparez avec la formule de l’intervalle de confiance.', 'Refaites l’essai avec 2 000 exemples.'],
+    "les deux méthodes donnent presque le même intervalle, et vous savez combien d’exemples il faut pour le diviser par deux."), tag="Projet")
 S.section("L’essentiel", ul(["Une estimation est toujours accompagnée d’une incertitude.", "La marge diminue comme 1/√n.", "Le maximum de vraisemblance choisit les paramètres qui rendent les données les plus plausibles.", "Bruit normal : erreur quadratique. Bernoulli : entropie croisée."]), tag="Résumé")
 
 QUIZ = [
     ("Pour diviser par 3 la largeur d’un intervalle de confiance, il faut multiplier la taille de l’échantillon par…", ["3", "6", "9", "27"], 2, "La marge est proportionnelle à 1/√n : il faut n multiplié par 3² = 9."),
     ("On observe 12 succès sur 40 essais. Quelle est l’estimation du maximum de vraisemblance ?", ["0,12", "0,30", "0,40", "0,50"], 1, "Pour une loi de Bernoulli, c’est la proportion observée : 12 / 40."),
-    ("Pourquoi maximise-t-on le logarithme de la vraisemblance ?", ["Pour déplacer le maximum", "Pour changer un produit en somme et éviter les nombres minuscules", "Pour rendre les probabilités négatives", "Pour supprimer le biais"], 1, "Le logarithme est croissant : le maximum reste au même endroit."),
-    ("Quelle hypothèse conduit à l’erreur quadratique ?", ["Une cible binaire", "Un bruit normal de variance constante", "Des variables indépendantes", "Des classes équilibrées"], 1, "La log-vraisemblance d’une loi normale contient le carré de l’écart à la moyenne."),
-    ("Pourquoi divise-t-on par n − 1 dans la variance d’un échantillon ?", ["Pour retirer le premier exemple", "Pour corriger le biais dû à l’usage de la moyenne de l’échantillon", "Pour réduire la variance", "Par convention, sans effet"], 1, "Les écarts à x̄ sont en moyenne trop petits ; n − 1 compense."),
+    ("Pourquoi maximise-t-on le logarithme de la vraisemblance ?", ["Pour que le maximum soit atteint plus près de la moyenne", "Pour changer un produit en somme et éviter les nombres minuscules", "Pour rendre les probabilités négatives", "Pour supprimer le biais"], 1, "Le logarithme est croissant : le maximum reste au même endroit."),
+    ("Quelle hypothèse conduit à l’erreur quadratique ?", ["Un bruit uniforme entre 0 et 1", "Un bruit normal de variance constante", "Des variables indépendantes", "Des classes équilibrées"], 1, "La log-vraisemblance d’une loi normale contient le carré de l’écart à la moyenne."),
+    ("Pourquoi divise-t-on par n − 1 dans la variance d’un échantillon ?", ["Pour retirer le premier exemple", "Pour corriger le biais dû à l’usage de la moyenne de l’échantillon", "Pour réduire la variance", "Pour ne pas compter la valeur la plus éloignée de la moyenne"], 1, "Les écarts à x̄ sont en moyenne trop petits ; n − 1 compense."),
 ]

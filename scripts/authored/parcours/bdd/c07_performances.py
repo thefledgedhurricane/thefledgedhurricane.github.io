@@ -135,9 +135,9 @@ S.section("L’essentiel", ul(["Mesurer avec EXPLAIN ANALYZE avant et après.", 
 
 QUIZ = [
     ("Que signifie Seq Scan dans un plan ?", ["La table entière est lue", "Un index est utilisé", "La table est triée", "La requête est en cache"], 0, "La base lit chaque ligne et écarte celles qui ne conviennent pas. C’est normal pour une petite table."),
-    ("Quel est le coût d’un index ?", ["Aucun", "Des écritures plus lentes et de la place", "Des lectures plus lentes", "La perte des contraintes"], 1, "Chaque INSERT, et souvent UPDATE, doit aussi mettre l’index à jour."),
-    ("L’index (ville, nom) aide surtout…", ["WHERE nom = 'Amina'", "WHERE ville = 'Fès' AND nom = 'Amina'", "ORDER BY nom", "WHERE metier = 'potière'"], 1, "Un index composé s’utilise à partir de sa première colonne."),
+    ("Quel est le coût d’un index ?", ["Aucun", "Des écritures plus lentes et de la place", "Des lectures plus lentes sur la colonne indexée", "La perte des contraintes"], 1, "Chaque INSERT, et souvent UPDATE, doit aussi mettre l’index à jour."),
+    ("L’index (ville, nom) aide surtout…", ["WHERE nom = 'Amina'", "WHERE ville = 'Fès' AND nom = 'Amina'", "WHERE nom = 'Amina' ORDER BY ville", "WHERE metier = 'potière'"], 1, "Un index composé s’utilise à partir de sa première colonne."),
     ("Une page fait 1 requête, puis 1 par produit affiché. Comment s’appelle ce problème ?", ["Interblocage", "N + 1", "Injection", "Troisième forme normale"], 1, "La solution est une jointure ou une seule requête groupée."),
-    ("Une migration déjà appliquée en production contient une erreur. Que faire ?", ["Modifier le fichier", "Écrire une nouvelle migration qui corrige", "Supprimer la base", "Changer la table à la main"], 1, "Le fichier déjà exécuté ne sera pas relancé ; la correction doit être un nouveau pas, le même pour toutes les bases."),
+    ("Une migration déjà appliquée en production contient une erreur. Que faire ?", ["Corriger le fichier, puis relancer toutes les migrations", "Écrire une nouvelle migration qui corrige", "Supprimer la base", "Changer la table à la main"], 1, "Le fichier déjà exécuté ne sera pas relancé ; la correction doit être un nouveau pas, le même pour toutes les bases."),
     ("Comment savoir qu’une sauvegarde est bonne ?", ["Le fichier existe", "La commande n’a pas affiché d’erreur", "On l’a restaurée et vérifiée", "Elle est sur le même serveur"], 2, "Seule une restauration réelle prouve que les données peuvent être récupérées."),
 ]

@@ -1,0 +1,3 @@
+régression logistique   0.832
+réseau sans activation  0.832
+réseau avec ReLU        0.964

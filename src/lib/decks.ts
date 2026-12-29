@@ -7,6 +7,9 @@ import devPro from '../../content/decks/developpement-logiciel-professionnel.jso
 import mathsIa from '../../content/decks/mathematiques-pour-ia.json';
 import mlPratique from '../../content/decks/machine-learning-pratique.json';
 import deepLearning from '../../content/decks/deep-learning.json';
+import basesDeDonnees from '../../content/decks/bases-de-donnees-sql.json';
+import backEnd from '../../content/decks/developpement-back-end-api.json';
+import reactTs from '../../content/decks/react-typescript.json';
 
 /**
  * Full courses taught session by session (slide decks and authored web sessions).
@@ -40,7 +43,7 @@ export type DeckCourse = {
   sessions: Session[];
 };
 
-export const deckCourses = [algorithmique, web101, ia, poo, devPro, xr, mathsIa, mlPratique, deepLearning] as DeckCourse[];
+export const deckCourses = [algorithmique, web101, ia, poo, devPro, xr, mathsIa, mlPratique, deepLearning, basesDeDonnees, backEnd, reactTs] as DeckCourse[];
 
 export function getDeckCourse(id: string) {
   return deckCourses.find((c) => c.id === id);

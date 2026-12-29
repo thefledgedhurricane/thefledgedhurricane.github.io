@@ -109,12 +109,26 @@ S.vote("Pourquoi le masque ?", "On entraîne un modèle de langage sans masque c
 S.exercise(1, "Attention à deux tokens", "<p>Requête q = (2 ; 0), clés k₁ = (1 ; 0) et k₂ = (0 ; 1), valeurs 5 et 15. Pour simplifier, on divise les scores par 2. Calculez la sortie.</p>",
     corr(["Scores : 2 et 0, divisés par 2 : 1 et 0.", "Softmax : e / (e + 1) ≈ 0,731 et 0,269.", "Sortie : 0,731 × 5 + 0,269 × 15"], "≈ 7,69"), 8)
 S.exercise(2, "Taille d’une couche d’attention", "<p>Une attention à 8 têtes travaille en dimension d = 512, avec quatre matrices d × d (Q, K, V, sortie) sans biais. Combien de paramètres ? Quelle est la dimension d’une tête ?</p>", corr(["4 × 512 × 512 = 1 048 576", "512 / 8 = 64"], "1 048 576 paramètres, 64 dimensions par tête ; le nombre de têtes ne change pas le total"), 5)
+S.exercise(3, "Changer la température", "<p>Un modèle donne les scores 3, 2 et 0 à trois tokens. Calculez les probabilités pour T = 0,5, 1 et 2, puis tirez 1 000 tokens à chaque température.</p>", demo('''
+import torch
+
+scores = torch.tensor([3.0, 2.0, 0.0])
+tokens = ["tapis", "canapé", "nuage"]
+torch.manual_seed(0)
+for T in [0.5, 1.0, 2.0]:
+    p = torch.softmax(scores / T, dim=0)
+    tirages = torch.multinomial(p, 1000, replacement=True).bincount(minlength=3)
+    print(f"T = {T}  ", "  ".join(f"{t} {q:.2f} ({n})" for t, q, n in zip(tokens, p.tolist(), tirages.tolist())))
+''', "temperature.py", size="sm")
+    + co("key", "À retenir", "Une température basse rend le modèle prévisible, une température haute lui laisse dire « nuage ». Elle ne rend pas le modèle plus savant : elle change seulement la prise de risque."), 10)
+S.section("Projet · étape 7", project("Écrivez un petit modèle de langage.", ['Prenez un texte libre de droits d’au moins un mégaoctet, et découpez-le en caractères.', 'Assemblez deux blocs de transformer avec leur masque causal.', 'Suivez la perte de validation et la perplexité.', 'Générez 300 caractères à trois températures.'],
+    "votre modèle invente des mots qui ressemblent à du français, et sa perplexité est bien plus basse que celle d’un modèle qui ne regarde que le caractère précédent."), tag="Projet")
 S.section("L’essentiel", ul(["Attention : comparer, normaliser, faire une moyenne pondérée.", "Les positions donnent l’ordre, le masque cache le futur.", "Un bloc : attention, réseau dense, résiduelles, normalisation.", "Un modèle de langage prédit le token suivant : plausible ne veut pas dire vrai."]), tag="Résumé")
 
 QUIZ = [
     ("Que valent, en somme, les poids d’attention d’un token ?", ["0", "1", "d", "Le nombre de têtes"], 1, "Ils viennent d’un softmax."),
-    ("Pourquoi divise-t-on les scores par √d ?", ["Pour réduire la mémoire", "Pour éviter un softmax trop concentré quand d est grand", "Pour ajouter les positions", "Pour cacher le futur"], 1, "La variance du produit scalaire augmente avec la dimension."),
-    ("Que se passe-t-il sans information de position ?", ["Le modèle ne distingue pas l’ordre des tokens", "Le modèle devient causal", "Le vocabulaire diminue", "Rien"], 0, "Permuter les entrées permuterait simplement les sorties (sans masque)."),
+    ("Pourquoi divise-t-on les scores par √d ?", ["Pour que la somme des poids d’attention soit égale à 1", "Pour éviter un softmax trop concentré quand d est grand", "Pour ajouter les positions", "Pour cacher le futur"], 1, "La variance du produit scalaire augmente avec la dimension."),
+    ("Que se passe-t-il sans information de position ?", ["Le modèle ne distingue pas l’ordre des tokens", "Le modèle devient causal", "Le modèle ne lit plus que le premier token", "Rien"], 0, "Permuter les entrées permuterait simplement les sorties (sans masque)."),
     ("La longueur d’un texte passe de 1 000 à 4 000 tokens. Le nombre de scores d’attention est multiplié par…", ["2", "4", "8", "16"], 3, "Il est proportionnel au carré de la longueur : 4² = 16."),
     ("Quelle famille choisir pour classer des avis clients ?", ["Un encodeur comme CamemBERT", "Un réseau de convolution pour images", "Un décodeur sans entraînement", "Un modèle de diffusion"], 0, "Un encodeur lit la phrase dans les deux sens et produit une bonne représentation à classer."),
 ]

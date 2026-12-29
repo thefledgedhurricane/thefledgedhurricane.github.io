@@ -92,14 +92,31 @@ S.section("La fiche du modèle",
     + co("tip", "Données personnelles", "Au Maroc, la loi 09-08 encadre leur traitement. Vérifiez la finalité, la durée de conservation et les formalités auprès de la CNDP avant la mise en service."))
 S.vote("Que s’est-il passé ?", "Un lundi, la moyenne de « facture » est multipliée par 100 et les prédictions s’affolent. Quelle est l’hypothèse la plus probable ?", ["Les clients dépensent cent fois plus", "Un changement technique dans la source de données", "Le modèle a oublié", "Il faut un réseau de neurones"], "B", "Un saut exact et soudain indique un changement d’unité ou de format. Réentraîner serait une erreur : il faut corriger la source.")
 S.exercise(1, "Calculer un PSI", "<p>Référence : 50 % et 50 % sur deux tranches. Aujourd’hui : 70 % et 30 %. Calculez le PSI.</p>", corr(["Tranche 1 : (0,7 − 0,5) ln(0,7 / 0,5) = 0,2 × 0,336 = 0,067", "Tranche 2 : (0,3 − 0,5) ln(0,3 / 0,5) = −0,2 × (−0,511) = 0,102"], "≈ 0,17 : à examiner"), 6)
-S.exercise(2, "Projet : votre premier modèle complet", "<p>Choisissez un jeu de données public avec une cible claire. Livrez : la phrase du problème, une référence, un pipeline, une validation adaptée, un seuil justifié, une fiche du modèle et un plan de surveillance.</p>",
+S.exercise(2, "Un détecteur de dérive", "<p>Écrivez une fonction qui calcule le PSI entre une référence et des données récentes, avec dix tranches tirées des quantiles. Testez-la sur trois situations.</p>", demo('''
+import numpy as np
+
+def psi(reference, recent, tranches=10):
+    bords = np.quantile(reference, np.linspace(0, 1, tranches + 1))
+    bords[0], bords[-1] = -np.inf, np.inf
+    p = np.histogram(reference, bords)[0] / len(reference)
+    q = np.clip(np.histogram(recent, bords)[0] / len(recent), 1e-4, None)      # jamais log(0)
+    return np.sum((q - p) * np.log(q / p))
+
+rng = np.random.default_rng(0)
+ref = rng.normal(100, 15, 10_000)
+for nom, x in [("stable", rng.normal(100, 15, 3000)), ("moyenne +5", rng.normal(105, 15, 3000)),
+               ("moyenne +15", rng.normal(115, 15, 3000)), ("stable, 50 lignes", rng.normal(100, 15, 50))]:
+    print(f"{nom:18s} PSI = {psi(ref, x):.3f}")
+''', "derive.py", size="sm")
+    + co("key", "À retenir", "Avec 50 lignes seulement, le PSI est grand alors que rien n’a changé : c’est le bruit de l’échantillon. Fixez un nombre minimal de lignes avant d’envoyer une alerte."), 12)
+S.exercise(3, "Projet : votre premier modèle complet", "<p>Choisissez un jeu de données public avec une cible claire. Livrez : la phrase du problème, une référence, un pipeline, une validation adaptée, un seuil justifié, une fiche du modèle et un plan de surveillance.</p>",
     tbl(["Critère", "Points", "Ce qui est attendu"], [["Problème et mesure", "4", "une décision, un moment, une mesure justifiée"], ["Données", "4", "pipeline, aucune fuite"], ["Validation", "4", "séparation adaptée, dispersion donnée"], ["Décision", "4", "seuil calculé, erreurs analysées"], ["Service", "4", "fiche, version, surveillance"]]) + co("tip", "Conseil", "Un modèle simple et bien justifié vaut mieux qu’un modèle complexe sans explication."))
 S.section("L’essentiel", ul(["Code, données, versions, graine et mesures sont enregistrés ensemble.", "On sert le pipeline complet, avec sa version.", "On surveille les entrées, les sorties, puis le score.", "On déploie par étapes, avec un retour arrière prêt."]), tag="Résumé")
 
 QUIZ = [
-    ("Pourquoi enregistrer le pipeline entier plutôt que le modèle seul ?", ["Pour réduire la taille du fichier", "Pour appliquer en service exactement les mêmes transformations", "Parce que joblib l’impose", "Pour cacher les données"], 1, "Recoder la préparation à part crée des écarts entre entraînement et service."),
+    ("Pourquoi enregistrer le pipeline entier plutôt que le modèle seul ?", ["Pour réduire la taille du fichier", "Pour appliquer en service exactement les mêmes transformations", "Pour pouvoir réentraîner le modèle sans les données d’origine", "Pour cacher les données"], 1, "Recoder la préparation à part crée des écarts entre entraînement et service."),
     ("La liste des clients à appeler est établie une fois par mois. Quel mode choisir ?", ["Une API en temps réel", "Une prédiction par lot planifiée", "Un réentraînement à chaque clic", "Un modèle dans le navigateur"], 1, "La décision est mensuelle : un script planifié suffit."),
-    ("Les entrées n’ont pas changé, mais le score baisse. Quelle dérive soupçonner ?", ["Une dérive des données", "Une dérive de la relation entre X et y", "Une panne du serveur", "Une fuite de données"], 1, "Les mêmes profils ne mènent plus au même résultat."),
-    ("Pourquoi garder un groupe témoin sans intervention ?", ["Pour réduire les coûts", "Pour mesurer l’effet réel de l’action et garder des étiquettes non influencées", "Pour accélérer l’API", "Pour équilibrer les classes"], 1, "Sans lui, on ne sait pas ce qui se serait passé sans l’intervention."),
-    ("Quel est le risque d’ouvrir un fichier pickle inconnu ?", ["Il peut être lent", "Il peut exécuter du code malveillant", "Il perd ses décimales", "Aucun"], 1, "Le format permet d’exécuter du code au chargement."),
+    ("Les entrées n’ont pas changé, mais le score baisse. Quelle dérive soupçonner ?", ["Une dérive des données", "Une dérive de la relation entre X et y", "Une dérive des données d’entrée seulement", "Une fuite de données"], 1, "Les mêmes profils ne mènent plus au même résultat."),
+    ("Pourquoi garder un groupe témoin sans intervention ?", ["Pour réduire les coûts", "Pour mesurer l’effet réel de l’action et garder des étiquettes non influencées", "Pour accélérer l’API", "Pour avoir un second jeu de test, plus grand que celui du départ"], 1, "Sans lui, on ne sait pas ce qui se serait passé sans l’intervention."),
+    ("Quel est le risque d’ouvrir un fichier pickle inconnu ?", ["Il efface les données d’entraînement", "Il peut exécuter du code malveillant", "Il perd ses décimales", "Aucun"], 1, "Le format permet d’exécuter du code au chargement."),
 ]

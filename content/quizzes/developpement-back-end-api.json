@@ -14,7 +14,7 @@
     },
     {
      "id": "C",
-     "text": "Le navigateur ne sait pas comparer"
+     "text": "Le navigateur arrondit les nombres à virgule reçus"
     },
     {
      "id": "D",
@@ -184,7 +184,7 @@
     },
     {
      "id": "C",
-     "text": "Il faut utiliser req.query"
+     "text": "Dans une route POST, il faut lire req.query à la place"
     },
     {
      "id": "D",
@@ -248,7 +248,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Pour aller plus vite"
+     "text": "Pour lancer deux serveurs sur le même port"
     },
     {
      "id": "B",
@@ -398,7 +398,7 @@
     },
     {
      "id": "B",
-     "text": "Pour aller plus vite"
+     "text": "Parce que PostgreSQL ne trie que les colonnes avec un index"
     },
     {
      "id": "C",
@@ -430,7 +430,7 @@
     },
     {
      "id": "D",
-     "text": "302"
+     "text": "200 et la liste de toutes les ressources"
     }
    ],
    "correctOptionId": "B",
@@ -528,7 +528,7 @@
     },
     {
      "id": "D",
-     "text": "SELECT est trop lent"
+     "text": "SELECT ignore les lignes ajoutées ce jour-là"
     }
    ],
    "correctOptionId": "A",
@@ -598,7 +598,7 @@
     },
     {
      "id": "C",
-     "text": "Il retire les apostrophes"
+     "text": "Les apostrophes et les mots SQL sont retirés de la valeur"
     },
     {
      "id": "D",
@@ -662,7 +662,7 @@
    "options": [
     {
      "id": "A",
-     "text": "À cause de JSON"
+     "text": "JSON ne sait pas transporter les nombres à virgule"
     },
     {
      "id": "B",
@@ -748,7 +748,7 @@
     },
     {
      "id": "D",
-     "text": "À le chiffrer"
+     "text": "À pouvoir retrouver le mot de passe avec une clé"
     }
    ],
    "correctOptionId": "B",
@@ -772,7 +772,7 @@
     },
     {
      "id": "D",
-     "text": "Il est réversible"
+     "text": "On peut l’inverser avec une clé"
     }
    ],
    "correctOptionId": "A",
@@ -792,7 +792,7 @@
     },
     {
      "id": "C",
-     "text": "Elle oblige HTTPS"
+     "text": "Elle le limite aux connexions HTTPS"
     },
     {
      "id": "D",
@@ -820,7 +820,7 @@
     },
     {
      "id": "D",
-     "text": "secret"
+     "text": "chiffré, et lisible seulement avec la clé du serveur"
     }
    ],
    "correctOptionId": "B",
@@ -832,7 +832,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Le mot de passe"
+     "text": "La connexion de l’artisan"
     },
     {
      "id": "B",
@@ -890,7 +890,7 @@
     },
     {
      "id": "C",
-     "text": "Le second est inutile"
+     "text": "Le premier se lance à la main, le second seulement dans l’intégration continue"
     },
     {
      "id": "D",
@@ -910,7 +910,7 @@
     },
     {
      "id": "B",
-     "text": "Pour changer de fuseau"
+     "text": "Pour que le test attende moins longtemps entre deux vérifications"
     },
     {
      "id": "C",
@@ -930,7 +930,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Un second 204"
+     "text": "Envoyer deux fois la même modification"
     },
     {
      "id": "B",
@@ -954,7 +954,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Regarder sa couverture"
+     "text": "Regarder le pourcentage de couverture"
     },
     {
      "id": "B",
@@ -978,7 +978,7 @@
    "options": [
     {
      "id": "A",
-     "text": "SQLite est trop lent"
+     "text": "SQLite ne connaît ni les clés étrangères, ni les transactions"
     },
     {
      "id": "B",
@@ -1112,7 +1112,7 @@
     },
     {
      "id": "D",
-     "text": "Pour cacher les erreurs"
+     "text": "Pour que les secrets ne soient pas lisibles dans l’image"
     }
    ],
    "correctOptionId": "C",
@@ -1132,7 +1132,7 @@
     },
     {
      "id": "C",
-     "text": "Elle redémarre"
+     "text": "Elle coupe les requêtes, puis redémarre"
     },
     {
      "id": "D",

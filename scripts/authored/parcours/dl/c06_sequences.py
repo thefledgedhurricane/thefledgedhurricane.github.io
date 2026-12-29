@@ -102,11 +102,31 @@ S.section("Des longueurs différentes",
 S.vote("Mémoire", "Dans un LSTM, la porte d’oubli vaut 1 et la porte d’entrée 0. Que devient la mémoire ?", ["Elle est effacée", "Elle est conservée telle quelle", "Elle est doublée", "Elle devient la nouvelle entrée"], "B", "c = 1 × ancienne mémoire + 0 × nouveauté.")
 S.exercise(1, "Taille d’un modèle", "<p>Un modèle a un plongement de 10 000 tokens en dimension 64, puis un RNN simple de 128 unités (un seul biais par unité). Combien de paramètres ?</p>", corr(["Plongement : 10 000 × 64 = 640 000", "RNN : 64 × 128 + 128 × 128 + 128 = 24 704"], "664 704 ; presque tout est dans le plongement"), 6)
 S.exercise(2, "Quel type de problème ?", "<p>Associez chaque tâche à un format : (a) sous-titrer une vidéo, (b) détecter un message haineux, (c) repérer les noms de villes dans un texte.</p>", corr(["(a) suite → suite", "(b) suite → une valeur", "(c) suite → une étiquette par token"]), 4)
+S.exercise(3, "Masquer le remplissage", "<p>Deux phrases de longueurs 2 et 4 sont complétées par des zéros. Calculez la moyenne des vecteurs de chaque phrase, avec et sans masque.</p>", demo('''
+import torch
+
+pad = 0
+tokens = torch.tensor([[5, 7, pad, pad], [5, 7, 3, 9]])
+torch.manual_seed(0)
+plongement = torch.nn.Embedding(10, 2, padding_idx=pad)
+with torch.no_grad():
+    plongement.weight[5], plongement.weight[7] = torch.tensor([2.0, 0.0]), torch.tensor([4.0, 2.0])
+
+h = plongement(tokens)                                         # (2 phrases, 4 tokens, 2 valeurs)
+masque = (tokens != pad).unsqueeze(-1)                         # (2, 4, 1)
+juste = (h * masque).sum(1) / masque.sum(1)
+print("sans masque :", h.mean(1)[0].tolist())
+print("avec masque :", juste[0].tolist())
+print("à la main   :", [(2 + 4) / 2, (0 + 2) / 2])
+''', "masque.py", size="sm")
+    + co("key", "À retenir", "Sans masque, la même phrase change de sens selon la longueur de ses voisines dans le lot. C’est l’une des erreurs les plus fréquentes, et rien ne la signale."), 10)
+S.section("Projet · étape 6", project("Passez au texte : dites si un avis est positif ou négatif.", ['Prenez un jeu d’avis public, par exemple IMDB.', 'Construisez un vocabulaire des 10 000 mots les plus fréquents.', 'Comparez trois modèles : TF-IDF et régression logistique, moyenne de plongements, LSTM.', 'Mesurez aussi le temps d’entraînement.'],
+    "vous savez dire si le LSTM mérite son temps de calcul sur votre problème."), tag="Projet")
 S.section("L’essentiel", ul(["Un plongement transforme un token en vecteur appris.", "Un RNN met à jour une mémoire avec les mêmes poids.", "Le LSTM protège la mémoire par une addition et des portes.", "On complète les suites et on masque le remplissage."]), tag="Résumé")
 
 QUIZ = [
-    ("Qu’est-ce qu’une couche de plongement ?", ["Un tableau de vecteurs appris, un par token", "Une fonction d’activation", "Un filtre de convolution", "Une liste de mots interdits"], 0, "Lire le vecteur d’un token revient à prendre une ligne de ce tableau."),
-    ("Pourquoi un RNN simple oublie-t-il le début d’une longue suite ?", ["Il a trop de paramètres", "Le gradient est multiplié à chaque pas et devient presque nul", "Il lit la suite à l’envers", "Il n’a pas de biais"], 1, "Un produit de nombreux facteurs inférieurs à 1 tend vers zéro."),
+    ("Qu’est-ce qu’une couche de plongement ?", ["Un tableau de vecteurs appris, un par token", "Une fonction d’activation", "Un filtre de convolution", "Un tableau de fréquences, une par token"], 0, "Lire le vecteur d’un token revient à prendre une ligne de ce tableau."),
+    ("Pourquoi un RNN simple oublie-t-il le début d’une longue suite ?", ["Chaque pas a ses propres poids, trop nombreux pour apprendre", "Le gradient est multiplié à chaque pas et devient presque nul", "Il lit la suite à l’envers", "Il n’a pas de biais"], 1, "Un produit de nombreux facteurs inférieurs à 1 tend vers zéro."),
     ("Dans un LSTM, c = 4, oubli 0,5, entrée 1, nouveauté −1. Que vaut la nouvelle mémoire ?", ["1", "3", "2", "−1"], 0, "0,5 × 4 + 1 × (−1) = 1."),
     ("À quoi sert le masque ?", ["À cacher des données privées", "À ignorer les positions de remplissage", "À augmenter le vocabulaire", "À accélérer la carte graphique"], 1, "Sans lui, le modèle apprendrait sur des positions qui n’existent pas."),
     ("Quelle référence simple utiliser pour prévoir la température de demain ?", ["Un transformer", "La température d’aujourd’hui", "Zéro", "Un LSTM à trois couches"], 1, "Cette prévision « naïve » est souvent étonnamment difficile à battre."),

@@ -62,7 +62,7 @@ export default function ParcoursStages({ parcours }: { parcours: Parcours }) {
                   </Link>
                 </p>
                 <p className="num mt-1 text-[14px] text-ink-600">
-                  {st.course.level}, {st.range ?? `${st.steps.length} ${st.unit}`}
+                  {st.course.level}, {st.range ?? `${st.steps.length} ${st.unit}`}, {st.hours} h
                   {seen > 0 && `, ${seen} sur ${st.steps.length} terminé${seen > 1 ? 's' : ''}`}
                 </p>
               </div>

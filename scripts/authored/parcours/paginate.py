@@ -17,7 +17,7 @@ from pathlib import Path
 STORE = Path(__file__).resolve().parent / "heights.json"
 GAP = 20         # espace entre deux blocs (.s-body)
 SQUEEZE = 1.1    # le lecteur réduit une diapositive un peu trop pleine ; au-delà, on coupe
-TIGHT = 1.28     # réduction acceptée pour éviter une diapositive presque vide
+TIGHT = 1.2      # réduction acceptée pour éviter une diapositive presque vide
 CODE_LINES = 25  # lignes de code au plus par diapositive
 # Le cadre .panel coupe déjà ce qui dépasse : .s-body doit rester visible quand le lecteur le réduit.
 FIT_CSS = "<style>.s-body { overflow: visible; } .s-body > * { flex-shrink: 0; }</style>"

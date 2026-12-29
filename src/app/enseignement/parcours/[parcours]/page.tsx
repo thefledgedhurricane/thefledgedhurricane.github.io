@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ParcoursStages from '@/components/lms/ParcoursStages';
-import { getParcours, parcours, stepCount } from '@/lib/parcours';
+import { getParcours, parcours, stepCount, totalHours } from '@/lib/parcours';
 import { share } from '@/lib/share';
 
 type Params = { params: Promise<{ parcours: string }> };
@@ -24,6 +24,7 @@ export default async function ParcoursPage({ params }: Params) {
     { k: 'Niveau', v: p.level },
     { k: 'Étapes', v: p.stages.length },
     { k: 'Chapitres et leçons', v: stepCount(p) },
+    { k: 'Durée estimée', v: `${totalHours(p)} h` },
   ];
   return (
     <>
@@ -64,6 +65,23 @@ export default async function ParcoursPage({ params }: Params) {
                 </ul>
               </aside>
             </div>
+          </div>
+        </section>
+        <section className="page grid gap-x-10 gap-y-12 pt-16 lg:grid-cols-12 lg:pt-20">
+          <div className="lg:col-span-4">
+            <h2 className="text-3xl">Avant de commencer</h2>
+            <p className="mt-5 max-w-measure text-[16px] text-ink-700">{p.before}</p>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <h2 className="text-3xl">Ce que vous allez construire</h2>
+            <ol className="ledger mt-5 border-t border-ink-900">
+              {p.build.map((b) => (
+                <li key={b.title} className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[14rem_1fr]">
+                  <h3 className="text-[18px] leading-snug">{b.title}</h3>
+                  <p className="text-[16px] text-ink-700">{b.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
         <section className="page pb-24 pt-16 lg:pt-20">

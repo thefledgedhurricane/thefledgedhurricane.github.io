@@ -155,10 +155,10 @@ S.section("Projet Souqly · dernière étape", project("Votre boutique est en li
 S.section("L’essentiel", ul(["Tester ce que voit le visiteur, par rôle et par nom.", "Mesurer, corriger la plus grosse cause, mesurer encore.", "Une page, un morceau de code.", "Tout ce qui est dans <code>dist/</code> est public."]), tag="Résumé")
 
 QUIZ = [
-    ("Quelle requête préférer dans un test ?", ["querySelector(\".btn\")", "getByRole(\"button\", { name: \"Commander\" })", "getElementsByTagName", "Le premier enfant du conteneur"], 1, "Elle décrit ce que voit le visiteur et vérifie l’accessibilité au passage."),
+    ("Quelle requête préférer dans un test ?", ["querySelector(\"main > .panier button.btn\")", "getByRole(\"button\", { name: \"Commander\" })", "getElementsByTagName", "Le premier enfant du conteneur"], 1, "Elle décrit ce que voit le visiteur et vérifie l’accessibilité au passage."),
     ("Un message apparaît après une réponse du serveur. Quelle requête utiliser ?", ["getBy…", "queryBy…", "await findBy…", "setTimeout"], 2, "findBy attend que l’élément apparaisse, sans délai fixe."),
-    ("Quand ajouter memo ?", ["Partout", "Après une mesure qui montre un rendu coûteux et répété", "Jamais", "Sur chaque bouton"], 1, "La mémorisation a un coût, et ne sert que si les props gardent la même référence."),
+    ("Quand ajouter memo ?", ["Dès qu’un composant reçoit plus de deux props", "Après une mesure qui montre un rendu coûteux et répété", "Jamais", "Sur chaque bouton"], 1, "La mémorisation a un coût, et ne sert que si les props gardent la même référence."),
     ("Où va une variable VITE_CLE_SECRETE ?", ["Elle reste sur le serveur", "Dans le JavaScript public", "Dans un cookie", "Nulle part"], 1, "Tout visiteur peut la lire dans les fichiers du site."),
-    ("Pourquoi garder assets/index-B7kq2x.js un an en cache ?", ["Le fichier ne change jamais de contenu : son nom change", "Le navigateur l’exige", "Il est petit", "Il est secret"], 0, "Une nouvelle version a un nouveau nom, donné par index.html, qui n’est pas gardé."),
-    ("Que mesure le LCP ?", ["Le poids de la page", "Le moment où le contenu principal est affiché", "Le nombre de requêtes", "La vitesse du serveur seule"], 1, "Largest Contentful Paint : l’affichage du plus grand élément visible."),
+    ("Pourquoi garder assets/index-B7kq2x.js un an en cache ?", ["Le fichier ne change jamais de contenu : son nom change", "Le navigateur vérifie quand même à chaque visite", "Il est petit", "Il est secret"], 0, "Une nouvelle version a un nouveau nom, donné par index.html, qui n’est pas gardé."),
+    ("Que mesure le LCP ?", ["Le poids de la page", "Le moment où le contenu principal est affiché", "Le moment où la page réagit au premier clic", "La vitesse du serveur seule"], 1, "Largest Contentful Paint : l’affichage du plus grand élément visible."),
 ]

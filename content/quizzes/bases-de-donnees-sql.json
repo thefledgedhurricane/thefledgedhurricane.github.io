@@ -58,7 +58,7 @@
     },
     {
      "id": "B",
-     "text": "Il trie les clients"
+     "text": "Il corrige les emails écrits deux fois"
     },
     {
      "id": "C",
@@ -106,7 +106,7 @@
     },
     {
      "id": "B",
-     "text": "Pour gagner de la place"
+     "text": "Parce que integer refuse plus de cinq chiffres"
     },
     {
      "id": "C",
@@ -248,7 +248,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Pour trier à l’envers"
+     "text": "Pour que PostgreSQL utilise l’index de la clé primaire"
     },
     {
      "id": "B",
@@ -310,7 +310,7 @@
     },
     {
      "id": "D",
-     "text": "La ligne en double"
+     "text": "La ligne, avec 0 dans les colonnes de droite"
     }
    ],
    "correctOptionId": "B",
@@ -350,7 +350,7 @@
     },
     {
      "id": "B",
-     "text": "Le résultat est trié"
+     "text": "Les colonnes de droite deviennent NULL"
     },
     {
      "id": "C",
@@ -378,7 +378,7 @@
     },
     {
      "id": "C",
-     "text": "Un index manquant"
+     "text": "SUM compte aussi les lignes où le prix est NULL"
     },
     {
      "id": "D",
@@ -402,7 +402,7 @@
     },
     {
      "id": "C",
-     "text": "Pour éviter une jointure"
+     "text": "Pour que SUM ne lise qu’une seule table à la fois"
     },
     {
      "id": "D",
@@ -430,7 +430,7 @@
     },
     {
      "id": "D",
-     "text": "SELECT DISTINCT client_id FROM commandes"
+     "text": "JOIN commandes c ON c.client_id = cl.id WHERE c.id IS NULL"
     }
    ],
    "correctOptionId": "A",
@@ -568,7 +568,7 @@
     },
     {
      "id": "B",
-     "text": "Créer une table définitive"
+     "text": "Garder le résultat pour les prochaines requêtes"
     },
     {
      "id": "C",
@@ -646,7 +646,7 @@
     },
     {
      "id": "C",
-     "text": "artisan_id devrait être du texte"
+     "text": "artisan_id devrait faire partie de la clé primaire"
     },
     {
      "id": "D",
@@ -674,7 +674,7 @@
     },
     {
      "id": "D",
-     "text": "client_id UNIQUE"
+     "text": "client_id UNIQUE REFERENCES clients(id)"
     }
    ],
    "correctOptionId": "B",
@@ -694,7 +694,7 @@
     },
     {
      "id": "C",
-     "text": "Pour éviter une clé étrangère"
+     "text": "Pour que le client puisse la modifier plus tard"
     },
     {
      "id": "D",
@@ -748,7 +748,7 @@
     },
     {
      "id": "D",
-     "text": "Il supprime la table"
+     "text": "Il annule seulement la dernière instruction"
     }
    ],
    "correctOptionId": "B",
@@ -784,7 +784,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Lire deux fois pour vérifier"
+     "text": "SELECT stock, vérifier dans le code, puis UPDATE avec la nouvelle valeur"
     },
     {
      "id": "B",
@@ -816,7 +816,7 @@
     },
     {
      "id": "C",
-     "text": "À trier les lignes"
+     "text": "À retrouver l’ancienne valeur d’une ligne modifiée"
     },
     {
      "id": "D",
@@ -836,7 +836,7 @@
     },
     {
      "id": "B",
-     "text": "SQL l’interdit"
+     "text": "Un ROLLBACK annulerait aussi le paiement chez la banque"
     },
     {
      "id": "C",
@@ -906,7 +906,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Des lectures plus lentes"
+     "text": "Des lectures plus lentes sur la colonne indexée"
     },
     {
      "id": "B",
@@ -942,7 +942,7 @@
     },
     {
      "id": "D",
-     "text": "ORDER BY nom"
+     "text": "WHERE nom = 'Amina' ORDER BY ville"
     }
    ],
    "correctOptionId": "B",
@@ -990,7 +990,7 @@
     },
     {
      "id": "D",
-     "text": "Modifier le fichier"
+     "text": "Corriger le fichier, puis relancer toutes les migrations"
     }
    ],
    "correctOptionId": "C",

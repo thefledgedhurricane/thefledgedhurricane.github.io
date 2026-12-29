@@ -60,12 +60,34 @@ S.exercise(1, "Reformuler un besoin", "<p>« Nous voulons une IA pour réduire l
     corr(["Unité : un rendez-vous. Cible : patient absent sans prévenir (oui ou non).", "Moment : 48 heures avant, avec les données connues à cette date.", "Action : appeler les patients les plus à risque, selon la capacité du secrétariat.", "Mesure : précision parmi les N appels possibles ; référence : appeler les patients déjà absents une fois."], "le modèle sert une action précise, avec une capacité connue"), 10)
 S.exercise(2, "Est-ce rentable ?", "<p>Un modèle signale 50 machines ; 20 allaient vraiment tomber en panne. Une inspection coûte 300 DH et évite une panne de 2 000 DH. Quel est le gain ?</p>",
     corr(["Pannes évitées : 20 × 2 000 = 40 000 DH", "Inspections : 50 × 300 = 15 000 DH"], "25 000 DH, malgré une précision de seulement 40 %"), 5)
+S.exercise(3, "Battre la référence", "<p>Sur les données <code>load_breast_cancer</code>, comparez la référence constante à une règle à une seule variable. Un modèle à 92 % d’exactitude est-il un bon résultat ?</p>", demo('''
+from sklearn.datasets import load_breast_cancer
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+essais = {
+    "constante": (DummyClassifier(), X),
+    "un seul seuil": (DecisionTreeClassifier(max_depth=1, random_state=0), X[["worst perimeter"]]),
+    "régression logistique": (make_pipeline(StandardScaler(), LogisticRegression()), X),
+}
+for nom, (modele, donnees) in essais.items():
+    s = cross_val_score(modele, donnees, y, cv=5)
+    print(f"{nom:22s} {s.mean():.3f}")
+''', "references.py", size="sm")
+    + co("key", "À retenir", "92 % semble excellent, mais une règle à un seul seuil s’en approche déjà. Sans référence, un score ne veut rien dire."), 12)
+S.section("Projet · étape 1", project("Choisissez votre sujet : une table publique de 1 000 lignes au moins, avec une cible claire. Vous la suivrez jusqu’au dernier chapitre.", ['Écrivez la phrase : « prédire … pour … au moment de … ».', 'Chiffrez le coût d’une fausse alerte et celui d’un oubli.', 'Choisissez une mesure principale et justifiez-la.', 'Calculez la référence constante, puis une règle simple.'],
+    "une personne qui ne connaît pas le machine learning comprend votre fiche d’une page."), tag="Projet")
 S.section("L’essentiel", ul(["Une phrase : pour qui, quoi, quand, pour quelle décision.", "La cible doit être mesurable et fidèle au besoin.", "La mesure reflète le coût des erreurs.", "Sans référence, un score ne veut rien dire."]), tag="Résumé")
 
 QUIZ = [
-    ("Quelle est la première chose à définir dans un projet de machine learning ?", ["L’algorithme", "La décision que la prédiction doit aider à prendre", "Le nombre de couches", "Le langage de programmation"], 1, "La cible, la mesure et la référence découlent de cette décision."),
+    ("Quelle est la première chose à définir dans un projet de machine learning ?", ["L’algorithme", "La décision que la prédiction doit aider à prendre", "La liste des algorithmes que l’on veut comparer", "Le langage de programmation"], 1, "La cible, la mesure et la référence découlent de cette décision."),
     ("2 % des transactions sont frauduleuses. Quelle exactitude obtient un modèle qui répond toujours « normale » ?", ["2 %", "50 %", "98 %", "100 %"], 2, "Il a raison sur 98 % des cas sans détecter une seule fraude."),
-    ("L’équipe ne peut contrôler que 200 dossiers par semaine. Quelle mesure choisir ?", ["L’exactitude globale", "La précision parmi les 200 dossiers les mieux classés", "Le nombre de variables", "La RMSE"], 1, "Seuls ces 200 dossiers seront vus : c’est là que le classement doit être bon."),
+    ("L’équipe ne peut contrôler que 200 dossiers par semaine. Quelle mesure choisir ?", ["L’exactitude globale, calculée sur tous les dossiers", "La précision parmi les 200 dossiers les mieux classés", "Le nombre de variables", "La RMSE"], 1, "Seuls ces 200 dossiers seront vus : c’est là que le classement doit être bon."),
     ("Un modèle a 30 vrais positifs, 10 faux positifs et 20 faux négatifs. Quel est son rappel ?", ["0,75", "0,60", "0,50", "0,30"], 1, "30 / (30 + 20) = 0,60. La précision vaut 30 / 40 = 0,75."),
-    ("À quoi sert un modèle de référence ?", ["À remplacer le jeu de test", "À savoir si un modèle plus complexe apporte vraiment quelque chose", "À augmenter les données", "À calculer le gradient"], 1, "Un score se juge par comparaison avec une solution simple."),
+    ("À quoi sert un modèle de référence ?", ["À fournir un premier score que l’on publie à la place du jeu de test", "À savoir si un modèle plus complexe apporte vraiment quelque chose", "À augmenter les données", "À calculer le gradient"], 1, "Un score se juge par comparaison avec une solution simple."),
 ]

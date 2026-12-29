@@ -102,12 +102,33 @@ Xa, Xt, ya, yt = train_test_split(X, y, stratify=y, random_state=0)
 modele = make_pipeline(StandardScaler(), SVC()).fit(Xa, ya)
 print(modele.score(Xt, yt))
 ''', "corrige.py"), 6)
+S.exercise(3, "Reconnaître une fuite dans une table", "<p>Une banque prédit les défauts de paiement au moment de la demande de crédit. Voici la corrélation de chaque colonne avec la cible. Laquelle est suspecte, et que vérifier ?</p>", demo('''
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(0)
+n = 2000
+revenu = rng.normal(9000, 2500, n)
+defaut = rng.random(n) < 1 / (1 + np.exp((revenu - 5000) / 1500))
+df = pd.DataFrame({
+    "revenu": revenu,
+    "anciennete": rng.integers(0, 20, n),
+    "nb_relances": rng.poisson(np.where(defaut, 4, 0.1)),        # relances envoyées après un retard
+    "defaut": defaut.astype(int),
+})
+print(df.corr()["defaut"].drop("defaut").round(2))
+print()
+print(df.groupby("defaut")["nb_relances"].mean().round(2))
+''', "suspecte.py", size="sm")
+    + co("key", "À retenir", "<code>nb_relances</code> prédit trop bien. Les relances partent <b>après</b> un retard : au moment de la demande, elles n’existent pas. La question à poser pour chaque colonne : « cette valeur était-elle connue à cet instant ? »"), 10)
+S.section("Projet · étape 2", project("Préparez vos données dans un pipeline.", ['Remplissez la liste de contrôle du chapitre pour vos colonnes.', 'Supprimez toute colonne inconnue au moment de la prédiction, et notez pourquoi.', 'Écrivez un <code>ColumnTransformer</code> pour les nombres et les catégories.', 'Créez deux variables qui ont un sens dans votre métier.'],
+    "votre pipeline accepte une ligne avec une valeur manquante et une catégorie jamais vue."), tag="Projet")
 S.section("L’essentiel", ul(["Séparer le test d’abord, explorer ensuite.", "Une valeur manquante peut être une information.", "Tout ce qui apprend un paramètre va dans le pipeline.", "Un score trop beau se vérifie avant de se fêter."]), tag="Résumé")
 
 QUIZ = [
     ("Comment encoder la variable « ville » pour une régression logistique ?", ["1, 2, 3 selon l’ordre alphabétique", "One-hot", "La longueur du nom", "On la supprime toujours"], 1, "Il n’y a pas d’ordre entre les villes : une colonne par valeur évite d’en inventer un."),
     ("Quel algorithme n’a pas besoin de mise à l’échelle ?", ["k plus proches voisins", "SVM à noyau", "Forêt aléatoire", "k-means"], 2, "Un arbre compare une variable à un seuil : l’unité ne change pas l’ordre des valeurs."),
-    ("Pourquoi placer l’imputation dans le pipeline ?", ["Pour aller plus vite", "Pour que la médiane soit apprise seulement sur les données d’entraînement de chaque pli", "Pour éviter d’utiliser pandas", "Parce que la médiane dépend de la cible"], 1, "Calculée sur toutes les données, elle ferait passer de l’information du test vers l’entraînement."),
+    ("Pourquoi placer l’imputation dans le pipeline ?", ["Pour que la médiane tienne compte de toutes les lignes, y compris celles du test", "Pour que la médiane soit apprise seulement sur les données d’entraînement de chaque pli", "Pour éviter d’utiliser pandas", "Parce que la médiane dépend de la cible"], 1, "Calculée sur toutes les données, elle ferait passer de l’information du test vers l’entraînement."),
     ("Un modèle obtient 0,99 d’AUC sur un problème réputé difficile. Que faire d’abord ?", ["Le mettre en service", "Chercher une fuite de données", "Ajouter des variables", "Augmenter la taille du modèle"], 1, "Une variable du futur ou un doublon entre les jeux est l’explication la plus fréquente."),
     ("Les revenus élevés sont plus souvent non déclarés. Quel traitement garde cette information ?", ["Supprimer les lignes concernées", "Remplacer par 0", "Médiane et colonne « valeur manquante »", "Ignorer le problème"], 2, "L’indicateur permet au modèle d’utiliser le fait que la valeur manque."),
 ]

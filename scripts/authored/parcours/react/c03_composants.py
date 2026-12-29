@@ -203,8 +203,8 @@ S.section("L’essentiel", ul(["Les props sont un contrat vérifié à chaque ap
 QUIZ = [
     ("Quel type accepte du texte, des éléments ou une liste dans children ?", ["string", "ReactNode", "HTMLElement", "any[]"], 1, "ReactNode couvre tout ce que React sait afficher."),
     ("n vaut 0. Un clic exécute setN(n + 1) trois fois. Que vaut n ensuite ?", ["3", "1", "0", "Cela dépend"], 1, "Les trois appels utilisent la même photo de n, donc 0 + 1."),
-    ("Pourquoi lignes.push(x); setLignes(lignes) n’affiche-t-il rien ?", ["push est asynchrone", "La référence du tableau n’a pas changé", "Il manque une key", "Il faut un useEffect"], 1, "React compare les références ; il faut créer un nouveau tableau."),
-    ("Quand préférer useReducer ?", ["Pour une case à cocher", "Quand plusieurs changements liés suivent des règles communes", "Pour charger des données", "Toujours"], 1, "Les règles sont réunies dans une fonction pure, facile à tester."),
+    ("Pourquoi lignes.push(x); setLignes(lignes) n’affiche-t-il rien ?", ["push est asynchrone", "La référence du tableau n’a pas changé", "Il manque une key sur chaque ligne", "Il faut un useEffect"], 1, "React compare les références ; il faut créer un nouveau tableau."),
+    ("Quand préférer useReducer ?", ["Pour une case à cocher", "Quand plusieurs changements liés suivent des règles communes", "Quand l’état doit être partagé entre plusieurs pages", "Toujours"], 1, "Les règles sont réunies dans une fonction pure, facile à tester."),
     ("Où ranger une liste filtrée ?", ["Dans un état, mis à jour par useEffect", "Dans une constante calculée pendant le rendu", "Dans localStorage", "Dans une ref"], 1, "Elle se déduit de la liste et du filtre."),
-    ("Que signifie variante?: \"principal\" | \"discret\" ?", ["variante est obligatoire", "variante est facultative et limitée à deux valeurs", "variante accepte tout texte", "variante est un booléen"], 1, "Une autre valeur est refusée par le compilateur, et l’éditeur propose les deux."),
+    ("Que signifie variante?: \"principal\" | \"discret\" ?", ["variante est obligatoire", "variante est facultative et limitée à deux valeurs", "variante est obligatoire et vaut « principal » au départ", "variante est un booléen"], 1, "Une autre valeur est refusée par le compilateur, et l’éditeur propose les deux."),
 ]

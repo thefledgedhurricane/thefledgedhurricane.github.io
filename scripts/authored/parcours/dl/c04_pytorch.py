@@ -115,12 +115,40 @@ for x, y in lots:
     opt.step()
     total += perte
 ''', "a_reparer.py"), corr(["CrossEntropyLoss attend des scores : retirer softmax.", "Ajouter opt.zero_grad() avant backward().", "total += perte.item(), pour ne pas garder tous les graphes en mémoire."], "scores bruts, zero_grad, item"), 6)
+S.exercise(3, "Un jeu de données à soi", "<p>Écrivez une classe <code>Dataset</code> qui normalise les images et ajoute un léger décalage au hasard, à l’entraînement seulement. Vérifiez un lot.</p>", demo('''
+import torch
+from sklearn.datasets import load_digits
+from torch.utils.data import DataLoader, Dataset
+
+class Chiffres(Dataset):
+    def __init__(self, images, cibles, augmenter=False):
+        self.x = torch.tensor(images / 16, dtype=torch.float32).unsqueeze(1)      # (N, 1, 8, 8)
+        self.y, self.augmenter = torch.tensor(cibles), augmenter
+    def __len__(self):
+        return len(self.y)
+    def __getitem__(self, i):
+        x = self.x[i]
+        if self.augmenter:
+            x = torch.roll(x, int(torch.randint(-1, 2, ())), dims=2)              # une colonne à gauche ou à droite
+        return x, self.y[i]
+
+d = load_digits()
+torch.manual_seed(0)
+entrainement = Chiffres(d.images[:1500], d.target[:1500], augmenter=True)
+x, y = next(iter(DataLoader(entrainement, batch_size=32, shuffle=True)))
+print(len(entrainement), tuple(x.shape), x.dtype, tuple(y.shape), y.dtype)
+print("entre", x.min().item(), "et", x.max().item())
+print("même image, tirée quatre fois :", len({entrainement[0][0].numpy().tobytes() for _ in range(4)}), "versions")
+''', "dataset.py", size="xs")
+    + co("key", "À retenir", "Vérifiez toujours un lot avant d’entraîner : tailles, types, valeurs extrêmes. <code>torch.roll</code> fait revenir de l’autre côté la colonne qui sort ; c’est sans danger ici, car le bord est presque toujours vide."), 12)
+S.section("Projet · étape 4", project("Passez à PyTorch et à de vraies images : FashionMNIST, 70 000 photos de vêtements.", ['Chargez les données avec <code>torchvision</code>.', 'Réécrivez votre réseau, avec entraînement et évaluation dans deux fonctions.', 'Gardez le meilleur modèle dans un fichier, puis rechargez-le.', 'Affichez dix images mal classées.'],
+    "le modèle rechargé donne exactement le même score."), tag="Projet")
 S.section("L’essentiel", ul(["Avant, perte, zéro, arrière, pas.", "Les gradients s’accumulent si l’on n’y prend pas garde.", "train() et eval() changent dropout et BatchNorm.", "On vérifie les tailles, puis le test des 20 exemples."]), tag="Résumé")
 
 QUIZ = [
-    ("Pourquoi appeler zero_grad() à chaque pas ?", ["Pour réinitialiser les poids", "Parce que PyTorch additionne les gradients successifs", "Pour vider le lot", "Pour passer en mode évaluation"], 1, "Sans remise à zéro, le pas utiliserait aussi les gradients des lots précédents."),
+    ("Pourquoi appeler zero_grad() à chaque pas ?", ["Pour réinitialiser les poids", "Parce que PyTorch additionne les gradients successifs", "Parce que les poids changent de taille à chaque pas", "Pour passer en mode évaluation"], 1, "Sans remise à zéro, le pas utiliserait aussi les gradients des lots précédents."),
     ("Que doit recevoir nn.CrossEntropyLoss ?", ["Des probabilités après softmax", "Des scores bruts", "Des classes prédites", "Des valeurs entre −1 et 1"], 1, "Elle applique elle-même log-softmax, de façon numériquement stable."),
     ("Quelle est la taille de (8, 1, 28, 28) après flatten(1) ?", ["(8, 784)", "(6272,)", "(8, 28, 28)", "(1, 784)"], 0, "La première dimension, celle du lot, est conservée : 1 × 28 × 28 = 784."),
-    ("À quoi sert torch.no_grad() ?", ["À arrêter l’entraînement", "À éviter de construire le graphe pendant la prédiction", "À désactiver le dropout", "À mettre les gradients à zéro"], 1, "Cela économise mémoire et temps. Le dropout, lui, dépend de eval()."),
+    ("À quoi sert torch.no_grad() ?", ["À arrêter l’entraînement", "À éviter de construire le graphe pendant la prédiction", "À désactiver le dropout", "À mettre les gradients à zéro avant le pas suivant"], 1, "Cela économise mémoire et temps. Le dropout, lui, dépend de eval()."),
     ("Que contient state_dict() ?", ["Le code du modèle", "Les paramètres et tampons du modèle", "Les données d’entraînement", "Le graphe de calcul"], 1, "Il faut recréer l’architecture avant de recharger ces valeurs."),
 ]

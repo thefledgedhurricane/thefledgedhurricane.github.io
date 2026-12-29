@@ -172,10 +172,10 @@ S.section("Projet Souqly · étape 5", project("Reliez votre site à votre API."
 S.section("L’essentiel", ul(["Ce que l’on partage va dans l’adresse.", "Une donnée du serveur est une copie : on la met en cache, on l’invalide.", "Attente, erreur, vide, contenu : quatre écrans.", "Protéger une route améliore l’écran, pas la sécurité."]), tag="Résumé")
 
 QUIZ = [
-    ("Quel est le type de id dans useParams() ?", ["number", "string ou undefined", "any", "Produit"], 1, "L’adresse est du texte ; il faut vérifier et convertir."),
-    ("À quoi sert la queryKey ?", ["À chiffrer la requête", "À identifier la donnée dans le cache", "À trier les résultats", "À authentifier"], 1, "Deux composants avec la même clé partagent la même donnée et la même requête."),
+    ("Quel est le type de id dans useParams() ?", ["number ou undefined", "string ou undefined", "any", "Produit"], 1, "L’adresse est du texte ; il faut vérifier et convertir."),
+    ("À quoi sert la queryKey ?", ["À chiffrer la requête", "À identifier la donnée dans le cache", "À donner l’ordre des requêtes à lancer", "À authentifier"], 1, "Deux composants avec la même clé partagent la même donnée et la même requête."),
     ("Après une commande réussie, comment afficher le nouveau stock ?", ["Recharger toute la page", "Invalider la requête du produit", "Retirer 1 à la main partout", "Attendre 30 secondes"], 1, "L’invalidation recharge la donnée depuis le serveur, seule source de vérité."),
-    ("fetch reçoit une réponse 500. Que se passe-t-il ?", ["La promesse est rejetée", "La promesse réussit, avec r.ok à false", "Le navigateur réessaie", "La page est rechargée"], 1, "fetch ne rejette que les échecs du réseau : il faut tester r.ok."),
-    ("Pourquoi utiliser Link plutôt que a pour une page du site ?", ["Pour la couleur", "Pour ne pas recharger l’application ni perdre son état", "Parce que a est obsolète", "Pour la sécurité"], 1, "Link change l’adresse et l’écran sans recharger la page."),
-    ("Une route protégée côté React suffit-elle à protéger des données ?", ["Oui", "Non, l’API doit vérifier les droits", "Oui, avec un contexte", "Seulement en HTTPS"], 1, "Le visiteur peut appeler l’API directement."),
+    ("fetch reçoit une réponse 500. Que se passe-t-il ?", ["La promesse est rejetée avec le code 500", "La promesse réussit, avec r.ok à false", "Le navigateur réessaie", "La page est rechargée"], 1, "fetch ne rejette que les échecs du réseau : il faut tester r.ok."),
+    ("Pourquoi utiliser Link plutôt que a pour une page du site ?", ["Pour la couleur", "Pour ne pas recharger l’application ni perdre son état", "Parce que a est obsolète", "Pour que le lien puisse s’ouvrir dans un nouvel onglet"], 1, "Link change l’adresse et l’écran sans recharger la page."),
+    ("Une route protégée côté React suffit-elle à protéger des données ?", ["Oui", "Non, l’API doit vérifier les droits", "Oui, si le contexte connaît le client", "Seulement en HTTPS"], 1, "Le visiteur peut appeler l’API directement."),
 ]

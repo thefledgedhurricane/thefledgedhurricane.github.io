@@ -88,13 +88,29 @@ S.exercise(1, "Valeurs propres", "<p>Trouvez les valeurs propres de A = (4 1 ; 2
     corr(["(4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = 0", "(λ − 5)(λ − 2) = 0, donc λ = 5 ou λ = 2 ; contrôle : 5 + 2 = 7 = 4 + 3", "Pour λ = 5 : −x + y = 0, direction (1 ; 1). En effet A(1 ; 1) = (5 ; 5)."], "5 et 2 ; direction (1 ; 1)"), 10)
 S.exercise(2, "Économie de stockage", "<p>Une matrice 2000 × 500 est approchée au rang 20 par la SVD. Combien de nombres stocke-t-on, et quelle part de l’original ?</p>",
     corr(["20 × (2000 + 500 + 1) = 50 020 nombres", "Original : 2000 × 500 = 1 000 000 nombres"], "50 020 nombres, soit environ 5 %"), 5)
+S.exercise(3, "Compresser une image", "<p>Compressez une image de chiffre 8 × 8 avec la SVD. Combien de rangs faut-il pour garder 95 % de l’énergie, c’est-à-dire de la somme des σ² ?</p>", demo('''
+import numpy as np
+from sklearn.datasets import load_digits
+
+A = load_digits().images[0]
+U, s, Vt = np.linalg.svd(A)
+energie = np.cumsum(s**2) / np.sum(s**2)
+
+for r in range(1, 6):
+    A_r = U[:, :r] * s[:r] @ Vt[:r]
+    erreur = np.linalg.norm(A - A_r) / np.linalg.norm(A)
+    print(f"rang {r} : énergie {energie[r-1]:.3f}   erreur relative {erreur:.3f}   nombres gardés {r * (8 + 8 + 1)}")
+''', "compresser.py", size="sm")
+    + co("key", "À retenir", "Deux rangs suffisent ici pour dépasser 95 %. L’erreur relative vaut exactement la racine de 1 − énergie. Remarquez aussi le nombre de valeurs gardées : sur une image de 64 pixels, la SVD n’économise rien dès le rang 4. Elle devient utile sur de grandes matrices."), 10)
+S.section("Projet · étape 3", project("Réduisez un vrai jeu de données à deux dimensions.", ['Écrivez <code>acp(X, k)</code> : centrer, calculer la SVD, projeter.', 'Appliquez-la aux chiffres de <code>load_digits</code>, avec k = 2.', 'Tracez le nuage, une couleur par chiffre.', 'Comparez avec <code>PCA</code> de scikit-learn : un axe peut changer de signe.'],
+    "votre nuage a la même forme que celui de scikit-learn, et vous savez dire quels chiffres se mélangent."), tag="Projet")
 S.section("L’essentiel", ul(["Un vecteur propre garde sa direction ; la valeur propre est le facteur d’étirement.", "Les axes de l’ACP sont les vecteurs propres de la covariance.",
     "La SVD existe pour toute matrice et donne la meilleure approximation de rang k.", "On standardise avant une ACP quand les unités diffèrent."]), tag="Résumé")
 
 QUIZ = [
-    ("Que signifie Av = 4v pour un vecteur v non nul ?", ["v est tourné de 4 degrés", "v est un vecteur propre de valeur propre 4", "A est la matrice identité", "Le déterminant de A vaut 4"], 1, "La matrice multiplie v par 4 sans changer sa droite."),
+    ("Que signifie Av = 4v pour un vecteur v non nul ?", ["v est quatre fois plus long que les autres vecteurs", "v est un vecteur propre de valeur propre 4", "A est la matrice identité", "Le déterminant de A vaut 4"], 1, "La matrice multiplie v par 4 sans changer sa droite."),
     ("Les valeurs propres d’une matrice 2 × 2 sont 6 et 1. Que valent sa trace et son déterminant ?", ["7 et 6", "6 et 7", "5 et 6", "7 et 1"], 0, "Trace = somme = 7 ; déterminant = produit = 6."),
-    ("Que représente la plus grande valeur propre de la matrice de covariance ?", ["La moyenne des données", "La variance le long du premier axe principal", "Le nombre de variables", "L’erreur de reconstruction"], 1, "Chaque valeur propre est la variance des données projetées sur l’axe correspondant."),
-    ("Pourquoi standardiser avant une ACP sur des variables en mètres et en dirhams ?", ["Pour accélérer le calcul", "Pour éviter que la variable aux plus grandes valeurs ne dicte les axes", "Pour rendre la matrice inversible", "Pour supprimer la moyenne de la cible"], 1, "L’ACP cherche la variance maximale, et la variance dépend des unités."),
+    ("Que représente la plus grande valeur propre de la matrice de covariance ?", ["La moyenne des données", "La variance le long du premier axe principal", "Le nombre de variables", "La variance de la variable la plus dispersée"], 1, "Chaque valeur propre est la variance des données projetées sur l’axe correspondant."),
+    ("Pourquoi standardiser avant une ACP sur des variables en mètres et en dirhams ?", ["Pour que les axes trouvés ne soient plus perpendiculaires entre eux", "Pour éviter que la variable aux plus grandes valeurs ne dicte les axes", "Pour rendre la matrice inversible", "Pour supprimer la moyenne de la cible"], 1, "L’ACP cherche la variance maximale, et la variance dépend des unités."),
     ("À quelles matrices s’applique la SVD ?", ["Seulement aux matrices carrées", "Seulement aux matrices symétriques", "Seulement aux matrices inversibles", "À toutes les matrices réelles"], 3, "Contrairement à la diagonalisation, elle existe toujours, même pour une matrice rectangulaire."),
 ]

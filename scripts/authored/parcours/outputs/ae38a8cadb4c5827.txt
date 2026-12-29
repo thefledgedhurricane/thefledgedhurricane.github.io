@@ -1,0 +1,9 @@
+revenu        -0.43
+anciennete     0.00
+nb_relances    0.87
+Name: defaut, dtype: float64
+
+defaut
+0    0.10
+1    3.98
+Name: nb_relances, dtype: float64

@@ -175,9 +175,9 @@ S.section("L’essentiel", ul(["Une route : une méthode, un chemin, une seule r
 
 QUIZ = [
     ("Où lit-on 42 dans GET /produits/42 ?", ["req.query.id", "req.params.id", "req.body.id", "req.id"], 1, "La partie variable du chemin, déclarée avec :id, est dans req.params."),
-    ("req.body vaut undefined dans une route POST. Pourquoi ?", ["La route est trop longue", "express.json() manque ou est placé après la route", "POST n’a pas de corps", "Il faut utiliser req.query"], 1, "Le corps n’est lu que par un middleware placé avant la route."),
+    ("req.body vaut undefined dans une route POST. Pourquoi ?", ["La route est trop longue", "express.json() manque ou est placé après la route", "POST n’a pas de corps", "Dans une route POST, il faut lire req.query à la place"], 1, "Le corps n’est lu que par un middleware placé avant la route."),
     ("Que doit faire un middleware qui ne répond pas ?", ["return false", "Appeler next()", "Appeler res.end()", "Rien"], 1, "Sans next() ni réponse, la requête reste en attente."),
     ("Quelle couche contient la règle « pas plus de 5 pièces par client » ?", ["Les routes", "Le service", "Le dépôt", "serveur.js"], 1, "C’est une règle du métier : elle ne dépend ni de HTTP, ni de SQL."),
-    ("Pourquoi séparer app.js et serveur.js ?", ["Pour aller plus vite", "Pour tester l’application sans ouvrir le vrai port", "Express l’exige", "Pour éviter package.json"], 1, "Les tests construisent leur propre application, sans démarrer le serveur."),
+    ("Pourquoi séparer app.js et serveur.js ?", ["Pour lancer deux serveurs sur le même port", "Pour tester l’application sans ouvrir le vrai port", "Express l’exige", "Pour éviter package.json"], 1, "Les tests construisent leur propre application, sans démarrer le serveur."),
     ("Que signifie l’erreur ERR_HTTP_HEADERS_SENT ?", ["Le port est occupé", "Le code répond deux fois", "Le JSON est faux", "Le client est parti"], 1, "Il manque souvent un return après la première réponse."),
 ]

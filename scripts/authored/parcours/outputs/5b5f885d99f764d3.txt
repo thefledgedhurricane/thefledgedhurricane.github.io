@@ -1,0 +1,2 @@
+moyenne : 134.9   intervalle à 95 % : [109.7 ; 170.8]
+médiane : 115.0   intervalle à 95 % : [103.0 ; 136.0]

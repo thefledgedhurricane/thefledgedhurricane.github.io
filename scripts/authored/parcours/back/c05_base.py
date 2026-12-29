@@ -174,10 +174,10 @@ S.section("Projet Souqly · étape 5", project("Votre API utilise votre base.", 
 S.section("L’essentiel", ul(["Un pool pour toute l’application, une connexion toujours rendue.", "Les valeurs dans les paramètres, les noms de colonnes dans une liste fermée.", "Le SQL dans le dépôt, la règle dans le service.", "Le prix vient de la base, jamais du navigateur."]), tag="Résumé")
 
 QUIZ = [
-    ("Pourquoi un paramètre $1 empêche-t-il l’injection SQL ?", ["Il chiffre la valeur", "La valeur est envoyée à part et n’est jamais lue comme du SQL", "Il retire les apostrophes", "Il limite la longueur"], 1, "La base analyse la requête sans la valeur ; celle-ci ne peut plus en changer le sens."),
+    ("Pourquoi un paramètre $1 empêche-t-il l’injection SQL ?", ["Il chiffre la valeur", "La valeur est envoyée à part et n’est jamais lue comme du SQL", "Les apostrophes et les mots SQL sont retirés de la valeur", "Il limite la longueur"], 1, "La base analyse la requête sans la valeur ; celle-ci ne peut plus en changer le sens."),
     ("À quoi sert client.release() ?", ["À fermer la base", "À rendre la connexion au pool", "À valider la transaction", "À vider la table"], 1, "Sans lui, le pool finit par ne plus avoir de connexion libre."),
     ("D’où doit venir le prix d’une ligne de commande ?", ["Du corps de la requête", "De la base, au moment de l’achat", "Du navigateur, s’il est connecté", "D’un cookie"], 1, "Le client peut modifier tout ce qu’il envoie."),
-    ("Pourquoi numeric arrive-t-il en texte dans JavaScript ?", ["C’est un bug", "Un nombre JavaScript ne peut pas tout représenter exactement", "Pour aller plus vite", "À cause de JSON"], 1, "Le pilote évite de perdre de la précision en silence."),
+    ("Pourquoi numeric arrive-t-il en texte dans JavaScript ?", ["C’est un bug", "Un nombre JavaScript ne peut pas tout représenter exactement", "Pour aller plus vite", "JSON ne sait pas transporter les nombres à virgule"], 1, "Le pilote évite de perdre de la précision en silence."),
     ("Que contient un dépôt ?", ["Les codes de statut", "Le SQL d’un sujet", "Les règles de réduction", "Le journal"], 1, "Il traduit les demandes du service en requêtes, sans connaître HTTP."),
     ("Dans transaction(async (tx) => …), que faut-il utiliser pour écrire ?", ["db.query", "tx.query", "pool.query", "fetch"], 1, "Seul tx utilise la connexion sur laquelle BEGIN a été exécuté."),
 ]

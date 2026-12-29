@@ -1,0 +1,5 @@
+  1 arbres : entraînement 4.84   test 4.84
+ 10 arbres : entraînement 3.11   test 3.25
+ 50 arbres : entraînement 1.26   test 1.77
+100 arbres : entraînement 0.88   test 1.59
+300 arbres : entraînement 0.47   test 1.47

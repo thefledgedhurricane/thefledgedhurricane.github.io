@@ -1,0 +1,2 @@
+moteur A : rappel@1 0.40   rappel@3 0.80   MRR 0.57
+moteur B : rappel@1 0.00   rappel@3 1.00   MRR 0.47

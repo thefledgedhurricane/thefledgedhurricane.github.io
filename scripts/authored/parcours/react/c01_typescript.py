@@ -165,5 +165,5 @@ QUIZ = [
     ("Quel type pour une donnée dont on ne connaît pas encore la forme ?", ["any", "unknown", "never", "object[]"], 1, "unknown oblige à vérifier avant d’utiliser ; any désactive le contrôle."),
     ("Que signifie prix?: number ?", ["prix est un nombre ou une erreur", "prix peut être absent", "prix est toujours 0", "prix est en lecture seule"], 1, "À la lecture, son type est number | undefined."),
     ("Que produit Omit<Produit, \"id\"> ?", ["Un produit sans la propriété id", "Seulement id", "Toutes les propriétés facultatives", "Une erreur"], 0, "Omit retire des propriétés, Pick en garde, Partial les rend facultatives."),
-    ("Dans un long message d’erreur, que lire d’abord ?", ["La première ligne seulement", "Le fichier, la ligne, puis la dernière phrase", "Le code TS", "Rien, il faut écrire as any"], 1, "La dernière phrase décrit la différence la plus précise entre ce qui est donné et ce qui est attendu."),
+    ("Dans un long message d’erreur, que lire d’abord ?", ["La première ligne, qui contient toujours la cause", "Le fichier, la ligne, puis la dernière phrase", "Le code TS", "Rien, il faut écrire as any"], 1, "La dernière phrase décrit la différence la plus précise entre ce qui est donné et ce qui est attendu."),
 ]

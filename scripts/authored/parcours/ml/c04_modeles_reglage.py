@@ -95,12 +95,33 @@ S.vote("Le bon premier geste", "Vous disposez de 300 exemples et de 15 variables
 S.exercise(1, "Coût d’une recherche", "<p>Une grille contient 4 taux, 5 profondeurs et 3 régularisations, en validation croisée à 5 plis. Combien d’entraînements ? Combien avec 20 tirages aléatoires ?</p>", corr(["Grille : 4 × 5 × 3 = 60 combinaisons, × 5 plis = 300", "Aléatoire : 20 × 5 = 100"], "300 contre 100, sans compter le réentraînement final"), 5)
 S.exercise(2, "Un pas de boosting", "<p>Reprenez l’exemple des appartements après le premier arbre. Un second arbre demande « surface &lt; 100 ? ». Donnez les nouvelles prédictions avec un taux de 0,5.</p>",
     corr(["Résidus : −150 et −75 à gauche, +225 à droite.", "Valeurs des feuilles : gauche (−150 − 75) / 2 = −112,5 ; droite 225.", "Mise à jour : 550 − 56,25 = 493,75 ; 775 − 56,25 = 718,75 ; 775 + 112,5 = 887,5."], "493,75 ; 718,75 ; 887,5 : les prédictions se rapprochent de 400 ; 700 ; 1 000"), 10)
+S.exercise(3, "Le boosting en dix lignes", "<p>Écrivez un gradient boosting pour la régression avec de petits arbres : à chaque tour, un arbre apprend l’erreur restante. Suivez l’erreur de test.</p>", demo('''
+import numpy as np
+from sklearn.datasets import make_friedman1
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor
+
+X, y = make_friedman1(1000, noise=1.0, random_state=0)
+Xa, Xt, ya, yt = train_test_split(X, y, random_state=0)
+taux, prediction, test = 0.1, np.full(len(ya), ya.mean()), np.full(len(yt), ya.mean())
+
+for tour in range(1, 301):
+    arbre = DecisionTreeRegressor(max_depth=3, random_state=0).fit(Xa, ya - prediction)   # l'erreur restante
+    prediction += taux * arbre.predict(Xa)
+    test += taux * arbre.predict(Xt)
+    if tour in (1, 10, 50, 100, 300):
+        rmse = lambda a, b: np.sqrt(np.mean((a - b) ** 2))
+        print(f"{tour:3d} arbres : entraînement {rmse(ya, prediction):.2f}   test {rmse(yt, test):.2f}")
+''', "boosting.py", size="sm")
+    + co("key", "À retenir", "L’erreur d’entraînement continue de baisser, l’erreur de test finit par ne plus suivre. Le bruit des données a un écart-type de 1 : aucun modèle ne peut faire mieux en test, en moyenne."), 15)
+S.section("Projet · étape 4", project("Comparez peu de modèles, mais bien.", ['Essayez trois familles : linéaire, forêt, gradient boosting.', 'Même découpage, même mesure, plusieurs graines.', 'Réglez seulement le meilleur, par recherche aléatoire.', 'Notez chaque essai dans un tableau, même les mauvais.'],
+    "votre tableau montre l’écart entre les modèles et sa variation d’un pli à l’autre."), tag="Projet")
 S.section("L’essentiel", ul(["Trois familles : linéaire, forêt, boosting.", "Le boosting additionne de petits arbres qui corrigent les résidus.", "Recherche aléatoire, échelle logarithmique, arrêt anticipé.", "Les variables et les données comptent plus que le réglage fin."]), tag="Résumé")
 
 QUIZ = [
     ("Lequel est un hyperparamètre ?", ["Le poids d’une variable", "Le seuil appris par un arbre", "La profondeur maximale d’un arbre", "La moyenne d’une feuille"], 2, "Elle est fixée avant l’entraînement ; les autres sont appris."),
     ("Que prédit chaque nouvel arbre d’un gradient boosting (erreur quadratique) ?", ["La cible d’origine", "Les résidus du modèle actuel", "Le numéro de la classe", "Le poids des exemples précédents"], 1, "Il apprend ce que la somme des arbres précédents n’a pas encore expliqué."),
-    ("Pourquoi la recherche aléatoire est-elle souvent plus efficace qu’une grille ?", ["Elle n’a pas besoin de validation", "Elle essaie davantage de valeurs différentes des hyperparamètres importants", "Elle garantit l’optimum", "Elle n’entraîne qu’un modèle"], 1, "Une grille répète les mêmes valeurs quand un hyperparamètre sans effet varie."),
+    ("Pourquoi la recherche aléatoire est-elle souvent plus efficace qu’une grille ?", ["Elle n’a pas besoin de validation", "Elle essaie davantage de valeurs différentes des hyperparamètres importants", "Elle apprend de chaque essai pour choisir le suivant avec précision", "Elle n’entraîne qu’un modèle"], 1, "Une grille répète les mêmes valeurs quand un hyperparamètre sans effet varie."),
     ("On divise le taux d’apprentissage d’un boosting par 10. Que faut-il en général changer ?", ["Réduire le nombre d’arbres", "Augmenter le nombre d’arbres", "Supprimer la validation", "Mettre les variables à l’échelle"], 1, "Chaque arbre corrige moins : il en faut davantage."),
     ("Quel modèle extrapole mal au-delà des valeurs vues à l’entraînement ?", ["La régression linéaire", "La forêt aléatoire", "La régression Ridge", "Une droite ajustée"], 1, "Une forêt prédit des moyennes de cibles déjà vues ; elle ne dépasse pas leur maximum."),
 ]

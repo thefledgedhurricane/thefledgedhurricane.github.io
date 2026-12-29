@@ -123,6 +123,6 @@ QUIZ = [
     ("Quelle méthode n’est pas idempotente ?", ["GET", "PUT", "DELETE", "POST"], 3, "Deux POST identiques créent en général deux ressources."),
     ("Un visiteur non connecté demande une page privée. Quel code ?", ["400", "401", "403", "404"], 1, "401 signifie que l’identité manque ou n’est pas reconnue."),
     ("Quel changement casse les clients existants ?", ["Ajouter un champ à la réponse", "Ajouter un filtre facultatif", "Renommer prix en montant", "Ajouter une nouvelle route"], 2, "Les clients qui lisent prix ne trouvent plus rien."),
-    ("Pourquoi choisir le tri dans une liste fermée ?", ["Pour aller plus vite", "Parce qu’un nom de colonne ne peut pas être un paramètre SQL", "Pour traduire les noms", "Parce que ORDER BY est interdit"], 1, "Coller le texte du visiteur dans ORDER BY ouvrirait une injection SQL."),
-    ("Que mettre dans la réponse d’une création ?", ["200 et « ok »", "201 et l’adresse de la ressource créée", "204", "302"], 1, "201 Created, avec l’en-tête Location et souvent la ressource elle-même."),
+    ("Pourquoi choisir le tri dans une liste fermée ?", ["Parce que PostgreSQL ne trie que les colonnes avec un index", "Parce qu’un nom de colonne ne peut pas être un paramètre SQL", "Pour traduire les noms", "Parce que ORDER BY est interdit"], 1, "Coller le texte du visiteur dans ORDER BY ouvrirait une injection SQL."),
+    ("Que mettre dans la réponse d’une création ?", ["200 et « ok »", "201 et l’adresse de la ressource créée", "204", "200 et la liste de toutes les ressources"], 1, "201 Created, avec l’en-tête Location et souvent la ressource elle-même."),
 ]

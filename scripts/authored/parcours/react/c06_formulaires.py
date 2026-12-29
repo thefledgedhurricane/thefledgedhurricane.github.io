@@ -153,10 +153,10 @@ S.section("Projet Souqly · étape 6", project("Permettez d’acheter.", ["Écri
 S.section("L’essentiel", ul(["Étiquettes, types et <code>autoComplete</code> : beaucoup d’aide pour peu de code.", "Une erreur dit où, pourquoi, et garde la saisie.", "<code>button</code>, <code>form</code>, <code>dialog</code> avant toute imitation.", "Le serveur dit qui est connecté ; le site le demande."]), tag="Résumé")
 
 QUIZ = [
-    ("Pourquoi un placeholder ne remplace-t-il pas un label ?", ["Il est trop long", "Il disparaît à la saisie et est mal annoncé", "Il est interdit", "Il n’accepte pas le français"], 1, "Le visiteur ne sait plus ce que le champ attend dès qu’il a commencé à écrire."),
-    ("À quoi sert aria-describedby sur un champ en erreur ?", ["À colorer le champ", "À relier le message d’erreur au champ pour les lecteurs d’écran", "À valider la saisie", "À vider le champ"], 1, "Le message est lu avec le champ, au lieu d’être perdu ailleurs dans la page."),
-    ("La validation dans le navigateur suffit-elle ?", ["Oui", "Non, le serveur doit aussi valider", "Oui, avec Zod", "Oui, en HTTPS"], 1, "On peut appeler l’API sans passer par le formulaire."),
-    ("Pourquoi appeler /moi au lieu de lire le cookie ?", ["C’est plus rapide", "Le cookie HttpOnly est invisible pour JavaScript", "Le cookie est trop long", "React l’exige"], 1, "C’est justement ce qui le protège d’un script injecté."),
+    ("Pourquoi un placeholder ne remplace-t-il pas un label ?", ["Il est envoyé au serveur avec la valeur", "Il disparaît à la saisie et est mal annoncé", "Il est interdit", "Il n’accepte pas le français"], 1, "Le visiteur ne sait plus ce que le champ attend dès qu’il a commencé à écrire."),
+    ("À quoi sert aria-describedby sur un champ en erreur ?", ["À colorer le champ", "À relier le message d’erreur au champ pour les lecteurs d’écran", "À empêcher l’envoi du formulaire tant que l’erreur est présente", "À vider le champ"], 1, "Le message est lu avec le champ, au lieu d’être perdu ailleurs dans la page."),
+    ("La validation dans le navigateur suffit-elle ?", ["Oui", "Non, le serveur doit aussi valider", "Oui, si elle utilise un schéma Zod", "Oui, en HTTPS"], 1, "On peut appeler l’API sans passer par le formulaire."),
+    ("Pourquoi appeler /moi au lieu de lire le cookie ?", ["C’est plus rapide", "Le cookie HttpOnly est invisible pour JavaScript", "Le cookie expire avant l’affichage de la page", "React l’exige"], 1, "C’est justement ce qui le protège d’un script injecté."),
     ("Que faire du cache de requêtes à la déconnexion ?", ["Le garder", "Le vider", "Le copier dans localStorage", "L’envoyer au serveur"], 1, "Sinon les données du client restent visibles pour la personne suivante."),
     ("Quel élément pour une action de suppression ?", ["<div onClick>", "<a href=\"#\">", "<button type=\"button\">", "<span role=\"img\">"], 2, "Un bouton reçoit le focus, réagit au clavier et est annoncé correctement."),
 ]

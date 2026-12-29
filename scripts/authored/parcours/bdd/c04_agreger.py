@@ -127,5 +127,5 @@ QUIZ = [
     ("Que vaut 1 / 4 entre deux entiers en PostgreSQL ?", ["0.25", "0", "1", "Une erreur"], 1, "La division de deux entiers est entière. 1.0 / 4 donne 0.25."),
     ("Quelle est la différence entre GROUP BY et une fenêtre ?", ["Aucune", "La fenêtre garde toutes les lignes", "La fenêtre est réservée aux dates", "GROUP BY garde toutes les lignes"], 1, "GROUP BY rend une ligne par groupe ; OVER ajoute le calcul à chaque ligne."),
     ("Comment obtenir le produit le plus cher de chaque artisan ?", ["max(prix) et nom avec GROUP BY artisan_id", "row_number() par artisan, puis garder n = 1", "ORDER BY prix DESC LIMIT 1", "HAVING max(prix)"], 1, "La numérotation par artisan, triée par prix, donne le rang 1 à son produit le plus cher."),
-    ("Quel est l’intérêt principal de WITH ?", ["Créer une table définitive", "Nommer des étapes et rendre la requête lisible", "Éviter les index", "Remplacer INSERT"], 1, "Chaque étape porte un nom, peut être testée seule et réutilisée plus bas dans la requête."),
+    ("Quel est l’intérêt principal de WITH ?", ["Garder le résultat pour les prochaines requêtes", "Nommer des étapes et rendre la requête lisible", "Éviter les index", "Remplacer INSERT"], 1, "Chaque étape porte un nom, peut être testée seule et réutilisée plus bas dans la requête."),
 ]

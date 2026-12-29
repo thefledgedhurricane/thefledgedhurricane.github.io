@@ -159,7 +159,7 @@ QUIZ = [
     ("Que fait strictObject avec un champ inconnu ?", ["Il le garde", "Il le refuse", "Il le convertit en texte", "Il le met à null"], 1, "Un champ non prévu est signalé comme une erreur, ce qui évite l’affectation de masse."),
     ("À quoi Express reconnaît-il un gestionnaire d’erreurs ?", ["À son nom", "À ses quatre paramètres", "À sa place au début", "À un code de statut"], 1, "La signature (err, req, res, next) le distingue ; il se place en dernier."),
     ("Que répondre au client lors d’un bug ?", ["La pile d’appels", "Le message SQL", "500 et un message neutre", "200 et un texte vide"], 2, "Le détail aide l’attaquant autant que le développeur : il va dans le journal."),
-    ("Pourquoi un SELECT avant l’INSERT ne garantit-il pas l’unicité ?", ["SELECT est trop lent", "Une autre requête peut insérer entre les deux", "SELECT ne lit pas les emails", "Il la garantit"], 1, "Seule la contrainte UNIQUE règle le cas de deux requêtes simultanées."),
+    ("Pourquoi un SELECT avant l’INSERT ne garantit-il pas l’unicité ?", ["SELECT ignore les lignes ajoutées ce jour-là", "Une autre requête peut insérer entre les deux", "SELECT ne lit pas les emails", "Il la garantit"], 1, "Seule la contrainte UNIQUE règle le cas de deux requêtes simultanées."),
     ("Quel statut pour un prix négatif dans un JSON bien formé ?", ["200", "404", "422", "500"], 2, "La requête est lisible, mais la valeur est refusée. Certaines équipes choisissent 400, de façon constante."),
     ("Où placer la règle « réduction maximale de 50 % » ?", ["Dans le service", "Dans le navigateur seulement", "Dans le journal", "Dans package.json"], 0, "C’est une règle du métier ; le navigateur peut l’afficher, mais il ne la garantit pas."),
 ]

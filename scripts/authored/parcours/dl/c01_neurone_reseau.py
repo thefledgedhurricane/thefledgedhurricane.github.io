@@ -64,6 +64,26 @@ S.section("Largeur, profondeur et sortie",
 S.vote("Que vaut ce réseau ?", "Un réseau a dix couches linéaires, sans fonction d’activation. À quoi est-il équivalent ?", ["À dix modèles différents", "À une seule couche linéaire", "À un arbre de décision", "À un réseau ReLU"], "B", "Un produit de matrices est une matrice : la profondeur n’apporte rien sans non-linéarité.")
 S.exercise(1, "Compter les paramètres", "<p>Un réseau classe des images 28 × 28 en 10 classes, avec deux couches cachées de 128 et 64 neurones. Combien de paramètres ?</p>", corr(["784 × 128 + 128 = 100 480", "128 × 64 + 64 = 8 256", "64 × 10 + 10 = 650"], "109 386 paramètres, dont 92 % dans la première couche"), 6)
 S.exercise(2, "Une porte ET", "<p>Trouvez des poids et un biais pour qu’un neurone à seuil (sortie 1 si z &gt; 0) calcule x₁ ET x₂.</p>", corr(["Il faut z &gt; 0 seulement pour (1 ; 1).", "w₁ = w₂ = 1 et b = −1,5 : z vaut −1,5 ; −0,5 ; −0,5 ; 0,5."], "w = (1 ; 1), b = −1,5 (d’autres choix conviennent)"), 5)
+S.exercise(3, "Pas de frontière sans activation", "<p>Entraînez deux petits réseaux sur des données en forme de lunes : l’un sans fonction d’activation, l’autre avec ReLU. Comparez aussi avec une régression logistique.</p>", demo('''
+import warnings; warnings.filterwarnings("ignore")
+from sklearn.datasets import make_moons
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+
+X, y = make_moons(1000, noise=0.2, random_state=0)
+Xa, Xt, ya, yt = train_test_split(X, y, random_state=0)
+modeles = {
+    "régression logistique": LogisticRegression(),
+    "réseau sans activation": MLPClassifier((32, 32), activation="identity", max_iter=1000, random_state=0),
+    "réseau avec ReLU": MLPClassifier((32, 32), activation="relu", max_iter=1000, random_state=0),
+}
+for nom, m in modeles.items():
+    print(f"{nom:23s} {m.fit(Xa, ya).score(Xt, yt):.3f}")
+''', "lunes.py", size="sm")
+    + co("key", "À retenir", "Sans activation, plus de mille paramètres ne font pas mieux qu’une droite. C’est l’activation, et non le nombre de poids, qui permet de courber la frontière."), 10)
+S.section("Projet · étape 1", project("Vous allez construire une reconnaissance d’images : d’abord sans aide, puis avec PyTorch.", ['Écrivez une classe <code>Reseau</code> en NumPy, avec son passage avant.', 'Donnez-lui des tailles libres, par exemple <code>[64, 32, 10]</code>.', 'Vérifiez la taille de sortie et que chaque ligne du softmax a pour somme 1.', 'Sans entraînement, mesurez l’exactitude sur <code>load_digits</code>.'],
+    "l’exactitude est proche de 10 %, et vous savez expliquer pourquoi."), tag="Projet")
 S.section("L’essentiel", ul(["Un neurone : produit scalaire, biais, activation.", "Sans non-linéarité, la profondeur ne sert à rien.", "ReLU pour les couches cachées, sortie choisie selon le problème.", "Paramètres d’une couche dense : m × n + n."]), tag="Résumé")
 
 QUIZ = [
@@ -71,5 +91,5 @@ QUIZ = [
     ("Pourquoi un neurone seul ne résout-il pas le XOR ?", ["Il a trop de paramètres", "Sa frontière est une droite", "Il ne peut pas recevoir deux entrées", "La sigmoïde est trop lente"], 1, "Aucune droite ne sépare les deux classes du XOR."),
     ("Quelle activation choisir par défaut dans les couches cachées d’un réseau dense ?", ["Sigmoïde", "Softmax", "ReLU", "Aucune"], 2, "Son calcul est simple et son gradient vaut 1 pour les valeurs positives."),
     ("Quelle sortie pour classer une photo dans une seule classe parmi 20 ?", ["20 neurones avec softmax", "1 neurone linéaire", "20 neurones avec ReLU", "1 neurone avec sigmoïde"], 0, "Softmax donne 20 probabilités de somme 1."),
-    ("Que garantit le théorème d’approximation universelle ?", ["Que l’entraînement trouvera toujours la solution", "Qu’un réseau assez large peut approcher une fonction continue sur un domaine borné", "Qu’un réseau ne sur-apprend jamais", "Que la profondeur est inutile"], 1, "Il parle d’existence, pas d’apprentissage ni de taille raisonnable."),
+    ("Que garantit le théorème d’approximation universelle ?", ["Que l’entraînement trouvera toujours la solution", "Qu’un réseau assez large peut approcher une fonction continue sur un domaine borné", "Qu’un réseau à une couche cachée bat toujours un réseau profond, quelles que soient les données", "Que la profondeur est inutile"], 1, "Il parle d’existence, pas d’apprentissage ni de taille raisonnable."),
 ]

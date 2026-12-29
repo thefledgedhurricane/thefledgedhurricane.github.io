@@ -143,7 +143,7 @@ QUIZ = [
     ("Qui applique la règle CORS ?", ["Le serveur", "Le navigateur", "La base", "Le système"], 1, "Le serveur donne ses règles ; c’est le navigateur qui bloque la lecture de la réponse."),
     ("Quel code renvoyer après trop d’essais de connexion ?", ["401", "403", "429", "503"], 2, "429 Too Many Requests, avec l’en-tête Retry-After."),
     ("Quel réglage pour la page « mes commandes » ?", ["public, max-age=300", "immutable", "private, no-store", "Aucun"], 2, "Une donnée personnelle ne doit rester dans aucun cache partagé."),
-    ("Pourquoi vérifier la configuration au démarrage ?", ["Pour démarrer plus vite", "Pour qu’un oubli bloque le déploiement et non un client", "Parce que Docker l’exige", "Pour cacher les erreurs"], 1, "L’erreur est vue tout de suite, avec le nom de la variable manquante."),
-    ("Que fait une API bien écrite quand elle reçoit SIGTERM ?", ["Elle s’arrête tout de suite", "Elle finit les requêtes en cours, puis s’arrête", "Elle l’ignore", "Elle redémarre"], 1, "Aucune commande n’est coupée pendant un déploiement."),
+    ("Pourquoi vérifier la configuration au démarrage ?", ["Pour démarrer plus vite", "Pour qu’un oubli bloque le déploiement et non un client", "Parce que Docker l’exige", "Pour que les secrets ne soient pas lisibles dans l’image"], 1, "L’erreur est vue tout de suite, avec le nom de la variable manquante."),
+    ("Que fait une API bien écrite quand elle reçoit SIGTERM ?", ["Elle s’arrête tout de suite", "Elle finit les requêtes en cours, puis s’arrête", "Elle l’ignore", "Elle coupe les requêtes, puis redémarre"], 1, "Aucune commande n’est coupée pendant un déploiement."),
     ("Que ne faut-il jamais écrire dans un journal ?", ["Le code de statut", "La durée", "Un jeton de session", "Le chemin"], 2, "Celui qui lit le journal pourrait se connecter à la place du client."),
 ]

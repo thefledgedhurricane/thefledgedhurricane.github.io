@@ -1,0 +1,6 @@
+taux 1e-05   perte 2.305
+taux 0.0001  perte 2.258
+taux 0.001   perte 1.627
+taux 0.01    perte 0.159
+taux 0.1     perte 0.170
+taux 1.0     perte 2.344

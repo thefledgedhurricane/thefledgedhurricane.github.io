@@ -168,10 +168,10 @@ S.section("Projet Souqly · étape 2", project("Donnez au site une seule porte d
 S.section("L’essentiel", ul(["Une union discriminée rend les états absurdes impossibles.", "<code>never</code> signale le cas oublié.", "Un générique relie le type d’entrée et celui de sortie.", "<code>as</code> ne vérifie rien : on valide à la frontière."]), tag="Résumé")
 
 QUIZ = [
-    ("Qu’est-ce qui caractérise une union discriminée ?", ["Un champ commun à valeur différente dans chaque cas", "Des champs tous facultatifs", "Une classe mère", "Un tableau de types"], 0, "Tester ce champ suffit à connaître les autres."),
-    ("À quoi sert const oubli: never = x dans un default ?", ["À arrêter le programme", "À provoquer une erreur de compilation si un cas n’est pas traité", "À vider x", "À convertir x"], 1, "S’il reste un cas possible, x n’est pas de type never et le compilateur le signale."),
-    ("Que fait donnees as Produit ?", ["Il vérifie la forme", "Il convertit les valeurs", "Il demande au compilateur de croire que c’est un Produit", "Il crée une copie"], 2, "Aucune vérification n’a lieu à l’exécution."),
-    ("Que donne z.infer<typeof Schema> ?", ["Une valeur par défaut", "Le type TypeScript qui correspond au schéma", "Un message d’erreur", "Un formulaire"], 1, "Le type et la vérification viennent de la même source."),
-    ("Quand un générique est-il utile ?", ["Toujours", "Quand un même type relie l’entrée et la sortie", "Pour éviter les types", "Seulement dans les classes"], 1, "Il garde l’information que any ferait perdre."),
+    ("Qu’est-ce qui caractérise une union discriminée ?", ["Un champ commun à valeur différente dans chaque cas", "Des champs tous facultatifs, remplis selon le cas", "Une classe mère", "Un tableau de types"], 0, "Tester ce champ suffit à connaître les autres."),
+    ("À quoi sert const oubli: never = x dans un default ?", ["À arrêter le programme si une valeur inconnue arrive du serveur", "À provoquer une erreur de compilation si un cas n’est pas traité", "À vider x", "À convertir x"], 1, "S’il reste un cas possible, x n’est pas de type never et le compilateur le signale."),
+    ("Que fait donnees as Produit ?", ["Il vérifie la forme", "Il convertit chaque valeur vers le type annoncé", "Il demande au compilateur de croire que c’est un Produit", "Il crée une copie"], 2, "Aucune vérification n’a lieu à l’exécution."),
+    ("Que donne z.infer<typeof Schema> ?", ["Une valeur par défaut", "Le type TypeScript qui correspond au schéma", "La liste des erreurs trouvées dans la donnée", "Un formulaire"], 1, "Le type et la vérification viennent de la même source."),
+    ("Quand un générique est-il utile ?", ["Toujours", "Quand un même type relie l’entrée et la sortie", "Pour éviter les types", "Quand on ne connaît pas encore le type exact"], 1, "Il garde l’information que any ferait perdre."),
     ("Quel est le type de e dans catch (e) en mode strict ?", ["Error", "any", "unknown", "string"], 2, "On peut lancer n’importe quelle valeur : il faut affiner avant de lire message."),
 ]

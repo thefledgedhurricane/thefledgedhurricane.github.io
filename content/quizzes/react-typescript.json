@@ -138,7 +138,7 @@
     },
     {
      "id": "D",
-     "text": "La première ligne seulement"
+     "text": "La première ligne, qui contient toujours la cause"
     }
    ],
    "correctOptionId": "A",
@@ -164,7 +164,7 @@
     },
     {
      "id": "D",
-     "text": "Des champs tous facultatifs"
+     "text": "Des champs tous facultatifs, remplis selon le cas"
     }
    ],
    "correctOptionId": "B",
@@ -180,7 +180,7 @@
     },
     {
      "id": "B",
-     "text": "À arrêter le programme"
+     "text": "À arrêter le programme si une valeur inconnue arrive du serveur"
     },
     {
      "id": "C",
@@ -212,7 +212,7 @@
     },
     {
      "id": "D",
-     "text": "Il convertit les valeurs"
+     "text": "Il convertit chaque valeur vers le type annoncé"
     }
    ],
    "correctOptionId": "B",
@@ -224,7 +224,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Un message d’erreur"
+     "text": "La liste des erreurs trouvées dans la donnée"
     },
     {
      "id": "B",
@@ -252,7 +252,7 @@
     },
     {
      "id": "B",
-     "text": "Seulement dans les classes"
+     "text": "Quand on ne connaît pas encore le type exact"
     },
     {
      "id": "C",
@@ -346,7 +346,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Il manque une key"
+     "text": "Il manque une key sur chaque ligne"
     },
     {
      "id": "B",
@@ -374,7 +374,7 @@
     },
     {
      "id": "B",
-     "text": "Pour charger des données"
+     "text": "Quand l’état doit être partagé entre plusieurs pages"
     },
     {
      "id": "C",
@@ -426,7 +426,7 @@
     },
     {
      "id": "C",
-     "text": "variante accepte tout texte"
+     "text": "variante est obligatoire et vaut « principal » au départ"
     },
     {
      "id": "D",
@@ -448,7 +448,7 @@
     },
     {
      "id": "B",
-     "text": "À relancer l’effet"
+     "text": "À relancer l’effet au prochain rendu"
     },
     {
      "id": "C",
@@ -476,7 +476,7 @@
     },
     {
      "id": "C",
-     "text": "Attendre une seconde"
+     "text": "Garder toujours la dernière réponse arrivée"
     },
     {
      "id": "D",
@@ -528,7 +528,7 @@
     },
     {
      "id": "D",
-     "text": "Seulement en production"
+     "text": "Oui, s’ils utilisent la même clé"
     }
    ],
    "correctOptionId": "B",
@@ -576,7 +576,7 @@
     },
     {
      "id": "D",
-     "text": "Dans un useEffect"
+     "text": "Dans un useEffect qui surveille le panier"
     }
    ],
    "correctOptionId": "B",
@@ -590,7 +590,7 @@
    "options": [
     {
      "id": "A",
-     "text": "number"
+     "text": "number ou undefined"
     },
     {
      "id": "B",
@@ -614,7 +614,7 @@
    "options": [
     {
      "id": "A",
-     "text": "À trier les résultats"
+     "text": "À donner l’ordre des requêtes à lancer"
     },
     {
      "id": "B",
@@ -662,7 +662,7 @@
    "options": [
     {
      "id": "A",
-     "text": "La promesse est rejetée"
+     "text": "La promesse est rejetée avec le code 500"
     },
     {
      "id": "B",
@@ -690,7 +690,7 @@
     },
     {
      "id": "B",
-     "text": "Pour la sécurité"
+     "text": "Pour que le lien puisse s’ouvrir dans un nouvel onglet"
     },
     {
      "id": "C",
@@ -718,7 +718,7 @@
     },
     {
      "id": "C",
-     "text": "Oui, avec un contexte"
+     "text": "Oui, si le contexte connaît le client"
     },
     {
      "id": "D",
@@ -744,7 +744,7 @@
     },
     {
      "id": "C",
-     "text": "Il est trop long"
+     "text": "Il est envoyé au serveur avec la valeur"
     },
     {
      "id": "D",
@@ -772,7 +772,7 @@
     },
     {
      "id": "D",
-     "text": "À valider la saisie"
+     "text": "À empêcher l’envoi du formulaire tant que l’erreur est présente"
     }
    ],
    "correctOptionId": "B",
@@ -784,7 +784,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Oui, avec Zod"
+     "text": "Oui, si elle utilise un schéma Zod"
     },
     {
      "id": "B",
@@ -820,7 +820,7 @@
     },
     {
      "id": "D",
-     "text": "Le cookie est trop long"
+     "text": "Le cookie expire avant l’affichage de la page"
     }
    ],
    "correctOptionId": "A",
@@ -890,7 +890,7 @@
     },
     {
      "id": "C",
-     "text": "querySelector(\".btn\")"
+     "text": "querySelector(\"main > .panier button.btn\")"
     },
     {
      "id": "D",
@@ -934,7 +934,7 @@
     },
     {
      "id": "B",
-     "text": "Partout"
+     "text": "Dès qu’un composant reçoit plus de deux props"
     },
     {
      "id": "C",
@@ -978,7 +978,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Le navigateur l’exige"
+     "text": "Le navigateur vérifie quand même à chaque visite"
     },
     {
      "id": "B",
@@ -1014,7 +1014,7 @@
     },
     {
      "id": "D",
-     "text": "Le nombre de requêtes"
+     "text": "Le moment où la page réagit au premier clic"
     }
    ],
    "correctOptionId": "A",

@@ -161,10 +161,10 @@ S.section("Projet Souqly · étape 4", project("Partagez le panier et gardez-le.
 S.section("L’essentiel", ul(["Un effet relie à un système extérieur, et se débranche.", "Une réponse en retard ne doit pas remplacer la bonne.", "Un hook partage une logique ; un contexte partage une valeur.", "Le meilleur effet est souvent celui que l’on n’écrit pas."]), tag="Résumé")
 
 QUIZ = [
-    ("À quoi sert la fonction rendue par useEffect ?", ["À relancer l’effet", "À nettoyer : minuterie, abonnement, requête", "À afficher une erreur", "À changer l’état"], 1, "Elle est appelée avant le prochain effet et à la disparition du composant."),
-    ("Deux recherches partent, la plus ancienne répond en dernier. Que faire ?", ["Rien", "Ignorer la réponse périmée dans le nettoyage", "Attendre une seconde", "Utiliser une ref pour la liste"], 1, "Le nettoyage de l’ancien effet marque sa réponse comme inutile, ou annule la requête."),
+    ("À quoi sert la fonction rendue par useEffect ?", ["À relancer l’effet au prochain rendu", "À nettoyer : minuterie, abonnement, requête", "À afficher une erreur", "À changer l’état"], 1, "Elle est appelée avant le prochain effet et à la disparition du composant."),
+    ("Deux recherches partent, la plus ancienne répond en dernier. Que faire ?", ["Rien", "Ignorer la réponse périmée dans le nettoyage", "Garder toujours la dernière réponse arrivée", "Utiliser une ref pour la liste"], 1, "Le nettoyage de l’ancien effet marque sa réponse comme inutile, ou annule la requête."),
     ("Que se passe-t-il quand on change ref.current ?", ["La page est redessinée", "Rien n’est redessiné", "L’effet se relance", "Une erreur"], 1, "Une ref garde une valeur sans provoquer de rendu."),
-    ("Deux composants appellent useStockage. Partagent-ils le même état React ?", ["Oui", "Non, chaque appel a son propre état", "Seulement en production", "Seulement avec StrictMode"], 1, "Un hook partage du code. Pour partager une valeur, il faut un parent commun ou un contexte."),
+    ("Deux composants appellent useStockage. Partagent-ils le même état React ?", ["Oui", "Non, chaque appel a son propre état", "Oui, s’ils utilisent la même clé", "Seulement avec StrictMode"], 1, "Un hook partage du code. Pour partager une valeur, il faut un parent commun ou un contexte."),
     ("Quelle valeur convient mal à un contexte ?", ["La langue", "Le client connecté", "La position de la souris", "Le thème"], 2, "Elle change sans cesse et redessinerait tous les lecteurs du contexte."),
-    ("Où écrire l’envoi d’une commande ?", ["Dans un useEffect", "Dans le gestionnaire de l’événement", "Dans le rendu", "Dans useMemo"], 1, "C’est la conséquence d’une action de l’utilisateur, pas d’un affichage."),
+    ("Où écrire l’envoi d’une commande ?", ["Dans un useEffect qui surveille le panier", "Dans le gestionnaire de l’événement", "Dans le rendu", "Dans useMemo"], 1, "C’est la conséquence d’une action de l’utilisateur, pas d’un affichage."),
 ]

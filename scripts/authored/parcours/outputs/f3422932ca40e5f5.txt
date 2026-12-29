@@ -1,0 +1,4 @@
+0.165  []
+0.866  ['gratuit']
+0.018  ['réunion']
+0.375  ['gratuit', 'réunion']
