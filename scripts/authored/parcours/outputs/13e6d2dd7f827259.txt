@@ -1,0 +1,2 @@
+d'un bloc : le clic attend la fin
+découpé   : le clic passe vite

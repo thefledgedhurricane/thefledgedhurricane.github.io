@@ -1,0 +1,8 @@
+nom     | telephone
+--------+------------
+Amina   | 0600000001
+Brahim  | 0600000004
+Khadija | 0600000003
+Salma   | à compléter
+Youssef | à compléter
+(5 lignes)

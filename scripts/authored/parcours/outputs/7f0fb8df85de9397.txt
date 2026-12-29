@@ -1,0 +1,9 @@
+[journal] GET /public 200 rapide=true
+GET /public  →  200
+  {"ok":true}
+[journal] GET /prive 401 rapide=true
+GET /prive  →  401
+  {"erreur":"Clé absente ou fausse"}
+[journal] GET /prive 200 rapide=true
+GET /prive  (avec la clé)  →  200
+  {"secret":"marge de 30 %"}

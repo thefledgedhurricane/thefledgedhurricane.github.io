@@ -1,0 +1,4 @@
+accepté
+refusé : signature fausse
+refusé : trop ancien
+refusé : signature absente

@@ -1,0 +1,1316 @@
+{
+ "c01-java-moderne": [
+  {
+   "id": "c01-java-moderne-q1",
+   "question": "Que fournit un record sans que vous l’écriviez ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "equals, hashCode, toString et les accesseurs"
+    },
+    {
+     "id": "B",
+     "text": "Une table dans la base"
+    },
+    {
+     "id": "C",
+     "text": "Des setters pour chaque champ"
+    },
+    {
+     "id": "D",
+     "text": "Un contrôle des valeurs négatives"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un record est immuable : pas de setters. Les règles de validation restent à écrire."
+  },
+  {
+   "id": "c01-java-moderne-q2",
+   "question": "Comment comparer deux montants BigDecimal ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Avec compareTo"
+    },
+    {
+     "id": "B",
+     "text": "Avec ==, comme deux entiers"
+    },
+    {
+     "id": "C",
+     "text": "En les convertissant en double"
+    },
+    {
+     "id": "D",
+     "text": "Avec equals, qui ignore les décimales"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "equals distingue 90.0 et 90.00 ; compareTo compare la valeur."
+  },
+  {
+   "id": "c01-java-moderne-q3",
+   "question": "Pourquoi éviter default dans un switch sur un type scellé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "default est plus lent à exécuter"
+    },
+    {
+     "id": "B",
+     "text": "default est interdit avec les records"
+    },
+    {
+     "id": "C",
+     "text": "Pour gagner une ligne"
+    },
+    {
+     "id": "D",
+     "text": "Le compilateur signale alors un cas oublié"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sans default, ajouter un cas oblige à revoir chaque switch."
+  },
+  {
+   "id": "c01-java-moderne-q4",
+   "question": "Quand un thread virtuel aide-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand le programme attend le réseau ou la base"
+    },
+    {
+     "id": "B",
+     "text": "Quand la mémoire est pleine"
+    },
+    {
+     "id": "C",
+     "text": "Quand il n’y a qu’une requête par jour"
+    },
+    {
+     "id": "D",
+     "text": "Quand le programme calcule longtemps"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il libère le vrai thread pendant l’attente."
+  },
+  {
+   "id": "c01-java-moderne-q5",
+   "question": "Où Optional est-il à sa place ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans une liste, pour chaque élément"
+    },
+    {
+     "id": "B",
+     "text": "Dans une valeur de retour"
+    },
+    {
+     "id": "C",
+     "text": "Dans les paramètres d’une méthode"
+    },
+    {
+     "id": "D",
+     "text": "Dans chaque champ d’un record"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il annonce à l’appelant que le résultat peut manquer."
+  },
+  {
+   "id": "c01-java-moderne-q6",
+   "question": "Quel est l’équivalent de groupingBy en SQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ORDER BY"
+    },
+    {
+     "id": "B",
+     "text": "GROUP BY"
+    },
+    {
+     "id": "C",
+     "text": "WHERE"
+    },
+    {
+     "id": "D",
+     "text": "JOIN"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les deux réunissent les éléments qui partagent une même clé."
+  }
+ ],
+ "c02-demarrer-avec-spring-boot": [
+  {
+   "id": "c02-demarrer-avec-spring-boot-q1",
+   "question": "Pourquoi injecter par le constructeur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cela évite d’écrire des interfaces"
+    },
+    {
+     "id": "B",
+     "text": "C’est la seule façon acceptée par Java"
+    },
+    {
+     "id": "C",
+     "text": "Cela crée un objet par requête"
+    },
+    {
+     "id": "D",
+     "text": "On peut fournir un faux objet dans un test"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les dépendances sont visibles, obligatoires et remplaçables."
+  },
+  {
+   "id": "c02-demarrer-avec-spring-boot-q2",
+   "question": "Combien d’instances d’un @Service existent par défaut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une par requête"
+    },
+    {
+     "id": "B",
+     "text": "Une par client connecté"
+    },
+    {
+     "id": "C",
+     "text": "Une seule"
+    },
+    {
+     "id": "D",
+     "text": "Une par thread"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La portée par défaut est « singleton »."
+  },
+  {
+   "id": "c02-demarrer-avec-spring-boot-q3",
+   "question": "Où placer le mot de passe de la base ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans une constante Java privée"
+    },
+    {
+     "id": "B",
+     "text": "Dans le README du projet"
+    },
+    {
+     "id": "C",
+     "text": "Dans une variable d’environnement"
+    },
+    {
+     "id": "D",
+     "text": "Dans application.yml, versionné avec Git"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un secret ne se trouve ni dans le code ni dans Git."
+  },
+  {
+   "id": "c02-demarrer-avec-spring-boot-q4",
+   "question": "« expected single matching bean but found 2 » : que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Relancer l’application plusieurs fois"
+    },
+    {
+     "id": "B",
+     "text": "Choisir avec @Primary ou @Qualifier"
+    },
+    {
+     "id": "C",
+     "text": "Supprimer l’interface commune"
+    },
+    {
+     "id": "D",
+     "text": "Augmenter la mémoire de Java"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Spring ne devine pas laquelle des deux implémentations utiliser."
+  },
+  {
+   "id": "c02-demarrer-avec-spring-boot-q5",
+   "question": "Que fait @RestController ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il protège les routes par mot de passe"
+    },
+    {
+     "id": "B",
+     "text": "Il redémarre le serveur après une erreur"
+    },
+    {
+     "id": "C",
+     "text": "Il ouvre une connexion à la base"
+    },
+    {
+     "id": "D",
+     "text": "Il rend le résultat des méthodes en JSON"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il combine @Controller et @ResponseBody."
+  },
+  {
+   "id": "c02-demarrer-avec-spring-boot-q6",
+   "question": "Une variable d’environnement et application.yml donnent deux valeurs. Laquelle gagne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucune, le démarrage échoue"
+    },
+    {
+     "id": "B",
+     "text": "La plus ancienne"
+    },
+    {
+     "id": "C",
+     "text": "La variable d’environnement"
+    },
+    {
+     "id": "D",
+     "text": "Celle du fichier"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Cela permet de changer un réglage sans modifier l’application."
+  }
+ ],
+ "c03-api-rest-et-validation": [
+  {
+   "id": "c03-api-rest-et-validation-q1",
+   "question": "Que se passe-t-il si l’on oublie @Valid ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les champs invalides sont mis à null"
+    },
+    {
+     "id": "B",
+     "text": "Seul @NotBlank est vérifié"
+    },
+    {
+     "id": "C",
+     "text": "La réponse est toujours 422"
+    },
+    {
+     "id": "D",
+     "text": "Les données sont acceptées sans contrôle"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les annotations du record ne sont lues que si la validation est demandée."
+  },
+  {
+   "id": "c03-api-rest-et-validation-q2",
+   "question": "Que rend ResponseEntity.of(Optional.empty()) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "200 avec null"
+    },
+    {
+     "id": "B",
+     "text": "204 sans corps"
+    },
+    {
+     "id": "C",
+     "text": "500"
+    },
+    {
+     "id": "D",
+     "text": "404"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La méthode choisit entre 200 et 404."
+  },
+  {
+   "id": "c03-api-rest-et-validation-q3",
+   "question": "Quel est l’intérêt principal d’un DTO de sortie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il contient toujours les mêmes champs que l’entité"
+    },
+    {
+     "id": "B",
+     "text": "Il choisit ce que le client peut voir"
+    },
+    {
+     "id": "C",
+     "text": "Il évite d’écrire des tests"
+    },
+    {
+     "id": "D",
+     "text": "Il remplace la validation"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un champ ajouté au domaine ne devient pas public par accident."
+  },
+  {
+   "id": "c03-api-rest-et-validation-q4",
+   "question": "Où traduire « stock insuffisant » en 409 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans chaque méthode du contrôleur"
+    },
+    {
+     "id": "B",
+     "text": "Dans le navigateur"
+    },
+    {
+     "id": "C",
+     "text": "Dans une classe @RestControllerAdvice"
+    },
+    {
+     "id": "D",
+     "text": "Dans la base"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un seul endroit donne un format constant."
+  },
+  {
+   "id": "c03-api-rest-et-validation-q5",
+   "question": "Que répondre après une création réussie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "204 et le nouvel objet"
+    },
+    {
+     "id": "B",
+     "text": "201 et l’en-tête Location"
+    },
+    {
+     "id": "C",
+     "text": "302 vers la liste"
+    },
+    {
+     "id": "D",
+     "text": "200 et le texte OK"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "201 annonce la création, Location donne l’adresse."
+  },
+  {
+   "id": "c03-api-rest-et-validation-q6",
+   "question": "Pourquoi un GET ne doit-il pas supprimer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "GET n’accepte pas de paramètre"
+    },
+    {
+     "id": "B",
+     "text": "Un robot ou un préchargement peut l’appeler"
+    },
+    {
+     "id": "C",
+     "text": "La réponse d’un GET ne peut pas être vide"
+    },
+    {
+     "id": "D",
+     "text": "GET est limité à 100 appels"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "GET est défini comme une lecture, que tout logiciel peut répéter."
+  }
+ ],
+ "c04-jpa-et-spring-data": [
+  {
+   "id": "c04-jpa-et-spring-data-q1",
+   "question": "Quel rôle joue Hibernate ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il sert les pages HTML"
+    },
+    {
+     "id": "B",
+     "text": "Il écrit le SQL à partir des entités"
+    },
+    {
+     "id": "C",
+     "text": "Il chiffre les mots de passe"
+    },
+    {
+     "id": "D",
+     "text": "Il stocke les données sur le disque"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est le moteur derrière JPA."
+  },
+  {
+   "id": "c04-jpa-et-spring-data-q2",
+   "question": "Pourquoi préciser LAZY sur @ManyToOne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "JPA l’exige pour compiler"
+    },
+    {
+     "id": "B",
+     "text": "LAZY crée un index sur la colonne"
+    },
+    {
+     "id": "C",
+     "text": "Le chargement est immédiat par défaut"
+    },
+    {
+     "id": "D",
+     "text": "LAZY rend la colonne facultative"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans cette précision, la relation est chargée même quand elle ne sert pas."
+  },
+  {
+   "id": "c04-jpa-et-spring-data-q3",
+   "question": "Que choisir pour afficher une liste ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une entité avec toutes ses relations"
+    },
+    {
+     "id": "B",
+     "text": "Une procédure stockée"
+    },
+    {
+     "id": "C",
+     "text": "Une projection avec les colonnes utiles"
+    },
+    {
+     "id": "D",
+     "text": "Un fichier CSV"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On transporte moins et on évite les requêtes cachées."
+  },
+  {
+   "id": "c04-jpa-et-spring-data-q4",
+   "question": "Que fait Page de plus que Slice ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle met la page en cache"
+    },
+    {
+     "id": "B",
+     "text": "Elle compte le total"
+    },
+    {
+     "id": "C",
+     "text": "Elle supprime les doublons"
+    },
+    {
+     "id": "D",
+     "text": "Elle trie les lignes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Ce comptage est une requête supplémentaire."
+  },
+  {
+   "id": "c04-jpa-et-spring-data-q5",
+   "question": "Pourquoi limiter les tris à une liste autorisée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour que la base n’ait plus besoin d’index sur ces colonnes"
+    },
+    {
+     "id": "B",
+     "text": "Pour traduire les colonnes"
+    },
+    {
+     "id": "C",
+     "text": "Parce que Sort n’accepte que deux champs"
+    },
+    {
+     "id": "D",
+     "text": "Pour que le client ne choisisse pas n’importe quel champ"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Trier sur un champ privé révèle son ordre, et sur un champ sans index coûte cher."
+  },
+  {
+   "id": "c04-jpa-et-spring-data-q6",
+   "question": "Pourquoi un record ne convient-il pas à une entité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est réservé aux tests"
+    },
+    {
+     "id": "B",
+     "text": "Il est trop lent"
+    },
+    {
+     "id": "C",
+     "text": "Il ne peut pas contenir de BigDecimal"
+    },
+    {
+     "id": "D",
+     "text": "Il est immuable et sans constructeur vide"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "JPA crée l’objet vide puis le remplit, et suit ses changements."
+  }
+ ],
+ "c05-transactions-et-migrations": [
+  {
+   "id": "c05-transactions-et-migrations-q1",
+   "question": "Que devient la transaction si une RuntimeException sort de la méthode ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle est validée"
+    },
+    {
+     "id": "B",
+     "text": "Elle est annulée"
+    },
+    {
+     "id": "C",
+     "text": "Elle est mise en pause"
+    },
+    {
+     "id": "D",
+     "text": "Elle est relancée trois fois"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les exceptions non vérifiées provoquent l’annulation."
+  },
+  {
+   "id": "c05-transactions-et-migrations-q2",
+   "question": "Pourquoi this.vendre() n’ouvre-t-il pas de transaction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’appel ne passe pas par l’objet géré par Spring"
+    },
+    {
+     "id": "B",
+     "text": "Il manque un paramètre à la méthode"
+    },
+    {
+     "id": "C",
+     "text": "this est interdit dans un service"
+    },
+    {
+     "id": "D",
+     "text": "Une transaction ne s’ouvre que depuis un contrôleur annoté"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La transaction est ajoutée par un intermédiaire placé autour du bean."
+  },
+  {
+   "id": "c05-transactions-et-migrations-q3",
+   "question": "Qu’est-ce que le problème N + 1 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un index en double"
+    },
+    {
+     "id": "B",
+     "text": "Une requête pour la liste, puis une par élément"
+    },
+    {
+     "id": "C",
+     "text": "Une page de trop dans la pagination"
+    },
+    {
+     "id": "D",
+     "text": "Une connexion qui reste ouverte"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le nombre de requêtes grandit avec le nombre de lignes."
+  },
+  {
+   "id": "c05-transactions-et-migrations-q4",
+   "question": "Que fait @Version ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle refuse d’écraser une modification plus récente"
+    },
+    {
+     "id": "B",
+     "text": "Elle numérote les livraisons de l’API"
+    },
+    {
+     "id": "C",
+     "text": "Elle garde toutes les anciennes valeurs"
+    },
+    {
+     "id": "D",
+     "text": "Elle date la dernière lecture"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le UPDATE vérifie le numéro lu au départ."
+  },
+  {
+   "id": "c05-transactions-et-migrations-q5",
+   "question": "Une migration déjà appliquée contient une erreur. Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Modifier la base de production à la main"
+    },
+    {
+     "id": "B",
+     "text": "Corriger le fichier d’origine"
+    },
+    {
+     "id": "C",
+     "text": "Ajouter une nouvelle migration"
+    },
+    {
+     "id": "D",
+     "text": "Effacer l’historique de Flyway"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’historique doit rester identique partout."
+  },
+  {
+   "id": "c05-transactions-et-migrations-q6",
+   "question": "Pourquoi ne pas appeler la banque dans la transaction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les transactions interdisent le réseau"
+    },
+    {
+     "id": "B",
+     "text": "La base annulerait le paiement en cas de coupure réseau"
+    },
+    {
+     "id": "C",
+     "text": "La banque refuse les appels Java"
+    },
+    {
+     "id": "D",
+     "text": "Elle garderait verrous et connexion pendant l’attente"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une transaction doit rester courte."
+  }
+ ],
+ "c06-spring-security": [
+  {
+   "id": "c06-spring-security-q1",
+   "question": "Pourquoi terminer par anyRequest().authenticated() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Spring l’exige pour démarrer"
+    },
+    {
+     "id": "B",
+     "text": "Pour désactiver les sessions"
+    },
+    {
+     "id": "C",
+     "text": "Pour accélérer les filtres"
+    },
+    {
+     "id": "D",
+     "text": "Une route oubliée reste fermée"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un oubli donne un refus visible plutôt qu’une fuite."
+  },
+  {
+   "id": "c06-spring-security-q2",
+   "question": "Que contient un JWT signé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des données que chacun peut lire"
+    },
+    {
+     "id": "B",
+     "text": "Une clé de la base"
+    },
+    {
+     "id": "C",
+     "text": "Des données chiffrées avec le secret"
+    },
+    {
+     "id": "D",
+     "text": "Le mot de passe haché du client"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La signature empêche la modification, pas la lecture."
+  },
+  {
+   "id": "c06-spring-security-q3",
+   "question": "Quand garder la protection CSRF ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand le jeton est dans l’en-tête Authorization"
+    },
+    {
+     "id": "B",
+     "text": "Quand l’API rend du XML"
+    },
+    {
+     "id": "C",
+     "text": "Quand l’identité voyage dans un cookie"
+    },
+    {
+     "id": "D",
+     "text": "Jamais dans une application récente"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le navigateur joint le cookie tout seul, même si la demande vient d’un autre site."
+  },
+  {
+   "id": "c06-spring-security-q4",
+   "question": "Sara lit la commande de Youssef en changeant l’adresse. Que manque-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un mot de passe plus long"
+    },
+    {
+     "id": "B",
+     "text": "Un index sur la table"
+    },
+    {
+     "id": "C",
+     "text": "Le format HTTPS"
+    },
+    {
+     "id": "D",
+     "text": "Le contrôle du propriétaire"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle est bien connectée, mais la ressource n’est pas à elle."
+  },
+  {
+   "id": "c06-spring-security-q5",
+   "question": "Pourquoi la même réponse pour un email inconnu et un mauvais mot de passe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour réduire la taille du code"
+    },
+    {
+     "id": "B",
+     "text": "Pour ne pas révéler qui est inscrit"
+    },
+    {
+     "id": "C",
+     "text": "Parce que HTTP n’a qu’un code pour les deux"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter une requête SQL"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sinon, on peut tester une liste d’adresses."
+  },
+  {
+   "id": "c06-spring-security-q6",
+   "question": "Deux règles correspondent à une route. Laquelle s’applique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La première écrite"
+    },
+    {
+     "id": "B",
+     "text": "La dernière écrite"
+    },
+    {
+     "id": "C",
+     "text": "La plus stricte"
+    },
+    {
+     "id": "D",
+     "text": "Aucune des deux"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "D’où l’ordre : du plus précis au plus général."
+  }
+ ],
+ "c07-tester-une-application-spring": [
+  {
+   "id": "c07-tester-une-application-spring-q1",
+   "question": "Que charge @WebMvcTest ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien, c’est un test unitaire"
+    },
+    {
+     "id": "B",
+     "text": "La couche web seulement"
+    },
+    {
+     "id": "C",
+     "text": "Seulement les entités"
+    },
+    {
+     "id": "D",
+     "text": "Toute l’application et la base"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les services sont à remplacer avec @MockitoBean."
+  },
+  {
+   "id": "c07-tester-une-application-spring-q2",
+   "question": "Pourquoi tester une requête avec un dépôt simulé ne sert-il à rien ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le test est trop lent"
+    },
+    {
+     "id": "B",
+     "text": "Mockito ne connaît pas les interfaces"
+    },
+    {
+     "id": "C",
+     "text": "Les simulations sont réservées au web"
+    },
+    {
+     "id": "D",
+     "text": "La requête n’est jamais exécutée"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On vérifierait la réponse qu’on a soi-même préparée."
+  },
+  {
+   "id": "c07-tester-une-application-spring-q3",
+   "question": "Quel avantage de Testcontainers sur H2 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est le même moteur qu’en production"
+    },
+    {
+     "id": "B",
+     "text": "Il évite d’installer Docker"
+    },
+    {
+     "id": "C",
+     "text": "Il écrit les tests à votre place"
+    },
+    {
+     "id": "D",
+     "text": "Il est toujours plus rapide"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les différences entre H2 et PostgreSQL disparaissent."
+  },
+  {
+   "id": "c07-tester-une-application-spring-q4",
+   "question": "Que devient la base après chaque test @DataJpaTest ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle est effacée du disque"
+    },
+    {
+     "id": "B",
+     "text": "La transaction est annulée"
+    },
+    {
+     "id": "C",
+     "text": "Elle est copiée en production"
+    },
+    {
+     "id": "D",
+     "text": "Elle garde les nouvelles lignes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque test repart du même état."
+  },
+  {
+   "id": "c07-tester-une-application-spring-q5",
+   "question": "Quels montants tester pour « gratuit à partir de 500 » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 et 1000"
+    },
+    {
+     "id": "B",
+     "text": "500 seulement"
+    },
+    {
+     "id": "C",
+     "text": "Tous les nombres de 0 à 1000"
+    },
+    {
+     "id": "D",
+     "text": "499, 500 et 501"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les erreurs se cachent à la limite."
+  },
+  {
+   "id": "c07-tester-une-application-spring-q6",
+   "question": "Que faire d’un test qui échoue parfois ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le relancer jusqu’au succès"
+    },
+    {
+     "id": "B",
+     "text": "Augmenter la mémoire"
+    },
+    {
+     "id": "C",
+     "text": "Trouver la cause et la corriger"
+    },
+    {
+     "id": "D",
+     "text": "Le supprimer sans regarder"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un test instable fait perdre confiance dans tous les autres."
+  }
+ ],
+ "c08-architecture-cache-evenements": [
+  {
+   "id": "c08-architecture-cache-evenements-q1",
+   "question": "Quel avantage à ranger par domaine ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Spring trouve mieux les beans"
+    },
+    {
+     "id": "B",
+     "text": "Il n’y a plus besoin de tests"
+    },
+    {
+     "id": "C",
+     "text": "Le programme démarre plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Un changement touche un seul dossier"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le code qui change ensemble se trouve ensemble."
+  },
+  {
+   "id": "c08-architecture-cache-evenements-q2",
+   "question": "Quand @TransactionalEventListener s’exécute-t-il par défaut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Même si la transaction échoue"
+    },
+    {
+     "id": "B",
+     "text": "Avant la première requête SQL"
+    },
+    {
+     "id": "C",
+     "text": "Au prochain démarrage"
+    },
+    {
+     "id": "D",
+     "text": "Après la validation de la transaction"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une commande annulée n’envoie donc pas d’email."
+  },
+  {
+   "id": "c08-architecture-cache-evenements-q3",
+   "question": "Que garantit le patron outbox ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une réponse plus rapide au client"
+    },
+    {
+     "id": "B",
+     "text": "Une livraison au moins une fois"
+    },
+    {
+     "id": "C",
+     "text": "Une livraison unique, sans doublon possible"
+    },
+    {
+     "id": "D",
+     "text": "Un ordre alphabétique des messages"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le destinataire doit savoir ignorer un doublon."
+  },
+  {
+   "id": "c08-architecture-cache-evenements-q4",
+   "question": "Quel est le risque d’un cache sans l’identité dans la clé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une base plus lente"
+    },
+    {
+     "id": "B",
+     "text": "Une erreur de compilation"
+    },
+    {
+     "id": "C",
+     "text": "Servir les données d’un client à un autre"
+    },
+    {
+     "id": "D",
+     "text": "Garder les données plus longtemps que prévu"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La clé doit contenir tout ce qui change la réponse."
+  },
+  {
+   "id": "c08-architecture-cache-evenements-q5",
+   "question": "Que signifie 202 Accepted ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le client doit se connecter"
+    },
+    {
+     "id": "B",
+     "text": "Le travail a échoué et sera repris ensuite"
+    },
+    {
+     "id": "C",
+     "text": "Le travail est accepté et se fera ensuite"
+    },
+    {
+     "id": "D",
+     "text": "La requête doit être répétée"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le client pourra demander l’état plus tard."
+  },
+  {
+   "id": "c08-architecture-cache-evenements-q6",
+   "question": "Une tâche @Scheduled tourne sur trois serveurs. Que se passe-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle s’exécute trois fois"
+    },
+    {
+     "id": "B",
+     "text": "Elle ne s’exécute pas"
+    },
+    {
+     "id": "C",
+     "text": "Spring choisit un serveur"
+    },
+    {
+     "id": "D",
+     "text": "Elle s’exécute une fois sur trois"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il faut un verrou partagé pour une exécution unique."
+  }
+ ],
+ "c09-mettre-en-production": [
+  {
+   "id": "c09-mettre-en-production-q1",
+   "question": "Que faire d’une instance vivante mais pas prête ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cesser de lui envoyer des requêtes"
+    },
+    {
+     "id": "B",
+     "text": "La redémarrer en boucle"
+    },
+    {
+     "id": "C",
+     "text": "Doubler sa mémoire"
+    },
+    {
+     "id": "D",
+     "text": "La garder en service avec moins de requêtes"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle peut redevenir prête sans redémarrage."
+  },
+  {
+   "id": "c09-mettre-en-production-q2",
+   "question": "Pourquoi ne pas exposer /actuator/env ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle permet de modifier la base sans mot de passe"
+    },
+    {
+     "id": "B",
+     "text": "Elle n’existe qu’en développement"
+    },
+    {
+     "id": "C",
+     "text": "Elle arrête l’application"
+    },
+    {
+     "id": "D",
+     "text": "Elle peut révéler la configuration et des secrets"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Seuls les points utiles doivent être ouverts."
+  },
+  {
+   "id": "c09-mettre-en-production-q3",
+   "question": "À quoi sert la seconde étape du Dockerfile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À lancer les tests une seconde fois"
+    },
+    {
+     "id": "B",
+     "text": "À compiler pour Windows"
+    },
+    {
+     "id": "C",
+     "text": "À démarrer la base"
+    },
+    {
+     "id": "D",
+     "text": "À garder seulement ce qui sert à l’exécution"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’image est plus petite et contient moins de failles possibles."
+  },
+  {
+   "id": "c09-mettre-en-production-q4",
+   "question": "Que mesure le 95e centile de la durée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La moyenne des réponses"
+    },
+    {
+     "id": "B",
+     "text": "Une durée que 95 % des requêtes dépassent largement"
+    },
+    {
+     "id": "C",
+     "text": "Une durée que 95 % des requêtes ne dépassent pas"
+    },
+    {
+     "id": "D",
+     "text": "La plus longue réponse du jour"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il montre les clients mal servis, que la moyenne cache."
+  },
+  {
+   "id": "c09-mettre-en-production-q5",
+   "question": "Pourquoi éviter l’identifiant du client comme étiquette ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les étiquettes sont publiques"
+    },
+    {
+     "id": "B",
+     "text": "Chaque client créerait une série de mesures"
+    },
+    {
+     "id": "C",
+     "text": "Cela ralentit la base"
+    },
+    {
+     "id": "D",
+     "text": "Les étiquettes n’acceptent que des nombres"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une étiquette doit avoir peu de valeurs possibles."
+  },
+  {
+   "id": "c09-mettre-en-production-q6",
+   "question": "Que permet server.shutdown: graceful ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "D’éviter toute panne de la base"
+    },
+    {
+     "id": "B",
+     "text": "De chiffrer les réponses"
+    },
+    {
+     "id": "C",
+     "text": "De refuser les requêtes en cours dès l’arrêt"
+    },
+    {
+     "id": "D",
+     "text": "De finir les requêtes en cours avant l’arrêt"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le client en cours reçoit sa réponse pendant une livraison."
+  }
+ ]
+}

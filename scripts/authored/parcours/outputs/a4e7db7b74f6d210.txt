@@ -1,0 +1,2 @@
+reste 3
+refusé (P0001) : stock insuffisant

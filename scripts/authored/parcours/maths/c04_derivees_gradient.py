@@ -84,6 +84,30 @@ S.vote("Interpréter un gradient", "L’erreur a pour gradient (−4 ; 0,1) par 
 S.exercise(1, "Dérivées", "<p>Dérivez f(x) = 3x² − 4x + 1 et trouvez le x où la pente est nulle.</p>", corr(["f′(x) = 6x − 4", "6x − 4 = 0 donne x = 2/3", "f est une parabole ouverte vers le haut : c’est un minimum."], "x = 2/3"), 5)
 S.exercise(2, "Un gradient complet", "<p>Soit f(a ; b) = a²b + 5b. Calculez ∇f au point (3 ; 2), puis estimez f(3,01 ; 2).</p>",
     corr(["∂f/∂a = 2ab = 12 et ∂f/∂b = a² + 5 = 14", "f(3 ; 2) = 18 + 10 = 28", "Pour un pas de 0,01 sur a : f ≈ 28 + 12 × 0,01 = 28,12 (valeur exacte : 28,1202)"], "∇f = (12 ; 14) et f(3,01 ; 2) ≈ 28,12"), 8)
+S.exercise(3, "Vérifier un gradient par le calcul", "<p>L’erreur d’un modèle ŷ = wx + b est J = moyenne de (wx + b − y)². Écrivez son gradient exact, puis comparez-le aux différences finies.</p>", demo('''
+import numpy as np
+
+x, y = np.array([1.0, 2.0, 3.0]), np.array([2.0, 3.0, 5.0])
+J = lambda p: np.mean((p[0] * x + p[1] - y) ** 2)
+
+def gradient(p):
+    e = p[0] * x + p[1] - y
+    return np.array([np.mean(2 * e * x), np.mean(2 * e)])
+
+def gradient_numerique(f, p, eps=1e-5):
+    g = np.zeros_like(p)
+    for i in range(len(p)):
+        d = np.zeros_like(p); d[i] = eps
+        g[i] = (f(p + d) - f(p - d)) / (2 * eps)
+    return g
+
+p = np.array([0.5, 0.0])
+print("exact     :", gradient(p))
+print("numérique :", gradient_numerique(J, p))
+''', "verifier.py", size="sm")
+    + co("key", "À retenir", "<code>gradient_numerique</code> marche pour n’importe quelle fonction, mais demande deux évaluations par paramètre. On s’en sert pour vérifier, jamais pour entraîner."), 12)
+S.section("Projet · étape 4", project("Votre boîte à outils apprend à dériver.", ['Ajoutez <code>gradient_numerique</code>.', 'Écrivez à la main le gradient de la perte logistique, pour un exemple.', 'Comparez les deux en cinq points tirés au hasard.', 'Essayez ε = 10⁻¹, 10⁻⁵ et 10⁻¹² : lequel est le plus précis, et pourquoi ?'],
+    "l’écart relatif est inférieur à 10⁻⁶, et vous savez expliquer pourquoi un ε trop petit est mauvais."), tag="Projet")
 S.section("L’essentiel", ul(["La dérivée mesure l’effet d’un petit changement.", "Le gradient rassemble les dérivées partielles et pointe vers la plus forte montée.", "Pour réduire une erreur, on suit l’opposé du gradient.", "Les différences finies vérifient une formule."]), tag="Résumé")
 
 QUIZ = [

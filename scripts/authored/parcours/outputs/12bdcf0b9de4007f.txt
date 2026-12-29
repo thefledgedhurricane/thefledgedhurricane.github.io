@@ -1,0 +1,4 @@
+POST /produits  →  201
+  {"id":5,"nom":"Bol","prix":35,"stock":6}
+POST /produits  →  400
+  {"message":["property role should not exist","nom must be longer than or equal to 2 characters","prix must be a positive number"],"error":"Bad Request","statusCode":400}

@@ -1,0 +1,3 @@
+GET /  →  200
+  content-security-policy: default-src 'self'; script-src 'self' 'nonce-MTliZDdkMmMtNDcyYS00N2EwLWE4MWMtZDM4ZjFmYzQ4MGU5' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://photos.souqly.example; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  referrer-policy: strict-origin-when-cross-origin

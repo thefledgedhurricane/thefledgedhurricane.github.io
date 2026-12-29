@@ -1,0 +1,9 @@
+      3 401
+      2 500
+      2 200
+      1 201
+--- erreurs 500
+105.7.7.7 /api/commandes 912 ms
+105.7.7.7 /api/commandes 903 ms
+--- trop d'échecs de connexion
+196.12.4.9 3

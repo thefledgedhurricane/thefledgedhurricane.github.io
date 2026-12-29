@@ -1,0 +1,11 @@
+GET /sitemap.xml  →  200
+  <loc>https://souqly.example</loc>
+  <loc>https://souqly.example/produits/2</loc>
+  <lastmod>2026-12-20</lastmod>
+  <loc>https://souqly.example/produits/3</loc>
+  <lastmod>2026-12-27</lastmod>
+GET /robots.txt  →  200
+  User-Agent: *
+Disallow: /compte/
+
+Sitemap: https://souqly.example/sitemap.xml

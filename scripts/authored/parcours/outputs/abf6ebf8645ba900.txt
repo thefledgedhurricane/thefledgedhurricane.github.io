@@ -1,0 +1,4 @@
+201 { id: 6, nom: 'Théière' }
+200 { prix: 150 }
+400 23514 new row for relation "produits" violates check constraint "produits_prix_check"
+204

@@ -1,0 +1,5 @@
+HTTP/1.1 201 Created
+content-type: application/json
+location: /produits/5
+
+{"methode":"POST","chemin":"/produits?langue=fr","type":"application/json","recu":{"nom":"Bol","prix":"35.00"}}

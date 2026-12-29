@@ -1,0 +1,9 @@
+ vues_par_sara 
+---------------
+             3
+(1 row)
+
+ vues_par_youssef 
+------------------
+                1
+(1 row)

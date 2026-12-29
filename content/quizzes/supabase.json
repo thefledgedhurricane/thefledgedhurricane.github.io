@@ -1,0 +1,1024 @@
+{
+ "c01-un-projet-supabase": [
+  {
+   "id": "c01-un-projet-supabase-q1",
+   "question": "Qu’est-ce qui protège les données avec la clé publique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les politiques RLS"
+    },
+    {
+     "id": "B",
+     "text": "Le format JSON"
+    },
+    {
+     "id": "C",
+     "text": "Le secret de cette clé"
+    },
+    {
+     "id": "D",
+     "text": "Le nom de domaine du site"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La clé est visible de tous ; les règles sont dans la base."
+  },
+  {
+   "id": "c01-un-projet-supabase-q2",
+   "question": "Que fait la clé secrète ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle limite l’accès en lecture"
+    },
+    {
+     "id": "B",
+     "text": "Elle expire après une heure"
+    },
+    {
+     "id": "C",
+     "text": "Elle chiffre les lignes de la base"
+    },
+    {
+     "id": "D",
+     "text": "Elle ignore les politiques RLS"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle est réservée à un serveur de confiance."
+  },
+  {
+   "id": "c01-un-projet-supabase-q3",
+   "question": "Que fait supabase db reset ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il recrée les migrations depuis la base locale"
+    },
+    {
+     "id": "B",
+     "text": "Il efface la base de production"
+    },
+    {
+     "id": "C",
+     "text": "Il réinitialise les mots de passe"
+    },
+    {
+     "id": "D",
+     "text": "Il recrée la base locale depuis les migrations"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est la preuve que vos migrations suffisent."
+  },
+  {
+   "id": "c01-un-projet-supabase-q4",
+   "question": "Pourquoi éviter de créer une table à la souris en production ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les tables créées ainsi sont vides"
+    },
+    {
+     "id": "B",
+     "text": "Le tableau de bord est plus lent"
+    },
+    {
+     "id": "C",
+     "text": "Le changement n’est écrit dans aucun fichier"
+    },
+    {
+     "id": "D",
+     "text": "La souris n’accepte pas les accents"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Personne ne peut le relire ni le rejouer."
+  },
+  {
+   "id": "c01-un-projet-supabase-q5",
+   "question": "Que peut lire tout le monde sur une table publique sans RLS ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toutes les lignes"
+    },
+    {
+     "id": "B",
+     "text": "Rien"
+    },
+    {
+     "id": "C",
+     "text": "Seulement ses propres lignes"
+    },
+    {
+     "id": "D",
+     "text": "Seulement les noms des colonnes"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’API donne alors accès à la table entière."
+  },
+  {
+   "id": "c01-un-projet-supabase-q6",
+   "question": "Comment quitter Supabase en gardant ses données ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En changeant de clé publique"
+    },
+    {
+     "id": "B",
+     "text": "Avec pg_dump, car c’est du PostgreSQL"
+    },
+    {
+     "id": "C",
+     "text": "C’est impossible"
+    },
+    {
+     "id": "D",
+     "text": "En copiant les pages du tableau de bord"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La base est standard."
+  }
+ ],
+ "c02-lire-et-ecrire": [
+  {
+   "id": "c02-lire-et-ecrire-q1",
+   "question": "Que rend supabase-js quand la base refuse une ligne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un objet error rempli"
+    },
+    {
+     "id": "B",
+     "text": "Un tableau vide, sans autre information"
+    },
+    {
+     "id": "C",
+     "text": "Il lance une exception"
+    },
+    {
+     "id": "D",
+     "text": "Il réessaie trois fois"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il faut donc lire error à chaque appel."
+  },
+  {
+   "id": "c02-lire-et-ecrire-q2",
+   "question": "Comment réunir deux écritures dans une transaction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En les écrivant sur la même ligne"
+    },
+    {
+     "id": "B",
+     "text": "En ajoutant un await"
+    },
+    {
+     "id": "C",
+     "text": "Avec Promise.all"
+    },
+    {
+     "id": "D",
+     "text": "Avec une fonction SQL appelée par rpc"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Chaque appel HTTP est une transaction séparée."
+  },
+  {
+   "id": "c02-lire-et-ecrire-q3",
+   "question": "À quoi sert !inner dans select ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À écarter les lignes sans relation correspondante"
+    },
+    {
+     "id": "B",
+     "text": "À charger la relation deux fois"
+    },
+    {
+     "id": "C",
+     "text": "À garder les lignes même sans relation correspondante"
+    },
+    {
+     "id": "D",
+     "text": "À cacher la relation au client"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est l’équivalent d’un INNER JOIN."
+  },
+  {
+   "id": "c02-lire-et-ecrire-q4",
+   "question": "Que rend range(0, 9) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dix lignes au plus"
+    },
+    {
+     "id": "B",
+     "text": "La ligne 9"
+    },
+    {
+     "id": "C",
+     "text": "Toutes les lignes sauf neuf"
+    },
+    {
+     "id": "D",
+     "text": "Neuf lignes au plus"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les deux bornes sont comprises."
+  },
+  {
+   "id": "c02-lire-et-ecrire-q5",
+   "question": "Pourquoi calculer un total en SQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "JavaScript ne sait pas additionner"
+    },
+    {
+     "id": "B",
+     "text": "SQL est obligatoire avec TypeScript"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter les politiques RLS"
+    },
+    {
+     "id": "D",
+     "text": "La lecture peut être coupée à une limite"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Au-delà de la limite, le total serait faux sans message."
+  },
+  {
+   "id": "c02-lire-et-ecrire-q6",
+   "question": "Que fait security_invoker sur une vue ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il interdit la lecture de la vue"
+    },
+    {
+     "id": "B",
+     "text": "Il rend la vue plus rapide"
+    },
+    {
+     "id": "C",
+     "text": "Il applique les droits de la personne qui a créé la vue"
+    },
+    {
+     "id": "D",
+     "text": "Il applique les droits de la personne qui lit"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La vue respecte alors les politiques RLS du visiteur."
+  }
+ ],
+ "c03-comptes-et-connexion": [
+  {
+   "id": "c03-comptes-et-connexion-q1",
+   "question": "Que contient auth.uid() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’identifiant du compte, lu dans le jeton"
+    },
+    {
+     "id": "B",
+     "text": "Le numéro de la commande"
+    },
+    {
+     "id": "C",
+     "text": "L’identifiant de la session, lu dans la base"
+    },
+    {
+     "id": "D",
+     "text": "Le rôle PostgreSQL de la base"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est le lien entre la connexion et vos tables."
+  },
+  {
+   "id": "c03-comptes-et-connexion-q2",
+   "question": "Pourquoi ne pas lire le rôle dans options.data ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cette valeur est visible de tous les autres comptes"
+    },
+    {
+     "id": "B",
+     "text": "La personne qui s’inscrit choisit cette valeur"
+    },
+    {
+     "id": "C",
+     "text": "Il est effacé après une heure"
+    },
+    {
+     "id": "D",
+     "text": "Ce champ est limité à dix lettres"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un attaquant écrirait simplement « admin »."
+  },
+  {
+   "id": "c03-comptes-et-connexion-q3",
+   "question": "Que faire côté serveur pour vérifier l’identité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Faire confiance au bouton affiché"
+    },
+    {
+     "id": "B",
+     "text": "Appeler getClaims() ou getUser()"
+    },
+    {
+     "id": "C",
+     "text": "Lire le nom dans l’adresse"
+    },
+    {
+     "id": "D",
+     "text": "Lire getSession()"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Ces méthodes vérifient le jeton."
+  },
+  {
+   "id": "c03-comptes-et-connexion-q4",
+   "question": "À quoi sert le jeton de renouvellement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À signer les images"
+    },
+    {
+     "id": "B",
+     "text": "À obtenir un nouveau jeton d’accès"
+    },
+    {
+     "id": "C",
+     "text": "À confirmer l’adresse email"
+    },
+    {
+     "id": "D",
+     "text": "À changer de mot de passe"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le client reste connecté sans retaper son mot de passe."
+  },
+  {
+   "id": "c03-comptes-et-connexion-q5",
+   "question": "Que répondre à « mot de passe oublié » pour une adresse inconnue ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "« Adresse inconnue »"
+    },
+    {
+     "id": "B",
+     "text": "Une erreur 500"
+    },
+    {
+     "id": "C",
+     "text": "Un lien vers l’inscription seulement"
+    },
+    {
+     "id": "D",
+     "text": "Le même message que pour une adresse connue"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On ne révèle pas qui est client."
+  },
+  {
+   "id": "c03-comptes-et-connexion-q6",
+   "question": "Pourquoi trois états pour la session dans React ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour distinguer « pas encore connu » de « déconnecté »"
+    },
+    {
+     "id": "B",
+     "text": "React exige trois valeurs"
+    },
+    {
+     "id": "C",
+     "text": "Pour distinguer un artisan d’un client et d’un administrateur"
+    },
+    {
+     "id": "D",
+     "text": "Pour garder trois comptes"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Cela évite d’afficher la page de connexion par erreur."
+  }
+ ],
+ "c04-row-level-security": [
+  {
+   "id": "c04-row-level-security-q1",
+   "question": "Que lit l’API sur une table avec RLS activée et sans politique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les lignes sans propriétaire"
+    },
+    {
+     "id": "B",
+     "text": "Toutes les lignes"
+    },
+    {
+     "id": "C",
+     "text": "Les dix premières lignes"
+    },
+    {
+     "id": "D",
+     "text": "Aucune ligne"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Tout est refusé tant qu’aucune politique n’ouvre."
+  },
+  {
+   "id": "c04-row-level-security-q2",
+   "question": "Quelle clause contrôle la ligne insérée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "using"
+    },
+    {
+     "id": "B",
+     "text": "order by"
+    },
+    {
+     "id": "C",
+     "text": "with check"
+    },
+    {
+     "id": "D",
+     "text": "returning"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "using concerne les lignes déjà présentes."
+  },
+  {
+   "id": "c04-row-level-security-q3",
+   "question": "Deux politiques select existent sur une table. Comment se combinent-elles ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elles s’annulent"
+    },
+    {
+     "id": "B",
+     "text": "La plus récente l’emporte"
+    },
+    {
+     "id": "C",
+     "text": "Une seule suffit"
+    },
+    {
+     "id": "D",
+     "text": "Il faut satisfaire les deux"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les politiques permissives sont reliées par OU."
+  },
+  {
+   "id": "c04-row-level-security-q4",
+   "question": "Que se passe-t-il quand un UPDATE vise la ligne d’un autre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La base lance toujours une erreur"
+    },
+    {
+     "id": "B",
+     "text": "La ligne est modifiée"
+    },
+    {
+     "id": "C",
+     "text": "La session est fermée"
+    },
+    {
+     "id": "D",
+     "text": "Aucune ligne n’est modifiée"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La ligne est invisible ; il faut vérifier le nombre de lignes."
+  },
+  {
+   "id": "c04-row-level-security-q5",
+   "question": "Comment empêcher un client de modifier sa colonne role ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En renommant la colonne"
+    },
+    {
+     "id": "B",
+     "text": "Avec un index sur role"
+    },
+    {
+     "id": "C",
+     "text": "Avec des droits par colonne"
+    },
+    {
+     "id": "D",
+     "text": "Avec un bouton désactivé"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "RLS choisit les lignes ; grant choisit les colonnes."
+  },
+  {
+   "id": "c04-row-level-security-q6",
+   "question": "Pourquoi écrire (select auth.uid()) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour cacher l’identifiant"
+    },
+    {
+     "id": "B",
+     "text": "La valeur est calculée une fois par ligne lue"
+    },
+    {
+     "id": "C",
+     "text": "Pour autoriser les visiteurs"
+    },
+    {
+     "id": "D",
+     "text": "La valeur est calculée une fois par requête"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sur une grande table, la différence de vitesse est nette."
+  }
+ ],
+ "c05-fichiers-et-images": [
+  {
+   "id": "c05-fichiers-et-images-q1",
+   "question": "Que garder dans la table produits ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom donné par le client"
+    },
+    {
+     "id": "B",
+     "text": "L’image en binaire"
+    },
+    {
+     "id": "C",
+     "text": "Une adresse signée"
+    },
+    {
+     "id": "D",
+     "text": "Le chemin du fichier"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’adresse se calcule ensuite, et peut changer."
+  },
+  {
+   "id": "c05-fichiers-et-images-q2",
+   "question": "Pourquoi donner un nouveau nom à chaque version d’une photo ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour cacher la photo"
+    },
+    {
+     "id": "B",
+     "text": "Pour pouvoir la garder longtemps en cache"
+    },
+    {
+     "id": "C",
+     "text": "Pour compter les versions"
+    },
+    {
+     "id": "D",
+     "text": "Parce que Storage interdit de remplacer"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une adresse dont le contenu ne change jamais peut rester en cache un an."
+  },
+  {
+   "id": "c05-fichiers-et-images-q3",
+   "question": "À qui sert une adresse signée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Au compte qui l’a demandée seulement"
+    },
+    {
+     "id": "B",
+     "text": "À toute personne qui la possède, pendant sa durée"
+    },
+    {
+     "id": "C",
+     "text": "Au navigateur qui a servi au clic"
+    },
+    {
+     "id": "D",
+     "text": "À toute personne connectée, sans limite de durée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "D’où une durée courte."
+  },
+  {
+   "id": "c05-fichiers-et-images-q4",
+   "question": "Où imposer la taille maximale d’un fichier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans l’écran seulement"
+    },
+    {
+     "id": "B",
+     "text": "Dans le nom du fichier"
+    },
+    {
+     "id": "C",
+     "text": "Dans l’espace de stockage"
+    },
+    {
+     "id": "D",
+     "text": "Dans le CDN"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’écran se contourne, l’espace non."
+  },
+  {
+   "id": "c05-fichiers-et-images-q5",
+   "question": "Pourquoi refuser le SVG d’un client ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est toujours trop lourd"
+    },
+    {
+     "id": "B",
+     "text": "Il peut contenir un script"
+    },
+    {
+     "id": "C",
+     "text": "Il perd ses couleurs"
+    },
+    {
+     "id": "D",
+     "text": "Il ne s’affiche pas au téléphone"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un SVG est un document, pas une simple image."
+  },
+  {
+   "id": "c05-fichiers-et-images-q6",
+   "question": "Que laisse un DELETE SQL sur storage.objects ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un lien vers l’ancienne photo"
+    },
+    {
+     "id": "B",
+     "text": "Rien, tout est effacé"
+    },
+    {
+     "id": "C",
+     "text": "Une copie dans la corbeille"
+    },
+    {
+     "id": "D",
+     "text": "Le vrai fichier, invisible"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faut passer par l’API de Storage."
+  }
+ ],
+ "c06-direct-et-edge-functions": [
+  {
+   "id": "c06-direct-et-edge-functions-q1",
+   "question": "Que faire à la réception d’un message du direct ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Faire confiance à son contenu"
+    },
+    {
+     "id": "B",
+     "text": "Recharger tout le site"
+    },
+    {
+     "id": "C",
+     "text": "Fermer la connexion"
+    },
+    {
+     "id": "D",
+     "text": "Recharger les données depuis la base"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La base est la seule source sûre."
+  },
+  {
+   "id": "c06-direct-et-edge-functions-q2",
+   "question": "Pourquoi appeler removeChannel au nettoyage de l’effet ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour déconnecter le client"
+    },
+    {
+     "id": "B",
+     "text": "Pour gagner un rendu"
+    },
+    {
+     "id": "C",
+     "text": "Pour ne pas accumuler les abonnements"
+    },
+    {
+     "id": "D",
+     "text": "Pour recevoir plus vite le prochain message"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque visite de la page en créerait un de plus."
+  },
+  {
+   "id": "c06-direct-et-edge-functions-q3",
+   "question": "Pourquoi lire le texte brut avant JSON.parse dans un webhook ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le JSON peut être vide"
+    },
+    {
+     "id": "B",
+     "text": "La signature porte sur les octets exacts reçus"
+    },
+    {
+     "id": "C",
+     "text": "La signature est rangée à l’intérieur du JSON reçu"
+    },
+    {
+     "id": "D",
+     "text": "JSON.parse est trop lent"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un JSON réécrit peut différer d’un espace et changer la signature."
+  },
+  {
+   "id": "c06-direct-et-edge-functions-q4",
+   "question": "Quel est le risque d’utiliser la clé secrète dans une fonction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "RLS ne protège plus les requêtes"
+    },
+    {
+     "id": "B",
+     "text": "Elle ralentit la réponse"
+    },
+    {
+     "id": "C",
+     "text": "Elle bloque le direct"
+    },
+    {
+     "id": "D",
+     "text": "Elle expire chaque nuit"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le filtre par client devient votre responsabilité."
+  },
+  {
+   "id": "c06-direct-et-edge-functions-q5",
+   "question": "Où ranger la clé de la banque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans les secrets du projet"
+    },
+    {
+     "id": "B",
+     "text": "Dans une variable NEXT_PUBLIC"
+    },
+    {
+     "id": "C",
+     "text": "Dans le code de la fonction"
+    },
+    {
+     "id": "D",
+     "text": "Dans la table profils"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les secrets sont lus par la fonction, hors de Git."
+  },
+  {
+   "id": "c06-direct-et-edge-functions-q6",
+   "question": "Quel mode du direct indique qui est en ligne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Broadcast"
+    },
+    {
+     "id": "B",
+     "text": "Presence"
+    },
+    {
+     "id": "C",
+     "text": "Postgres Changes"
+    },
+    {
+     "id": "D",
+     "text": "Storage"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Presence partage l’état des personnes connectées."
+  }
+ ],
+ "c07-nextjs-et-production": [
+  {
+   "id": "c07-nextjs-et-production-q1",
+   "question": "Pourquoi ne pas garder le client serveur dans une variable globale ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Next.js interdit les variables"
+    },
+    {
+     "id": "B",
+     "text": "Deux visiteurs partageraient une session"
+    },
+    {
+     "id": "C",
+     "text": "Il expire après une minute"
+    },
+    {
+     "id": "D",
+     "text": "Il occupe trop de mémoire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque requête a ses propres cookies."
+  },
+  {
+   "id": "c07-nextjs-et-production-q2",
+   "question": "Que permet pgvector ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De chercher un mot exact plus vite qu’un index"
+    },
+    {
+     "id": "B",
+     "text": "De chiffrer les colonnes"
+    },
+    {
+     "id": "C",
+     "text": "De compter les connexions"
+    },
+    {
+     "id": "D",
+     "text": "De chercher des textes proches par le sens"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On compare des vecteurs produits par un modèle."
+  },
+  {
+   "id": "c07-nextjs-et-production-q3",
+   "question": "Quelle connexion pour une fonction courte sur Vercel ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le pool en mode transaction"
+    },
+    {
+     "id": "B",
+     "text": "Directe, port 5432"
+    },
+    {
+     "id": "C",
+     "text": "Aucune, c’est impossible"
+    },
+    {
+     "id": "D",
+     "text": "Une connexion par visiteur, gardée une heure"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Beaucoup de fonctions ouvriraient sinon trop de connexions."
+  },
+  {
+   "id": "c07-nextjs-et-production-q4",
+   "question": "Comment savoir si une sauvegarde est bonne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On l’a restaurée ailleurs"
+    },
+    {
+     "id": "B",
+     "text": "Elle date d’hier"
+    },
+    {
+     "id": "C",
+     "text": "Son fichier est gros"
+    },
+    {
+     "id": "D",
+     "text": "Elle existe dans la liste"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Seule une restauration réussie le prouve."
+  },
+  {
+   "id": "c07-nextjs-et-production-q5",
+   "question": "Que contient la sauvegarde de la base ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les tables et les photos"
+    },
+    {
+     "id": "B",
+     "text": "Les fichiers de Storage, mais pas les tables"
+    },
+    {
+     "id": "C",
+     "text": "Les tables, mais pas les fichiers de Storage"
+    },
+    {
+     "id": "D",
+     "text": "Seulement les comptes"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les fichiers demandent leur propre copie."
+  },
+  {
+   "id": "c07-nextjs-et-production-q6",
+   "question": "« berberes » doit trouver « berbère ». Que faut-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un index unique"
+    },
+    {
+     "id": "B",
+     "text": "Une colonne en majuscules"
+    },
+    {
+     "id": "C",
+     "text": "Une configuration de recherche sans accents"
+    },
+    {
+     "id": "D",
+     "text": "Un modèle d’intelligence artificielle"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "unaccent et la racine française des mots suffisent."
+  }
+ ]
+}

@@ -114,7 +114,7 @@
     },
     {
      "id": "D",
-     "text": "Qu’un réseau ne sur-apprend jamais"
+     "text": "Qu’un réseau à une couche cachée bat toujours un réseau profond, quelles que soient les données"
     }
    ],
    "correctOptionId": "B",
@@ -128,7 +128,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Elle ne demande pas de dérivées"
+     "text": "Elle donne des gradients approchés, mais avec moins de mémoire"
     },
     {
      "id": "B",
@@ -228,7 +228,7 @@
     },
     {
      "id": "B",
-     "text": "Une régularisation trop faible"
+     "text": "Un réseau trop grand pour si peu d’exemples"
     },
     {
      "id": "C",
@@ -250,7 +250,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Variance égale à 100"
+     "text": "Xavier : variance 1 / nombre de sorties"
     },
     {
      "id": "B",
@@ -384,7 +384,7 @@
     },
     {
      "id": "D",
-     "text": "Pour vider le lot"
+     "text": "Parce que les poids changent de taille à chaque pas"
     }
    ],
    "correctOptionId": "C",
@@ -444,7 +444,7 @@
    "options": [
     {
      "id": "A",
-     "text": "À mettre les gradients à zéro"
+     "text": "À mettre les gradients à zéro avant le pas suivant"
     },
     {
      "id": "B",
@@ -546,7 +546,7 @@
     },
     {
      "id": "B",
-     "text": "Tous les filtres sont identiques"
+     "text": "Tous les filtres d’une couche ont les mêmes poids"
     },
     {
      "id": "C",
@@ -594,7 +594,7 @@
     },
     {
      "id": "B",
-     "text": "Un ResNet entraîné depuis zéro"
+     "text": "Un ResNet entraîné depuis zéro, avec beaucoup d’époques"
     },
     {
      "id": "C",
@@ -624,7 +624,7 @@
     },
     {
      "id": "C",
-     "text": "Une liste de mots interdits"
+     "text": "Un tableau de fréquences, une par token"
     },
     {
      "id": "D",
@@ -652,7 +652,7 @@
     },
     {
      "id": "D",
-     "text": "Il a trop de paramètres"
+     "text": "Chaque pas a ses propres poids, trop nombreux pour apprendre"
     }
    ],
    "correctOptionId": "A",
@@ -770,7 +770,7 @@
     },
     {
      "id": "C",
-     "text": "Pour réduire la mémoire"
+     "text": "Pour que la somme des poids d’attention soit égale à 1"
     },
     {
      "id": "D",
@@ -798,7 +798,7 @@
     },
     {
      "id": "D",
-     "text": "Le vocabulaire diminue"
+     "text": "Le modèle ne lit plus que le premier token"
     }
    ],
    "correctOptionId": "B",
@@ -892,7 +892,7 @@
     },
     {
      "id": "C",
-     "text": "À rendre les images plus nettes"
+     "text": "À rendre la reconstruction plus fidèle à l’image d’origine"
     },
     {
      "id": "D",
@@ -944,7 +944,7 @@
     },
     {
      "id": "D",
-     "text": "Elle fait un seul pas"
+     "text": "Elle remplace les nombreux pas par un seul"
     }
    ],
    "correctOptionId": "B",
@@ -1018,7 +1018,7 @@
     },
     {
      "id": "D",
-     "text": "Il supprime des couches"
+     "text": "Il entraîne W entièrement, avec un taux très faible"
     }
    ],
    "correctOptionId": "A",
@@ -1042,7 +1042,7 @@
     },
     {
      "id": "D",
-     "text": "Pour économiser la mémoire"
+     "text": "Pour que A et B restent nuls tant que le modèle ne se trompe pas"
     }
    ],
    "correctOptionId": "B",
@@ -1066,7 +1066,7 @@
     },
     {
      "id": "D",
-     "text": "Plus de couches"
+     "text": "Un découpage en passages plus longs"
     }
    ],
    "correctOptionId": "C",

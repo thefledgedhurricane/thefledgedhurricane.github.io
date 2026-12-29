@@ -1,0 +1,7 @@
+ column_name |        data_type         |   column_default   
+-------------+--------------------------+--------------------
+ id          | bigint                   | 
+ client_id   | uuid                     | auth.uid()
+ statut      | text                     | 'en attente'::text
+ cree_le     | timestamp with time zone | now()
+(4 rows)

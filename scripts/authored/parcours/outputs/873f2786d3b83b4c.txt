@@ -1,0 +1,2 @@
+GET /migrations  →  200
+  ["1 schema initial","2 ajouter description","3 index artisan"]

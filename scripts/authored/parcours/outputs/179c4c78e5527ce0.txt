@@ -1,0 +1,8 @@
+nom     | pieces | chiffre
+--------+--------+--------
+Khadija |      3 | 2840.00
+Amina   |      7 |  760.00
+Youssef |      1 |  450.00
+Brahim  |      2 |  260.00
+Salma   |      0 |       0
+(5 lignes)

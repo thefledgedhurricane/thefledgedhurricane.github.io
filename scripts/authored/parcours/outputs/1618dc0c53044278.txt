@@ -1,0 +1,4 @@
+texte sur fond    15.7 ok
+bouton clair      8.3 ok
+bouton sombre     9.1 ok
+gris trop clair   2.1 REFUSÉ

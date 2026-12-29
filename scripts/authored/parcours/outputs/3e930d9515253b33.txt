@@ -1,0 +1,5 @@
+produit     |   prix | artisan | ville
+------------+--------+---------+----------
+Sac en cuir | 450.00 | Youssef | Marrakech
+Babouches   | 150.00 | Youssef | Marrakech
+(2 lignes)

@@ -1,0 +1,5 @@
+[
+  { nom: 'Bol zellige', prix: 35 },
+  { nom: 'Vase bleu', prix: 90 },
+  { nom: 'Lampe en cuivre', prix: 450 }
+]

@@ -1,0 +1,3 @@
+constante              0.627
+un seul seuil          0.903
+régression logistique  0.981

@@ -75,6 +75,20 @@ S.vote("Diagnostiquer", "L’erreur vaut 2,1 ; 5,8 ; 41 ; 900 aux quatre premier
 S.exercise(1, "Règle de la chaîne", "<p>Dérivez y = ln(1 + x²).</p>", corr(["u = 1 + x², du/dx = 2x", "y = ln u, dy/du = 1/u"], "dy/dx = 2x / (1 + x²)"), 5)
 S.exercise(2, "Trois pas à la main", "<p>Minimisez J(w) = w² en partant de w = 4 avec η = 0,1. Donnez w après trois pas, puis dites ce qui se passe avec η = 1.</p>",
     corr(["Le pas est w ← w − 0,1 × 2w = 0,8 w", "4 → 3,2 → 2,56 → 2,048", "Avec η = 1 : w ← w − 2w = −w, donc 4 → −4 → 4 : on oscille sans avancer."], "2,048 ; avec η = 1, aucune convergence"), 8)
+S.exercise(3, "Trouver le bon pas", "<p>Minimisez J(w₁, w₂) = w₁² + 10w₂² depuis (5 ; 5). Essayez plusieurs taux η sur 50 pas. À partir de quelle valeur l’algorithme diverge-t-il ?</p>", demo('''
+import numpy as np
+
+gradient = lambda w: np.array([2 * w[0], 20 * w[1]])
+
+for eta in [0.01, 0.05, 0.09, 0.1, 0.11]:
+    w = np.array([5.0, 5.0])
+    for _ in range(50):
+        w = w - eta * gradient(w)
+    print(f"eta = {eta:<5} w = ({w[0]:.2e} ; {w[1]:.2e})")
+''', "pas.py", size="sm")
+    + co("key", "À retenir", "À chaque pas, w₂ est multiplié par 1 − 20η. Il faut |1 − 20η| &lt; 1, donc η &lt; 0,1. À η = 0,1 exactement, w₂ oscille sans avancer. La direction la plus raide impose le pas de toutes les autres."), 12)
+S.section("Projet · étape 5", project("Ajoutez l’optimiseur.", ['Écrivez <code>descente(gradient, w0, eta, pas)</code> et gardez l’erreur de chaque pas.', 'Retrouvez une droite ŷ = wx + b sur 100 points bruités.', 'Tracez la courbe d’erreur pour trois taux.', 'Comparez avec <code>np.polyfit</code>.'],
+    "votre droite est celle de <code>np.polyfit</code>, à trois décimales près."), tag="Projet")
 S.section("L’essentiel", ul(["La règle de la chaîne multiplie les dérivées le long du calcul.", "Un pas : w ← w − η ∇J.", "Un η trop petit est lent, un η trop grand diverge.", "Les mini-lots donnent un gradient approché, rapide à calculer."]), tag="Résumé")
 
 QUIZ = [

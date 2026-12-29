@@ -1,0 +1,4 @@
+5 % : 507
+25 % : 2477
+toujours le même choix : true
+qui était dans 5 % reste dans 25 % : true

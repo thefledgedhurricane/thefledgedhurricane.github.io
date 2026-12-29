@@ -1,0 +1,2 @@
+{"data":{"artisan":{"nom":"Driss","produits":[{"nom":"Vase bleu","prix":"90.00"}]}}}
+{"errors":[{"message":"Cannot query field \"telephone\" on type \"Artisan\".","locations":[{"line":1,"column":24}]}]}

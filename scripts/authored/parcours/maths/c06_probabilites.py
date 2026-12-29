@@ -70,6 +70,23 @@ S.vote("Un détecteur de fraude", "0,1 % des paiements sont frauduleux. Un modè
 S.exercise(1, "Espérance d’un jeu", "<p>Un jeu coûte 5 DH. On gagne 20 DH avec une probabilité de 0,2, sinon rien. Quel est le gain moyen par partie ?</p>", corr(["Recette moyenne : 0,2 × 20 = 4 DH", "Moins le prix : 4 − 5 = −1 DH"], "une perte moyenne de 1 DH par partie"), 5)
 S.exercise(2, "Bayes sur deux usines", "<p>L’usine A produit 70 % des pièces, avec 2 % de défauts ; l’usine B 30 %, avec 6 % de défauts. Une pièce est défectueuse. Quelle est la probabilité qu’elle vienne de B ?</p>",
     corr(["P(défaut) = 0,7 × 0,02 + 0,3 × 0,06 = 0,014 + 0,018 = 0,032", "P(B | défaut) = 0,018 / 0,032"], "0,5625, soit environ 56 %"), 8)
+S.exercise(3, "Un filtre de messages", "<p>D’après des messages déjà triés, « gratuit » apparaît dans 40 % des spams et 2 % des autres, « réunion » dans 3 % et 25 %. Un message sur cinq est un spam. En supposant les mots indépendants, calculez la probabilité de spam selon les mots présents.</p>", demo('''
+P_SPAM = 0.2
+MOTS = {"gratuit": (0.40, 0.02), "réunion": (0.03, 0.25)}    # (chez les spams, chez les autres)
+
+def proba_spam(presents):
+    spam, autre = P_SPAM, 1 - P_SPAM
+    for mot, (ps, pa) in MOTS.items():
+        spam *= ps if mot in presents else 1 - ps
+        autre *= pa if mot in presents else 1 - pa
+    return spam / (spam + autre)
+
+for m in [[], ["gratuit"], ["réunion"], ["gratuit", "réunion"]]:
+    print(f"{proba_spam(m):.3f}  {m}")
+''', "spam.py", size="sm")
+    + co("key", "À retenir", "C’est la classification naïve bayésienne. « Naïve », car les mots ne sont pas vraiment indépendants. L’absence d’un mot est aussi une information : elle entre dans le calcul."), 12)
+S.section("Projet · étape 6", project("Donnez des probabilités à votre boîte à outils.", ['Écrivez <code>bayes(prior, vraisemblances)</code>, pour deux classes ou plus.', 'Vérifiez le test médical du chapitre par une simulation d’un million de personnes.', 'Refaites le calcul avec des logarithmes, pour 1 000 mots : que se passe-t-il sans eux ?'],
+    "calcul et simulation s’accordent, et votre version avec logarithmes ne rend jamais 0/0."), tag="Projet")
 S.section("L’essentiel", ul(["P(A|B) n’est pas P(B|A).", "Bayes combine la vraisemblance et la fréquence de base.", "L’espérance donne le centre, la variance la dispersion.", "La loi normale apparaît quand on fait la moyenne de nombreux effets."]), tag="Résumé")
 
 QUIZ = [

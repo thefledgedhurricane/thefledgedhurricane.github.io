@@ -1,0 +1,2 @@
+{ parCpu: 18, parMemoire: 56, place: 18 }
+3 pods à 90 % pour une cible de 60 % → 5

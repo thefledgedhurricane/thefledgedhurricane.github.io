@@ -91,12 +91,33 @@ S.vote("Prévoir les ventes", "Vous prévoyez les ventes de la semaine suivante 
 S.exercise(1, "Lire des scores", "<p>Le modèle A obtient 0,86 ; 0,87 ; 0,85 ; 0,86 ; 0,86 en cinq plis, le modèle B 0,95 ; 0,78 ; 0,91 ; 0,80 ; 0,89. Lequel choisir ?</p>",
     corr(["Moyennes : A = 0,860 ; B = 0,866.", "Dispersion : A reste entre 0,85 et 0,87 ; B entre 0,78 et 0,95.", "L’écart des moyennes est négligeable devant la dispersion de B."], "plutôt A, plus stable ; il faut aussi comprendre ce qui distingue les plis où B échoue"), 6)
 S.exercise(2, "Poser un diagnostic", "<p>Entraînement 0,99, validation 0,81. Avec deux fois plus de données : 0,98 et 0,86. Que conclure ?</p>", corr(["Un grand écart : sur-apprentissage.", "L’écart passe de 0,18 à 0,12 quand les données doublent."], "plus de données aident encore ; la régularisation est l’autre piste, moins coûteuse à essayer"), 5)
+S.exercise(3, "Le piège des groupes", "<p>Chaque patient a dix mesures. Comparez une validation croisée ordinaire et une validation par patient. À quel score croire ?</p>", demo('''
+import numpy as np
+from sklearn.model_selection import GroupKFold, KFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+
+rng = np.random.default_rng(0)
+patients = np.repeat(np.arange(60), 10)
+profil = rng.normal(size=(60, 8))                    # chaque patient a son profil…
+malade = rng.integers(0, 2, 60)                      # …sans aucun lien avec la maladie
+X = profil[patients] + rng.normal(0, 0.2, (600, 8))
+y = malade[patients]
+
+knn = KNeighborsClassifier(3)
+melange = cross_val_score(knn, X, y, cv=KFold(5, shuffle=True, random_state=0)).mean()
+groupes = cross_val_score(knn, X, y, cv=GroupKFold(5), groups=patients).mean()
+print(f"plis mélangés    : {melange:.2f}")
+print(f"plis par patient : {groupes:.2f}")
+''', "groupes.py", size="sm")
+    + co("key", "À retenir", "Il n’y a rien à apprendre ici : la maladie est tirée au hasard. Avec les plis mélangés, le modèle reconnaît le patient au lieu de la maladie. Seul le second score annonce ce qui arrivera avec un nouveau patient."), 12)
+S.section("Projet · étape 3", project("Écrivez votre plan de validation avant tout réglage.", ['Vos données ont-elles des dates ? des groupes ? des classes rares ?', 'Choisissez la séparation qui imite l’utilisation réelle.', 'Mettez le jeu de test de côté, dans un fichier à part.', 'Tracez la courbe d’apprentissage de votre premier modèle.'],
+    "vous savez dire si votre projet a besoin de plus de données ou d’un autre modèle, courbe à l’appui."), tag="Projet")
 S.section("L’essentiel", ul(["La validation imite l’utilisation réelle.", "Groupes et dates imposent leur séparation.", "On regarde la moyenne et la dispersion des plis.", "Le jeu de test sert une seule fois."]), tag="Résumé")
 
 QUIZ = [
-    ("Vous avez 20 photos par animal et voulez reconnaître la maladie de nouveaux animaux. Comment séparer ?", ["Au hasard, photo par photo", "Par animal : toutes ses photos d’un seul côté", "Par taille de fichier", "Sans séparer"], 1, "Sinon le modèle peut reconnaître l’animal au lieu de la maladie."),
+    ("Vous avez 20 photos par animal et voulez reconnaître la maladie de nouveaux animaux. Comment séparer ?", ["Au hasard, photo par photo, en gardant les proportions", "Par animal : toutes ses photos d’un seul côté", "Par taille de fichier", "Sans séparer"], 1, "Sinon le modèle peut reconnaître l’animal au lieu de la maladie."),
     ("Entraînement 0,72 et validation 0,71, alors que l’on vise 0,90. Quel est le diagnostic ?", ["Sur-apprentissage", "Sous-apprentissage", "Fuite de données", "Tout va bien"], 1, "Les deux scores sont faibles et proches : le modèle ou les variables sont trop pauvres."),
-    ("À quoi sert le jeu de test ?", ["À régler les hyperparamètres", "À estimer une seule fois le score du modèle final", "À augmenter l’entraînement", "À choisir les variables"], 1, "Toute décision prise avec lui rend son estimation optimiste."),
-    ("Pourquoi stratifier une séparation ?", ["Pour garder la même proportion de chaque classe dans les deux jeux", "Pour trier les données par date", "Pour supprimer les valeurs extrêmes", "Pour avoir plus d’exemples"], 0, "C’est important surtout quand une classe est rare."),
+    ("À quoi sert le jeu de test ?", ["À choisir le meilleur modèle parmi plusieurs essais", "À estimer une seule fois le score du modèle final", "À augmenter l’entraînement", "À choisir les variables"], 1, "Toute décision prise avec lui rend son estimation optimiste."),
+    ("Pourquoi stratifier une séparation ?", ["Pour garder la même proportion de chaque classe dans les deux jeux", "Pour avoir autant d’exemples de chaque classe dans l’entraînement", "Pour supprimer les valeurs extrêmes", "Pour avoir plus d’exemples"], 0, "C’est important surtout quand une classe est rare."),
     ("On garde le meilleur de 200 modèles d’après la validation. Son score de validation est…", ["une estimation juste", "en moyenne trop optimiste", "toujours trop faible", "égal au score de test"], 1, "Le maximum profite du hasard : c’est l’effet de la sélection."),
 ]

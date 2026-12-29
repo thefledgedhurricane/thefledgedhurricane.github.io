@@ -1,0 +1,2 @@
+4 ouvriers  : la file ne se videra jamais
+20 ouvriers : 14.3 min

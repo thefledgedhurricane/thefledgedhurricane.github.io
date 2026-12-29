@@ -1,0 +1,6 @@
+GET /visites  →  200
+  1
+GET /visites  →  200
+  2
+GET /visites  →  200
+  3

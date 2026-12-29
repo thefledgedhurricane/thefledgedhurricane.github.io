@@ -1,0 +1,7 @@
+CREATE
+INSERT : 2 lignes
+CREATE
+nom            | matiere
+---------------+------------
+Tajine émaillé | terre cuite
+(1 ligne)

@@ -1,0 +1,2 @@
+plis mélangés    : 1.00
+plis par patient : 0.42

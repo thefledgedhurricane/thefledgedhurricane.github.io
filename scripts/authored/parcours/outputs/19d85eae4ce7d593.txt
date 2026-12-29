@@ -1,0 +1,4 @@
+voleur : refusé : mauvais secret
+Souqly : jetons
+rejoué : refusé : code inconnu ou déjà utilisé
+on continue | on arrête : state inconnu

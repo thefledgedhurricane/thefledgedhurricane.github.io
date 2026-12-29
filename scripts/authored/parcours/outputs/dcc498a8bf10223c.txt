@@ -1,0 +1,6 @@
+     policyname      |  cmd   
+---------------------+--------
+ supprimer les miens | DELETE
+ écrire en mon nom   | INSERT
+ lecture publique    | SELECT
+(3 rows)

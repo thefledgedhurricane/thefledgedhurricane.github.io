@@ -11,6 +11,12 @@
     "Construire et entraîner des réseaux de neurones avec PyTorch",
     "Expliquer comment fonctionnent un transformer et un modèle de langage"
   ],
+  "before": "Les mathématiques du lycée suffisent. Aucune expérience en programmation n’est demandée : le parcours commence par Python. Si vous le connaissez déjà, passez à la deuxième étape.",
+  "build": [
+    { "title": "Votre boîte à outils", "text": "Un module Python écrit de vos mains, de la similarité au gradient, qui entraîne une régression logistique." },
+    { "title": "Un modèle sur vos données", "text": "Un sujet choisi par vous, de la question de départ au modèle surveillé." },
+    { "title": "Un réseau qui voit et qui écrit", "text": "Une reconnaissance d’images, puis un petit modèle de langage." }
+  ],
   "stages": [
     { "title": "Les outils", "goal": "Programmer en Python et manipuler des tableaux avec NumPy et pandas.", "course": "python" },
     { "title": "Les fondations mathématiques", "goal": "Comprendre les vecteurs, le gradient et les probabilités qui sont derrière chaque modèle.", "course": "mathematiques-pour-ia" },

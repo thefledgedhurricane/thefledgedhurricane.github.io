@@ -1,0 +1,3 @@
+GET /  →  200
+  Emails réels : non
+  [serveur] Variables à corriger : SECRET_SESSION

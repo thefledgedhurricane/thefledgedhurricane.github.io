@@ -1,0 +1,10 @@
+nom             | categorie_id |    prix | moyenne_categorie | rang
+----------------+--------------+---------+-------------------+-----
+Bol bleu de Fès |            1 |   60.00 |            120.00 |    7
+Tajine émaillé  |            1 |  180.00 |            120.00 |    4
+Babouches       |            2 |  150.00 |            300.00 |    5
+Sac en cuir     |            2 |  450.00 |            300.00 |    2
+Coussin tissé   |            3 |  220.00 |           1310.00 |    3
+Tapis berbère   |            3 | 2400.00 |           1310.00 |    1
+Boîte en thuya  |            4 |  130.00 |            130.00 |    6
+(7 lignes)

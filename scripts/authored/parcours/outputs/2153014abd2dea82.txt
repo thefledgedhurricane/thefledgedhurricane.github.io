@@ -1,0 +1,10 @@
+BEGIN
+UPDATE : 1 ligne
+SAVEPOINT
+ERREUR : new row for relation "produits" violates check constraint "produits_prix_check"
+ROLLBACK
+COMMIT
+nom       |   prix | stock
+----------+--------+------
+Babouches | 150.00 |    10
+(1 ligne)

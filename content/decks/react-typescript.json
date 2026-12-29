@@ -1,0 +1,105 @@
+{
+  "id": "react-typescript",
+  "title": "React et TypeScript",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "HTML, CSS et JavaScript",
+    "Les premiers pas avec React, vus dans Développement web : les bases",
+    "Savoir ce qu’est une API HTTP"
+  ],
+  "description": "Une application web complète avec React et TypeScript : types, composants, état, effets, routage, données du serveur, formulaires accessibles, tests d’interface, vitesse et publication.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-typescript-essentiel",
+      "deck": "/cours/react-typescript/c01-typescript-essentiel.html",
+      "slides": 26,
+      "part": "TypeScript",
+      "title": "TypeScript : l’essentiel",
+      "summary": "Décrire les données, laisser l’éditeur trouver les erreurs, lire ses messages",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-modeliser-avec-les-types",
+      "deck": "/cours/react-typescript/c02-modeliser-avec-les-types.html",
+      "slides": 24,
+      "part": "TypeScript",
+      "title": "Modéliser avec les types",
+      "summary": "Unions discriminées, génériques et données vérifiées à l’entrée",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-composants-et-etat",
+      "deck": "/cours/react-typescript/c03-composants-et-etat.html",
+      "slides": 27,
+      "part": "Construire l’interface",
+      "title": "Composants et état typés",
+      "summary": "Props, événements, état minimal et useReducer pour un panier",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-effets-et-hooks",
+      "deck": "/cours/react-typescript/c04-effets-et-hooks.html",
+      "slides": 27,
+      "part": "Construire l’interface",
+      "title": "Effets, hooks et contexte",
+      "summary": "Synchroniser avec l’extérieur, nettoyer, réutiliser une logique et partager un état",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-routage-et-donnees",
+      "deck": "/cours/react-typescript/c05-routage-et-donnees.html",
+      "slides": 23,
+      "part": "Une application complète",
+      "title": "Routage et données du serveur",
+      "summary": "Des pages avec une adresse, un cache de requêtes et des mises à jour fiables",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-formulaires-et-connexion",
+      "deck": "/cours/react-typescript/c06-formulaires-et-connexion.html",
+      "slides": 27,
+      "part": "Une application complète",
+      "title": "Formulaires, connexion et accessibilité",
+      "summary": "Des formulaires que tout le monde peut remplir, des erreurs claires et un client connecté",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-tester-optimiser-publier",
+      "deck": "/cours/react-typescript/c07-tester-optimiser-publier.html",
+      "slides": 28,
+      "part": "Une application complète",
+      "title": "Tester, optimiser et publier",
+      "summary": "Tests d’interface, mesures de vitesse, chargement par morceaux et mise en ligne",
+      "sections": 20,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

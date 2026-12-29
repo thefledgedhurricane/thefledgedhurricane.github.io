@@ -1,0 +1,4 @@
+GET /api/produits  →  200
+  [{"id":1,"nom":"Tajine émaillé","stock":12},{"id":4,"nom":"Babouches","stock":0}]
+GET /api/produits?en_stock=oui  →  200
+  [{"id":1,"nom":"Tajine émaillé","stock":12}]

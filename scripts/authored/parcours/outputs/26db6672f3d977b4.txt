@@ -1,0 +1,6 @@
+commande | client | produit         | quantite | montant
+---------+--------+-----------------+----------+--------
+       1 | Nadia  | Bol bleu de Fès |        4 |  240.00
+       1 | Nadia  | Tajine émaillé  |        2 |  340.00
+       2 | Omar   | Sac en cuir     |        1 |  450.00
+(3 lignes)

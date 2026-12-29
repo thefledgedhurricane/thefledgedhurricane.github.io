@@ -1,0 +1,1 @@
+<button>3 pièces</button> <p class="svelte-1pvljm2">Total : 270 MAD</p>

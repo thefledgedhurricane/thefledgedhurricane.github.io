@@ -96,12 +96,36 @@ S.section("Ce que l’on mesure",
 S.vote("Reconnaître le problème", "Un GAN entraîné sur les chiffres de 0 à 9 ne produit que de très beaux 1. De quoi s’agit-il ?", ["Sous-apprentissage du discriminateur", "Effondrement de modes", "Gradient explosif", "Fuite de données"], "B", "Le générateur a trouvé une solution qui trompe le discriminateur et abandonne la variété.")
 S.exercise(1, "Bruiter une valeur", "<p>x₀ = 3, ᾱ = 0,64 et ε = −0,5. Calculez x<sub>t</sub>, puis retrouvez x₀ si le réseau prédit parfaitement ε.</p>", corr(["√0,64 = 0,8 et √0,36 = 0,6", "xₜ = 0,8 × 3 + 0,6 × (−0,5) = 2,4 − 0,3 = 2,1", "x₀ = (2,1 − 0,6 × (−0,5)) / 0,8 = 2,4 / 0,8"], "xₜ = 2,1, et l’on retrouve bien 3"), 6)
 S.exercise(2, "Pénalité d’un VAE", "<p>Calculez D pour μ = 0 et σ² = 0,25 (ln 0,25 ≈ −1,386). Pourquoi un σ trop petit est-il pénalisé ?</p>", corr(["D = ½ (0 + 0,25 − 1 + 1,386) = ½ × 0,636", "Un σ presque nul ramènerait à un auto-encodeur simple, avec des trous dans l’espace latent."], "≈ 0,318"), 6)
+S.exercise(3, "Détecter une anomalie", "<p>Un auto-encodeur entraîné seulement sur des « 0 » reconstruit mal le reste. Servez-vous de son erreur pour repérer les autres chiffres.</p>", demo('''
+import torch, torch.nn as nn
+from sklearn.datasets import load_digits
+
+X, y = load_digits(return_X_y=True)
+X, y = torch.tensor(X / 16, dtype=torch.float32), torch.tensor(y)
+zeros = X[y == 0]
+appris, nouveaux, autres = zeros[:120], zeros[120:], X[y != 0]
+
+torch.manual_seed(0)
+m = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 4), nn.ReLU(), nn.Linear(4, 32), nn.ReLU(), nn.Linear(32, 64))
+opt = torch.optim.AdamW(m.parameters(), lr=3e-3)
+for _ in range(1500):
+    opt.zero_grad(); nn.functional.mse_loss(m(appris), appris).backward(); opt.step()
+
+with torch.no_grad():
+    erreur = lambda x: ((m(x) - x) ** 2).mean(1)
+    seuil = erreur(appris).quantile(0.99) * 1.5
+    print(f"zéros nouveaux signalés : {(erreur(nouveaux) > seuil).float().mean():.0%}")
+    print(f"autres chiffres signalés : {(erreur(autres) > seuil).float().mean():.0%}")
+''', "anomalie.py", size="xs")
+    + co("key", "À retenir", "Aucun exemple d’anomalie n’a servi à l’entraînement. C’est utile en usine ou contre la fraude, quand les cas anormaux sont rares ou inconnus. Le seuil se règle ensuite selon le coût des fausses alertes."), 15)
+S.section("Projet · étape 8", project("Faites dessiner votre modèle.", ['Entraînez un auto-encodeur sur FashionMNIST, avec 2 valeurs au milieu.', 'Tracez les vêtements dans ce plan, une couleur par classe.', 'Passez au VAE et parcourez le plan : une grille de 10 × 10 images décodées.', 'Cherchez dans les données l’image la plus proche d’une image produite.'],
+    "vous pouvez montrer une zone du plan où une chaussure devient une botte, et prouver que le modèle ne recopie pas."), tag="Projet")
 S.section("L’essentiel", ul(["Un modèle génératif apprend la distribution des données.", "VAE : reconstruire et garder un espace latent régulier.", "GAN : un jeu à deux, net mais instable.", "Diffusion : prédire le bruit, puis l’enlever pas à pas."]), tag="Résumé")
 
 QUIZ = [
     ("Que doit prédire le réseau d’un modèle de diffusion classique ?", ["La classe de l’image", "Le bruit ajouté", "Le token suivant", "Le nombre de pas"], 1, "La perte est l’erreur quadratique entre le bruit réel et le bruit prédit."),
-    ("À quoi sert le terme KL dans un VAE ?", ["À rendre les images plus nettes", "À garder les codes proches d’une loi normale simple", "À tromper le discriminateur", "À réduire la taille des images"], 1, "Il permet de tirer un code au hasard et d’obtenir une donnée plausible."),
+    ("À quoi sert le terme KL dans un VAE ?", ["À rendre la reconstruction plus fidèle à l’image d’origine", "À garder les codes proches d’une loi normale simple", "À tromper le discriminateur", "À réduire la taille des images"], 1, "Il permet de tirer un code au hasard et d’obtenir une donnée plausible."),
     ("À l’équilibre idéal d’un GAN, que répond le discriminateur ?", ["1 pour tout", "0 pour tout", "0,5 pour tout", "Il s’arrête"], 2, "Il ne peut plus distinguer le vrai du faux."),
-    ("Pourquoi la diffusion latente est-elle plus rapide ?", ["Elle travaille sur une représentation compressée", "Elle n’utilise pas de réseau", "Elle fait un seul pas", "Elle n’a pas besoin de données"], 0, "Le débruitage se fait sur un code bien plus petit que l’image."),
+    ("Pourquoi la diffusion latente est-elle plus rapide ?", ["Elle travaille sur une représentation compressée", "Elle n’utilise pas de réseau", "Elle remplace les nombreux pas par un seul", "Elle n’a pas besoin de données"], 0, "Le débruitage se fait sur un code bien plus petit que l’image."),
     ("Comment utiliser un auto-encodeur pour détecter des anomalies ?", ["En regardant la taille du code", "En mesurant l’erreur de reconstruction", "En l’entraînant seulement sur des anomalies", "En supprimant le décodeur"], 1, "Entraîné sur le normal, il reconstruit mal ce qu’il n’a jamais vu."),
 ]

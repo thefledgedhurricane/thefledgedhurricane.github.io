@@ -1,0 +1,5 @@
+[
+  { value: 'Vase bleu', score: 6 },
+  { value: 'Bol zellige', score: 3 }
+]
+visiteurs différents : 3

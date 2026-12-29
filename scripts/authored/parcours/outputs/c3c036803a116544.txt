@@ -1,0 +1,7 @@
+{
+  role: 'authenticated',
+  aud: 'authenticated',
+  'sub = id du compte': true
+}
+durée : 3600 secondes
+jeton renouvelé : true

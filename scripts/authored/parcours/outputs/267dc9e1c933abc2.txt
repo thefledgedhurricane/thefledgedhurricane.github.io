@@ -1,0 +1,6 @@
+POST /produits  →  201
+  {"id":5,"nom":"Bol","prix":"35.00","artisan":"Driss"}
+POST /produits  →  422
+  ["nom","prix"]
+POST /produits  →  401
+  Unauthorized

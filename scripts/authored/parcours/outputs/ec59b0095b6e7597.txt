@@ -1,0 +1,6 @@
+CREATE
+INSERT : 2 lignes
+produit_id | matiere | largeur
+-----------+---------+--------
+         5 | laine   |     170
+(1 ligne)

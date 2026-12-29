@@ -1,0 +1,7 @@
+ALTER
+UPDATE : 1 ligne
+UPDATE : 0 ligne
+nom            |   prix | version
+---------------+--------+--------
+Tajine émaillé | 190.00 |       2
+(1 ligne)

@@ -1,0 +1,3 @@
+✔ retirer trop est refusé, et ne change rien
+✔ retirer diminue le stock
+bilan : 2 réussis, 0 en échec

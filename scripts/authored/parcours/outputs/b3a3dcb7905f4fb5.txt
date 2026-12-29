@@ -1,0 +1,7 @@
+POST /api/produits/99/vente?quantite=1  →  404
+  {"detail":"Produit 99 introuvable","status":404,"title":"Not Found"}
+POST /api/produits/4/vente?quantite=50  →  409
+  {"detail":"Stock insuffisant","status":409,"title":"Conflict","disponible":12}
+POST /api/produits/4/vente?quantite=0  →  500
+  {"detail":"Erreur interne","status":500,"title":"Internal Server Error"}
+  [serveur] [journal] table produits, colonne x

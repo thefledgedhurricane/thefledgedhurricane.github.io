@@ -1,0 +1,6 @@
+SQL select artisans.nom, count(produits.id) from artisans left join produits on produits.artisan_id = artisans.id group by artisans.id, artisans.nom order by count(produits.id) desc, artisans.nom []
+[
+  { nom: 'Amina', n: 3 },
+  { nom: 'Khadija', n: 2 },
+  { nom: 'Youssef', n: 2 }
+]

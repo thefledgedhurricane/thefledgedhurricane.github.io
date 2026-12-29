@@ -1,0 +1,4 @@
+GET /panier  (stock vide)  →  200
+  409 : Stock épuisé : produit 5
+GET /panier  (sans session)  →  200
+  401 : Connectez-vous

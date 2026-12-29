@@ -1,0 +1,4 @@
+POST /  →  201
+  Reçu : Vase
+POST /  (JSON incorrect)  →  400
+  JSON illisible

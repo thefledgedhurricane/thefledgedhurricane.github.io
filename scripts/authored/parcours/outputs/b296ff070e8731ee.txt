@@ -1,0 +1,6 @@
+GET /v1/produits/4  →  200
+  Deprecation: @1796083200
+  Sunset: Wed, 30 Jun 2027 00:00:00 GMT
+  {"id":4,"nom":"Vase bleu"}
+GET /v2/produits/4  →  200
+  {"id":4,"titre":"Vase bleu"}

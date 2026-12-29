@@ -1,0 +1,2 @@
+etat.ts ligne 12, TS2339 : Property 'produits' does not exist on type 'Etat'.
+  Property 'produits' does not exist on type '{ etape: "chargement"; }'.

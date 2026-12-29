@@ -1,0 +1,6 @@
+POST /api/produits  →  200
+  Content-Type: application/json
+  {"nom":"Bol","prix":35,"stock":6}
+POST /api/produits  →  422
+  Content-Type: application/problem+json
+  {"detail":"Certaines valeurs sont refusées","status":422,"title":"Valeurs refusées","erreurs":[{"message":"Le nom est obligatoire","champ":"nom"},{"message":"Le prix doit être positif","champ":"prix"}]}

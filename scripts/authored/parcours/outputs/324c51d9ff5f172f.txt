@@ -1,0 +1,2 @@
+types.ts ligne 9, TS2322 : Type 'string' is not assignable to type 'number'.
+types.ts ligne 10, TS2339 : Property 'description' does not exist on type '{ id: number; nom: string; prix: number; stock: number; }'.

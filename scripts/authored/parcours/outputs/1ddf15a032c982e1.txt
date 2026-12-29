@@ -1,0 +1,2 @@
+produit-2 → [ '/produits/2', '/ateliers/amina' ]
+produits  → [ '/', '/produits/2', '/produits/3' ]

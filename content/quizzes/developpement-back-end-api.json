@@ -1,0 +1,1170 @@
+{
+ "c01-node-et-http": [
+  {
+   "id": "c01-node-et-http-q1",
+   "question": "Pourquoi vérifier un prix côté serveur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est plus court à écrire"
+    },
+    {
+     "id": "B",
+     "text": "Le serveur est plus rapide"
+    },
+    {
+     "id": "C",
+     "text": "Le navigateur arrondit les nombres à virgule reçus"
+    },
+    {
+     "id": "D",
+     "text": "Le visiteur peut modifier ce que le navigateur envoie"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Toute vérification faite dans le navigateur peut être contournée avec un simple outil comme curl."
+  },
+  {
+   "id": "c01-node-et-http-q2",
+   "question": "Que veut dire « HTTP est sans état » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il n’a pas de code de statut"
+    },
+    {
+     "id": "B",
+     "text": "Chaque requête est comprise seule"
+    },
+    {
+     "id": "C",
+     "text": "Il ne transporte pas de données"
+    },
+    {
+     "id": "D",
+     "text": "Il ne fonctionne qu’une fois"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le serveur ne relie pas une requête à la précédente sans une information envoyée à chaque fois, comme un cookie."
+  },
+  {
+   "id": "c01-node-et-http-q3",
+   "question": "Dans quel ordre s’exécutent : A) setTimeout 0, B) le code en cours, C) un then déjà prêt ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A, B, C"
+    },
+    {
+     "id": "B",
+     "text": "C, B, A"
+    },
+    {
+     "id": "C",
+     "text": "B, A, C"
+    },
+    {
+     "id": "D",
+     "text": "B, C, A"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le code en cours finit, puis les suites de promesses, puis les minuteries."
+  },
+  {
+   "id": "c01-node-et-http-q4",
+   "question": "Que fait Promise.all([a(), b()]) si a dure 300 ms et b 200 ms ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il attend environ 300 ms"
+    },
+    {
+     "id": "B",
+     "text": "Il n’attend pas"
+    },
+    {
+     "id": "C",
+     "text": "Il attend 200 ms"
+    },
+    {
+     "id": "D",
+     "text": "Il attend 500 ms"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les deux attentes se superposent : la durée est celle de la plus longue."
+  },
+  {
+   "id": "c01-node-et-http-q5",
+   "question": "Quel fichier ne doit jamais aller dans Git ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "package-lock.json"
+    },
+    {
+     "id": "B",
+     "text": "package.json"
+    },
+    {
+     "id": "C",
+     "text": ".env"
+    },
+    {
+     "id": "D",
+     "text": ".env.exemple"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": ".env contient les secrets. Un secret publié doit être changé, même si le fichier est ensuite retiré."
+  },
+  {
+   "id": "c01-node-et-http-q6",
+   "question": "Où garder le panier d’un visiteur connecté ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans la base de données"
+    },
+    {
+     "id": "B",
+     "text": "Dans le journal"
+    },
+    {
+     "id": "C",
+     "text": "Dans une variable du serveur"
+    },
+    {
+     "id": "D",
+     "text": "Dans package.json"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une variable disparaît au redémarrage et n’est pas partagée entre plusieurs serveurs."
+  }
+ ],
+ "c02-express": [
+  {
+   "id": "c02-express-q1",
+   "question": "Où lit-on 42 dans GET /produits/42 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "req.params.id"
+    },
+    {
+     "id": "B",
+     "text": "req.query.id"
+    },
+    {
+     "id": "C",
+     "text": "req.body.id"
+    },
+    {
+     "id": "D",
+     "text": "req.id"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La partie variable du chemin, déclarée avec :id, est dans req.params."
+  },
+  {
+   "id": "c02-express-q2",
+   "question": "req.body vaut undefined dans une route POST. Pourquoi ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "POST n’a pas de corps"
+    },
+    {
+     "id": "B",
+     "text": "La route est trop longue"
+    },
+    {
+     "id": "C",
+     "text": "Dans une route POST, il faut lire req.query à la place"
+    },
+    {
+     "id": "D",
+     "text": "express.json() manque ou est placé après la route"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le corps n’est lu que par un middleware placé avant la route."
+  },
+  {
+   "id": "c02-express-q3",
+   "question": "Que doit faire un middleware qui ne répond pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Appeler res.end()"
+    },
+    {
+     "id": "B",
+     "text": "Appeler next()"
+    },
+    {
+     "id": "C",
+     "text": "return false"
+    },
+    {
+     "id": "D",
+     "text": "Rien"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sans next() ni réponse, la requête reste en attente."
+  },
+  {
+   "id": "c02-express-q4",
+   "question": "Quelle couche contient la règle « pas plus de 5 pièces par client » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le dépôt"
+    },
+    {
+     "id": "B",
+     "text": "Les routes"
+    },
+    {
+     "id": "C",
+     "text": "Le service"
+    },
+    {
+     "id": "D",
+     "text": "serveur.js"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est une règle du métier : elle ne dépend ni de HTTP, ni de SQL."
+  },
+  {
+   "id": "c02-express-q5",
+   "question": "Pourquoi séparer app.js et serveur.js ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour lancer deux serveurs sur le même port"
+    },
+    {
+     "id": "B",
+     "text": "Pour tester l’application sans ouvrir le vrai port"
+    },
+    {
+     "id": "C",
+     "text": "Express l’exige"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter package.json"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les tests construisent leur propre application, sans démarrer le serveur."
+  },
+  {
+   "id": "c02-express-q6",
+   "question": "Que signifie l’erreur ERR_HTTP_HEADERS_SENT ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le JSON est faux"
+    },
+    {
+     "id": "B",
+     "text": "Le client est parti"
+    },
+    {
+     "id": "C",
+     "text": "Le port est occupé"
+    },
+    {
+     "id": "D",
+     "text": "Le code répond deux fois"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il manque souvent un return après la première réponse."
+  }
+ ],
+ "c03-concevoir-une-api-rest": [
+  {
+   "id": "c03-concevoir-une-api-rest-q1",
+   "question": "Quelle requête crée un produit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "PUT /creerProduit"
+    },
+    {
+     "id": "B",
+     "text": "PATCH /produits"
+    },
+    {
+     "id": "C",
+     "text": "GET /produits/nouveau"
+    },
+    {
+     "id": "D",
+     "text": "POST /produits"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On ajoute un élément à la collection /produits ; la réponse est 201."
+  },
+  {
+   "id": "c03-concevoir-une-api-rest-q2",
+   "question": "Quelle méthode n’est pas idempotente ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "PUT"
+    },
+    {
+     "id": "B",
+     "text": "DELETE"
+    },
+    {
+     "id": "C",
+     "text": "POST"
+    },
+    {
+     "id": "D",
+     "text": "GET"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Deux POST identiques créent en général deux ressources."
+  },
+  {
+   "id": "c03-concevoir-une-api-rest-q3",
+   "question": "Un visiteur non connecté demande une page privée. Quel code ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "400"
+    },
+    {
+     "id": "B",
+     "text": "404"
+    },
+    {
+     "id": "C",
+     "text": "401"
+    },
+    {
+     "id": "D",
+     "text": "403"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "401 signifie que l’identité manque ou n’est pas reconnue."
+  },
+  {
+   "id": "c03-concevoir-une-api-rest-q4",
+   "question": "Quel changement casse les clients existants ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ajouter un champ à la réponse"
+    },
+    {
+     "id": "B",
+     "text": "Renommer prix en montant"
+    },
+    {
+     "id": "C",
+     "text": "Ajouter une nouvelle route"
+    },
+    {
+     "id": "D",
+     "text": "Ajouter un filtre facultatif"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les clients qui lisent prix ne trouvent plus rien."
+  },
+  {
+   "id": "c03-concevoir-une-api-rest-q5",
+   "question": "Pourquoi choisir le tri dans une liste fermée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour traduire les noms"
+    },
+    {
+     "id": "B",
+     "text": "Parce que PostgreSQL ne trie que les colonnes avec un index"
+    },
+    {
+     "id": "C",
+     "text": "Parce que ORDER BY est interdit"
+    },
+    {
+     "id": "D",
+     "text": "Parce qu’un nom de colonne ne peut pas être un paramètre SQL"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Coller le texte du visiteur dans ORDER BY ouvrirait une injection SQL."
+  },
+  {
+   "id": "c03-concevoir-une-api-rest-q6",
+   "question": "Que mettre dans la réponse d’une création ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "200 et « ok »"
+    },
+    {
+     "id": "B",
+     "text": "201 et l’adresse de la ressource créée"
+    },
+    {
+     "id": "C",
+     "text": "204"
+    },
+    {
+     "id": "D",
+     "text": "200 et la liste de toutes les ressources"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "201 Created, avec l’en-tête Location et souvent la ressource elle-même."
+  }
+ ],
+ "c04-valider-et-traiter-les-erreurs": [
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q1",
+   "question": "Que fait strictObject avec un champ inconnu ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il le refuse"
+    },
+    {
+     "id": "B",
+     "text": "Il le convertit en texte"
+    },
+    {
+     "id": "C",
+     "text": "Il le met à null"
+    },
+    {
+     "id": "D",
+     "text": "Il le garde"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un champ non prévu est signalé comme une erreur, ce qui évite l’affectation de masse."
+  },
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q2",
+   "question": "À quoi Express reconnaît-il un gestionnaire d’erreurs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À son nom"
+    },
+    {
+     "id": "B",
+     "text": "À ses quatre paramètres"
+    },
+    {
+     "id": "C",
+     "text": "À sa place au début"
+    },
+    {
+     "id": "D",
+     "text": "À un code de statut"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La signature (err, req, res, next) le distingue ; il se place en dernier."
+  },
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q3",
+   "question": "Que répondre au client lors d’un bug ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "500 et un message neutre"
+    },
+    {
+     "id": "B",
+     "text": "Le message SQL"
+    },
+    {
+     "id": "C",
+     "text": "200 et un texte vide"
+    },
+    {
+     "id": "D",
+     "text": "La pile d’appels"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le détail aide l’attaquant autant que le développeur : il va dans le journal."
+  },
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q4",
+   "question": "Pourquoi un SELECT avant l’INSERT ne garantit-il pas l’unicité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une autre requête peut insérer entre les deux"
+    },
+    {
+     "id": "B",
+     "text": "Il la garantit"
+    },
+    {
+     "id": "C",
+     "text": "SELECT ne lit pas les emails"
+    },
+    {
+     "id": "D",
+     "text": "SELECT ignore les lignes ajoutées ce jour-là"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Seule la contrainte UNIQUE règle le cas de deux requêtes simultanées."
+  },
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q5",
+   "question": "Quel statut pour un prix négatif dans un JSON bien formé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "422"
+    },
+    {
+     "id": "B",
+     "text": "200"
+    },
+    {
+     "id": "C",
+     "text": "500"
+    },
+    {
+     "id": "D",
+     "text": "404"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La requête est lisible, mais la valeur est refusée. Certaines équipes choisissent 400, de façon constante."
+  },
+  {
+   "id": "c04-valider-et-traiter-les-erreurs-q6",
+   "question": "Où placer la règle « réduction maximale de 50 % » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le journal"
+    },
+    {
+     "id": "B",
+     "text": "Dans le service"
+    },
+    {
+     "id": "C",
+     "text": "Dans le navigateur seulement"
+    },
+    {
+     "id": "D",
+     "text": "Dans package.json"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est une règle du métier ; le navigateur peut l’afficher, mais il ne la garantit pas."
+  }
+ ],
+ "c05-relier-la-base-de-donnees": [
+  {
+   "id": "c05-relier-la-base-de-donnees-q1",
+   "question": "Pourquoi un paramètre $1 empêche-t-il l’injection SQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La valeur est envoyée à part et n’est jamais lue comme du SQL"
+    },
+    {
+     "id": "B",
+     "text": "Il chiffre la valeur"
+    },
+    {
+     "id": "C",
+     "text": "Les apostrophes et les mots SQL sont retirés de la valeur"
+    },
+    {
+     "id": "D",
+     "text": "Il limite la longueur"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La base analyse la requête sans la valeur ; celle-ci ne peut plus en changer le sens."
+  },
+  {
+   "id": "c05-relier-la-base-de-donnees-q2",
+   "question": "À quoi sert client.release() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À fermer la base"
+    },
+    {
+     "id": "B",
+     "text": "À valider la transaction"
+    },
+    {
+     "id": "C",
+     "text": "À rendre la connexion au pool"
+    },
+    {
+     "id": "D",
+     "text": "À vider la table"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans lui, le pool finit par ne plus avoir de connexion libre."
+  },
+  {
+   "id": "c05-relier-la-base-de-donnees-q3",
+   "question": "D’où doit venir le prix d’une ligne de commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De la base, au moment de l’achat"
+    },
+    {
+     "id": "B",
+     "text": "Du navigateur, s’il est connecté"
+    },
+    {
+     "id": "C",
+     "text": "Du corps de la requête"
+    },
+    {
+     "id": "D",
+     "text": "D’un cookie"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le client peut modifier tout ce qu’il envoie."
+  },
+  {
+   "id": "c05-relier-la-base-de-donnees-q4",
+   "question": "Pourquoi numeric arrive-t-il en texte dans JavaScript ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "JSON ne sait pas transporter les nombres à virgule"
+    },
+    {
+     "id": "B",
+     "text": "Un nombre JavaScript ne peut pas tout représenter exactement"
+    },
+    {
+     "id": "C",
+     "text": "C’est un bug"
+    },
+    {
+     "id": "D",
+     "text": "Pour aller plus vite"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le pilote évite de perdre de la précision en silence."
+  },
+  {
+   "id": "c05-relier-la-base-de-donnees-q5",
+   "question": "Que contient un dépôt ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le SQL d’un sujet"
+    },
+    {
+     "id": "B",
+     "text": "Les règles de réduction"
+    },
+    {
+     "id": "C",
+     "text": "Le journal"
+    },
+    {
+     "id": "D",
+     "text": "Les codes de statut"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il traduit les demandes du service en requêtes, sans connaître HTTP."
+  },
+  {
+   "id": "c05-relier-la-base-de-donnees-q6",
+   "question": "Dans transaction(async (tx) => …), que faut-il utiliser pour écrire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "db.query"
+    },
+    {
+     "id": "B",
+     "text": "tx.query"
+    },
+    {
+     "id": "C",
+     "text": "pool.query"
+    },
+    {
+     "id": "D",
+     "text": "fetch"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Seul tx utilise la connexion sur laquelle BEGIN a été exécuté."
+  }
+ ],
+ "c06-authentification-et-droits": [
+  {
+   "id": "c06-authentification-et-droits-q1",
+   "question": "À quoi sert le sel d’un mot de passe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À le retrouver plus tard"
+    },
+    {
+     "id": "B",
+     "text": "À rendre différents deux hachages du même mot de passe"
+    },
+    {
+     "id": "C",
+     "text": "À l’allonger pour l’utilisateur"
+    },
+    {
+     "id": "D",
+     "text": "À pouvoir retrouver le mot de passe avec une clé"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’attaquant ne peut plus préparer une table de résultats valable pour tous."
+  },
+  {
+   "id": "c06-authentification-et-droits-q2",
+   "question": "Pourquoi SHA-256 seul ne convient-il pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est trop rapide à calculer"
+    },
+    {
+     "id": "B",
+     "text": "Il est trop long"
+    },
+    {
+     "id": "C",
+     "text": "Il est interdit"
+    },
+    {
+     "id": "D",
+     "text": "On peut l’inverser avec une clé"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une carte graphique peut essayer des milliards de mots par seconde."
+  },
+  {
+   "id": "c06-authentification-et-droits-q3",
+   "question": "Que fait l’option HttpOnly d’un cookie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle le chiffre"
+    },
+    {
+     "id": "B",
+     "text": "Elle empêche JavaScript de le lire"
+    },
+    {
+     "id": "C",
+     "text": "Elle le limite aux connexions HTTPS"
+    },
+    {
+     "id": "D",
+     "text": "Elle limite sa durée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un script injecté ne peut pas voler le cookie de session."
+  },
+  {
+   "id": "c06-authentification-et-droits-q4",
+   "question": "Le contenu d’un JWT signé est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "effacé après lecture"
+    },
+    {
+     "id": "B",
+     "text": "lisible par tous, mais non modifiable sans la clé"
+    },
+    {
+     "id": "C",
+     "text": "modifiable par tous"
+    },
+    {
+     "id": "D",
+     "text": "chiffré, et lisible seulement avec la clé du serveur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La signature protège l’intégrité, pas la confidentialité."
+  },
+  {
+   "id": "c06-authentification-et-droits-q5",
+   "question": "Un artisan connecté modifie le produit d’un autre en changeant l’identifiant. Quel contrôle manque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La connexion de l’artisan"
+    },
+    {
+     "id": "B",
+     "text": "Le format JSON"
+    },
+    {
+     "id": "C",
+     "text": "Le cache"
+    },
+    {
+     "id": "D",
+     "text": "Le droit sur cette ressource"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faut vérifier que le produit appartient à l’artisan, par exemple dans le WHERE."
+  },
+  {
+   "id": "c06-authentification-et-droits-q6",
+   "question": "Quel est un avantage d’une session en base sur un JWT ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On peut la fermer tout de suite"
+    },
+    {
+     "id": "B",
+     "text": "Elle fonctionne sans cookie"
+    },
+    {
+     "id": "C",
+     "text": "Elle ne demande aucune lecture"
+    },
+    {
+     "id": "D",
+     "text": "Elle ne peut pas être volée"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Supprimer la ligne suffit ; un JWT reste valable jusqu’à son expiration."
+  }
+ ],
+ "c07-tester-l-api": [
+  {
+   "id": "c07-tester-l-api-q1",
+   "question": "Quelle est la différence principale entre test unitaire et test d’intégration ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le premier a besoin d’une base"
+    },
+    {
+     "id": "B",
+     "text": "La langue"
+    },
+    {
+     "id": "C",
+     "text": "Le premier se lance à la main, le second seulement dans l’intégration continue"
+    },
+    {
+     "id": "D",
+     "text": "Le premier isole une règle, le second fait travailler plusieurs parties ensemble"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le test d’intégration traverse la route, le SQL et la base."
+  },
+  {
+   "id": "c07-tester-l-api-q2",
+   "question": "Pourquoi passer l’horloge en paramètre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que Date est obsolète"
+    },
+    {
+     "id": "B",
+     "text": "Pour que le test attende moins longtemps entre deux vérifications"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Pour choisir la date dans le test et obtenir toujours le même résultat"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un test qui dépend de l’heure réelle réussit ou échoue selon le jour."
+  },
+  {
+   "id": "c07-tester-l-api-q3",
+   "question": "Un test vérifie seulement le statut 204 d’une modification. Que manque-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Envoyer deux fois la même modification"
+    },
+    {
+     "id": "B",
+     "text": "Relire la donnée pour voir si elle a changé"
+    },
+    {
+     "id": "C",
+     "text": "Le temps de réponse"
+    },
+    {
+     "id": "D",
+     "text": "Rien"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La route pourrait répondre 204 sans rien écrire."
+  },
+  {
+   "id": "c07-tester-l-api-q4",
+   "question": "Comment vérifier qu’un test est utile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Regarder le pourcentage de couverture"
+    },
+    {
+     "id": "B",
+     "text": "Le lancer deux fois"
+    },
+    {
+     "id": "C",
+     "text": "Casser le code et voir s’il échoue"
+    },
+    {
+     "id": "D",
+     "text": "Compter ses lignes"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un test qui reste vert quand le code est faux ne protège de rien."
+  },
+  {
+   "id": "c07-tester-l-api-q5",
+   "question": "Pourquoi éviter SQLite pour tester une API sur PostgreSQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "SQLite ne connaît ni les clés étrangères, ni les transactions"
+    },
+    {
+     "id": "B",
+     "text": "Les deux dialectes diffèrent : un test vert ne prouve rien"
+    },
+    {
+     "id": "C",
+     "text": "SQLite est payant"
+    },
+    {
+     "id": "D",
+     "text": "Node.js ne le connaît pas"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Types, contraintes et fonctions ne se comportent pas de la même manière."
+  },
+  {
+   "id": "c07-tester-l-api-q6",
+   "question": "Pour une règle « gratuit à partir de 500 », quelles valeurs tester d’abord ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "500 seulement"
+    },
+    {
+     "id": "B",
+     "text": "Des valeurs au hasard"
+    },
+    {
+     "id": "C",
+     "text": "100 et 1 000"
+    },
+    {
+     "id": "D",
+     "text": "499,99 et 500"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les erreurs se cachent à la frontière, entre > et >=."
+  }
+ ],
+ "c08-securiser-et-mettre-en-service": [
+  {
+   "id": "c08-securiser-et-mettre-en-service-q1",
+   "question": "Qui applique la règle CORS ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le serveur"
+    },
+    {
+     "id": "B",
+     "text": "Le navigateur"
+    },
+    {
+     "id": "C",
+     "text": "Le système"
+    },
+    {
+     "id": "D",
+     "text": "La base"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le serveur donne ses règles ; c’est le navigateur qui bloque la lecture de la réponse."
+  },
+  {
+   "id": "c08-securiser-et-mettre-en-service-q2",
+   "question": "Quel code renvoyer après trop d’essais de connexion ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "401"
+    },
+    {
+     "id": "B",
+     "text": "503"
+    },
+    {
+     "id": "C",
+     "text": "429"
+    },
+    {
+     "id": "D",
+     "text": "403"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "429 Too Many Requests, avec l’en-tête Retry-After."
+  },
+  {
+   "id": "c08-securiser-et-mettre-en-service-q3",
+   "question": "Quel réglage pour la page « mes commandes » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucun"
+    },
+    {
+     "id": "B",
+     "text": "public, max-age=300"
+    },
+    {
+     "id": "C",
+     "text": "immutable"
+    },
+    {
+     "id": "D",
+     "text": "private, no-store"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une donnée personnelle ne doit rester dans aucun cache partagé."
+  },
+  {
+   "id": "c08-securiser-et-mettre-en-service-q4",
+   "question": "Pourquoi vérifier la configuration au démarrage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour démarrer plus vite"
+    },
+    {
+     "id": "B",
+     "text": "Parce que Docker l’exige"
+    },
+    {
+     "id": "C",
+     "text": "Pour qu’un oubli bloque le déploiement et non un client"
+    },
+    {
+     "id": "D",
+     "text": "Pour que les secrets ne soient pas lisibles dans l’image"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’erreur est vue tout de suite, avec le nom de la variable manquante."
+  },
+  {
+   "id": "c08-securiser-et-mettre-en-service-q5",
+   "question": "Que fait une API bien écrite quand elle reçoit SIGTERM ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle s’arrête tout de suite"
+    },
+    {
+     "id": "B",
+     "text": "Elle l’ignore"
+    },
+    {
+     "id": "C",
+     "text": "Elle coupe les requêtes, puis redémarre"
+    },
+    {
+     "id": "D",
+     "text": "Elle finit les requêtes en cours, puis s’arrête"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Aucune commande n’est coupée pendant un déploiement."
+  },
+  {
+   "id": "c08-securiser-et-mettre-en-service-q6",
+   "question": "Que ne faut-il jamais écrire dans un journal ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un jeton de session"
+    },
+    {
+     "id": "B",
+     "text": "La durée"
+    },
+    {
+     "id": "C",
+     "text": "Le code de statut"
+    },
+    {
+     "id": "D",
+     "text": "Le chemin"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Celui qui lit le journal pourrait se connecter à la place du client."
+  }
+ ]
+}

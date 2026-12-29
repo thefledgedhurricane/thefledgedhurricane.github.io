@@ -1,0 +1,104 @@
+{
+  "id": "supabase",
+  "title": "Supabase",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "SQL : jointures, contraintes et transactions",
+    "JavaScript et TypeScript"
+  ],
+  "description": "Un back-end complet sur PostgreSQL avec Supabase : tables et API automatique, comptes, règles de sécurité par ligne, fichiers, temps réel, fonctions, puis production. Les règles sont essayées sur une vraie base.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-un-projet-supabase",
+      "deck": "/cours/supabase/c01-un-projet-supabase.html",
+      "slides": 22,
+      "part": "Les bases",
+      "title": "Un projet Supabase",
+      "summary": "Ce que contient la plateforme, travailler en local et versionner le schéma",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-lire-et-ecrire",
+      "deck": "/cours/supabase/c02-lire-et-ecrire.html",
+      "slides": 24,
+      "part": "Les bases",
+      "title": "Lire et écrire avec supabase-js",
+      "summary": "Filtrer, joindre, paginer et modifier depuis TypeScript, avec des types exacts",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-comptes-et-connexion",
+      "deck": "/cours/supabase/c03-comptes-et-connexion.html",
+      "slides": 22,
+      "part": "Protéger",
+      "title": "Comptes et connexion",
+      "summary": "Inscription, sessions, connexion sans mot de passe et profils",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-row-level-security",
+      "deck": "/cours/supabase/c04-row-level-security.html",
+      "slides": 26,
+      "part": "Protéger",
+      "title": "Protéger les lignes avec RLS",
+      "summary": "Écrire, combiner et tester des politiques d’accès dans la base",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-fichiers-et-images",
+      "deck": "/cours/supabase/c05-fichiers-et-images.html",
+      "slides": 23,
+      "part": "Enrichir",
+      "title": "Fichiers et images",
+      "summary": "Envoyer, protéger et servir des photos sans remplir la base",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-direct-et-edge-functions",
+      "deck": "/cours/supabase/c06-direct-et-edge-functions.html",
+      "slides": 25,
+      "part": "Enrichir",
+      "title": "Direct et Edge Functions",
+      "summary": "Mettre l’écran à jour tout seul, et exécuter du code de confiance",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-nextjs-et-production",
+      "deck": "/cours/supabase/c07-nextjs-et-production.html",
+      "slides": 25,
+      "part": "Mettre en service",
+      "title": "Avec Next.js, puis en production",
+      "summary": "Sessions côté serveur, recherche, sauvegardes, vitesse et coût",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

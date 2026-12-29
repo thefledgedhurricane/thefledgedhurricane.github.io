@@ -1,0 +1,9 @@
+client | artisan
+-------+--------
+Nadia  | Amina
+Nadia  | Brahim
+Nadia  | Khadija
+Omar   | Amina
+Omar   | Khadija
+Omar   | Youssef
+(6 lignes)

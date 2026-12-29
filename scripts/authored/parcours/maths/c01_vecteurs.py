@@ -103,6 +103,24 @@ S.exercise(1, "Normes et distance", "<p>Soient a = (1 ; 2 ; 2) et b = (4 ; 6 ; 2
 S.exercise(2, "Recommander un film", "<p>Trois spectateurs notent l’action et la romance : Sara (5 ; 1), Omar (4 ; 1), Lina (1 ; 5). Avec le cosinus, de qui Sara est-elle la plus proche ?</p>",
     corr(["Sara · Omar = 20 + 1 = 21 ; normes √26 et √17 ; cosinus = 21 / √442 ≈ 0,999", "Sara · Lina = 5 + 5 = 10 ; normes √26 et √26 ; cosinus = 10 / 26 ≈ 0,385"],
          "Omar : on peut recommander à Sara les films qu’il a aimés"), 8)
+S.exercise(3, "Un petit moteur de recherche", "<p>Quatre articles sont décrits par le nombre de fois où apparaissent « réseau », « image » et « cuisine ». Écrivez la fonction qui les classe pour une question, par similarité cosinus.</p>", demo('''
+import numpy as np
+
+articles = {"Réseaux et images": [8, 9, 0], "Réseau informatique": [7, 0, 0],
+            "Photo culinaire": [0, 5, 6], "Recettes": [0, 1, 12]}
+question = np.array([1, 1, 0])
+
+def classer(question, articles):
+    M = np.array(list(articles.values()), dtype=float)
+    scores = M @ question / (np.linalg.norm(M, axis=1) * np.linalg.norm(question))
+    return [(list(articles)[i], scores[i]) for i in np.argsort(-scores)]
+
+for titre, score in classer(question, articles):
+    print(f"{score:.3f}  {titre}")
+''', "recherche.py", size="sm")
+    + co("key", "À retenir", "Une seule multiplication <code>M @ question</code> calcule tous les produits scalaires à la fois. Les moteurs de recherche sémantique font ce calcul, avec des vecteurs appris de plusieurs centaines de nombres."), 10)
+S.section("Projet · étape 1", project("Dans ce cours, vous écrivez <code>outils.py</code>, votre propre boîte à outils. Au dernier chapitre, elle entraînera un vrai classifieur.", ['Écrivez <code>norme</code>, <code>distance</code> et <code>cosinus</code> avec des boucles, puis avec NumPy.', 'Décidez ce que rend <code>cosinus</code> pour un vecteur nul.', 'Comparez leur temps sur 100 000 valeurs, avec <code>timeit</code>.'],
+    "vos deux versions donnent le même résultat, et vous savez combien de fois NumPy est plus rapide."), tag="Projet")
 S.section("L’essentiel", ul(["Une donnée est un vecteur ; sa dimension est le nombre de caractéristiques.",
     "La norme mesure une longueur, la distance est la norme d’une différence.",
     "Le produit scalaire mesure un accord ; le cosinus en retire l’effet des longueurs.",
@@ -114,7 +132,7 @@ QUIZ = [
      "Le cosinus de leur angle est nul : l’angle vaut 90°."),
     ("Que devient cos(u, v) si l’on remplace v par 10 v ?", ["Il est multiplié par 10", "Il est divisé par 10", "Il ne change pas", "Il devient égal à 1"], 2,
      "Le facteur 10 apparaît au numérateur et au dénominateur : il se simplifie."),
-    ("Pourquoi met-on les variables à l’échelle avant de calculer des distances ?", ["Pour réduire le nombre de variables", "Pour qu’une variable aux grandes valeurs ne domine pas les autres", "Pour rendre les distances négatives", "Parce que NumPy l’exige"], 1,
+    ("Pourquoi met-on les variables à l’échelle avant de calculer des distances ?", ["Pour que toutes les variables aient le même lien avec la cible", "Pour qu’une variable aux grandes valeurs ne domine pas les autres", "Pour rendre les distances négatives", "Parce que NumPy l’exige"], 1,
      "Une variable en grands nombres pèse davantage dans la somme des carrés, sans être plus importante."),
     ("Avec w = (2 ; −1), b = 3 et x = (4 ; 5), que vaut w · x + b ?", ["6", "16", "3", "0"], 0, "2×4 − 1×5 + 3 = 8 − 5 + 3 = 6."),
 ]

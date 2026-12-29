@@ -1,0 +1,6 @@
+POST /panier  (panier vide)  →  200
+  Panier incomplet · Commander
+POST /panier  (dernier tapis)  →  303
+  vers /commandes/12
+POST /panier  (un autre client)  →  200
+  Une pièce vient d’être vendue. Votre panier est conservé. · Commander

@@ -1,0 +1,15 @@
+ annuler 
+---------
+ annulée
+(1 row)
+
+   annuler    
+--------------
+ rien à faire
+(1 row)
+
+  nom  | stock 
+-------+-------
+ Tapis |     1
+ Vase  |    12
+(2 rows)

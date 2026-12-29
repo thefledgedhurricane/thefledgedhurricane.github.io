@@ -1,0 +1,6 @@
+POST /nouveau  (refusé)  →  200
+  Nom · Donnez un nom d’au moins deux lettres · Prix · Un nombre, par exemple 90 · Publier
+POST /nouveau  (accepté)  →  303
+  vers /produits
+GET /produits  →  200
+  Bol : 35 MAD

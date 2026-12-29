@@ -1,0 +1,4 @@
+stable             PSI = 0.002
+moyenne +5         PSI = 0.107
+moyenne +15        PSI = 0.987
+stable, 50 lignes  PSI = 0.299

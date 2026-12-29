@@ -1,0 +1,4 @@
+GET /recherche?q=vase  →  200
+  ["Vase bleu"]
+GET /recherche?q=LA  →  200
+  ["Plateau gravé","Lampe en cuivre"]

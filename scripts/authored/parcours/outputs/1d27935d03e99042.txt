@@ -1,0 +1,2 @@
+dense        normales 0.920   décalées 0.485   4810 paramètres
+convolution  normales 0.953   décalées 0.665   6090 paramètres

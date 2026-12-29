@@ -1,0 +1,91 @@
+{
+  "id": "projet-full-stack",
+  "title": "Projet full-stack",
+  "level": "avance",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Le parcours front-end ou le parcours back-end",
+    "Git et une première mise en ligne"
+  ],
+  "description": "Un produit réel, de l’entretien avec un artisan à la soutenance : la même boutique construite avec Next.js et Supabase, puis avec Spring Boot, enrichie par l’IA, livrée, surveillée et défendue.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-cadrage-et-architecture",
+      "deck": "/cours/projet-full-stack/c01-cadrage-et-architecture.html",
+      "slides": 23,
+      "part": "Préparer",
+      "title": "Du besoin au plan",
+      "summary": "Parler aux gens, choisir une première version, dessiner, estimer",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-version-next-et-supabase",
+      "deck": "/cours/projet-full-stack/c02-version-next-et-supabase.html",
+      "slides": 21,
+      "part": "Construire deux fois",
+      "title": "Chemin A : Next.js et Supabase",
+      "summary": "Une commande sûre, des droits en base, une interface et une mise en ligne",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-version-next-et-spring-boot",
+      "deck": "/cours/projet-full-stack/c03-version-next-et-spring-boot.html",
+      "slides": 26,
+      "part": "Construire deux fois",
+      "title": "Chemin B : Next.js et Spring Boot",
+      "summary": "La même boutique, avec une API Java, un contrat partagé et deux livraisons",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-ia-dans-l-application",
+      "deck": "/cours/projet-full-stack/c04-ia-dans-l-application.html",
+      "slides": 28,
+      "part": "Aller plus loin",
+      "title": "De l’IA dans l’application",
+      "summary": "Un modèle de langage utile, limité, mesuré et payable",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-livrer-et-exploiter",
+      "deck": "/cours/projet-full-stack/c05-livrer-et-exploiter.html",
+      "slides": 23,
+      "part": "Exploiter",
+      "title": "Livrer, surveiller, réparer",
+      "summary": "Répétition générale, mise en ligne, objectifs et incidents",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-soutenance-et-portfolio",
+      "deck": "/cours/projet-full-stack/c06-soutenance-et-portfolio.html",
+      "slides": 23,
+      "part": "Exploiter",
+      "title": "Montrer, expliquer, continuer",
+      "summary": "Une démonstration, un dépôt lisible, des réponses solides et la suite",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

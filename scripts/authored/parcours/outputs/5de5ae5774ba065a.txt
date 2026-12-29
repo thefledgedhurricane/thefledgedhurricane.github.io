@@ -1,0 +1,5 @@
+nom   | commandes
+------+----------
+Omar  |         2
+Nadia |         2
+(2 lignes)

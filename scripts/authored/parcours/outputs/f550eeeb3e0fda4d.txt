@@ -1,0 +1,8 @@
+GET /stocks  →  200
+  {"Bol zellige":40,"Lampe en cuivre":5,"Plateau gravé":0,"Tapis berbère":3,"Vase bleu":12}
+POST /ventes  →  200
+  vendu
+POST /ventes  (plateau épuisé)  →  200
+  annulé : Stock insuffisant
+GET /stocks  →  200
+  {"Bol zellige":40,"Lampe en cuivre":5,"Plateau gravé":0,"Tapis berbère":2,"Vase bleu":10}

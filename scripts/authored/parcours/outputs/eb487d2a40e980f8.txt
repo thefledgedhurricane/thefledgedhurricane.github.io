@@ -1,0 +1,3 @@
+POST /factures/12  →  202
+  [serveur] réponse envoyée
+  [serveur] facture 12 prête

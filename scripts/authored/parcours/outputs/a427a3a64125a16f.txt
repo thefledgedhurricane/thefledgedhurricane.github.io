@@ -1,0 +1,4 @@
+✔ un vase, livraison comprise
+✔ code sous le minimum : ignoré
+✔ la remise fait repasser sous 500 MAD
+3 tests réussis

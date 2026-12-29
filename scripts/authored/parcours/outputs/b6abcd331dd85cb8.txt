@@ -1,0 +1,2 @@
+Uint8Array(4) [ 8, 4, 16, 2 ] → 4 octets
+{"produit_id":4,"quantite":2} → 29 octets

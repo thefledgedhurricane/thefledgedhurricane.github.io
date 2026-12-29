@@ -1,0 +1,3 @@
+0.5 h : copie
+5 h : copie, et nouvelle version préparée
+30 h : attendre une nouvelle version

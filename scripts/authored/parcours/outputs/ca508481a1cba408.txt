@@ -1,0 +1,7 @@
+branché sur la commande 5
+— même commande —
+— autre commande —
+débranché de la commande 5
+branché sur la commande 6
+— on quitte la page —
+débranché de la commande 6

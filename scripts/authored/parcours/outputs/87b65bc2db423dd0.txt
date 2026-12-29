@@ -1,0 +1,2 @@
+<p>En ligne</p>
+<p role="alert">Hors ligne : votre panier est gardé</p>

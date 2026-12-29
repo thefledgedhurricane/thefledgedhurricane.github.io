@@ -1,0 +1,3 @@
+sans chargeur : 5
+[ 'Amina', 'Driss', 'Driss', 'Amina', 'Driss' ]
+avec chargeur : 1

@@ -1,0 +1,76 @@
+{
+  "id": "developpement-back-end",
+  "title": "Développement back-end",
+  "subtitle": "Des données bien rangées à un service fiable dans le cloud",
+  "description": "Tout ce qui se passe derrière l’écran : SQL et PostgreSQL, API avec Node.js, Java et Spring Boot, Supabase, plateformes et API, NestJS, FastAPI, MongoDB, Redis, files et événements, puis Docker, Kubernetes, cloud et surveillance.",
+  "level": "Débutant à avancé",
+  "outcomes": [
+    "Concevoir une base de données et des transactions sûres",
+    "Écrire une API testée avec Node.js, puis avec Spring Boot",
+    "Protéger les données : connexion, droits, règles par ligne",
+    "Relier des services : OAuth, webhooks, paiement, GraphQL, files",
+    "Livrer, surveiller et faire grandir un service dans le cloud"
+  ],
+  "before": "Savoir se servir d’un ordinateur suffit. Si vous savez déjà programmer, commencez par les bases de données.",
+  "build": [
+    {
+      "title": "La base de Souqly",
+      "text": "Souqly, une boutique en ligne d’artisans marocains : schéma, règles, statistiques en SQL."
+    },
+    {
+      "title": "Son API, plusieurs fois",
+      "text": "Avec Express, Spring Boot et Supabase, pour comparer en connaissance de cause."
+    },
+    {
+      "title": "Son exploitation",
+      "text": "Conteneurs, livraison automatique, mesures, alertes et sauvegardes."
+    }
+  ],
+  "stages": [
+    {
+      "title": "Apprendre à programmer",
+      "goal": "Penser un problème en étapes, puis l’écrire avec des variables, des boucles et des fonctions.",
+      "course": "algorithmique-programmation"
+    },
+    {
+      "title": "Organiser son code",
+      "goal": "Structurer un programme avec des classes, des responsabilités claires et des patrons de conception.",
+      "course": "programmation-orientee-objet"
+    },
+    {
+      "title": "Les bases de données",
+      "goal": "Concevoir un schéma, écrire des requêtes SQL et protéger les données avec des transactions.",
+      "course": "bases-de-donnees-sql"
+    },
+    {
+      "title": "Le serveur et son API",
+      "goal": "Exposer les données avec Node.js et Express : validation, connexion, droits et tests.",
+      "course": "developpement-back-end-api"
+    },
+    {
+      "title": "Java et Spring Boot",
+      "goal": "Construire une API d’entreprise : JPA, Spring Security, tests et mise en production.",
+      "course": "java-spring-boot"
+    },
+    {
+      "title": "Supabase",
+      "goal": "Obtenir une API, des comptes, des fichiers et du temps réel au-dessus de PostgreSQL, avec des droits sûrs.",
+      "course": "supabase"
+    },
+    {
+      "title": "Les plateformes et les API",
+      "goal": "Documenter, relier et exploiter des API : OAuth, webhooks, paiement, GraphQL, gRPC, quotas.",
+      "course": "plateformes-api"
+    },
+    {
+      "title": "Le back-end à grande échelle",
+      "goal": "Ajouter Redis, des files, des événements et des services, quand la charge le demande.",
+      "course": "back-end-grande-echelle"
+    },
+    {
+      "title": "DevOps et cloud",
+      "goal": "Livrer avec Docker et la CI, exploiter dans le cloud, surveiller et maîtriser les coûts.",
+      "course": "devops-cloud"
+    }
+  ]
+}

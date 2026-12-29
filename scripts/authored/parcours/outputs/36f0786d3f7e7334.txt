@@ -1,0 +1,4 @@
+POST /api/aide  (Sara, sa commande)  →  200
+  Votre commande est partie. Livraison prévue le 4 janvier.
+POST /api/aide  (Sara, celle d’un autre)  →  200
+  Je ne trouve pas cette commande dans votre compte.

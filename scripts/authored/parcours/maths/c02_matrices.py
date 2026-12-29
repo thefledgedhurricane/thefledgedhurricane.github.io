@@ -79,6 +79,21 @@ S.exercise(1, "Un produit à la main", eqm(r"\mat{2 & 0 \\ 1 & 3} \mat{1 & 4 \\ 
 S.exercise(2, "Composer deux transformations", "<p>R tourne de 90° : (0 −1 ; 1 0). E étire l’axe horizontal : (2 0 ; 0 1). Où arrive le point (1 ; 0) si l’on étire d’abord, puis si l’on tourne d’abord ?</p>",
     corr(["Étirer puis tourner : E(1 ; 0) = (2 ; 0), puis R(2 ; 0) = (0 ; 2). La matrice est RE.", "Tourner puis étirer : R(1 ; 0) = (0 ; 1), puis E(0 ; 1) = (0 ; 1). La matrice est ER."],
          "(0 ; 2) et (0 ; 1) : l’ordre change le résultat. La transformation appliquée en premier s’écrit à droite."), 8)
+S.exercise(3, "Une couche de neurones, sans bibliothèque", "<p>Un lot de 3 élèves est décrit par 2 notes. Une couche calcule 2 sorties avec les poids W et le biais b. Écrivez le calcul pour tout le lot en une ligne, puis vérifiez la première ligne à la main.</p>", demo('''
+import numpy as np
+
+X = np.array([[12, 15], [8, 10], [18, 9]])       # (3 élèves, 2 notes)
+W = np.array([[0.5, 1.0], [0.5, -1.0]])          # (2 entrées, 2 sorties)
+b = np.array([0.0, 2.0])
+
+Y = X @ W + b
+print(Y)
+print("à la main :", 12 * 0.5 + 15 * 0.5, 12 * 1.0 + 15 * -1.0 + 2)
+print("tailles   :", X.shape, "@", W.shape, "->", Y.shape)
+''', "couche.py", size="sm")
+    + co("key", "À retenir", "La première sortie est une moyenne, la seconde un écart entre les deux notes. Une couche fabrique ainsi de nouvelles variables ; l’entraînement choisit lesquelles."), 10)
+S.section("Projet · étape 2", project("Ajoutez les matrices à votre boîte à outils.", ['Écrivez <code>produit(A, B)</code> avec trois boucles, et refusez des tailles incompatibles avec un message clair.', 'Comparez avec <code>A @ B</code> sur dix matrices au hasard.', 'Tournez les quatre coins d’un carré de 30°, puis revenez au départ avec la matrice inverse.'],
+    "<code>np.allclose</code> confirme vos dix résultats et le retour au point de départ."), tag="Projet")
 S.section("L’essentiel", ul(["Une matrice range des données ou décrit une transformation.", "(m × n) · (n × p) donne (m × p), et AB ≠ BA en général.",
     "Les colonnes sont les images des axes.", "Déterminant nul : information perdue, pas d’inverse."]), tag="Résumé")
 

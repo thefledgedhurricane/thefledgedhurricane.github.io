@@ -1,0 +1,5 @@
+GET /sante  →  200
+  {"etat":"ok"}
+DELETE /sante  →  405
+  allow: GET
+  {"erreur":"Méthode refusée"}

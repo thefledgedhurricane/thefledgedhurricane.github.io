@@ -1,0 +1,2 @@
+<header>Panier (1)</header><main><button>Ajouter</button></main>
+usePanier s'utilise dans PanierProvider

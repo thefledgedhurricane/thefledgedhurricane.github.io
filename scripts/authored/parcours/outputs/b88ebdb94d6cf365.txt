@@ -1,0 +1,3 @@
+1 service(s) à 99,9 % appelés en chaîne : 99.90 %, soit 43 min de panne par mois
+3 service(s) à 99,9 % appelés en chaîne : 99.70 %, soit 129 min de panne par mois
+10 service(s) à 99,9 % appelés en chaîne : 99.00 %, soit 430 min de panne par mois

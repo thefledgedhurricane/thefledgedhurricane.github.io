@@ -1,0 +1,5 @@
+GET /api/cron/relances  (inconnu)  →  401
+  Interdit
+GET /api/cron/relances  (Vercel)  →  200
+  {"jour":"2026-12-29","relances":3}
+  [serveur] paniers abandonnés : relance du 2026-12-29

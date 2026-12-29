@@ -1,0 +1,3 @@
+✔ un produit absent est signalé
+✔ vendre rend le stock restant
+bilan : 2 réussis, 0 en échec

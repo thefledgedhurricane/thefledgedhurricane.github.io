@@ -1,0 +1,4 @@
+Compteur se dessine : 0
+Ajouter se dessine
+Compteur se dessine : 1
+Compteur se dessine : 2

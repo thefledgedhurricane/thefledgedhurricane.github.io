@@ -1,0 +1,1 @@
+premier.ts ligne 9, TS2551 : Property 'prixx' does not exist on type '{ nom: string; prix: number; }'. Did you mean 'prix'?

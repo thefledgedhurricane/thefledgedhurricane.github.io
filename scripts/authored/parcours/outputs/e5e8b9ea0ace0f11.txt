@@ -1,0 +1,2 @@
+une lettre seule            : 3.62 bits, perplexité 12.3
+en connaissant la précédente : 1.29 bits, perplexité 2.5

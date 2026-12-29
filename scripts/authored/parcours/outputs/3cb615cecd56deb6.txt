@@ -1,0 +1,8 @@
+✔ PATCH refusé : sans connexion
+✔ PATCH refusé : produit d'un autre artisan
+✔ PATCH refusé : produit inexistant
+✔ PATCH refusé : prix négatif
+✔ PATCH refusé : prix absent
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

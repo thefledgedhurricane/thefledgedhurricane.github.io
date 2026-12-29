@@ -1,0 +1,3 @@
+l'une après l'autre      : tout à 1380 ms
+ensemble (Promise.all)   : tout à 900 ms
+ensemble, par morceaux   : titre et prix à 80 ms, avis à 400 ms, conseils à 900 ms

@@ -1,0 +1,5 @@
+npm notice run parcours-web@1.0.0 npx
+npm notice run 'vite' build --logLevel warn
+carte-xxxxxxxx.js  0 mention(s) du code inutile
+index-xxxxxxxx.js  0 mention(s) du code inutile
+ultPrevented)throw e}return s.then(e=>{for(let t of e||[])t.status===`rejected`&&c(t.reason);return i().catch(c)})};document.querySelector(`#app`).textContent=90 .toFixed(2)+` MAD`,document.addEventListener(`click`,async()=>alert((await i(async()=>{let{carte:e}=await import(`./carte-DZOK_kU0.js`);return{carte:e}},[])).carte()));

@@ -1,0 +1,9 @@
+      nom      
+---------------
+ Tapis berbère
+(1 row)
+
+       nom       
+-----------------
+ Lampe en cuivre
+(1 row)

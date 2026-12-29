@@ -1,0 +1,18 @@
+CREATE
+INSERT : 2 lignes
+BEGIN
+UPDATE : 1 ligne
+UPDATE : 1 ligne
+COMMIT
+id |  solde
+---+-------
+ 1 |  50.00
+ 2 | 120.00
+(2 lignes)
+BEGIN
+ERREUR : new row for relation "comptes" violates check constraint "comptes_solde_check"
+ROLLBACK
+ total
+------
+170.00
+(1 ligne)

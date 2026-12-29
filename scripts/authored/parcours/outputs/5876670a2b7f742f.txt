@@ -1,0 +1,7 @@
+réseau : GET /api/produits/6
+<p>Coussin tissé : 1 en stock</p>
+réseau : POST /api/commandes
+réseau : GET /api/produits/6
+<p>Coussin tissé : 0 en stock</p>
+réseau : POST /api/commandes
+<p>Coussin tissé : 0 en stock</p><p role="alert">Stock insuffisant</p>

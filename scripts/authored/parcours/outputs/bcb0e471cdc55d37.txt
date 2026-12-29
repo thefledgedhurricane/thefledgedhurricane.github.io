@@ -1,0 +1,4 @@
+[
+  { _id: 'Fès', n: 1, moyenne: 1200 },
+  { _id: 'Safi', n: 2, moyenne: 62.5 }
+]

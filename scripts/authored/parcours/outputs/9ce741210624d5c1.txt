@@ -1,0 +1,17 @@
+    schemas: {
+        Produit: {
+            id: number;
+            nom: string;
+            /**
+             * @description Montant en MAD, deux décimales
+             * @example 90.00
+             */
+            prix: string;
+            description?: string | null;
+        };
+        Probleme: {
+            title: string;
+            status: number;
+            detail?: string;
+        };
+    };

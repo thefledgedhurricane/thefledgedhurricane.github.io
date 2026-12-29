@@ -1,0 +1,1170 @@
+{
+ "c01-orm-prisma-drizzle": [
+  {
+   "id": "c01-orm-prisma-drizzle-q1",
+   "question": "Quel est le premier avantage d’un ORM typé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il remplace les transactions"
+    },
+    {
+     "id": "B",
+     "text": "Une colonne renommée signale les erreurs dès l’éditeur"
+    },
+    {
+     "id": "C",
+     "text": "Il rend la base plus rapide"
+    },
+    {
+     "id": "D",
+     "text": "Les requêtes n’ont plus besoin d’être relues ni testées"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les types suivent le schéma."
+  },
+  {
+   "id": "c01-orm-prisma-drizzle-q2",
+   "question": "Pourquoi relire une migration produite ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour corriger l’orthographe"
+    },
+    {
+     "id": "B",
+     "text": "Elle s’exécute toujours deux fois, en local puis en production"
+    },
+    {
+     "id": "C",
+     "text": "Elle peut supprimer une colonne au lieu de la renommer"
+    },
+    {
+     "id": "D",
+     "text": "L’outil n’écrit pas de SQL"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’outil compare deux états sans connaître l’intention."
+  },
+  {
+   "id": "c01-orm-prisma-drizzle-q3",
+   "question": "Que garder hors de la production ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les fichiers de migration"
+    },
+    {
+     "id": "B",
+     "text": "Les index"
+    },
+    {
+     "id": "C",
+     "text": "Les transactions"
+    },
+    {
+     "id": "D",
+     "text": "La commande db push"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle modifie la base sans trace."
+  },
+  {
+   "id": "c01-orm-prisma-drizzle-q4",
+   "question": "Comment Drizzle évite-t-il l’injection SQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En interdisant les apostrophes"
+    },
+    {
+     "id": "B",
+     "text": "En chiffrant la requête"
+    },
+    {
+     "id": "C",
+     "text": "En envoyant les valeurs comme paramètres"
+    },
+    {
+     "id": "D",
+     "text": "En limitant la longueur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La base reçoit séparément la requête et les valeurs."
+  },
+  {
+   "id": "c01-orm-prisma-drizzle-q5",
+   "question": "Qu’est-ce qui distingue Prisma ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des requêtes sans types"
+    },
+    {
+     "id": "B",
+     "text": "L’obligation d’utiliser MongoDB"
+    },
+    {
+     "id": "C",
+     "text": "Un client généré à partir d’un schéma à part"
+    },
+    {
+     "id": "D",
+     "text": "Des requêtes écrites en SQL dans des fichiers à part"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le schéma vit dans son propre fichier."
+  },
+  {
+   "id": "c01-orm-prisma-drizzle-q6",
+   "question": "Quand écrire du SQL brut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour toute écriture qui touche plusieurs tables"
+    },
+    {
+     "id": "B",
+     "text": "À chaque lecture simple"
+    },
+    {
+     "id": "C",
+     "text": "Pour un rapport complexe, avec des paramètres"
+    },
+    {
+     "id": "D",
+     "text": "Quand la table est vide"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On garde la protection des paramètres."
+  }
+ ],
+ "c02-nestjs": [
+  {
+   "id": "c02-nestjs-q1",
+   "question": "À quoi sert exports dans un module ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À rendre un service utilisable par d’autres modules"
+    },
+    {
+     "id": "B",
+     "text": "À rendre un service accessible depuis le navigateur"
+    },
+    {
+     "id": "C",
+     "text": "À produire du JavaScript"
+    },
+    {
+     "id": "D",
+     "text": "À ouvrir une route"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le reste demeure privé au module."
+  },
+  {
+   "id": "c02-nestjs-q2",
+   "question": "Que fait forbidNonWhitelisted ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il interdit certains pays"
+    },
+    {
+     "id": "B",
+     "text": "Il retire les champs inconnus sans rien dire au client"
+    },
+    {
+     "id": "C",
+     "text": "Il refuse une requête avec un champ inconnu"
+    },
+    {
+     "id": "D",
+     "text": "Il bloque les adresses IP"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est une protection contre l’affectation de masse."
+  },
+  {
+   "id": "c02-nestjs-q3",
+   "question": "Que vérifie une garde ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La version de Node.js"
+    },
+    {
+     "id": "B",
+     "text": "Le droit d’accéder à la route"
+    },
+    {
+     "id": "C",
+     "text": "La vitesse de la réponse"
+    },
+    {
+     "id": "D",
+     "text": "Le format du JSON"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le format est l’affaire des pipes."
+  },
+  {
+   "id": "c02-nestjs-q4",
+   "question": "Dans quel ordre passent garde et pipe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En même temps"
+    },
+    {
+     "id": "B",
+     "text": "Pipe, puis garde"
+    },
+    {
+     "id": "C",
+     "text": "Garde, puis pipe"
+    },
+    {
+     "id": "D",
+     "text": "Au hasard"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On vérifie le droit avant de valider le contenu."
+  },
+  {
+   "id": "c02-nestjs-q5",
+   "question": "Que révèle un besoin de forwardRef ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un manque de mémoire"
+    },
+    {
+     "id": "B",
+     "text": "Une version trop ancienne"
+    },
+    {
+     "id": "C",
+     "text": "Deux modules qui dépendent l’un de l’autre"
+    },
+    {
+     "id": "D",
+     "text": "Un module chargé avant la base de données"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le découpage est à revoir."
+  },
+  {
+   "id": "c02-nestjs-q6",
+   "question": "Quel cadre choisir pour cinq routes en périphérie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "NestJS, toujours"
+    },
+    {
+     "id": "B",
+     "text": "Hono, ou un équivalent léger"
+    },
+    {
+     "id": "C",
+     "text": "Aucun, c’est impossible"
+    },
+    {
+     "id": "D",
+     "text": "Spring Boot"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le démarrage et la taille comptent davantage."
+  }
+ ],
+ "c03-nosql-et-mongodb": [
+  {
+   "id": "c03-nosql-et-mongodb-q1",
+   "question": "Quand inclure des données dans un document ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand elles changent souvent et servent à beaucoup d’autres documents"
+    },
+    {
+     "id": "B",
+     "text": "Quand elles sont partagées par tous"
+    },
+    {
+     "id": "C",
+     "text": "Quand elles se lisent ensemble et restent peu nombreuses"
+    },
+    {
+     "id": "D",
+     "text": "Quand elles grandissent sans limite"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sinon, on garde une référence."
+  },
+  {
+   "id": "c03-nosql-et-mongodb-q2",
+   "question": "Que garantit MongoDB pour un seul document ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une copie par région"
+    },
+    {
+     "id": "B",
+     "text": "Un tri automatique"
+    },
+    {
+     "id": "C",
+     "text": "Rien"
+    },
+    {
+     "id": "D",
+     "text": "Une modification atomique"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Plusieurs champs changent ensemble ou pas du tout."
+  },
+  {
+   "id": "c03-nosql-et-mongodb-q3",
+   "question": "Pourquoi copier le prix dans la commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que $lookup est interdit"
+    },
+    {
+     "id": "B",
+     "text": "Pour garder le prix du jour de l’achat"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Par erreur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le prix du produit changera ; celui de la commande, non."
+  },
+  {
+   "id": "c03-nosql-et-mongodb-q4",
+   "question": "Que permet jsonb dans PostgreSQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De lier plusieurs tables sans écrire de clé étrangère"
+    },
+    {
+     "id": "B",
+     "text": "De remplacer toutes les tables"
+    },
+    {
+     "id": "C",
+     "text": "De ranger des attributs variables et de les chercher"
+    },
+    {
+     "id": "D",
+     "text": "De stocker des vidéos"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un index GIN rend ces recherches rapides."
+  },
+  {
+   "id": "c03-nosql-et-mongodb-q5",
+   "question": "Qu’est-ce que la cohérence à terme ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une base qui ne se trompe jamais"
+    },
+    {
+     "id": "B",
+     "text": "Un contrat de maintenance"
+    },
+    {
+     "id": "C",
+     "text": "Une sauvegarde chaque soir"
+    },
+    {
+     "id": "D",
+     "text": "Une copie peut être en retard un moment"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle convient à certaines données, pas à toutes."
+  },
+  {
+   "id": "c03-nosql-et-mongodb-q6",
+   "question": "Où placer $match dans une agrégation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À la fin"
+    },
+    {
+     "id": "B",
+     "text": "L’ordre est sans effet"
+    },
+    {
+     "id": "C",
+     "text": "Après $group"
+    },
+    {
+     "id": "D",
+     "text": "Le plus tôt possible"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il réduit le travail des étapes suivantes."
+  }
+ ],
+ "c04-redis-et-cache": [
+  {
+   "id": "c04-redis-et-cache-q1",
+   "question": "Que faire du cache après une modification en base ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien, il se corrige seul tout de suite"
+    },
+    {
+     "id": "B",
+     "text": "Écrire l’ancienne valeur"
+    },
+    {
+     "id": "C",
+     "text": "Supprimer la clé concernée"
+    },
+    {
+     "id": "D",
+     "text": "Redémarrer Redis"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La lecture suivante ira chercher la nouvelle valeur."
+  },
+  {
+   "id": "c04-redis-et-cache-q2",
+   "question": "Qu’appelle-t-on la ruée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Beaucoup de requêtes qui recalculent la même valeur ensemble"
+    },
+    {
+     "id": "B",
+     "text": "Un vol de mots de passe"
+    },
+    {
+     "id": "C",
+     "text": "Une file trop longue"
+    },
+    {
+     "id": "D",
+     "text": "Beaucoup de clés effacées ensemble car la mémoire est pleine"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle arrive quand une clé très demandée expire."
+  },
+  {
+   "id": "c04-redis-et-cache-q3",
+   "question": "Pourquoi une durée légèrement aléatoire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour économiser la mémoire"
+    },
+    {
+     "id": "B",
+     "text": "Pour cacher les clés"
+    },
+    {
+     "id": "C",
+     "text": "Pour que les valeurs les plus lues restent plus longtemps"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter que toutes expirent en même temps"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le travail de recalcul est étalé."
+  },
+  {
+   "id": "c04-redis-et-cache-q4",
+   "question": "Que faut-il éviter en production ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "EXPIRE"
+    },
+    {
+     "id": "B",
+     "text": "GET"
+    },
+    {
+     "id": "C",
+     "text": "SCAN"
+    },
+    {
+     "id": "D",
+     "text": "KEYS *"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Cette commande bloque Redis pendant qu’elle parcourt tout."
+  },
+  {
+   "id": "c04-redis-et-cache-q5",
+   "question": "Que doit contenir la clé d’un panier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La date du jour"
+    },
+    {
+     "id": "B",
+     "text": "Le total"
+    },
+    {
+     "id": "C",
+     "text": "Le mot panier seulement"
+    },
+    {
+     "id": "D",
+     "text": "L’identifiant du client"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sinon, un client reçoit le panier d’un autre."
+  },
+  {
+   "id": "c04-redis-et-cache-q6",
+   "question": "Que fait NX dans SET … NX ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il écrit seulement si la clé existe déjà"
+    },
+    {
+     "id": "B",
+     "text": "Il supprime la clé"
+    },
+    {
+     "id": "C",
+     "text": "Il écrit seulement si la clé n’existe pas"
+    },
+    {
+     "id": "D",
+     "text": "Il chiffre la valeur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "C’est la base d’un verrou simple."
+  }
+ ],
+ "c05-files-et-evenements": [
+  {
+   "id": "c05-files-et-evenements-q1",
+   "question": "Que mettre dans un travail en file ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’identifiant de l’objet"
+    },
+    {
+     "id": "B",
+     "text": "Le mot de passe de la base"
+    },
+    {
+     "id": "C",
+     "text": "La page HTML"
+    },
+    {
+     "id": "D",
+     "text": "L’objet complet avec ses relations"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’ouvrier relit l’état actuel."
+  },
+  {
+   "id": "c05-files-et-evenements-q2",
+   "question": "Pourquoi un ouvrier doit-il être idempotent ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter les accents"
+    },
+    {
+     "id": "B",
+     "text": "Il est plus rapide ainsi"
+    },
+    {
+     "id": "C",
+     "text": "Un même travail peut arriver deux fois"
+    },
+    {
+     "id": "D",
+     "text": "La file l’exige pour démarrer"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La livraison est garantie au moins une fois."
+  },
+  {
+   "id": "c05-files-et-evenements-q3",
+   "question": "Que garantit la clé d’un message Kafka ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une seule livraison de chaque message"
+    },
+    {
+     "id": "B",
+     "text": "L’ordre entre messages de même clé"
+    },
+    {
+     "id": "C",
+     "text": "Un seul lecteur au total"
+    },
+    {
+     "id": "D",
+     "text": "Une durée de vie"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Même clé, même partition."
+  },
+  {
+   "id": "c05-files-et-evenements-q4",
+   "question": "À quoi sert la file des échecs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À compter les clients"
+    },
+    {
+     "id": "B",
+     "text": "À supprimer les erreurs"
+    },
+    {
+     "id": "C",
+     "text": "À accélérer les reprises"
+    },
+    {
+     "id": "D",
+     "text": "À garder les travaux à examiner"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un échec visible peut être corrigé puis relancé."
+  },
+  {
+   "id": "c05-files-et-evenements-q5",
+   "question": "6 travaux arrivent par seconde, chacun dure 2 s. Combien d’ouvriers au minimum ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "6"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "Plus de 12"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Douze suffisent tout juste à suivre, sans jamais rattraper un retard."
+  },
+  {
+   "id": "c05-files-et-evenements-q6",
+   "question": "Quel énoncé est un événement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vider le cache"
+    },
+    {
+     "id": "B",
+     "text": "Envoyer la facture"
+    },
+    {
+     "id": "C",
+     "text": "Commande payée"
+    },
+    {
+     "id": "D",
+     "text": "Redimensionner la photo"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il décrit un fait passé, sans dire quoi faire."
+  }
+ ],
+ "c06-temps-reel-et-recherche": [
+  {
+   "id": "c06-temps-reel-et-recherche-q1",
+   "question": "Que permet SSE ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De relier deux navigateurs"
+    },
+    {
+     "id": "B",
+     "text": "Au client d’envoyer un flux vidéo"
+    },
+    {
+     "id": "C",
+     "text": "Au client et au serveur d’écrire à tout moment"
+    },
+    {
+     "id": "D",
+     "text": "Au serveur d’envoyer des événements au client"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le flux va dans un seul sens, sur HTTP."
+  },
+  {
+   "id": "c06-temps-reel-et-recherche-q2",
+   "question": "Que contient un index inversé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les textes écrits à l’envers"
+    },
+    {
+     "id": "B",
+     "text": "Pour chaque mot, la liste des textes"
+    },
+    {
+     "id": "C",
+     "text": "Les mots interdits"
+    },
+    {
+     "id": "D",
+     "text": "Pour chaque texte, sa date"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est ce qui rend la recherche rapide."
+  },
+  {
+   "id": "c06-temps-reel-et-recherche-q3",
+   "question": "Pourquoi un mot rare compte-t-il plus ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est plus récent"
+    },
+    {
+     "id": "B",
+     "text": "Il est cherché plus souvent"
+    },
+    {
+     "id": "C",
+     "text": "Il est mieux écrit"
+    },
+    {
+     "id": "D",
+     "text": "Il distingue mieux les textes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "« zellige » dit plus que « bleu »."
+  },
+  {
+   "id": "c06-temps-reel-et-recherche-q4",
+   "question": "Que faire quand une connexion se ferme ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Retirer l’abonné de la liste"
+    },
+    {
+     "id": "B",
+     "text": "Redémarrer le serveur"
+    },
+    {
+     "id": "C",
+     "text": "Vider la base"
+    },
+    {
+     "id": "D",
+     "text": "Rien"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sinon, la mémoire grandit et les envois échouent."
+  },
+  {
+   "id": "c06-temps-reel-et-recherche-q5",
+   "question": "Pourquoi Redis entre plusieurs serveurs WebSocket ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour transmettre un message aux abonnés des autres serveurs"
+    },
+    {
+     "id": "B",
+     "text": "Pour stocker les photos"
+    },
+    {
+     "id": "C",
+     "text": "Pour que chaque abonné reste toujours sur le même serveur"
+    },
+    {
+     "id": "D",
+     "text": "Pour chiffrer la discussion"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Chaque serveur ne voit que ses connexions."
+  },
+  {
+   "id": "c06-temps-reel-et-recherche-q6",
+   "question": "Qu’est-ce qu’un index de recherche externe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une copie, à alimenter et à savoir reconstruire"
+    },
+    {
+     "id": "B",
+     "text": "Une table de plus, mise à jour dans la transaction"
+    },
+    {
+     "id": "C",
+     "text": "Un cache du navigateur"
+    },
+    {
+     "id": "D",
+     "text": "Une sauvegarde complète"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La base reste la référence."
+  }
+ ],
+ "c07-architecture-et-resilience": [
+  {
+   "id": "c07-architecture-et-resilience-q1",
+   "question": "Que faire d’un code mélangé, à quatre développeurs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des modules clairs dans un même programme"
+    },
+    {
+     "id": "B",
+     "text": "Un service par développeur"
+    },
+    {
+     "id": "C",
+     "text": "Une réécriture complète"
+    },
+    {
+     "id": "D",
+     "text": "Un service séparé pour chaque table de la base"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les frontières se mettent au point plus facilement dans un seul programme."
+  },
+  {
+   "id": "c07-architecture-et-resilience-q2",
+   "question": "Que devient la disponibilité de dix services à 99,9 % en chaîne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "100 %"
+    },
+    {
+     "id": "B",
+     "text": "99,9 %"
+    },
+    {
+     "id": "C",
+     "text": "90 %"
+    },
+    {
+     "id": "D",
+     "text": "Environ 99 %"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les pannes s’additionnent presque."
+  },
+  {
+   "id": "c07-architecture-et-resilience-q3",
+   "question": "Qu’est-ce qu’une saga ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une suite d’étapes avec des actions d’annulation"
+    },
+    {
+     "id": "B",
+     "text": "Une base répartie"
+    },
+    {
+     "id": "C",
+     "text": "Un test de charge"
+    },
+    {
+     "id": "D",
+     "text": "Une transaction unique ouverte sur plusieurs bases"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle remplace la transaction commune entre services."
+  },
+  {
+   "id": "c07-architecture-et-resilience-q4",
+   "question": "100 requêtes par seconde durent 200 ms. Combien en même temps ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "500"
+    },
+    {
+     "id": "B",
+     "text": "20"
+    },
+    {
+     "id": "C",
+     "text": "200"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "100 × 0,2 = 20, selon la loi de Little."
+  },
+  {
+   "id": "c07-architecture-et-resilience-q5",
+   "question": "Qu’est-ce que le délestage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Compresser les images"
+    },
+    {
+     "id": "B",
+     "text": "Répartir toutes les demandes sur des serveurs voisins"
+    },
+    {
+     "id": "C",
+     "text": "Refuser une partie des demandes pour servir le reste"
+    },
+    {
+     "id": "D",
+     "text": "Supprimer des données"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Mieux vaut servir 80 % des clients que personne."
+  },
+  {
+   "id": "c07-architecture-et-resilience-q6",
+   "question": "À quoi sert un ADR ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À lister les bugs"
+    },
+    {
+     "id": "B",
+     "text": "À décrire pas à pas l’installation du projet"
+    },
+    {
+     "id": "C",
+     "text": "À garder le contexte et la raison d’une décision"
+    },
+    {
+     "id": "D",
+     "text": "À mesurer la vitesse"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Six mois plus tard, on comprend encore le choix."
+  }
+ ],
+ "c08-panorama-des-back-ends": [
+  {
+   "id": "c08-panorama-des-back-ends-q1",
+   "question": "Quel critère compte souvent le plus dans le choix d’un cadre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La date de création"
+    },
+    {
+     "id": "B",
+     "text": "La vitesse mesurée sur « Hello World »"
+    },
+    {
+     "id": "C",
+     "text": "Ce que l’équipe sait déjà"
+    },
+    {
+     "id": "D",
+     "text": "Le logo"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Elle décide de la qualité et du délai."
+  },
+  {
+   "id": "c08-panorama-des-back-ends-q2",
+   "question": "Que produit FastAPI à partir des types ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un contrat OpenAPI"
+    },
+    {
+     "id": "B",
+     "text": "Une application mobile"
+    },
+    {
+     "id": "C",
+     "text": "Un certificat"
+    },
+    {
+     "id": "D",
+     "text": "Une base de données"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La documentation suit le code."
+  },
+  {
+   "id": "c08-panorama-des-back-ends-q3",
+   "question": "Comment Go signale-t-il une erreur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par une exception"
+    },
+    {
+     "id": "B",
+     "text": "Par une valeur rendue, à tester"
+    },
+    {
+     "id": "C",
+     "text": "Par un email"
+    },
+    {
+     "id": "D",
+     "text": "Par un arrêt du programme"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "D’où les nombreux « if err != nil »."
+  },
+  {
+   "id": "c08-panorama-des-back-ends-q4",
+   "question": "Quel est l’équivalent de JPA en .NET ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Razor"
+    },
+    {
+     "id": "B",
+     "text": "Hangfire"
+    },
+    {
+     "id": "C",
+     "text": "EF Core"
+    },
+    {
+     "id": "D",
+     "text": "xUnit"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Mêmes idées, mêmes pièges, dont le N + 1."
+  },
+  {
+   "id": "c08-panorama-des-back-ends-q5",
+   "question": "Pourquoi la vitesse du langage est-elle rarement décisive ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La base et le réseau prennent l’essentiel du temps"
+    },
+    {
+     "id": "B",
+     "text": "Les langages récents se compilent tous de la même façon"
+    },
+    {
+     "id": "C",
+     "text": "Tous les langages ont la même"
+    },
+    {
+     "id": "D",
+     "text": "Les clients aiment attendre"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une requête SQL lente efface tout gain."
+  },
+  {
+   "id": "c08-panorama-des-back-ends-q6",
+   "question": "Que garder pour comparer deux API écrites différemment ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le même hébergeur"
+    },
+    {
+     "id": "B",
+     "text": "Le même nom de variables"
+    },
+    {
+     "id": "C",
+     "text": "Le même contrat et la même collection de tests"
+    },
+    {
+     "id": "D",
+     "text": "Le même nombre de fichiers et la même structure interne"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le comportement se compare, pas le style."
+  }
+ ]
+}

@@ -14,7 +14,7 @@
     },
     {
      "id": "C",
-     "text": "Le nombre de couches"
+     "text": "La liste des algorithmes que l’on veut comparer"
     },
     {
      "id": "D",
@@ -66,7 +66,7 @@
     },
     {
      "id": "D",
-     "text": "L’exactitude globale"
+     "text": "L’exactitude globale, calculée sur tous les dossiers"
     }
    ],
    "correctOptionId": "B",
@@ -114,7 +114,7 @@
     },
     {
      "id": "D",
-     "text": "À remplacer le jeu de test"
+     "text": "À fournir un premier score que l’on publie à la place du jeu de test"
     }
    ],
    "correctOptionId": "A",
@@ -184,7 +184,7 @@
     },
     {
      "id": "C",
-     "text": "Pour aller plus vite"
+     "text": "Pour que la médiane tienne compte de toutes les lignes, y compris celles du test"
     },
     {
      "id": "D",
@@ -262,7 +262,7 @@
     },
     {
      "id": "D",
-     "text": "Au hasard, photo par photo"
+     "text": "Au hasard, photo par photo, en gardant les proportions"
     }
    ],
    "correctOptionId": "A",
@@ -302,7 +302,7 @@
     },
     {
      "id": "B",
-     "text": "À régler les hyperparamètres"
+     "text": "À choisir le meilleur modèle parmi plusieurs essais"
     },
     {
      "id": "C",
@@ -330,7 +330,7 @@
     },
     {
      "id": "C",
-     "text": "Pour trier les données par date"
+     "text": "Pour avoir autant d’exemples de chaque classe dans l’entraînement"
     },
     {
      "id": "D",
@@ -432,7 +432,7 @@
     },
     {
      "id": "D",
-     "text": "Elle garantit l’optimum"
+     "text": "Elle apprend de chaque essai pour choisir le suivant avec précision"
     }
    ],
    "correctOptionId": "A",
@@ -550,7 +550,7 @@
     },
     {
      "id": "C",
-     "text": "La corrélation avec la cible"
+     "text": "La corrélation entre la variable et la cible"
     },
     {
      "id": "D",
@@ -578,7 +578,7 @@
     },
     {
      "id": "D",
-     "text": "Non, c’est impossible"
+     "text": "Non, l’AUC mesure justement cela"
     }
    ],
    "correctOptionId": "C",
@@ -602,7 +602,7 @@
     },
     {
      "id": "D",
-     "text": "Oui, si l’AUC reste la même"
+     "text": "Oui, puisque le modèle ne voit plus cette information"
     }
    ],
    "correctOptionId": "C",
@@ -624,7 +624,7 @@
     },
     {
      "id": "C",
-     "text": "Parce que joblib l’impose"
+     "text": "Pour pouvoir réentraîner le modèle sans les données d’origine"
     },
     {
      "id": "D",
@@ -664,7 +664,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Une panne du serveur"
+     "text": "Une dérive des données d’entrée seulement"
     },
     {
      "id": "B",
@@ -700,7 +700,7 @@
     },
     {
      "id": "D",
-     "text": "Pour équilibrer les classes"
+     "text": "Pour avoir un second jeu de test, plus grand que celui du départ"
     }
    ],
    "correctOptionId": "C",
@@ -716,7 +716,7 @@
     },
     {
      "id": "B",
-     "text": "Il peut être lent"
+     "text": "Il efface les données d’entraînement"
     },
     {
      "id": "C",

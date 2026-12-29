@@ -1,0 +1,4 @@
+EN_ATTENTE : true
+PAYEE : true
+LIVREE : false
+ANNULEE : false

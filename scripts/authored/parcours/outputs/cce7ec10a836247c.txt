@@ -1,0 +1,11 @@
+Route (app)
+┌ ○ /_not-found
+└   /produits/[id]
+  ├ ● /produits/1
+  ├ ● /produits/2
+  └ ● /produits/3
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+GET /produits/2  →  200
+  Vase bleu · Safi, 90 MAD
+GET /produits/99  →  404

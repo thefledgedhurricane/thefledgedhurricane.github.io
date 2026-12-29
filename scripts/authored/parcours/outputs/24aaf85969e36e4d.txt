@@ -1,0 +1,4 @@
+POST /produits/4/vente?q=2  →  200
+  {"reste":1}
+POST /produits/4/vente?q=2  →  409
+  {"message":"Stock insuffisant","disponible":1}

@@ -105,10 +105,31 @@ S.section("Lire une courbe d’entraînement",
 S.vote("Poids identiques", "Tous les poids d’une couche cachée sont initialisés à la même valeur. Que se passe-t-il ?", ["Le réseau apprend plus vite", "Les neurones de la couche restent identiques", "Le gradient explose", "Rien de particulier"], "B", "Même sortie, même gradient, même mise à jour : la couche se comporte comme un seul neurone.")
 S.exercise(1, "Un pas de momentum", "<p>w = 1, v = 0, β = 0,9, η = 0,1. Les gradients successifs sont 2, puis 2. Donnez w après deux pas.</p>", corr(["v = 0,9×0 + 2 = 2 ; w = 1 − 0,2 = 0,8", "v = 0,9×2 + 2 = 3,8 ; w = 0,8 − 0,38 = 0,42"], "0,42, contre 0,6 pour SGD simple"), 5)
 S.exercise(2, "Poser un diagnostic", "<p>Époque 5 : entraînement 0,40, validation 0,45. Époque 20 : 0,05 et 0,70. Que faire ?</p>", corr(["La validation remonte alors que l’entraînement baisse : sur-apprentissage.", "Garder le modèle d’une époque proche du minimum de validation.", "Ajouter augmentation de données, dropout ou décroissance des poids."], "arrêt anticipé d’abord, puis régularisation"), 5)
+S.exercise(3, "Chercher le taux d’apprentissage", "<p>Entraînez le même réseau 40 pas avec plusieurs taux, et observez la perte finale. Quel ordre de grandeur choisir ?</p>", demo('''
+import torch, torch.nn as nn
+from sklearn.datasets import load_digits
+
+X, y = load_digits(return_X_y=True)
+X, y = torch.tensor(X / 16, dtype=torch.float32), torch.tensor(y)
+
+for taux in [1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0]:
+    torch.manual_seed(0)
+    m = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 10))
+    opt = torch.optim.AdamW(m.parameters(), lr=taux)
+    for pas in range(40):
+        lot = torch.randint(0, len(X), (128,))
+        perte = nn.functional.cross_entropy(m(X[lot]), y[lot])
+        opt.zero_grad(); perte.backward(); opt.step()
+    with torch.no_grad():
+        print(f"taux {taux:<7} perte {nn.functional.cross_entropy(m(X), y):.3f}")
+''', "chercher_taux.py", size="sm")
+    + co("key", "À retenir", "Trop petit, le réseau avance à peine ; trop grand, la perte remonte. On cherche par puissances de 10, sur peu de pas. Le meilleur taux sur 40 pas est souvent un peu trop grand pour un long entraînement : on commence juste en dessous."), 10)
+S.section("Projet · étape 3", project("Tenez un journal d’essais.", ['Partez d’un réseau qui apprend 20 exemples par cœur.', 'Changez un seul réglage à la fois : initialisation, taux, dropout.', 'Répétez chaque essai avec trois graines.', 'Notez le réglage, le score moyen et l’écart entre les graines.'],
+    "votre journal montre au moins un réglage qui n’a rien changé, et vous l’avez gardé dans le tableau."), tag="Projet")
 S.section("L’essentiel", ul(["Initialisation adaptée, jamais de poids identiques.", "AdamW et un taux de 0,001 pour commencer.", "La normalisation stabilise, la régularisation aide à généraliser.", "On change un réglage à la fois."]), tag="Résumé")
 
 QUIZ = [
-    ("Quelle initialisation convient à des couches ReLU ?", ["Tous les poids à 0", "Tous les poids à 1", "He : variance 2 / nombre d’entrées", "Variance égale à 100"], 2, "Le facteur 2 compense la moitié des signaux annulés par ReLU."),
+    ("Quelle initialisation convient à des couches ReLU ?", ["Tous les poids à 0", "Tous les poids à 1", "He : variance 2 / nombre d’entrées", "Xavier : variance 1 / nombre de sorties"], 2, "Le facteur 2 compense la moitié des signaux annulés par ReLU."),
     ("Que fait le dropout pendant la prédiction ?", ["Il éteint la moitié des neurones", "Rien : tous les neurones sont actifs", "Il double le taux d’apprentissage", "Il supprime les biais"], 1, "Il n’agit qu’à l’entraînement."),
     ("Qu’apporte Adam par rapport à SGD ?", ["Un pas adapté à chaque paramètre", "La garantie du minimum global", "Une absence de taux d’apprentissage", "Un réseau plus petit"], 0, "Il divise par une estimation de l’amplitude récente de chaque gradient."),
     ("Pourquoi une connexion résiduelle aide-t-elle un réseau profond ?", ["Elle réduit le nombre de données", "Elle offre au gradient un chemin direct", "Elle remplace l’activation", "Elle supprime les poids"], 1, "La dérivée de h + F(h) contient toujours le terme 1."),

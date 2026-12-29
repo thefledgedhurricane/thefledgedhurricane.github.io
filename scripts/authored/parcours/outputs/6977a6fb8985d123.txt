@@ -1,0 +1,4 @@
+Casablanca → Madrid    au moins 8 ms
+Casablanca → Paris     au moins 19 ms
+Casablanca → Francfort au moins 23 ms
+Casablanca → Virginie  au moins 61 ms

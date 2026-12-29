@@ -1,0 +1,2 @@
+GET /  (tailles proposées)  →  200
+  /_next/image?url=%2Ftapis.jpg&w=640&q=75 640w, /_next/image?url=%2Ftapis.jpg&w=1080&q=75 1080w, /_next/image?url=%2Ftapis.jpg&w=1920&q=75 1920w

@@ -1,0 +1,3 @@
+avant   : <button>Espace artisan</button>
+pendant : <p>Chargement de l’espace…</p>
+après   : <h1>Mes ventes</h1>

@@ -1,0 +1,8 @@
+GET /moi  →  401 {"title":"Connectez-vous"}
+POST /connexion  (mauvais mot de passe)  →  401 {"title":"Email ou mot de passe incorrect"}
+POST /connexion  →  200 {"nom":"Nadia"}
+  set-cookie: sid=unT-Cp…; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=Lax
+GET /moi  (avec le cookie)  →  200 {"id":1,"nom":"Nadia"}
+POST /deconnexion  →  204 
+  set-cookie: sid=; Path=/; HttpOnly; Secure; SameSite=Lax
+GET /moi  (avec l'ancien cookie)  →  401 {"title":"Connectez-vous"}

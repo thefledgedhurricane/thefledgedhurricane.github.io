@@ -1,0 +1,6 @@
+nom             | categorie
+----------------+---------------
+Tajine émaillé  | Poterie
+Bol bleu de Fès | Poterie
+Théière gravée  | sans catégorie
+(3 lignes)

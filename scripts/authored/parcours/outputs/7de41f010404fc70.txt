@@ -1,0 +1,2 @@
+https://souqly.example   | le serveur a répondu : {"solde":90} | le navigateur laisse lire : true
+https://pirate.example   | le serveur a répondu : {"solde":90} | le navigateur laisse lire : false

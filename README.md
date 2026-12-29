@@ -119,18 +119,21 @@ La liste des étapes est dans `content/parcours/<parcours>.json` (`from` et `to`
 chapitres d’un cours) ; la page est `/enseignement/parcours/<parcours>/`. Pour ajouter un parcours, créer son
 fichier et l’importer dans `src/lib/parcours.ts`.
 
-Les cours écrits pour le parcours d’IA (mathématiques, machine learning en pratique, deep learning) sont dans
-`scripts/authored/parcours/<maths|ml|dl>/`, un fichier par chapitre avec son quiz :
+Les cours écrits pour les parcours sont dans `scripts/authored/parcours/<clé>/`, un fichier par chapitre avec son quiz.
+Clés : `maths`, `ml`, `dl` (IA) ; `css`, `react`, `next`, `front` (front-end) ; `bdd`, `back`, `spring`, `supa`, `api`,
+`scale`, `ops` (back-end) ; `projet` (projet full-stack).
 
 ```
-python scripts/build_parcours.py            # pages, diapositives et quiz (ou : maths, ml, dl)
+python scripts/build_parcours.py            # pages, diapositives et quiz (ou une ou plusieurs clés)
 python scripts/make_pdfs_chrome.py deep-learning/c05     # PDF d’un cours ou d’un chapitre
 node scripts/make_og.mjs                    # images de partage
 ```
 
 Les sorties affichées sous les programmes sont celles d’une vraie exécution, gardées dans `outputs/`. Après la
 modification d’un exemple, définir `PARCOURS_PY` (un Python avec numpy, pandas, scipy, scikit-learn et torch) avant
-la construction. Les longues sections sont réparties sur plusieurs diapositives d’après la hauteur réelle des blocs,
+la construction. Pour les cours web, définir `PARCOURS_WEB`, un dossier où sont installés les paquets npm cités en tête
+de `wk.py` ; `PARCOURS_JAVA` et `PARCOURS_NEXT` servent aux cours Spring Boot et Next.js (voir `sk.py`), et les
+exemples Supabase demandent Docker et `PARCOURS_SUPA_CLE`, la clé de signature des conteneurs. Les longues sections sont réparties sur plusieurs diapositives d’après la hauteur réelle des blocs,
 mesurée par Chrome et gardée dans `heights.json`.
 
 ## TP corrigés et certificats

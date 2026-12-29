@@ -92,12 +92,42 @@ preparation = poids.transforms()                    # la même préparation qu'�
 S.vote("Calculer une taille", "Une image 64 × 64 passe dans une convolution k = 5, p = 2, s = 2. Quelle est la taille de sortie ?", ["64 × 64", "32 × 32", "30 × 30", "31 × 31"], "B", "(64 + 4 − 5) / 2 = 31,5, arrondi à 31, puis + 1 = 32.")
 S.exercise(1, "Une convolution à la main", "<p>Appliquez le filtre (1 0 ; 0 −1) à l’image (2 1 0 ; 1 3 1 ; 0 1 2), sans bordure, avec un pas de 1.</p>", corr(["Haut gauche : 2 − 3 = −1 ; haut droite : 1 − 1 = 0", "Bas gauche : 1 − 1 = 0 ; bas droite : 3 − 2 = 1"], "(−1 0 ; 0 1)"), 6)
 S.exercise(2, "Compter un réseau", "<p>Conv(1 → 8, k = 3, p = 1), max-pool 2, Conv(8 → 16, k = 3, p = 1), max-pool 2, puis une couche dense vers 10 classes. Entrée 28 × 28. Combien de paramètres ?</p>", corr(["Conv 1 : 8 × (9 × 1 + 1) = 80 ; taille 28, puis 14.", "Conv 2 : 16 × (9 × 8 + 1) = 1 168 ; taille 14, puis 7.", "Dense : 16 × 7 × 7 = 784 entrées ; 784 × 10 + 10 = 7 850."], "80 + 1 168 + 7 850 = 9 098"), 8)
+S.exercise(3, "Le décalage qui trompe un réseau dense", "<p>Entraînez un réseau dense et un réseau de convolution sur les chiffres, puis testez-les sur des images décalées d’un pixel. Lequel résiste le mieux ?</p>", demo('''
+import torch, torch.nn as nn
+from sklearn.datasets import load_digits
+
+d = load_digits()
+X, y = torch.tensor(d.images / 16, dtype=torch.float32).unsqueeze(1), torch.tensor(d.target)
+Xa, ya, Xt, yt = X[:1300], y[:1300], X[1300:], y[1300:]
+Xd = torch.roll(Xt, 1, dims=3)                                     # un pixel vers la droite
+
+def dense(): return nn.Sequential(nn.Flatten(), nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 10))
+def conv():
+    return nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(),
+                         nn.AdaptiveMaxPool2d(2), nn.Flatten(), nn.Linear(128, 10))
+
+for nom, f in [("dense", dense), ("convolution", conv)]:
+    s = []
+    for graine in range(3):
+        torch.manual_seed(graine)
+        m = f(); opt = torch.optim.AdamW(m.parameters(), lr=3e-3)
+        for _ in range(300):
+            lot = torch.randint(0, len(Xa), (128,))
+            opt.zero_grad(); nn.functional.cross_entropy(m(Xa[lot]), ya[lot]).backward(); opt.step()
+        with torch.no_grad():
+            s.append([(m(a).argmax(1) == yt).float().mean() for a in (Xt, Xd)])
+    s = torch.tensor(s).mean(0)
+    print(f"{nom:12s} normales {s[0]:.3f}   décalées {s[1]:.3f}   {sum(p.numel() for p in m.parameters())} paramètres")
+''', "decalage.py", size="xs")
+    + co("key", "À retenir", "Le réseau dense a appris une valeur pour chaque pixel : un décalage change tout. La convolution applique le même filtre partout et résiste mieux, sans être parfaite. D’où l’intérêt d’ajouter des images décalées à l’entraînement."), 15)
+S.section("Projet · étape 5", project("Votre réseau apprend à voir.", ['Remplacez les couches denses par deux blocs de convolution.', 'Comparez à nombre de paramètres égal.', 'Ajoutez une augmentation simple et mesurez son effet.', 'Essayez un ResNet-18 préentraîné, en n’entraînant que la dernière couche.'],
+    "votre CNN dépasse 90 % sur FashionMNIST, et vous savez quelles classes il confond."), tag="Projet")
 S.section("L’essentiel", ul(["Un filtre local et partagé détecte un motif partout.", "Sortie : (n + 2p − k) / s, arrondi vers le bas, + 1.", "On réduit la taille et on augmente les canaux.", "Avec peu d’images, partir d’un modèle préentraîné."]), tag="Résumé")
 
 QUIZ = [
     ("Combien de paramètres ont 32 filtres 3 × 3 sur une image à 3 canaux, biais compris ?", ["288", "320", "896", "864"], 2, "32 × (3 × 3 × 3 + 1) = 32 × 28 = 896."),
     ("Quelle est la sortie pour n = 28, k = 5, p = 0, s = 1 ?", ["28", "24", "23", "26"], 1, "(28 − 5) / 1 + 1 = 24."),
-    ("Que signifie « poids partagés » ?", ["Tous les filtres sont identiques", "Le même filtre est appliqué à toutes les positions", "Deux réseaux partagent un fichier", "Les biais sont nuls"], 1, "C’est ce qui réduit les paramètres et permet de reconnaître un motif partout."),
+    ("Que signifie « poids partagés » ?", ["Tous les filtres d’une couche ont les mêmes poids", "Le même filtre est appliqué à toutes les positions", "Deux réseaux partagent un fichier", "Les biais sont nuls"], 1, "C’est ce qui réduit les paramètres et permet de reconnaître un motif partout."),
     ("Quel est le champ récepteur de deux convolutions 3 × 3 successives (pas de 1) ?", ["3 × 3", "5 × 5", "6 × 6", "9 × 9"], 1, "Chaque couche ajoute un pixel de chaque côté."),
-    ("Vous avez 300 photos de feuilles malades. Par quoi commencer ?", ["Un ResNet entraîné depuis zéro", "Un modèle préentraîné gelé, avec une nouvelle dernière couche", "Un réseau dense sur les pixels", "Un modèle de langage"], 1, "300 images ne suffisent pas à apprendre de bons filtres ; ceux d’ImageNet se réutilisent bien."),
+    ("Vous avez 300 photos de feuilles malades. Par quoi commencer ?", ["Un ResNet entraîné depuis zéro, avec beaucoup d’époques", "Un modèle préentraîné gelé, avec une nouvelle dernière couche", "Un réseau dense sur les pixels", "Un modèle de langage"], 1, "300 images ne suffisent pas à apprendre de bons filtres ; ceux d’ImageNet se réutilisent bien."),
 ]

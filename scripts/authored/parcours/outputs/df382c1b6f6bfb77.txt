@@ -1,0 +1,4 @@
+✔ client : 403
+✔ administrateur : 200
+✔ visiteur : 401
+bilan : 3 réussis, 0 en échec

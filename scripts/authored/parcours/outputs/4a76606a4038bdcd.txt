@@ -1,0 +1,5 @@
+/panier?x=1              → /panier?x=1
+https://souq1y.example   → /compte
+//souq1y.example         → /compte
+/\souq1y.example         → /compte
+null                     → /compte

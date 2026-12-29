@@ -1,0 +1,2 @@
+[{"nom":"Driss","ville":"Safi","produits":[{"nom":"Vase bleu","prix":90},{"nom":"Bol zellige","prix":35}]}]
+{"code":"PGRST108","details":"Target names are not allowed in filters if they have an alias","hint":"Change 'artisans' to 'artisan' in filters, orders or limits.","message":"'artisans' is not an embedded resource in this request"}

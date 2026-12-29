@@ -1,0 +1,6 @@
+POST /commandes  →  200
+  ok
+POST /commandes  →  200
+  ok
+GET /actuator/metrics/souqly.commandes  →  200
+  {"availableTags":[{"tag":"paiement","values":["carte"]}],"measurements":[{"statistic":"COUNT","value":2.0}],"name":"souqly.commandes"}

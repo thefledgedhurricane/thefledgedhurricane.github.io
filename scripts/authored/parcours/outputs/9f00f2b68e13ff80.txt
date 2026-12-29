@@ -1,0 +1,9 @@
+Route (app)      Revalidate  Expire
+┌ ◐ /                    1h      1d
+└ ○ /_not-found
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+GET /  →  200
+  Souqly · … · Vase bleu, 90 MAD · Bol, 35 MAD · Bonjour Sara
+GET /  →  200
+  Souqly · … · Vase bleu, 90 MAD · Bol, 35 MAD · Bonjour Omar

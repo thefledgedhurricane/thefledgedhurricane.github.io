@@ -1,0 +1,4 @@
+produits | avec_categorie | prix_moyen | moins_cher | pieces
+---------+----------------+------------+------------+-------
+       8 |              7 |     488.75 |      60.00 |     90
+(1 ligne)

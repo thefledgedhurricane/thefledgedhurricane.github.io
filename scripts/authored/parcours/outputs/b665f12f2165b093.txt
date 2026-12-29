@@ -1,0 +1,4 @@
+[
+  'champ demandé en plus : ville',
+  'type changé : prix, string → number'
+]

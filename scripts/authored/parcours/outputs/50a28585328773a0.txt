@@ -1,0 +1,4 @@
+GET /api/commandes/1  →  200
+  {"id":1,"client":"sara","contenu":"Vase"}
+GET /api/commandes/2  (celle de Youssef)  →  403
+GET /api/commandes/nombre  →  403

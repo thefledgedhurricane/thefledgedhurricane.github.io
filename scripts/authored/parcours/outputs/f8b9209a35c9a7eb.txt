@@ -1,0 +1,5 @@
+utile A    forêt 0.07   permutation +0.008
+utile B    forêt 0.41   permutation +0.284
+inutile C  forêt 0.17   permutation -0.007
+inutile D  forêt 0.17   permutation +0.003
+hasard     forêt 0.18   permutation -0.012

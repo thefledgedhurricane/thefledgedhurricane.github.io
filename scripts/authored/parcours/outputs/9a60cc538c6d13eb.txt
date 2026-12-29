@@ -1,0 +1,2 @@
+texte collé   : 4 clients exposés
+avec paramètre : 0 client

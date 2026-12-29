@@ -1,0 +1,2 @@
+GET /info  →  200
+  {"devise":"MAD","produitsParPage":24,"delaiPanier":"PT30M"}

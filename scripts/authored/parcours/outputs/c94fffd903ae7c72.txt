@@ -1,0 +1,4 @@
+200 Riad Atlas
+403 il manque commandes:creer
+401 clé inconnue
+en base : 64 caractères d'empreinte, jamais la clé

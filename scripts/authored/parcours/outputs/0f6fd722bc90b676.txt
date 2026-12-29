@@ -1,0 +1,2 @@
+clic
+<button type="button" data-ton="principal">Payer</button><button type="button" data-ton="danger" aria-busy="true" disabled="">Un instant…</button>

@@ -1,0 +1,104 @@
+{
+  "id": "bases-de-donnees-sql",
+  "title": "Bases de données et SQL",
+  "level": "debutant",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Savoir programmer : variables, conditions, fonctions",
+    "Aucune connaissance de SQL"
+  ],
+  "description": "Les bases de données relationnelles avec PostgreSQL, sur la base d’une boutique en ligne : interroger, joindre, agréger, concevoir un schéma avec ses contraintes, écrire des transactions sûres, puis lire un plan d’exécution et poser les bons index. Chaque résultat affiché vient d’une vraie exécution.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-modele-relationnel",
+      "deck": "/cours/bases-de-donnees-sql/c01-modele-relationnel.html",
+      "slides": 26,
+      "part": "Les bases du SQL",
+      "title": "Le modèle relationnel",
+      "summary": "Tables, types, clés et contraintes : décrire des données que la base refuse d’abîmer",
+      "sections": 21,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-interroger-une-table",
+      "deck": "/cours/bases-de-donnees-sql/c02-interroger-une-table.html",
+      "slides": 25,
+      "part": "Les bases du SQL",
+      "title": "Interroger une table",
+      "summary": "Choisir des colonnes, filtrer, trier, paginer et comprendre NULL",
+      "sections": 20,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-jointures",
+      "deck": "/cours/bases-de-donnees-sql/c03-jointures.html",
+      "slides": 29,
+      "part": "Les bases du SQL",
+      "title": "Les jointures",
+      "summary": "Réunir plusieurs tables, garder les lignes sans correspondance et éviter les doublons",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-agreger-et-analyser",
+      "deck": "/cours/bases-de-donnees-sql/c04-agreger-et-analyser.html",
+      "slides": 25,
+      "part": "Les bases du SQL",
+      "title": "Agréger et analyser",
+      "summary": "GROUP BY, sous-requêtes, WITH et fonctions de fenêtre pour répondre à de vraies questions",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-concevoir-un-schema",
+      "deck": "/cours/bases-de-donnees-sql/c05-concevoir-un-schema.html",
+      "slides": 26,
+      "part": "Concevoir et exploiter",
+      "title": "Concevoir un schéma",
+      "summary": "Partir du besoin, dessiner entités et cardinalités, passer aux tables et normaliser",
+      "sections": 19,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-transactions-et-concurrence",
+      "deck": "/cours/bases-de-donnees-sql/c06-transactions-et-concurrence.html",
+      "slides": 30,
+      "part": "Concevoir et exploiter",
+      "title": "Transactions et accès simultanés",
+      "summary": "Tout ou rien, dernière pièce en stock, verrous et niveaux d’isolation",
+      "sections": 21,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-performances-et-exploitation",
+      "deck": "/cours/bases-de-donnees-sql/c07-performances-et-exploitation.html",
+      "slides": 28,
+      "part": "Concevoir et exploiter",
+      "title": "Performances et exploitation",
+      "summary": "Index, plans d’exécution, vues, migrations, droits et sauvegardes",
+      "sections": 21,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

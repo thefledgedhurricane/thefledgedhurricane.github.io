@@ -1,0 +1,878 @@
+{
+ "c01-cadrage-et-architecture": [
+  {
+   "id": "c01-cadrage-et-architecture-q1",
+   "question": "Quelle question donne une réponse utile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que voudriez-vous voir dans notre application ?"
+    },
+    {
+     "id": "B",
+     "text": "Aimeriez-vous cette idée ?"
+    },
+    {
+     "id": "C",
+     "text": "Paieriez-vous 100 MAD ?"
+    },
+    {
+     "id": "D",
+     "text": "Comment avez-vous fait la dernière fois ?"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un fait passé est plus sûr qu’une intention."
+  },
+  {
+   "id": "c01-cadrage-et-architecture-q2",
+   "question": "Qu’est-ce qu’une tranche verticale ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une fonction complète, de l’écran à la base"
+    },
+    {
+     "id": "B",
+     "text": "Une colonne CSS"
+    },
+    {
+     "id": "C",
+     "text": "Toute la base de données"
+    },
+    {
+     "id": "D",
+     "text": "Un écran complet, avec des données inventées"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle peut être montrée et utilisée."
+  },
+  {
+   "id": "c01-cadrage-et-architecture-q3",
+   "question": "Pourquoi écrire une partie « hors sujet » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour remplir la page"
+    },
+    {
+     "id": "B",
+     "text": "Pour cacher un oubli"
+    },
+    {
+     "id": "C",
+     "text": "Pour rendre visibles les limites avant de commencer"
+    },
+    {
+     "id": "D",
+     "text": "Pour garder la liste des idées à faire la semaine suivante"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On évite les attentes silencieuses."
+  },
+  {
+   "id": "c01-cadrage-et-architecture-q4",
+   "question": "Pourquoi le contrat de commande ne contient-il aucun prix ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que le serveur le relit lui-même"
+    },
+    {
+     "id": "B",
+     "text": "Parce qu’il est secret"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le client le connaît déjà à l’écran"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le client pourrait envoyer 1 dirham."
+  },
+  {
+   "id": "c01-cadrage-et-architecture-q5",
+   "question": "Quand une tâche est-elle terminée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand la relecture est faite et le code fusionné"
+    },
+    {
+     "id": "B",
+     "text": "Quand elle est en ligne, testée et surveillée"
+    },
+    {
+     "id": "C",
+     "text": "Quand elle marche chez moi"
+    },
+    {
+     "id": "D",
+     "text": "Quand le code est écrit"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le reste du travail existe, même s’il ne se voit pas."
+  },
+  {
+   "id": "c01-cadrage-et-architecture-q6",
+   "question": "Que faire d’une demande tardive ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La placer en tête de liste et repousser la date de fin"
+    },
+    {
+     "id": "B",
+     "text": "La refuser sans parler"
+    },
+    {
+     "id": "C",
+     "text": "L’accepter toujours"
+    },
+    {
+     "id": "D",
+     "text": "Chercher le besoin, puis échanger contre autre chose"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le temps ne s’étend pas : quelque chose doit sortir."
+  }
+ ],
+ "c02-version-next-et-supabase": [
+  {
+   "id": "c02-version-next-et-supabase-q1",
+   "question": "Pourquoi noter l’email dans la même transaction ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour économiser une table"
+    },
+    {
+     "id": "B",
+     "text": "Pour ne jamais l’oublier, ni l’envoyer sans commande"
+    },
+    {
+     "id": "C",
+     "text": "Pour que le client le reçoive avant la fin de la commande"
+    },
+    {
+     "id": "D",
+     "text": "Pour l’envoyer plus vite"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les deux existent ensemble, ou pas du tout."
+  },
+  {
+   "id": "c02-version-next-et-supabase-q2",
+   "question": "Que rend un second appel avec la même clé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un remboursement"
+    },
+    {
+     "id": "B",
+     "text": "Une erreur 500"
+    },
+    {
+     "id": "C",
+     "text": "Une nouvelle commande"
+    },
+    {
+     "id": "D",
+     "text": "La commande déjà créée"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le client peut réessayer sans crainte."
+  },
+  {
+   "id": "c02-version-next-et-supabase-q3",
+   "question": "D’où vient l’identité du client ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De l’adresse de la page"
+    },
+    {
+     "id": "B",
+     "text": "Du formulaire"
+    },
+    {
+     "id": "C",
+     "text": "De la session, lue par le serveur"
+    },
+    {
+     "id": "D",
+     "text": "D’un champ caché, rempli par le serveur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un champ de formulaire se modifie."
+  },
+  {
+   "id": "c02-version-next-et-supabase-q4",
+   "question": "Que devient le vase déjà retiré quand le tapis manque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est vendu seul"
+    },
+    {
+     "id": "B",
+     "text": "Il revient : toute la transaction est annulée"
+    },
+    {
+     "id": "C",
+     "text": "Il passe en négatif"
+    },
+    {
+     "id": "D",
+     "text": "Il est réservé au client pendant quelques minutes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Tout ou rien."
+  },
+  {
+   "id": "c02-version-next-et-supabase-q5",
+   "question": "Pourquoi traiter les produits dans l’ordre des numéros ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter que deux commandes se bloquent l’une l’autre"
+    },
+    {
+     "id": "B",
+     "text": "Pour que les produits les plus anciens soient vendus en premier"
+    },
+    {
+     "id": "C",
+     "text": "Pour l’affichage"
+    },
+    {
+     "id": "D",
+     "text": "Pour le prix"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un ordre commun évite l’interblocage."
+  },
+  {
+   "id": "c02-version-next-et-supabase-q6",
+   "question": "Dans quel ordre livrer une migration compatible ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Jamais"
+    },
+    {
+     "id": "B",
+     "text": "Base, puis code"
+    },
+    {
+     "id": "C",
+     "text": "Code, puis base"
+    },
+    {
+     "id": "D",
+     "text": "Les deux à la même seconde"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le nouveau code trouve la base prête, l’ancien marche encore."
+  }
+ ],
+ "c03-version-next-et-spring-boot": [
+  {
+   "id": "c03-version-next-et-spring-boot-q1",
+   "question": "Pourquoi séparer l’API du site ici ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Java est à la mode"
+    },
+    {
+     "id": "B",
+     "text": "Next.js ne sait pas lire une base"
+    },
+    {
+     "id": "C",
+     "text": "Une API séparée répond toujours plus vite qu’un site Next.js"
+    },
+    {
+     "id": "D",
+     "text": "Mobile, caisse et partenaires ont besoin des mêmes règles"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une règle partagée doit vivre à un seul endroit."
+  },
+  {
+   "id": "c03-version-next-et-spring-boot-q2",
+   "question": "À quoi servent des types produits depuis OpenAPI ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À voir une rupture de contrat à la compilation"
+    },
+    {
+     "id": "B",
+     "text": "À accélérer Java"
+    },
+    {
+     "id": "C",
+     "text": "À traduire le site"
+    },
+    {
+     "id": "D",
+     "text": "À vérifier les données pendant l’exécution du site"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le site ne compile plus si un champ disparaît."
+  },
+  {
+   "id": "c03-version-next-et-spring-boot-q3",
+   "question": "Où vit le jeton d’accès ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans localStorage"
+    },
+    {
+     "id": "B",
+     "text": "Dans l’adresse"
+    },
+    {
+     "id": "C",
+     "text": "Dans une variable NEXT_PUBLIC_ du site Next.js"
+    },
+    {
+     "id": "D",
+     "text": "Dans un cookie HttpOnly, lu par le serveur Next.js"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Aucun script de la page ne peut le lire."
+  },
+  {
+   "id": "c03-version-next-et-spring-boot-q4",
+   "question": "Dans quel ordre renommer un champ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Retrait, puis ajout"
+    },
+    {
+     "id": "B",
+     "text": "API avec les deux noms, site, puis retrait"
+    },
+    {
+     "id": "C",
+     "text": "API avec le nouveau nom seul, puis site"
+    },
+    {
+     "id": "D",
+     "text": "Les deux ensemble"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "À chaque instant, les deux versions se comprennent."
+  },
+  {
+   "id": "c03-version-next-et-spring-boot-q5",
+   "question": "Que garantit la contrainte unique sur la clé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un joli numéro"
+    },
+    {
+     "id": "B",
+     "text": "Une seule commande, même avec deux envois simultanés"
+    },
+    {
+     "id": "C",
+     "text": "Un prix juste"
+    },
+    {
+     "id": "D",
+     "text": "Une réponse identique pour deux clients qui ont le même panier"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La base tranche quand le code n’a pas pu voir l’autre demande."
+  },
+  {
+   "id": "c03-version-next-et-spring-boot-q6",
+   "question": "Quel code pour un stock épuisé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "500"
+    },
+    {
+     "id": "B",
+     "text": "301"
+    },
+    {
+     "id": "C",
+     "text": "409"
+    },
+    {
+     "id": "D",
+     "text": "200"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La demande est correcte, mais l’état actuel l’empêche."
+  }
+ ],
+ "c04-ia-dans-l-application": [
+  {
+   "id": "c04-ia-dans-l-application-q1",
+   "question": "À quoi sert le champ aVerifier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À compter les jetons"
+    },
+    {
+     "id": "B",
+     "text": "À allonger la fiche"
+    },
+    {
+     "id": "C",
+     "text": "À laisser le modèle signaler ce qu’il ignore"
+    },
+    {
+     "id": "D",
+     "text": "À demander au modèle de relire sa réponse"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sinon, il comble les trous avec des détails inventés."
+  },
+  {
+   "id": "c04-ia-dans-l-application-q2",
+   "question": "Quand filtrer les droits dans un RAG ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Avant la recherche des extraits"
+    },
+    {
+     "id": "B",
+     "text": "Après la réponse"
+    },
+    {
+     "id": "C",
+     "text": "Dans la consigne donnée au modèle"
+    },
+    {
+     "id": "D",
+     "text": "Dans le CSS"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un texte interdit ne doit pas arriver au modèle."
+  },
+  {
+   "id": "c04-ia-dans-l-application-q3",
+   "question": "Qu’est-ce qu’une injection de consignes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un texte lu par le modèle qui tente de le diriger"
+    },
+    {
+     "id": "B",
+     "text": "Une erreur SQL"
+    },
+    {
+     "id": "C",
+     "text": "Une panne du serveur"
+    },
+    {
+     "id": "D",
+     "text": "Une consigne trop longue que le modèle coupe avant la fin"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le modèle distingue mal les données des ordres."
+  },
+  {
+   "id": "c04-ia-dans-l-application-q4",
+   "question": "D’où vient l’identifiant du client dans l’outil ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De la conversation, relue par le modèle"
+    },
+    {
+     "id": "B",
+     "text": "De la question"
+    },
+    {
+     "id": "C",
+     "text": "De la session vérifiée par le serveur"
+    },
+    {
+     "id": "D",
+     "text": "Du navigateur, en clair"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le modèle ne peut pas demander les données d’un autre."
+  },
+  {
+   "id": "c04-ia-dans-l-application-q5",
+   "question": "Que faire avant de changer de consigne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lancer l’épreuve sur l’ancienne et la nouvelle"
+    },
+    {
+     "id": "B",
+     "text": "Changer aussi de modèle"
+    },
+    {
+     "id": "C",
+     "text": "Demander au modèle s’il préfère la nouvelle"
+    },
+    {
+     "id": "D",
+     "text": "Prévenir la presse"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On compare avec les mêmes cas."
+  },
+  {
+   "id": "c04-ia-dans-l-application-q6",
+   "question": "Calculer la TVA : quel outil ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Deux modèles qui votent"
+    },
+    {
+     "id": "B",
+     "text": "Une multiplication dans le code"
+    },
+    {
+     "id": "C",
+     "text": "Un RAG"
+    },
+    {
+     "id": "D",
+     "text": "Le plus grand modèle"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une règle exacte se programme."
+  }
+ ],
+ "c05-livrer-et-exploiter": [
+  {
+   "id": "c05-livrer-et-exploiter-q1",
+   "question": "Quelle preuve pour les sauvegardes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un grand disque"
+    },
+    {
+     "id": "B",
+     "text": "Une restauration réussie et chronométrée"
+    },
+    {
+     "id": "C",
+     "text": "Un message de réussite chaque nuit dans le journal"
+    },
+    {
+     "id": "D",
+     "text": "Une case cochée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une sauvegarde jamais restaurée est un espoir."
+  },
+  {
+   "id": "c05-livrer-et-exploiter-q2",
+   "question": "Que se passe-t-il après le coude ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La base grandit"
+    },
+    {
+     "id": "B",
+     "text": "Les erreurs disparaissent"
+    },
+    {
+     "id": "C",
+     "text": "L’attente explose, le débit plafonne"
+    },
+    {
+     "id": "D",
+     "text": "Le débit continue de monter, plus lentement"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les demandes font la queue."
+  },
+  {
+   "id": "c05-livrer-et-exploiter-q3",
+   "question": "À quoi sert un budget d’erreurs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À payer les pannes"
+    },
+    {
+     "id": "B",
+     "text": "À décider entre nouveautés et fiabilité"
+    },
+    {
+     "id": "C",
+     "text": "À prévoir le coût des serveurs de secours"
+    },
+    {
+     "id": "D",
+     "text": "À choisir un hébergeur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Quand il est épuisé, on répare d’abord."
+  },
+  {
+   "id": "c05-livrer-et-exploiter-q4",
+   "question": "Quelle alerte révèle un site qui répond mais ne vend plus ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucune commande depuis dix minutes"
+    },
+    {
+     "id": "B",
+     "text": "Une page d’accueil qui répond en 300 ms"
+    },
+    {
+     "id": "C",
+     "text": "Processeur à 40 %"
+    },
+    {
+     "id": "D",
+     "text": "Disque à moitié plein"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle mesure ce qui compte pour les clients."
+  },
+  {
+   "id": "c05-livrer-et-exploiter-q5",
+   "question": "Que contient un bon compte rendu ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des excuses seulement"
+    },
+    {
+     "id": "B",
+     "text": "Faits, causes et actions avec un responsable"
+    },
+    {
+     "id": "C",
+     "text": "Le nom du coupable"
+    },
+    {
+     "id": "D",
+     "text": "Heure de la panne et nom de la personne fautive"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On corrige le système, pas les personnes."
+  },
+  {
+   "id": "c05-livrer-et-exploiter-q6",
+   "question": "Pourquoi un client garde-t-il la même version à 10 % puis à 50 % ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Son choix est enregistré dans la base"
+    },
+    {
+     "id": "B",
+     "text": "Son numéro donne toujours le même seau"
+    },
+    {
+     "id": "C",
+     "text": "Grâce au cache"
+    },
+    {
+     "id": "D",
+     "text": "Il est abonné"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’empreinte ne change pas."
+  }
+ ],
+ "c06-soutenance-et-portfolio": [
+  {
+   "id": "c06-soutenance-et-portfolio-q1",
+   "question": "Par quoi commence une bonne démonstration ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les excuses"
+    },
+    {
+     "id": "B",
+     "text": "Une personne et son problème"
+    },
+    {
+     "id": "C",
+     "text": "Les versions des outils"
+    },
+    {
+     "id": "D",
+     "text": "Le schéma de la base"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le reste prend alors son sens."
+  },
+  {
+   "id": "c06-soutenance-et-portfolio-q2",
+   "question": "Que faire d’une clé secrète trouvée dans l’historique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La cacher dans une image"
+    },
+    {
+     "id": "B",
+     "text": "La changer, puis nettoyer"
+    },
+    {
+     "id": "C",
+     "text": "Effacer le fichier"
+    },
+    {
+     "id": "D",
+     "text": "Rien, si elle est ancienne"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Elle a peut-être déjà été copiée."
+  },
+  {
+   "id": "c06-soutenance-et-portfolio-q3",
+   "question": "Pourquoi écrire les limites connues ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour allonger le texte"
+    },
+    {
+     "id": "B",
+     "text": "Pour montrer que vous les maîtrisez"
+    },
+    {
+     "id": "C",
+     "text": "Pour que personne ne pose de question"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter les tests"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le lecteur vous fait davantage confiance."
+  },
+  {
+   "id": "c06-soutenance-et-portfolio-q4",
+   "question": "Que manque-t-il à « nous avons choisi PostgreSQL car c’est le meilleur » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une citation"
+    },
+    {
+     "id": "B",
+     "text": "La version"
+    },
+    {
+     "id": "C",
+     "text": "Une liste de tous ses avantages"
+    },
+    {
+     "id": "D",
+     "text": "Le contexte et le prix payé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un choix n’est bon que dans une situation."
+  },
+  {
+   "id": "c06-soutenance-et-portfolio-q5",
+   "question": "Que répondre à une question dont on ignore la réponse ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Répondre à une question voisine que l’on connaît"
+    },
+    {
+     "id": "B",
+     "text": "Le dire, et expliquer comment on chercherait"
+    },
+    {
+     "id": "C",
+     "text": "Inventer avec assurance"
+    },
+    {
+     "id": "D",
+     "text": "Changer de sujet"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La méthode compte autant que le savoir."
+  },
+  {
+   "id": "c06-soutenance-et-portfolio-q6",
+   "question": "Pourquoi des données d’essai fixes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour gagner de la place"
+    },
+    {
+     "id": "B",
+     "text": "Pour cacher des défauts"
+    },
+    {
+     "id": "C",
+     "text": "Pour répéter la même démonstration sans surprise"
+    },
+    {
+     "id": "D",
+     "text": "Pour montrer au jury des chiffres plus favorables"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque répétition ressemble au jour J."
+  }
+ ]
+}

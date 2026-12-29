@@ -1,0 +1,8 @@
+POST /commandes  →  201
+  {"id":6,"total":"810.00"}
+GET /etat  →  200
+  {"commandes":6,"stock":10}
+POST /commandes  (babouches épuisées)  →  409
+  {"title":"Stock insuffisant : produit 4"}
+GET /etat  →  200
+  {"commandes":6,"stock":10}

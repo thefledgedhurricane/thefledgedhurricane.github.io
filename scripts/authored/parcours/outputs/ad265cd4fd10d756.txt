@@ -1,0 +1,10 @@
+GET /  →  200
+  Vase bleu : 90 MAD · Changer
+POST /  (formulaire)  →  200
+  Vase bleu : 75 MAD · Changer
+  [serveur] lecture de la base
+GET /  →  200
+  Vase bleu : 75 MAD · Changer
+  [serveur] lecture de la base
+GET /  →  200
+  Vase bleu : 75 MAD · Changer

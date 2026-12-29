@@ -1,0 +1,4 @@
+GET /produits?tri=prix&page=1  →  200
+  {"elements":[{"id":5,"nom":"Plateau gravé","prix":280.00},{"id":4,"nom":"Lampe en cuivre","prix":450.00}],"total":5,"pages":3}
+  [serveur] SQL select p1_0.id,p1_0.nom,p1_0.prix from produits p1_0 order by p1_0.prix,p1_0.id offset ? rows fetch first ? rows only
+  [serveur] SQL select count(p1_0.id) from produits p1_0

@@ -1,0 +1,6 @@
+GET /produits/4  →  200
+  {"id":4,"nom":"Vase bleu","prix":90}
+GET /produits/9  →  404
+  {"message":"Produit 9 introuvable","error":"Not Found","statusCode":404}
+GET /produits/abc  →  400
+  {"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}

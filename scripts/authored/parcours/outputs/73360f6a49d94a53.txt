@@ -1,0 +1,18 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer utilities {
+  .bg-argile {
+    background-color: var(--color-argile);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  @media (hover: hover) {
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+  }
+}
+:root, :host {
+  --spacing: 0.25rem;
+  --color-argile: #a5482a;
+}

@@ -1,0 +1,3 @@
+✓ Panier.test.tsx > le total suit la quantité
+✓ Panier.test.tsx > un stock épuisé est expliqué
+Tests  2 passed (2)

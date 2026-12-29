@@ -1,0 +1,4 @@
+PATCH /v1/produits/1  (Youssef, produit d’Amina)  →  204
+PATCH /v2/produits/1  (Youssef, produit d’Amina)  →  404
+  Not Found
+PATCH /v2/produits/3  (son produit)  →  204

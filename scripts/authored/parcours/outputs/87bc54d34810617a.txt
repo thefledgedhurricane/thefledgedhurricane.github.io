@@ -1,0 +1,4 @@
+✔ rend salam
+✘ faux
+  → [HTTP status code] expected: 404 but was: 200
+bilan : 1 réussis, 1 en échec

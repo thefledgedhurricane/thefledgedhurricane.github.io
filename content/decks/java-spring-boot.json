@@ -1,0 +1,131 @@
+{
+  "id": "java-spring-boot",
+  "title": "Java et Spring Boot",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "La programmation orientée objet : classes, interfaces, exceptions",
+    "HTTP et la conception d’une API REST",
+    "SQL : jointures, contraintes et transactions"
+  ],
+  "description": "Une API professionnelle en Java 25 avec Spring Boot 4 : records, injection de dépendances, routes et validation, JPA et transactions, Spring Security, tests, événements et cache, puis mise en production. Les exemples Java sont exécutés.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-java-moderne",
+      "deck": "/cours/java-spring-boot/c01-java-moderne.html",
+      "slides": 26,
+      "part": "Les bases",
+      "title": "Java moderne pour le back-end",
+      "summary": "Records, types scellés, flux, Optional et threads virtuels : le Java que l’on écrit aujourd’hui",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-demarrer-avec-spring-boot",
+      "deck": "/cours/java-spring-boot/c02-demarrer-avec-spring-boot.html",
+      "slides": 24,
+      "part": "Les bases",
+      "title": "Démarrer avec Spring Boot",
+      "summary": "Un premier serveur, l’injection de dépendances, la configuration et les profils",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-api-rest-et-validation",
+      "deck": "/cours/java-spring-boot/c03-api-rest-et-validation.html",
+      "slides": 26,
+      "part": "Construire l’API",
+      "title": "Une API REST propre",
+      "summary": "Routes, objets d’échange, validation et erreurs au format standard",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-jpa-et-spring-data",
+      "deck": "/cours/java-spring-boot/c04-jpa-et-spring-data.html",
+      "slides": 24,
+      "part": "Les données",
+      "title": "Parler à la base avec JPA",
+      "summary": "Entités, dépôts, requêtes et pagination, en gardant un œil sur le SQL produit",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-transactions-et-migrations",
+      "deck": "/cours/java-spring-boot/c05-transactions-et-migrations.html",
+      "slides": 28,
+      "part": "Les données",
+      "title": "Transactions, N+1 et migrations",
+      "summary": "Tout ou rien, sans requêtes cachées, avec un schéma versionné",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-spring-security",
+      "deck": "/cours/java-spring-boot/c06-spring-security.html",
+      "slides": 22,
+      "part": "Sécuriser et vérifier",
+      "title": "Sécuriser avec Spring Security",
+      "summary": "Filtres, mots de passe, jetons JWT et droits par rôle et par propriétaire",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-tester-une-application-spring",
+      "deck": "/cours/java-spring-boot/c07-tester-une-application-spring.html",
+      "slides": 26,
+      "part": "Sécuriser et vérifier",
+      "title": "Tester une application Spring",
+      "summary": "Tests unitaires, tests de tranche, vraie base avec Testcontainers",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-architecture-cache-evenements",
+      "deck": "/cours/java-spring-boot/c08-architecture-cache-evenements.html",
+      "slides": 22,
+      "part": "Passer à l’échelle",
+      "title": "Architecture, cache et événements",
+      "summary": "Ranger par domaine, découpler avec des événements, aller plus vite sans mentir",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 9,
+      "slug": "c09-mettre-en-production",
+      "deck": "/cours/java-spring-boot/c09-mettre-en-production.html",
+      "slides": 22,
+      "part": "Passer à l’échelle",
+      "title": "Mettre en production",
+      "summary": "Santé, mesures, journaux, image Docker et arrêt propre",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

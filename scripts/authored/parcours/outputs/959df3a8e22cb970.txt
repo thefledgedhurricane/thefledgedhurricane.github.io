@@ -1,0 +1,2 @@
+affiché après « faux »  : 1
+affiché après « juste » : 3

@@ -1,0 +1,8 @@
+{
+  id: 5,
+  nom: 'Tapis berbère',
+  prix: '2160.00',
+  stock: 2,
+  artisan: 'Khadija'
+}
+Réduction limitée à 50 %

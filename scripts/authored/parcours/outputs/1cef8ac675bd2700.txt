@@ -1,0 +1,9 @@
+GET /fiches/4  →  200
+  Vase bleu
+  [serveur] lecture en base
+GET /fiches/4  →  200
+  Vase bleu
+PUT /fiches/4?nom=Vase%20vert  →  200
+GET /fiches/4  →  200
+  Vase vert
+  [serveur] lecture en base

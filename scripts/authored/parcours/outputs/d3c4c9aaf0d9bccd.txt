@@ -1,0 +1,3 @@
+moyenne : 185 ms
+p50 : 50 | p95 : 50 | p99 : 2000
+pages touchées : 56 %

@@ -1,0 +1,3 @@
+{ champs: { prix: 'Le prix doit être positif' } }
+{ general: 'Cet email est déjà utilisé', champs: {} }
+{ general: 'Un problème est survenu, réessayez.', champs: {} }

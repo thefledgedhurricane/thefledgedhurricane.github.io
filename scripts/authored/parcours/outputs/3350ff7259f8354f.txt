@@ -1,0 +1,5 @@
+2 instances                 58
+base, 50 Go                 28
+trafic, 800 Go              72
+passerelle réseau oubliée   33
+total                       191

@@ -1,0 +1,4 @@
+✓ stock.test.tsx > affiche le stock
+✓ stock.test.tsx > propose de réessayer après une panne
+✓ stock.test.tsx > dit quand il n’y en a plus
+Tests  3 passed (3)

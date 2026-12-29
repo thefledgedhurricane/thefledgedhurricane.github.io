@@ -1,0 +1,6 @@
+GET /produits?tri=-prix&limite=2  →  200
+  {"donnees":[{"id":5,"nom":"Tapis berbère","prix":2400},{"id":3,"nom":"Sac en cuir","prix":450}],"page":1,"limite":2,"total":8}
+GET /produits?q=tis  →  200
+  {"donnees":[{"id":6,"nom":"Coussin tissé","prix":220}],"page":1,"limite":20,"total":1}
+GET /produits?tri=prix;DROP TABLE produits&limite=1  →  200
+  {"donnees":[{"id":1,"nom":"Tajine émaillé","prix":180}],"page":1,"limite":1,"total":8}

@@ -1,0 +1,5 @@
+± REMPLACER base (le nom ne se modifie pas)
+~ modifier photos
++ créer    file
+- détruire essai
+aucun changement

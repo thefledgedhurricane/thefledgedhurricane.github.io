@@ -1,0 +1,3 @@
+SIGTERM reçu : plus de nouvelle connexion
+requêtes finies, on ferme la base
+client : commande enregistrée

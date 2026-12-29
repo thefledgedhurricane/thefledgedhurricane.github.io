@@ -1,0 +1,9 @@
+CREATE
+GRANT
+SET
+count
+-----
+    8
+(1 ligne)
+ERREUR : permission denied for table produits
+ERREUR : permission denied for table clients

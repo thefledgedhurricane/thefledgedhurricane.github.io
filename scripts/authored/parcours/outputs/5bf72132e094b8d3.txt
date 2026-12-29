@@ -1,0 +1,2 @@
+4 → 8 clients  : le débit double presque : true
+8 → 64 clients : le débit ne bouge plus  : false | l'attente est multipliée par plus de 4 : true

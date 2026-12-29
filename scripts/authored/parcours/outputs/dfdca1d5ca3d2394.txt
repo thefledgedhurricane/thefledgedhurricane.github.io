@@ -1,0 +1,9 @@
+BEGIN
+ALTER
+ALTER
+COMMIT
+id | statut
+---+-----------
+ 4 | remboursée
+(1 ligne)
+ERREUR : new row for relation "commandes" violates check constraint "commandes_statut_check"

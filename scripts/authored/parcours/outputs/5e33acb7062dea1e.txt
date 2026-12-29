@@ -1,0 +1,2 @@
+SQL select nom from produits order by produits.nom limit $1 [2]
+SQL select nom from produits where (produits.nom ilike $1 and produits.prix <= $2) order by produits.nom limit $3 ["%vase%","200",2]

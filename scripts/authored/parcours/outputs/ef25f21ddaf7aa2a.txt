@@ -1,0 +1,12 @@
+id | nom            |    prix
+---+----------------+--------
+ 5 | Tapis berbère  | 2400.00
+ 3 | Sac en cuir    |  450.00
+ 8 | Théière gravée |  320.00
+(3 lignes)
+id | nom            |   prix
+---+----------------+-------
+ 6 | Coussin tissé  | 220.00
+ 1 | Tajine émaillé | 180.00
+ 4 | Babouches      | 150.00
+(3 lignes)

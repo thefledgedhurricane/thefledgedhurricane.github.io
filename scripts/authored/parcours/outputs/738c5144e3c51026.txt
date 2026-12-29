@@ -1,0 +1,9 @@
+nom             | chiffre | part
+----------------+---------+-----
+Tapis berbère   | 2400.00 | 55.7
+Tajine émaillé  |  520.00 | 12.1
+Sac en cuir     |  450.00 | 10.4
+Coussin tissé   |  440.00 | 10.2
+Boîte en thuya  |  260.00 |  6.0
+Bol bleu de Fès |  240.00 |  5.6
+(6 lignes)

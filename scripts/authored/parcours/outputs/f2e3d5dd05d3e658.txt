@@ -1,0 +1,4 @@
+ERREUR : duplicate key value violates unique constraint "categories_nom_key"
+INSERT : 1 ligne
+ERREUR : new row for relation "produits" violates check constraint "produits_stock_check"
+DELETE : 1 ligne

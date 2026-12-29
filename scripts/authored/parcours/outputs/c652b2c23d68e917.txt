@@ -1,0 +1,4 @@
+https://amina.example    https://amina.example/
+javascript:voler()       null
+data:text/html,x         null
+amina.example            null

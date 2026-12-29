@@ -1,0 +1,7 @@
+GET /produits/9  →  404
+  {"title":"Produit introuvable","status":404}
+[journal] Cannot read properties of undefined (reading 'nom')
+GET /produits/1  →  500
+  {"title":"Erreur interne","status":500}
+POST /produits  (JSON coupé)  →  400
+  {"title":"JSON illisible","status":400}

@@ -1,0 +1,2 @@
+téléphone 390 px, écran ×2, pleine largeur → 800
+ordinateur 1440 px, un tiers → 800

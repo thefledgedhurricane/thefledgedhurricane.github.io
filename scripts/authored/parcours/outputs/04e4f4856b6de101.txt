@@ -1,0 +1,2 @@
+[{"nom":"Driss","ville":"Safi","produits":[{"nom":"Vase bleu","prix":90},{"nom":"Bol zellige","prix":35}]}]
+[{"nom":"Lampe en cuivre","artisan":{"ville":"Marrakech"}},{"nom":"Plateau gravé","artisan":{"ville":"Marrakech"}}]

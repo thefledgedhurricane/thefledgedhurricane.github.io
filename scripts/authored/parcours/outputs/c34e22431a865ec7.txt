@@ -1,0 +1,6 @@
+      nom       | proche 
+----------------+--------
+ Tajine émaillé |   0.33
+ Boîte en thuya |   0.08
+ Coussin tissé  |   0.08
+(3 rows)

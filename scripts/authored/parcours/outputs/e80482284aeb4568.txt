@@ -1,0 +1,9 @@
+id | nom                | stock
+---+--------------------+------
+ 9 | Lanterne en cuivre |     4
+(1 ligne)
+nom                |   prix
+-------------------+-------
+Lanterne en cuivre | 370.00
+(1 ligne)
+DELETE : 1 ligne

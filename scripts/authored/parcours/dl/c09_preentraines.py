@@ -117,12 +117,21 @@ S.section("Projet final du parcours",
 S.vote("Quelle méthode ?", "Une banque veut un assistant qui répond sur ses tarifs, modifiés chaque mois. Que proposer ?", ["Réentraîner un modèle chaque mois", "Un RAG sur les documents de tarifs, avec citations", "Un GAN", "Augmenter la température"], "B", "Les connaissances changent souvent et doivent être vérifiables : on met à jour les documents, pas les poids.")
 S.exercise(1, "Économie de LoRA", "<p>Une matrice 1024 × 1024 est adaptée avec r = 16. Combien de poids à apprendre, et quelle part du total ?</p>", corr(["2 × 1024 × 16 = 32 768", "1024² = 1 048 576", "32 768 / 1 048 576 = 1/32"], "32 768 poids, soit environ 3,1 %"), 4)
 S.exercise(2, "Trouver la panne", "<p>Un RAG donne des réponses fausses. Sur 100 questions, le bon passage est trouvé 55 fois. Quand il est trouvé, la réponse est juste 50 fois sur 55. Que corriger d’abord ?</p>", corr(["Recherche : 55 % de rappel.", "Génération : 50 / 55 ≈ 91 % de réponses justes quand le passage est là.", "Même une génération parfaite resterait limitée par les 55 passages trouvés."], "la recherche : découpage, plongements, recherche par mots-clés en complément"), 6)
+S.exercise(3, "Mesurer une recherche", "<p>Pour cinq questions, voici le rang du bon passage dans les résultats (0 : non trouvé). Calculez le rappel à 1, à 3, puis le MRR, la moyenne des 1 / rang.</p>", demo('''
+rangs = {"A": [1, 3, 0, 2, 1], "B": [2, 2, 3, 2, 2]}
+
+for moteur, r in rangs.items():
+    rappel = lambda k: sum(0 < x <= k for x in r) / len(r)
+    mrr = sum(1 / x for x in r if x) / len(r)
+    print(f"moteur {moteur} : rappel@1 {rappel(1):.2f}   rappel@3 {rappel(3):.2f}   MRR {mrr:.2f}")
+''', "rappel.py", size="sm")
+    + co("key", "À retenir", "Quel moteur choisir ? Si l’on donne trois passages au modèle de langage, B : il ne rate rien. Si l’on montre un seul résultat, A. La mesure doit suivre l’usage. Et cinq questions ne suffisent pas pour décider : visez-en au moins cent."), 8)
 S.section("L’essentiel", ul(["Consigne d’abord, RAG pour les connaissances, LoRA pour le comportement.", "LoRA apprend une correction de rang faible, W reste gelée.", "On évalue séparément la recherche et la réponse.", "On teste aussi les cas où il faut refuser de répondre."]), tag="Résumé")
 
 QUIZ = [
     ("Quelle méthode essayer en premier ?", ["Le fine-tuning complet", "Une consigne claire avec des exemples", "Un nouveau modèle entraîné de zéro", "La quantification"], 1, "Elle est immédiate, peu coûteuse et sert de référence pour la suite."),
-    ("Que fait LoRA ?", ["Il supprime des couches", "Il gèle W et apprend une correction de rang faible", "Il cherche des documents", "Il augmente le vocabulaire"], 1, "La correction BA contient très peu de paramètres."),
-    ("Pourquoi initialiser B à zéro dans LoRA ?", ["Pour économiser la mémoire", "Pour que le modèle adapté soit identique à l’original au départ", "Pour bloquer le gradient", "Pour accélérer la prédiction"], 1, "BA = 0 au début. A étant non nulle, B reçoit bien un gradient."),
-    ("Un RAG répond avec assurance alors qu’aucun passage n’est pertinent. Que manque-t-il ?", ["Une température plus élevée", "Un score minimum et une consigne de refus", "Plus de couches", "Un discriminateur"], 1, "La recherche renvoie toujours quelque chose : il faut savoir l’écarter."),
+    ("Que fait LoRA ?", ["Il entraîne W entièrement, avec un taux très faible", "Il gèle W et apprend une correction de rang faible", "Il cherche des documents", "Il augmente le vocabulaire"], 1, "La correction BA contient très peu de paramètres."),
+    ("Pourquoi initialiser B à zéro dans LoRA ?", ["Pour que A et B restent nuls tant que le modèle ne se trompe pas", "Pour que le modèle adapté soit identique à l’original au départ", "Pour bloquer le gradient", "Pour accélérer la prédiction"], 1, "BA = 0 au début. A étant non nulle, B reçoit bien un gradient."),
+    ("Un RAG répond avec assurance alors qu’aucun passage n’est pertinent. Que manque-t-il ?", ["Une température plus élevée", "Un score minimum et une consigne de refus", "Un découpage en passages plus longs", "Un discriminateur"], 1, "La recherche renvoie toujours quelque chose : il faut savoir l’écarter."),
     ("Comment savoir si un changement de consigne améliore le système ?", ["En essayant une question", "En rejouant un même jeu de cas d’évaluation", "En regardant la longueur des réponses", "En demandant au modèle s’il va mieux"], 1, "Seule une comparaison sur les mêmes cas est fiable."),
 ]

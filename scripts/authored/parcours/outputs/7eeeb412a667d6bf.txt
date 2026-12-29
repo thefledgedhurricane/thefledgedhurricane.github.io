@@ -1,0 +1,8 @@
+nom     | produits | piege
+--------+----------+------
+Amina   |        3 |     3
+Youssef |        2 |     2
+Khadija |        2 |     2
+Brahim  |        1 |     1
+Salma   |        0 |     1
+(5 lignes)

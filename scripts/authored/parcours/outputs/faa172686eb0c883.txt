@@ -1,0 +1,2 @@
+fonction en Virginie : 580 ms
+fonction à Paris     : 41 ms

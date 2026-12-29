@@ -1,0 +1,5 @@
+✔ additionne les lignes
+✖ des prix à virgule
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1

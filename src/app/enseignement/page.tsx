@@ -3,10 +3,10 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { courses, levelLabel } from '@/lib/courses';
-import { parcours, stepCount } from '@/lib/parcours';
+import { parcours, stepCount, totalHours } from '@/lib/parcours';
 import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 
-export const metadata = share('cours', 'Cours en ligne', 'Un grand parcours en IA, neuf cours complets et six parcours guidés avec quiz, en accès libre.');
+export const metadata = share('cours', 'Cours en ligne', 'Quatre grands parcours, en IA et en développement web, vingt et un cours complets et six parcours guidés avec quiz, en accès libre.');
 
 export default function TeachingPage() {
   return (
@@ -47,7 +47,7 @@ export default function TeachingPage() {
                     {p.level}
                     <br className="hidden lg:block" />
                     <span className="lg:hidden">, </span>
-                    {p.stages.length} étapes, {stepCount(p)} chapitres et leçons
+                    {p.stages.length} étapes, {stepCount(p)} chapitres et leçons, {totalHours(p)} h
                   </span>
                 </Link>
               </li>

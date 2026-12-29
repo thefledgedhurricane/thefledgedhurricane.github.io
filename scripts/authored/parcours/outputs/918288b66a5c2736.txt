@@ -1,0 +1,2 @@
+GET /  →  200
+  Vase bleu · 90 MAD · Avis en cours… · 32 avis, 4,7 sur 5

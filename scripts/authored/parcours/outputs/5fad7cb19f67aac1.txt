@@ -1,0 +1,5 @@
+GET /produits  (depuis souqly.ma)  →  200
+  access-control-allow-origin: https://souqly.ma
+  []
+GET /produits  (depuis un autre site)  →  200
+  []

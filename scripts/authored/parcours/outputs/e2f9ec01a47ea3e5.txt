@@ -1,0 +1,7 @@
+GET /api/produits  →  200
+  catalogue
+GET /api/moi  →  401
+GET /api/moi  (Sara)  →  200
+  sara
+GET /api/admin/clients  (Sara)  →  403
+GET /api/moi  (jeton modifié)  →  401

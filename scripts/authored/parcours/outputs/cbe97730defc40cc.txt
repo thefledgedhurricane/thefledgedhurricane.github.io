@@ -1,0 +1,2 @@
+{"niveau":"info","message":"paiement demandé","requete":"r-81f2","client":7,"commande":12,"total":90,"jeton":"[masqué]"}
+{"niveau":"error","message":"paiement refusé","requete":"r-81f2","client":7,"commande":12,"code":"solde"}

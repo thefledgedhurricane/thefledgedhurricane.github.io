@@ -1,0 +1,2 @@
+riad   appels 4 | erreurs 5xx 0 | refus 429 1 | médiane 45 ms
+hotel  appels 3 | erreurs 5xx 1 | refus 429 0 | médiane 70 ms

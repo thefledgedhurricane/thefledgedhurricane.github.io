@@ -1,0 +1,17 @@
+ id | total_centimes 
+----+----------------
+  1 |         138000
+(1 row)
+
+ id | total_centimes 
+----+----------------
+  1 |         138000
+(1 row)
+
+ stocks  | commandes | emails 
+---------+-----------+--------
+ [0, 10] |         1 |      1
+(1 row)
+
+ERROR:  stock épuisé : produit 1
+CONTEXT:  PL/pgSQL function passer_commande(uuid,uuid,jsonb) line 11 at RAISE

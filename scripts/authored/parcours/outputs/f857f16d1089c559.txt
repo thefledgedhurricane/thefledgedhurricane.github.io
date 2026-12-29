@@ -1,0 +1,6 @@
+GET /salam  →  200
+  {"message":"Salam le monde"}
+GET /salam?nom=Amina  →  200
+  {"message":"Salam Amina"}
+GET /oups  →  404
+  {"timestamp":"2026-12-29T19:08:45.242Z","status":404,"error":"Not Found","path":"/oups"}

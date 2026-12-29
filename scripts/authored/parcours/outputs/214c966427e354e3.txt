@@ -1,0 +1,2 @@
+ignoré : https://banque.example.pirate.example
+vérifier la référence cmd-12 auprès du serveur

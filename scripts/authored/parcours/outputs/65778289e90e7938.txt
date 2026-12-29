@@ -1,0 +1,11 @@
+nom             | stock
+----------------+------
+Tajine émaillé  |    12
+Bol bleu de Fès |    40
+Théière gravée  |     7
+(3 lignes)
+nom             | stock
+----------------+------
+Tajine émaillé  |    12
+Bol bleu de Fès |    40
+(2 lignes)

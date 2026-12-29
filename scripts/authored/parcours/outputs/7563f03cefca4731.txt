@@ -1,0 +1,5 @@
+op-1 → réseau | en attente : 2
+op-1 → réponse perdue | en attente : 2
+op-1 déjà reçue
+op-2 créée
+fiches sur le serveur : 2

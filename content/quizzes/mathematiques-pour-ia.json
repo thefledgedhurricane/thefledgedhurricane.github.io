@@ -86,7 +86,7 @@
     },
     {
      "id": "C",
-     "text": "Pour réduire le nombre de variables"
+     "text": "Pour que toutes les variables aient le même lien avec la cible"
     },
     {
      "id": "D",
@@ -262,7 +262,7 @@
     },
     {
      "id": "D",
-     "text": "v est tourné de 4 degrés"
+     "text": "v est quatre fois plus long que les autres vecteurs"
     }
    ],
    "correctOptionId": "A",
@@ -310,7 +310,7 @@
     },
     {
      "id": "D",
-     "text": "L’erreur de reconstruction"
+     "text": "La variance de la variable la plus dispersée"
     }
    ],
    "correctOptionId": "A",
@@ -330,7 +330,7 @@
     },
     {
      "id": "C",
-     "text": "Pour accélérer le calcul"
+     "text": "Pour que les axes trouvés ne soient plus perpendiculaires entre eux"
     },
     {
      "id": "D",
@@ -794,7 +794,7 @@
     },
     {
      "id": "C",
-     "text": "Pour déplacer le maximum"
+     "text": "Pour que le maximum soit atteint plus près de la moyenne"
     },
     {
      "id": "D",
@@ -814,7 +814,7 @@
     },
     {
      "id": "B",
-     "text": "Une cible binaire"
+     "text": "Un bruit uniforme entre 0 et 1"
     },
     {
      "id": "C",
@@ -838,7 +838,7 @@
     },
     {
      "id": "B",
-     "text": "Par convention, sans effet"
+     "text": "Pour ne pas compter la valeur la plus éloignée de la moyenne"
     },
     {
      "id": "C",
@@ -932,7 +932,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Elle est symétrique"
+     "text": "Elle donne la même valeur dans les deux sens"
     },
     {
      "id": "B",
@@ -956,7 +956,7 @@
    "options": [
     {
      "id": "A",
-     "text": "Il se trompe 50 % du temps"
+     "text": "Il trouve le bon token une fois sur 50 au plus"
     },
     {
      "id": "B",

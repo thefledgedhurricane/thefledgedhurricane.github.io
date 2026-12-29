@@ -1,0 +1,1024 @@
+{
+ "c01-typescript-essentiel": [
+  {
+   "id": "c01-typescript-essentiel-q1",
+   "question": "Que devient un type TypeScript dans le navigateur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est vérifié à chaque appel"
+    },
+    {
+     "id": "B",
+     "text": "Il est envoyé en JSON"
+    },
+    {
+     "id": "C",
+     "text": "Il disparaît"
+    },
+    {
+     "id": "D",
+     "text": "Il devient une classe"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Seul du JavaScript est exécuté. Les types servent avant l’exécution."
+  },
+  {
+   "id": "c01-typescript-essentiel-q2",
+   "question": "Que rend 0 ?? 10 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "undefined"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur"
+    },
+    {
+     "id": "D",
+     "text": "10"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "?? ne remplace que null et undefined. Avec ||, on aurait obtenu 10."
+  },
+  {
+   "id": "c01-typescript-essentiel-q3",
+   "question": "Quel type pour une donnée dont on ne connaît pas encore la forme ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "object[]"
+    },
+    {
+     "id": "B",
+     "text": "never"
+    },
+    {
+     "id": "C",
+     "text": "any"
+    },
+    {
+     "id": "D",
+     "text": "unknown"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "unknown oblige à vérifier avant d’utiliser ; any désactive le contrôle."
+  },
+  {
+   "id": "c01-typescript-essentiel-q4",
+   "question": "Que signifie prix?: number ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "prix est toujours 0"
+    },
+    {
+     "id": "B",
+     "text": "prix est en lecture seule"
+    },
+    {
+     "id": "C",
+     "text": "prix peut être absent"
+    },
+    {
+     "id": "D",
+     "text": "prix est un nombre ou une erreur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "À la lecture, son type est number | undefined."
+  },
+  {
+   "id": "c01-typescript-essentiel-q5",
+   "question": "Que produit Omit<Produit, \"id\"> ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toutes les propriétés facultatives"
+    },
+    {
+     "id": "B",
+     "text": "Un produit sans la propriété id"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur"
+    },
+    {
+     "id": "D",
+     "text": "Seulement id"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Omit retire des propriétés, Pick en garde, Partial les rend facultatives."
+  },
+  {
+   "id": "c01-typescript-essentiel-q6",
+   "question": "Dans un long message d’erreur, que lire d’abord ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le fichier, la ligne, puis la dernière phrase"
+    },
+    {
+     "id": "B",
+     "text": "Le code TS"
+    },
+    {
+     "id": "C",
+     "text": "Rien, il faut écrire as any"
+    },
+    {
+     "id": "D",
+     "text": "La première ligne, qui contient toujours la cause"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La dernière phrase décrit la différence la plus précise entre ce qui est donné et ce qui est attendu."
+  }
+ ],
+ "c02-modeliser-avec-les-types": [
+  {
+   "id": "c02-modeliser-avec-les-types-q1",
+   "question": "Qu’est-ce qui caractérise une union discriminée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une classe mère"
+    },
+    {
+     "id": "B",
+     "text": "Un champ commun à valeur différente dans chaque cas"
+    },
+    {
+     "id": "C",
+     "text": "Un tableau de types"
+    },
+    {
+     "id": "D",
+     "text": "Des champs tous facultatifs, remplis selon le cas"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Tester ce champ suffit à connaître les autres."
+  },
+  {
+   "id": "c02-modeliser-avec-les-types-q2",
+   "question": "À quoi sert const oubli: never = x dans un default ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À provoquer une erreur de compilation si un cas n’est pas traité"
+    },
+    {
+     "id": "B",
+     "text": "À arrêter le programme si une valeur inconnue arrive du serveur"
+    },
+    {
+     "id": "C",
+     "text": "À convertir x"
+    },
+    {
+     "id": "D",
+     "text": "À vider x"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "S’il reste un cas possible, x n’est pas de type never et le compilateur le signale."
+  },
+  {
+   "id": "c02-modeliser-avec-les-types-q3",
+   "question": "Que fait donnees as Produit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il vérifie la forme"
+    },
+    {
+     "id": "B",
+     "text": "Il demande au compilateur de croire que c’est un Produit"
+    },
+    {
+     "id": "C",
+     "text": "Il crée une copie"
+    },
+    {
+     "id": "D",
+     "text": "Il convertit chaque valeur vers le type annoncé"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Aucune vérification n’a lieu à l’exécution."
+  },
+  {
+   "id": "c02-modeliser-avec-les-types-q4",
+   "question": "Que donne z.infer<typeof Schema> ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La liste des erreurs trouvées dans la donnée"
+    },
+    {
+     "id": "B",
+     "text": "Une valeur par défaut"
+    },
+    {
+     "id": "C",
+     "text": "Un formulaire"
+    },
+    {
+     "id": "D",
+     "text": "Le type TypeScript qui correspond au schéma"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le type et la vérification viennent de la même source."
+  },
+  {
+   "id": "c02-modeliser-avec-les-types-q5",
+   "question": "Quand un générique est-il utile ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toujours"
+    },
+    {
+     "id": "B",
+     "text": "Quand on ne connaît pas encore le type exact"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter les types"
+    },
+    {
+     "id": "D",
+     "text": "Quand un même type relie l’entrée et la sortie"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il garde l’information que any ferait perdre."
+  },
+  {
+   "id": "c02-modeliser-avec-les-types-q6",
+   "question": "Quel est le type de e dans catch (e) en mode strict ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Error"
+    },
+    {
+     "id": "B",
+     "text": "unknown"
+    },
+    {
+     "id": "C",
+     "text": "any"
+    },
+    {
+     "id": "D",
+     "text": "string"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On peut lancer n’importe quelle valeur : il faut affiner avant de lire message."
+  }
+ ],
+ "c03-composants-et-etat": [
+  {
+   "id": "c03-composants-et-etat-q1",
+   "question": "Quel type accepte du texte, des éléments ou une liste dans children ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "HTMLElement"
+    },
+    {
+     "id": "B",
+     "text": "any[]"
+    },
+    {
+     "id": "C",
+     "text": "ReactNode"
+    },
+    {
+     "id": "D",
+     "text": "string"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "ReactNode couvre tout ce que React sait afficher."
+  },
+  {
+   "id": "c03-composants-et-etat-q2",
+   "question": "n vaut 0. Un clic exécute setN(n + 1) trois fois. Que vaut n ensuite ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "Cela dépend"
+    },
+    {
+     "id": "C",
+     "text": "1"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les trois appels utilisent la même photo de n, donc 0 + 1."
+  },
+  {
+   "id": "c03-composants-et-etat-q3",
+   "question": "Pourquoi lignes.push(x); setLignes(lignes) n’affiche-t-il rien ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il manque une key sur chaque ligne"
+    },
+    {
+     "id": "B",
+     "text": "Il faut un useEffect"
+    },
+    {
+     "id": "C",
+     "text": "La référence du tableau n’a pas changé"
+    },
+    {
+     "id": "D",
+     "text": "push est asynchrone"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "React compare les références ; il faut créer un nouveau tableau."
+  },
+  {
+   "id": "c03-composants-et-etat-q4",
+   "question": "Quand préférer useReducer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toujours"
+    },
+    {
+     "id": "B",
+     "text": "Quand l’état doit être partagé entre plusieurs pages"
+    },
+    {
+     "id": "C",
+     "text": "Pour une case à cocher"
+    },
+    {
+     "id": "D",
+     "text": "Quand plusieurs changements liés suivent des règles communes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les règles sont réunies dans une fonction pure, facile à tester."
+  },
+  {
+   "id": "c03-composants-et-etat-q5",
+   "question": "Où ranger une liste filtrée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans une constante calculée pendant le rendu"
+    },
+    {
+     "id": "B",
+     "text": "Dans un état, mis à jour par useEffect"
+    },
+    {
+     "id": "C",
+     "text": "Dans une ref"
+    },
+    {
+     "id": "D",
+     "text": "Dans localStorage"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle se déduit de la liste et du filtre."
+  },
+  {
+   "id": "c03-composants-et-etat-q6",
+   "question": "Que signifie variante?: \"principal\" | \"discret\" ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "variante est obligatoire"
+    },
+    {
+     "id": "B",
+     "text": "variante est facultative et limitée à deux valeurs"
+    },
+    {
+     "id": "C",
+     "text": "variante est obligatoire et vaut « principal » au départ"
+    },
+    {
+     "id": "D",
+     "text": "variante est un booléen"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une autre valeur est refusée par le compilateur, et l’éditeur propose les deux."
+  }
+ ],
+ "c04-effets-et-hooks": [
+  {
+   "id": "c04-effets-et-hooks-q1",
+   "question": "À quoi sert la fonction rendue par useEffect ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À nettoyer : minuterie, abonnement, requête"
+    },
+    {
+     "id": "B",
+     "text": "À relancer l’effet au prochain rendu"
+    },
+    {
+     "id": "C",
+     "text": "À changer l’état"
+    },
+    {
+     "id": "D",
+     "text": "À afficher une erreur"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle est appelée avant le prochain effet et à la disparition du composant."
+  },
+  {
+   "id": "c04-effets-et-hooks-q2",
+   "question": "Deux recherches partent, la plus ancienne répond en dernier. Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Utiliser une ref pour la liste"
+    },
+    {
+     "id": "B",
+     "text": "Rien"
+    },
+    {
+     "id": "C",
+     "text": "Garder toujours la dernière réponse arrivée"
+    },
+    {
+     "id": "D",
+     "text": "Ignorer la réponse périmée dans le nettoyage"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le nettoyage de l’ancien effet marque sa réponse comme inutile, ou annule la requête."
+  },
+  {
+   "id": "c04-effets-et-hooks-q3",
+   "question": "Que se passe-t-il quand on change ref.current ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur"
+    },
+    {
+     "id": "B",
+     "text": "L’effet se relance"
+    },
+    {
+     "id": "C",
+     "text": "La page est redessinée"
+    },
+    {
+     "id": "D",
+     "text": "Rien n’est redessiné"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une ref garde une valeur sans provoquer de rendu."
+  },
+  {
+   "id": "c04-effets-et-hooks-q4",
+   "question": "Deux composants appellent useStockage. Partagent-ils le même état React ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui"
+    },
+    {
+     "id": "B",
+     "text": "Non, chaque appel a son propre état"
+    },
+    {
+     "id": "C",
+     "text": "Seulement avec StrictMode"
+    },
+    {
+     "id": "D",
+     "text": "Oui, s’ils utilisent la même clé"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un hook partage du code. Pour partager une valeur, il faut un parent commun ou un contexte."
+  },
+  {
+   "id": "c04-effets-et-hooks-q5",
+   "question": "Quelle valeur convient mal à un contexte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La position de la souris"
+    },
+    {
+     "id": "B",
+     "text": "Le client connecté"
+    },
+    {
+     "id": "C",
+     "text": "La langue"
+    },
+    {
+     "id": "D",
+     "text": "Le thème"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle change sans cesse et redessinerait tous les lecteurs du contexte."
+  },
+  {
+   "id": "c04-effets-et-hooks-q6",
+   "question": "Où écrire l’envoi d’une commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans useMemo"
+    },
+    {
+     "id": "B",
+     "text": "Dans le gestionnaire de l’événement"
+    },
+    {
+     "id": "C",
+     "text": "Dans le rendu"
+    },
+    {
+     "id": "D",
+     "text": "Dans un useEffect qui surveille le panier"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est la conséquence d’une action de l’utilisateur, pas d’un affichage."
+  }
+ ],
+ "c05-routage-et-donnees": [
+  {
+   "id": "c05-routage-et-donnees-q1",
+   "question": "Quel est le type de id dans useParams() ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "number ou undefined"
+    },
+    {
+     "id": "B",
+     "text": "string ou undefined"
+    },
+    {
+     "id": "C",
+     "text": "Produit"
+    },
+    {
+     "id": "D",
+     "text": "any"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’adresse est du texte ; il faut vérifier et convertir."
+  },
+  {
+   "id": "c05-routage-et-donnees-q2",
+   "question": "À quoi sert la queryKey ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À donner l’ordre des requêtes à lancer"
+    },
+    {
+     "id": "B",
+     "text": "À chiffrer la requête"
+    },
+    {
+     "id": "C",
+     "text": "À identifier la donnée dans le cache"
+    },
+    {
+     "id": "D",
+     "text": "À authentifier"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Deux composants avec la même clé partagent la même donnée et la même requête."
+  },
+  {
+   "id": "c05-routage-et-donnees-q3",
+   "question": "Après une commande réussie, comment afficher le nouveau stock ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Invalider la requête du produit"
+    },
+    {
+     "id": "B",
+     "text": "Recharger toute la page"
+    },
+    {
+     "id": "C",
+     "text": "Attendre 30 secondes"
+    },
+    {
+     "id": "D",
+     "text": "Retirer 1 à la main partout"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’invalidation recharge la donnée depuis le serveur, seule source de vérité."
+  },
+  {
+   "id": "c05-routage-et-donnees-q4",
+   "question": "fetch reçoit une réponse 500. Que se passe-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La promesse est rejetée avec le code 500"
+    },
+    {
+     "id": "B",
+     "text": "Le navigateur réessaie"
+    },
+    {
+     "id": "C",
+     "text": "La page est rechargée"
+    },
+    {
+     "id": "D",
+     "text": "La promesse réussit, avec r.ok à false"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "fetch ne rejette que les échecs du réseau : il faut tester r.ok."
+  },
+  {
+   "id": "c05-routage-et-donnees-q5",
+   "question": "Pourquoi utiliser Link plutôt que a pour une page du site ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour la couleur"
+    },
+    {
+     "id": "B",
+     "text": "Pour que le lien puisse s’ouvrir dans un nouvel onglet"
+    },
+    {
+     "id": "C",
+     "text": "Pour ne pas recharger l’application ni perdre son état"
+    },
+    {
+     "id": "D",
+     "text": "Parce que a est obsolète"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Link change l’adresse et l’écran sans recharger la page."
+  },
+  {
+   "id": "c05-routage-et-donnees-q6",
+   "question": "Une route protégée côté React suffit-elle à protéger des données ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Non, l’API doit vérifier les droits"
+    },
+    {
+     "id": "B",
+     "text": "Oui"
+    },
+    {
+     "id": "C",
+     "text": "Oui, si le contexte connaît le client"
+    },
+    {
+     "id": "D",
+     "text": "Seulement en HTTPS"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le visiteur peut appeler l’API directement."
+  }
+ ],
+ "c06-formulaires-et-connexion": [
+  {
+   "id": "c06-formulaires-et-connexion-q1",
+   "question": "Pourquoi un placeholder ne remplace-t-il pas un label ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il n’accepte pas le français"
+    },
+    {
+     "id": "B",
+     "text": "Il est interdit"
+    },
+    {
+     "id": "C",
+     "text": "Il est envoyé au serveur avec la valeur"
+    },
+    {
+     "id": "D",
+     "text": "Il disparaît à la saisie et est mal annoncé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le visiteur ne sait plus ce que le champ attend dès qu’il a commencé à écrire."
+  },
+  {
+   "id": "c06-formulaires-et-connexion-q2",
+   "question": "À quoi sert aria-describedby sur un champ en erreur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À vider le champ"
+    },
+    {
+     "id": "B",
+     "text": "À relier le message d’erreur au champ pour les lecteurs d’écran"
+    },
+    {
+     "id": "C",
+     "text": "À colorer le champ"
+    },
+    {
+     "id": "D",
+     "text": "À empêcher l’envoi du formulaire tant que l’erreur est présente"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le message est lu avec le champ, au lieu d’être perdu ailleurs dans la page."
+  },
+  {
+   "id": "c06-formulaires-et-connexion-q3",
+   "question": "La validation dans le navigateur suffit-elle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, si elle utilise un schéma Zod"
+    },
+    {
+     "id": "B",
+     "text": "Oui, en HTTPS"
+    },
+    {
+     "id": "C",
+     "text": "Oui"
+    },
+    {
+     "id": "D",
+     "text": "Non, le serveur doit aussi valider"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On peut appeler l’API sans passer par le formulaire."
+  },
+  {
+   "id": "c06-formulaires-et-connexion-q4",
+   "question": "Pourquoi appeler /moi au lieu de lire le cookie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le cookie HttpOnly est invisible pour JavaScript"
+    },
+    {
+     "id": "B",
+     "text": "C’est plus rapide"
+    },
+    {
+     "id": "C",
+     "text": "React l’exige"
+    },
+    {
+     "id": "D",
+     "text": "Le cookie expire avant l’affichage de la page"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est justement ce qui le protège d’un script injecté."
+  },
+  {
+   "id": "c06-formulaires-et-connexion-q5",
+   "question": "Que faire du cache de requêtes à la déconnexion ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’envoyer au serveur"
+    },
+    {
+     "id": "B",
+     "text": "Le copier dans localStorage"
+    },
+    {
+     "id": "C",
+     "text": "Le garder"
+    },
+    {
+     "id": "D",
+     "text": "Le vider"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sinon les données du client restent visibles pour la personne suivante."
+  },
+  {
+   "id": "c06-formulaires-et-connexion-q6",
+   "question": "Quel élément pour une action de suppression ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "<a href=\"#\">"
+    },
+    {
+     "id": "B",
+     "text": "<span role=\"img\">"
+    },
+    {
+     "id": "C",
+     "text": "<button type=\"button\">"
+    },
+    {
+     "id": "D",
+     "text": "<div onClick>"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un bouton reçoit le focus, réagit au clavier et est annoncé correctement."
+  }
+ ],
+ "c07-tester-optimiser-publier": [
+  {
+   "id": "c07-tester-optimiser-publier-q1",
+   "question": "Quelle requête préférer dans un test ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le premier enfant du conteneur"
+    },
+    {
+     "id": "B",
+     "text": "getElementsByTagName"
+    },
+    {
+     "id": "C",
+     "text": "querySelector(\"main > .panier button.btn\")"
+    },
+    {
+     "id": "D",
+     "text": "getByRole(\"button\", { name: \"Commander\" })"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle décrit ce que voit le visiteur et vérifie l’accessibilité au passage."
+  },
+  {
+   "id": "c07-tester-optimiser-publier-q2",
+   "question": "Un message apparaît après une réponse du serveur. Quelle requête utiliser ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "await findBy…"
+    },
+    {
+     "id": "B",
+     "text": "setTimeout"
+    },
+    {
+     "id": "C",
+     "text": "queryBy…"
+    },
+    {
+     "id": "D",
+     "text": "getBy…"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "findBy attend que l’élément apparaisse, sans délai fixe."
+  },
+  {
+   "id": "c07-tester-optimiser-publier-q3",
+   "question": "Quand ajouter memo ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sur chaque bouton"
+    },
+    {
+     "id": "B",
+     "text": "Dès qu’un composant reçoit plus de deux props"
+    },
+    {
+     "id": "C",
+     "text": "Après une mesure qui montre un rendu coûteux et répété"
+    },
+    {
+     "id": "D",
+     "text": "Jamais"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La mémorisation a un coût, et ne sert que si les props gardent la même référence."
+  },
+  {
+   "id": "c07-tester-optimiser-publier-q4",
+   "question": "Où va une variable VITE_CLE_SECRETE ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle reste sur le serveur"
+    },
+    {
+     "id": "B",
+     "text": "Dans un cookie"
+    },
+    {
+     "id": "C",
+     "text": "Nulle part"
+    },
+    {
+     "id": "D",
+     "text": "Dans le JavaScript public"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Tout visiteur peut la lire dans les fichiers du site."
+  },
+  {
+   "id": "c07-tester-optimiser-publier-q5",
+   "question": "Pourquoi garder assets/index-B7kq2x.js un an en cache ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le navigateur vérifie quand même à chaque visite"
+    },
+    {
+     "id": "B",
+     "text": "Il est petit"
+    },
+    {
+     "id": "C",
+     "text": "Il est secret"
+    },
+    {
+     "id": "D",
+     "text": "Le fichier ne change jamais de contenu : son nom change"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une nouvelle version a un nouveau nom, donné par index.html, qui n’est pas gardé."
+  },
+  {
+   "id": "c07-tester-optimiser-publier-q6",
+   "question": "Que mesure le LCP ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le moment où le contenu principal est affiché"
+    },
+    {
+     "id": "B",
+     "text": "Le poids de la page"
+    },
+    {
+     "id": "C",
+     "text": "La vitesse du serveur seule"
+    },
+    {
+     "id": "D",
+     "text": "Le moment où la page réagit au premier clic"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Largest Contentful Paint : l’affichage du plus grand élément visible."
+  }
+ ]
+}

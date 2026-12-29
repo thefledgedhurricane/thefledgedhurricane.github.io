@@ -1,0 +1,4 @@
+GET /fiche/2  →  200
+  Vase, 90 MAD
+GET /fiche/9  →  200
+  Produit introuvable

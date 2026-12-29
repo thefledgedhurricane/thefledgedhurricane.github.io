@@ -1,0 +1,4 @@
+✔ quantité illisible : 400
+✔ stock insuffisant : 409
+✔ vente réussie : 200 et le stock restant
+bilan : 3 réussis, 0 en échec

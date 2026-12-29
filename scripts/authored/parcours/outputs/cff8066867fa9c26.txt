@@ -1,0 +1,2 @@
+POST /api/fiche  →  200
+  {"proposition":{"titre":"Vase bleu de Safi, tourné à la main","description":"Un vase en terre cuite émaillée, haut de 24 cm.","motsCles":["vase","Safi","céramique"],"aVerifier":["Est-il étanche ?"]},"jetons":90}

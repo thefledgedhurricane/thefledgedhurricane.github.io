@@ -1,0 +1,11 @@
+nom             | stock | etat
+----------------+-------+---------------
+Babouches       |     0 | épuisé
+Tapis berbère   |     2 | bientôt épuisé
+Sac en cuir     |     5 | bientôt épuisé
+Théière gravée  |     7 | disponible
+Coussin tissé   |     9 | disponible
+Tajine émaillé  |    12 | disponible
+Boîte en thuya  |    15 | disponible
+Bol bleu de Fès |    40 | disponible
+(8 lignes)

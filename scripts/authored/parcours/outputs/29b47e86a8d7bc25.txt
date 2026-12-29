@@ -1,0 +1,2 @@
+statut.ts ligne 3, TS2741 : Property 'annulée' is missing in type '{ "en attente": string; payée: string; livrée: string; }' but required in type 'Record<Statut, string>'.
+statut.ts ligne 10, TS2367 : This comparison appears to be unintentional because the types '"annulée" | "livrée" | "payée"' and '"payee"' have no overlap.

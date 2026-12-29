@@ -1,0 +1,3 @@
+CREATE
+INSERT : 1 ligne
+ERREUR : duplicate key value violates unique constraint "avis_pkey"

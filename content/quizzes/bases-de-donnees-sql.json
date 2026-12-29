@@ -1,0 +1,1024 @@
+{
+ "c01-modele-relationnel": [
+  {
+   "id": "c01-modele-relationnel-q1",
+   "question": "Quel type convient à un prix ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "numeric(10,2)"
+    },
+    {
+     "id": "B",
+     "text": "text"
+    },
+    {
+     "id": "C",
+     "text": "integer, en arrondissant"
+    },
+    {
+     "id": "D",
+     "text": "real"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "numeric garde la valeur décimale exacte ; real et float8 introduisent des arrondis binaires."
+  },
+  {
+   "id": "c01-modele-relationnel-q2",
+   "question": "Un artisan a plusieurs produits. Où est la clé étrangère ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans une liste séparée par des virgules"
+    },
+    {
+     "id": "B",
+     "text": "Dans les deux"
+    },
+    {
+     "id": "C",
+     "text": "Dans artisans"
+    },
+    {
+     "id": "D",
+     "text": "Dans produits"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle va du côté « plusieurs » : chaque produit porte artisan_id."
+  },
+  {
+   "id": "c01-modele-relationnel-q3",
+   "question": "Que fait UNIQUE sur l’email d’un client ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il chiffre l’email"
+    },
+    {
+     "id": "B",
+     "text": "Il corrige les emails écrits deux fois"
+    },
+    {
+     "id": "C",
+     "text": "Il refuse deux clients avec le même email"
+    },
+    {
+     "id": "D",
+     "text": "Il rend l’email obligatoire"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "UNIQUE interdit les doublons ; pour rendre la valeur obligatoire, il faut aussi NOT NULL."
+  },
+  {
+   "id": "c01-modele-relationnel-q4",
+   "question": "Que se passe-t-il si l’on supprime un artisan qui a des produits, sans option particulière ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Leur artisan_id devient vide"
+    },
+    {
+     "id": "B",
+     "text": "Ses produits sont supprimés"
+    },
+    {
+     "id": "C",
+     "text": "La base refuse la suppression"
+    },
+    {
+     "id": "D",
+     "text": "Rien n’est vérifié"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le comportement par défaut protège l’intégrité : aucune référence ne peut viser une ligne disparue."
+  },
+  {
+   "id": "c01-modele-relationnel-q5",
+   "question": "Pourquoi stocker un numéro de téléphone en texte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que SQL l’impose"
+    },
+    {
+     "id": "B",
+     "text": "Parce que integer refuse plus de cinq chiffres"
+    },
+    {
+     "id": "C",
+     "text": "Pour pouvoir l’additionner"
+    },
+    {
+     "id": "D",
+     "text": "Parce que integer perd le zéro du début"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On ne calcule pas avec un téléphone, et 0600000001 deviendrait 600000001."
+  },
+  {
+   "id": "c01-modele-relationnel-q6",
+   "question": "Que risque-t-on avec DELETE FROM produits; ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur de syntaxe"
+    },
+    {
+     "id": "B",
+     "text": "Supprimer toutes les lignes"
+    },
+    {
+     "id": "C",
+     "text": "Supprimer la table et ses colonnes"
+    },
+    {
+     "id": "D",
+     "text": "Supprimer une seule ligne"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sans WHERE, toutes les lignes sont visées. La table vide, elle, reste."
+  }
+ ],
+ "c02-interroger-une-table": [
+  {
+   "id": "c02-interroger-une-table-q1",
+   "question": "Quelle condition trouve les artisans sans téléphone ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "telephone = NULL"
+    },
+    {
+     "id": "B",
+     "text": "telephone = ''"
+    },
+    {
+     "id": "C",
+     "text": "NOT telephone"
+    },
+    {
+     "id": "D",
+     "text": "telephone IS NULL"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une comparaison avec NULL n’est jamais vraie ; IS NULL est le test prévu."
+  },
+  {
+   "id": "c02-interroger-une-table-q2",
+   "question": "Pourquoi WHERE ne peut-il pas utiliser un alias du SELECT ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est possible"
+    },
+    {
+     "id": "B",
+     "text": "Les alias sont réservés aux tables"
+    },
+    {
+     "id": "C",
+     "text": "WHERE est évalué avant SELECT"
+    },
+    {
+     "id": "D",
+     "text": "Il faut des guillemets"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’ordre logique est FROM, WHERE, SELECT, ORDER BY, LIMIT."
+  },
+  {
+   "id": "c02-interroger-une-table-q3",
+   "question": "Que garde nom LIKE 'B%' ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom exact B%"
+    },
+    {
+     "id": "B",
+     "text": "Les noms qui contiennent B"
+    },
+    {
+     "id": "C",
+     "text": "Les noms qui commencent par B"
+    },
+    {
+     "id": "D",
+     "text": "Les noms qui finissent par B"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "% remplace une suite quelconque de caractères, ici après le B."
+  },
+  {
+   "id": "c02-interroger-une-table-q4",
+   "question": "Comment lire a OR b AND c ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est une erreur"
+    },
+    {
+     "id": "B",
+     "text": "Cela dépend des données"
+    },
+    {
+     "id": "C",
+     "text": "a OR (b AND c)"
+    },
+    {
+     "id": "D",
+     "text": "(a OR b) AND c"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "AND est prioritaire sur OR."
+  },
+  {
+   "id": "c02-interroger-une-table-q5",
+   "question": "Pourquoi ajouter id à ORDER BY prix ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour que PostgreSQL utilise l’index de la clé primaire"
+    },
+    {
+     "id": "B",
+     "text": "Parce que id est obligatoire"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Pour départager les prix égaux et garder des pages stables"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Avec des prix égaux, l’ordre serait libre et un produit pourrait changer de page."
+  },
+  {
+   "id": "c02-interroger-une-table-q6",
+   "question": "Quelle fonction remplace NULL par une autre valeur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "nullif"
+    },
+    {
+     "id": "B",
+     "text": "length"
+    },
+    {
+     "id": "C",
+     "text": "coalesce"
+    },
+    {
+     "id": "D",
+     "text": "left"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "coalesce rend le premier de ses arguments qui n’est pas NULL."
+  }
+ ],
+ "c03-jointures": [
+  {
+   "id": "c03-jointures-q1",
+   "question": "Que rend LEFT JOIN pour une ligne de gauche sans correspondance ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien"
+    },
+    {
+     "id": "B",
+     "text": "La ligne, avec NULL à droite"
+    },
+    {
+     "id": "C",
+     "text": "Une erreur"
+    },
+    {
+     "id": "D",
+     "text": "La ligne, avec 0 dans les colonnes de droite"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Toutes les lignes de gauche sont gardées ; les colonnes de droite valent NULL."
+  },
+  {
+   "id": "c03-jointures-q2",
+   "question": "Comment représenter « un étudiant suit plusieurs cours, un cours a plusieurs étudiants » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une colonne cours_id dans etudiants"
+    },
+    {
+     "id": "B",
+     "text": "Deux tables sans lien"
+    },
+    {
+     "id": "C",
+     "text": "Une table inscriptions avec les deux clés"
+    },
+    {
+     "id": "D",
+     "text": "Une liste de cours dans etudiants"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une relation plusieurs à plusieurs passe par une table de liaison."
+  },
+  {
+   "id": "c03-jointures-q3",
+   "question": "Un filtre sur la table de droite d’un LEFT JOIN est mis dans WHERE. Quel est l’effet ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucun"
+    },
+    {
+     "id": "B",
+     "text": "Les colonnes de droite deviennent NULL"
+    },
+    {
+     "id": "C",
+     "text": "Les lignes sans correspondance disparaissent"
+    },
+    {
+     "id": "D",
+     "text": "La requête échoue"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La comparaison avec NULL n’est pas vraie : la jointure devient en pratique une jointure interne."
+  },
+  {
+   "id": "c03-jointures-q4",
+   "question": "Un total est deux fois trop grand après l’ajout d’une jointure. Quelle est la cause probable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un arrondi"
+    },
+    {
+     "id": "B",
+     "text": "La nouvelle table a plusieurs lignes par commande"
+    },
+    {
+     "id": "C",
+     "text": "SUM compte aussi les lignes où le prix est NULL"
+    },
+    {
+     "id": "D",
+     "text": "Un NULL"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque ligne de commande est répétée pour chaque ligne de la table ajoutée."
+  },
+  {
+   "id": "c03-jointures-q5",
+   "question": "Pourquoi garder prix_unitaire dans lignes_commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que la clé primaire l’exige"
+    },
+    {
+     "id": "B",
+     "text": "Pour trier"
+    },
+    {
+     "id": "C",
+     "text": "Pour que SUM ne lise qu’une seule table à la fois"
+    },
+    {
+     "id": "D",
+     "text": "Parce que le prix du produit peut changer ensuite"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La facture doit montrer le prix au moment de l’achat."
+  },
+  {
+   "id": "c03-jointures-q6",
+   "question": "Quelle écriture trouve les clients sans commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "NOT EXISTS (SELECT 1 FROM commandes c WHERE c.client_id = cl.id)"
+    },
+    {
+     "id": "B",
+     "text": "WHERE commandes IS NULL"
+    },
+    {
+     "id": "C",
+     "text": "JOIN commandes … WHERE c.id = 0"
+    },
+    {
+     "id": "D",
+     "text": "JOIN commandes c ON c.client_id = cl.id WHERE c.id IS NULL"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "NOT EXISTS garde les clients pour lesquels la sous-requête ne trouve aucune ligne."
+  }
+ ],
+ "c04-agreger-et-analyser": [
+  {
+   "id": "c04-agreger-et-analyser-q1",
+   "question": "Quelle clause filtre les groupes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "HAVING"
+    },
+    {
+     "id": "B",
+     "text": "WHERE"
+    },
+    {
+     "id": "C",
+     "text": "LIMIT"
+    },
+    {
+     "id": "D",
+     "text": "ORDER BY"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "HAVING est évalué après GROUP BY, il peut donc utiliser un agrégat."
+  },
+  {
+   "id": "c04-agreger-et-analyser-q2",
+   "question": "Que compte count(telephone) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les téléphones différents"
+    },
+    {
+     "id": "B",
+     "text": "Toutes les lignes"
+    },
+    {
+     "id": "C",
+     "text": "Les lignes où telephone est NULL"
+    },
+    {
+     "id": "D",
+     "text": "Les lignes où telephone n’est pas NULL"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un agrégat sur une colonne ignore NULL ; pour les valeurs différentes, il faut count(DISTINCT telephone)."
+  },
+  {
+   "id": "c04-agreger-et-analyser-q3",
+   "question": "Que vaut 1 / 4 entre deux entiers en PostgreSQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "0"
+    },
+    {
+     "id": "C",
+     "text": "0.25"
+    },
+    {
+     "id": "D",
+     "text": "Une erreur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La division de deux entiers est entière. 1.0 / 4 donne 0.25."
+  },
+  {
+   "id": "c04-agreger-et-analyser-q4",
+   "question": "Quelle est la différence entre GROUP BY et une fenêtre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La fenêtre est réservée aux dates"
+    },
+    {
+     "id": "B",
+     "text": "GROUP BY garde toutes les lignes"
+    },
+    {
+     "id": "C",
+     "text": "La fenêtre garde toutes les lignes"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "GROUP BY rend une ligne par groupe ; OVER ajoute le calcul à chaque ligne."
+  },
+  {
+   "id": "c04-agreger-et-analyser-q5",
+   "question": "Comment obtenir le produit le plus cher de chaque artisan ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "row_number() par artisan, puis garder n = 1"
+    },
+    {
+     "id": "B",
+     "text": "max(prix) et nom avec GROUP BY artisan_id"
+    },
+    {
+     "id": "C",
+     "text": "HAVING max(prix)"
+    },
+    {
+     "id": "D",
+     "text": "ORDER BY prix DESC LIMIT 1"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La numérotation par artisan, triée par prix, donne le rang 1 à son produit le plus cher."
+  },
+  {
+   "id": "c04-agreger-et-analyser-q6",
+   "question": "Quel est l’intérêt principal de WITH ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Remplacer INSERT"
+    },
+    {
+     "id": "B",
+     "text": "Garder le résultat pour les prochaines requêtes"
+    },
+    {
+     "id": "C",
+     "text": "Éviter les index"
+    },
+    {
+     "id": "D",
+     "text": "Nommer des étapes et rendre la requête lisible"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Chaque étape porte un nom, peut être testée seule et réutilisée plus bas dans la requête."
+  }
+ ],
+ "c05-concevoir-un-schema": [
+  {
+   "id": "c05-concevoir-un-schema-q1",
+   "question": "Comment traduire une relation plusieurs à plusieurs ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une colonne avec une liste"
+    },
+    {
+     "id": "B",
+     "text": "Une table de liaison avec les deux clés"
+    },
+    {
+     "id": "C",
+     "text": "Une seule grande table"
+    },
+    {
+     "id": "D",
+     "text": "Une clé étrangère de chaque côté"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque ligne de la table de liaison représente un couple, et peut porter une quantité ou une date."
+  },
+  {
+   "id": "c05-concevoir-un-schema-q2",
+   "question": "Que contrôle la première forme normale ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les droits d’accès"
+    },
+    {
+     "id": "B",
+     "text": "Une seule valeur par case"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre de tables"
+    },
+    {
+     "id": "D",
+     "text": "La présence d’index"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une liste dans une case empêche de filtrer, de compter et de contrôler proprement."
+  },
+  {
+   "id": "c05-concevoir-un-schema-q3",
+   "question": "produits (id, nom, artisan_id, ville_artisan) : quel est le défaut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ville_artisan dépend de artisan_id, pas de la clé"
+    },
+    {
+     "id": "B",
+     "text": "Aucun"
+    },
+    {
+     "id": "C",
+     "text": "artisan_id devrait faire partie de la clé primaire"
+    },
+    {
+     "id": "D",
+     "text": "Il manque un prix"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est une violation de la troisième forme normale : la ville appartient à la table artisans."
+  },
+  {
+   "id": "c05-concevoir-un-schema-q4",
+   "question": "Une commande a exactement un client. Quelle contrainte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "client_id sans contrainte"
+    },
+    {
+     "id": "B",
+     "text": "client_id NOT NULL REFERENCES clients(id)"
+    },
+    {
+     "id": "C",
+     "text": "Une table de liaison"
+    },
+    {
+     "id": "D",
+     "text": "client_id UNIQUE REFERENCES clients(id)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le minimum de 1 donne NOT NULL ; UNIQUE limiterait chaque client à une seule commande."
+  },
+  {
+   "id": "c05-concevoir-un-schema-q5",
+   "question": "Pourquoi recopier l’adresse de livraison dans la commande ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour gagner de la place"
+    },
+    {
+     "id": "B",
+     "text": "Pour garder l’adresse utilisée ce jour-là"
+    },
+    {
+     "id": "C",
+     "text": "Pour que le client puisse la modifier plus tard"
+    },
+    {
+     "id": "D",
+     "text": "Parce que c’est obligatoire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’adresse du client peut changer ; celle de la commande est un fait passé."
+  },
+  {
+   "id": "c05-concevoir-un-schema-q6",
+   "question": "Quel usage de jsonb est raisonnable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le prix et le stock"
+    },
+    {
+     "id": "B",
+     "text": "Les identifiants des commandes"
+    },
+    {
+     "id": "C",
+     "text": "Toutes les données, pour éviter de concevoir un schéma"
+    },
+    {
+     "id": "D",
+     "text": "Des caractéristiques variables selon le type de produit"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Ce qui est commun et contrôlé mérite une vraie colonne ; ce qui varie d’un produit à l’autre peut aller dans jsonb."
+  }
+ ],
+ "c06-transactions-et-concurrence": [
+  {
+   "id": "c06-transactions-et-concurrence-q1",
+   "question": "Que fait ROLLBACK ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il valide la transaction"
+    },
+    {
+     "id": "B",
+     "text": "Il annule toutes les écritures de la transaction"
+    },
+    {
+     "id": "C",
+     "text": "Il redémarre la base"
+    },
+    {
+     "id": "D",
+     "text": "Il annule seulement la dernière instruction"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La base revient à l’état d’avant BEGIN."
+  },
+  {
+   "id": "c06-transactions-et-concurrence-q2",
+   "question": "Que garantit l’atomicité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que toutes les écritures ont lieu, ou aucune"
+    },
+    {
+     "id": "B",
+     "text": "La vitesse"
+    },
+    {
+     "id": "C",
+     "text": "Que les données sont chiffrées"
+    },
+    {
+     "id": "D",
+     "text": "Qu’une seule personne est connectée"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est le « tout ou rien » de la transaction."
+  },
+  {
+   "id": "c06-transactions-et-concurrence-q3",
+   "question": "Comment décrémenter un stock sans risque ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "SELECT stock, vérifier dans le code, puis UPDATE avec la nouvelle valeur"
+    },
+    {
+     "id": "B",
+     "text": "Attendre une seconde"
+    },
+    {
+     "id": "C",
+     "text": "Lire, calculer en JavaScript, écrire"
+    },
+    {
+     "id": "D",
+     "text": "UPDATE … SET stock = stock - 1 WHERE id = … AND stock >= 1"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le test et l’écriture se font dans la même instruction, sur la ligne à jour."
+  },
+  {
+   "id": "c06-transactions-et-concurrence-q4",
+   "question": "À quoi sert une colonne version ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À garder l’historique complet"
+    },
+    {
+     "id": "B",
+     "text": "À détecter qu’une ligne a changé depuis sa lecture"
+    },
+    {
+     "id": "C",
+     "text": "À retrouver l’ancienne valeur d’une ligne modifiée"
+    },
+    {
+     "id": "D",
+     "text": "À remplacer la clé primaire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Si la version ne correspond plus, l’UPDATE touche 0 ligne et l’application prévient l’utilisateur."
+  },
+  {
+   "id": "c06-transactions-et-concurrence-q5",
+   "question": "Pourquoi ne pas appeler le service de paiement pendant une transaction ouverte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le paiement serait gratuit"
+    },
+    {
+     "id": "B",
+     "text": "Un ROLLBACK annulerait aussi le paiement chez la banque"
+    },
+    {
+     "id": "C",
+     "text": "La connexion serait chiffrée deux fois"
+    },
+    {
+     "id": "D",
+     "text": "Les verrous resteraient pris pendant toute la réponse"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un appel réseau peut durer des secondes ; les autres clients attendraient la ligne verrouillée."
+  },
+  {
+   "id": "c06-transactions-et-concurrence-q6",
+   "question": "Comment réduire les interblocages ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Utiliser OFFSET"
+    },
+    {
+     "id": "B",
+     "text": "Ajouter de la mémoire"
+    },
+    {
+     "id": "C",
+     "text": "Verrouiller toujours dans le même ordre"
+    },
+    {
+     "id": "D",
+     "text": "Supprimer les clés étrangères"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Si tout le monde prend les verrous dans le même ordre, aucun cycle d’attente ne peut se former."
+  }
+ ],
+ "c07-performances-et-exploitation": [
+  {
+   "id": "c07-performances-et-exploitation-q1",
+   "question": "Que signifie Seq Scan dans un plan ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La requête est en cache"
+    },
+    {
+     "id": "B",
+     "text": "La table entière est lue"
+    },
+    {
+     "id": "C",
+     "text": "Un index est utilisé"
+    },
+    {
+     "id": "D",
+     "text": "La table est triée"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La base lit chaque ligne et écarte celles qui ne conviennent pas. C’est normal pour une petite table."
+  },
+  {
+   "id": "c07-performances-et-exploitation-q2",
+   "question": "Quel est le coût d’un index ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Des lectures plus lentes sur la colonne indexée"
+    },
+    {
+     "id": "B",
+     "text": "Des écritures plus lentes et de la place"
+    },
+    {
+     "id": "C",
+     "text": "La perte des contraintes"
+    },
+    {
+     "id": "D",
+     "text": "Aucun"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque INSERT, et souvent UPDATE, doit aussi mettre l’index à jour."
+  },
+  {
+   "id": "c07-performances-et-exploitation-q3",
+   "question": "L’index (ville, nom) aide surtout…",
+   "options": [
+    {
+     "id": "A",
+     "text": "WHERE metier = 'potière'"
+    },
+    {
+     "id": "B",
+     "text": "WHERE ville = 'Fès' AND nom = 'Amina'"
+    },
+    {
+     "id": "C",
+     "text": "WHERE nom = 'Amina'"
+    },
+    {
+     "id": "D",
+     "text": "WHERE nom = 'Amina' ORDER BY ville"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un index composé s’utilise à partir de sa première colonne."
+  },
+  {
+   "id": "c07-performances-et-exploitation-q4",
+   "question": "Une page fait 1 requête, puis 1 par produit affiché. Comment s’appelle ce problème ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Injection"
+    },
+    {
+     "id": "B",
+     "text": "Interblocage"
+    },
+    {
+     "id": "C",
+     "text": "Troisième forme normale"
+    },
+    {
+     "id": "D",
+     "text": "N + 1"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La solution est une jointure ou une seule requête groupée."
+  },
+  {
+   "id": "c07-performances-et-exploitation-q5",
+   "question": "Une migration déjà appliquée en production contient une erreur. Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Changer la table à la main"
+    },
+    {
+     "id": "B",
+     "text": "Supprimer la base"
+    },
+    {
+     "id": "C",
+     "text": "Écrire une nouvelle migration qui corrige"
+    },
+    {
+     "id": "D",
+     "text": "Corriger le fichier, puis relancer toutes les migrations"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le fichier déjà exécuté ne sera pas relancé ; la correction doit être un nouveau pas, le même pour toutes les bases."
+  },
+  {
+   "id": "c07-performances-et-exploitation-q6",
+   "question": "Comment savoir qu’une sauvegarde est bonne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "On l’a restaurée et vérifiée"
+    },
+    {
+     "id": "B",
+     "text": "Elle est sur le même serveur"
+    },
+    {
+     "id": "C",
+     "text": "Le fichier existe"
+    },
+    {
+     "id": "D",
+     "text": "La commande n’a pas affiché d’erreur"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Seule une restauration réelle prouve que les données peuvent être récupérées."
+  }
+ ]
+}

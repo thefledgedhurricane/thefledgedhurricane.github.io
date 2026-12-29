@@ -1,0 +1,2 @@
+GET /  (scripts portant un jeton, scripts sans)  →  200
+  referrer-policy: strict-origin-when-cross-origin

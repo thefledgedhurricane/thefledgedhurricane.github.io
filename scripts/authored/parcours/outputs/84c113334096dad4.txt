@@ -1,0 +1,2 @@
+contraintes.ts ligne 11, TS2345 : Argument of type '"couleur"' is not assignable to parameter of type '"id" | "nom" | "prix"'.
+contraintes.ts ligne 12, TS2353 : Object literal may only specify known properties, and 'nom' does not exist in type '{ id: number; }'.

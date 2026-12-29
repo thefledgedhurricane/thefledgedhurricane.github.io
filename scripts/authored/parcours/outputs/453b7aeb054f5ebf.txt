@@ -1,0 +1,6 @@
+POST /produits/4/retrait?q=4  →  200
+  retiré
+  [serveur] SQL update produits p1_0 set stock=(p1_0.stock-cast(? as integer)) where p1_0.id=? and p1_0.stock>=?
+POST /produits/4/retrait?q=4  →  409
+  stock insuffisant
+  [serveur] SQL update produits p1_0 set stock=(p1_0.stock-cast(? as integer)) where p1_0.id=? and p1_0.stock>=?

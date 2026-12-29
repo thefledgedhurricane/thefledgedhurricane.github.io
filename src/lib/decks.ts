@@ -7,6 +7,18 @@ import devPro from '../../content/decks/developpement-logiciel-professionnel.jso
 import mathsIa from '../../content/decks/mathematiques-pour-ia.json';
 import mlPratique from '../../content/decks/machine-learning-pratique.json';
 import deepLearning from '../../content/decks/deep-learning.json';
+import basesDeDonnees from '../../content/decks/bases-de-donnees-sql.json';
+import backEnd from '../../content/decks/developpement-back-end-api.json';
+import reactTs from '../../content/decks/react-typescript.json';
+import cssDesign from '../../content/decks/css-systemes-de-design.json';
+import nextVercel from '../../content/decks/nextjs-vercel.json';
+import frontAvance from '../../content/decks/front-end-avance.json';
+import springBoot from '../../content/decks/java-spring-boot.json';
+import supabase from '../../content/decks/supabase.json';
+import plateformesApi from '../../content/decks/plateformes-api.json';
+import grandeEchelle from '../../content/decks/back-end-grande-echelle.json';
+import devopsCloud from '../../content/decks/devops-cloud.json';
+import projetFullStack from '../../content/decks/projet-full-stack.json';
 
 /**
  * Full courses taught session by session (slide decks and authored web sessions).
@@ -40,7 +52,7 @@ export type DeckCourse = {
   sessions: Session[];
 };
 
-export const deckCourses = [algorithmique, web101, ia, poo, devPro, xr, mathsIa, mlPratique, deepLearning] as DeckCourse[];
+export const deckCourses = [algorithmique, web101, ia, poo, devPro, xr, mathsIa, mlPratique, deepLearning, basesDeDonnees, backEnd, reactTs, cssDesign, nextVercel, frontAvance, springBoot, supabase, plateformesApi, grandeEchelle, devopsCloud, projetFullStack] as DeckCourse[];
 
 export function getDeckCourse(id: string) {
   return deckCourses.find((c) => c.id === id);

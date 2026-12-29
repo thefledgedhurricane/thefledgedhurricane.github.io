@@ -1,0 +1,7 @@
+GET /produits/3  →  200
+  {"id":3,"nom":"Vase","prix":90}
+POST /produits  →  400
+  {"timestamp":"2026-12-29T19:05:25.198Z","status":400,"error":"Bad Request","path":"/produits"}
+POST /produits  →  200
+  {"id":1,"nom":"a","prix":3}
+  [serveur] ok

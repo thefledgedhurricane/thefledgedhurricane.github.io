@@ -69,12 +69,46 @@ S.section("Vérifier son passage arrière",
 S.vote("Gradient bloqué", "Pour un exemple, un neurone ReLU reçoit z = −2. Que vaut le gradient transmis à ses poids pour cet exemple ?", ["−2", "0", "1", "Cela dépend du taux d’apprentissage"], "B", "La pente de ReLU est nulle pour z < 0 : rien ne passe. Si c’est le cas pour tous les exemples, le neurone n’apprend plus.")
 S.exercise(1, "Un graphe à deux chemins", "<p>Soit f = x × (x + 1) avec x = 3, vu comme a = x + 1 puis f = x × a. Calculez ∂f/∂x par rétropropagation.</p>", corr(["Avant : a = 4, f = 12.", "Chemin direct : ∂f/∂x = a = 4.", "Par a : ∂f/∂a = x = 3, puis ∂a/∂x = 1, soit 3.", "On additionne : 4 + 3."], "7 ; vérification : f = x² + x, f′ = 2x + 1 = 7"), 6)
 S.exercise(2, "Refaire le calcul", "<p>Reprenez le réseau h = ReLU(w₁x), ŷ = w₂h avec x = 1, w₁ = 2, w₂ = −1, y = 1. Donnez les deux gradients.</p>", corr(["Avant : z = 2, h = 2, ŷ = −2, J = 9.", "∂J/∂ŷ = 2 × (−3) = −6", "∂J/∂w₂ = −6 × 2 = −12", "∂J/∂h = −6 × (−1) = 6, puis ∂J/∂w₁ = 6 × 1 × 1 = 6"], "∂J/∂w₁ = 6 et ∂J/∂w₂ = −12"), 8)
+S.exercise(3, "Écrire autograd", "<p>Écrivez une petite classe qui se souvient de ses calculs et propage les gradients. Vérifiez-la sur f = x × (x + 1) en x = 3.</p>", demo('''
+class Valeur:
+    def __init__(self, v, parents=()):
+        self.v, self.grad, self.parents = v, 0.0, parents        # parents : (valeur, dérivée locale)
+
+    def __add__(self, o):
+        o = o if isinstance(o, Valeur) else Valeur(o)
+        return Valeur(self.v + o.v, ((self, 1), (o, 1)))
+
+    def __mul__(self, o):
+        o = o if isinstance(o, Valeur) else Valeur(o)
+        return Valeur(self.v * o.v, ((self, o.v), (o, self.v)))
+
+    def backward(self):
+        ordre, vus = [], set()
+        def visiter(n):
+            if id(n) not in vus:
+                vus.add(id(n))
+                for p, _ in n.parents: visiter(p)
+                ordre.append(n)
+        visiter(self)
+        self.grad = 1.0
+        for n in reversed(ordre):                               # de la sortie vers les entrées
+            for p, locale in n.parents:
+                p.grad += n.grad * locale                       # les chemins s'additionnent
+
+x = Valeur(3.0)
+f = x * (x + 1)
+f.backward()
+print("f =", f.v, "  df/dx =", x.grad)
+''', "mini_autograd.py", size="xs")
+    + co("key", "À retenir", "On retrouve 7, comme à l’exercice 1. PyTorch fait la même chose avec des tenseurs. Le <code>+=</code> explique aussi pourquoi il faut appeler <code>zero_grad()</code> avant chaque pas."), 15)
+S.section("Projet · étape 2", project("Votre réseau NumPy apprend.", ['Ajoutez le passage arrière à la classe <code>Reseau</code>.', 'Vérifiez chaque gradient par différences finies, sur trois exemples.', 'Entraînez sur <code>load_digits</code>, par lots de 32.', 'Tracez l’erreur d’entraînement et de test.'],
+    "vous dépassez 95 % d’exactitude sur le test, sans bibliothèque de deep learning."), tag="Projet")
 S.section("L’essentiel", ul(["Avant : on calcule et on garde les valeurs intermédiaires.", "Arrière : on multiplie les dérivées locales, on additionne les chemins.", "Softmax et entropie croisée : gradient = probabilités − réponses.", "On teste avec les différences finies et sur 20 exemples."]), tag="Résumé")
 
 QUIZ = [
-    ("Quel est l’avantage de la rétropropagation sur les différences finies ?", ["Elle ne demande pas de dérivées", "Elle donne tous les gradients pour quelques fois le coût d’un passage avant", "Elle trouve le minimum global", "Elle supprime le sur-apprentissage"], 1, "Les différences finies demandent des passages supplémentaires pour chaque poids."),
+    ("Quel est l’avantage de la rétropropagation sur les différences finies ?", ["Elle donne des gradients approchés, mais avec moins de mémoire", "Elle donne tous les gradients pour quelques fois le coût d’un passage avant", "Elle trouve le minimum global", "Elle supprime le sur-apprentissage"], 1, "Les différences finies demandent des passages supplémentaires pour chaque poids."),
     ("Dans f = a × b avec a = 5 et b = −2, le gradient reçu vaut 3. Quel gradient va vers a ?", ["15", "−6", "−2", "3"], 1, "On multiplie par l’autre entrée : 3 × (−2) = −6."),
     ("Une valeur est utilisée à deux endroits du graphe. Que fait-on de ses gradients ?", ["On garde le plus grand", "On les additionne", "On les multiplie", "On prend leur moyenne"], 1, "C’est la règle de la chaîne à plusieurs chemins."),
     ("Softmax donne (0,7 ; 0,2 ; 0,1) et la bonne classe est la première. Quel est le gradient par rapport aux scores ?", ["(0,3 ; 0,2 ; 0,1)", "(−0,3 ; 0,2 ; 0,1)", "(0,7 ; 0,2 ; 0,1)", "(1 ; 0 ; 0)"], 1, "Probabilités − réponses = (0,7 − 1 ; 0,2 ; 0,1)."),
-    ("Un réseau n’arrive pas à apprendre 20 exemples par cœur. Que soupçonner ?", ["Un manque de données", "Une erreur dans le code ou un mauvais réglage", "Une fuite de données", "Une régularisation trop faible"], 1, "Sur 20 exemples, un réseau correct doit pouvoir atteindre une erreur presque nulle."),
+    ("Un réseau n’arrive pas à apprendre 20 exemples par cœur. Que soupçonner ?", ["Un manque de données", "Une erreur dans le code ou un mauvais réglage", "Une fuite de données", "Un réseau trop grand pour si peu d’exemples"], 1, "Sur 20 exemples, un réseau correct doit pouvoir atteindre une erreur presque nulle."),
 ]
