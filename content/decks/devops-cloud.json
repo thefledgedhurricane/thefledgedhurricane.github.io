@@ -1,0 +1,117 @@
+{
+  "id": "devops-cloud",
+  "title": "DevOps et cloud",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Savoir lancer une application en local",
+    "Git et la ligne de commande"
+  ],
+  "description": "Mettre en ligne et garder en bonne santé : Linux et réseau, Docker, intégration et livraison continues, cloud, infrastructure décrite par du code, Kubernetes, observabilité, sécurité et coûts.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-linux-et-reseau",
+      "deck": "/cours/devops-cloud/c01-linux-et-reseau.html",
+      "slides": 23,
+      "part": "Les fondations",
+      "title": "Linux, réseau, DNS et HTTPS",
+      "summary": "Ce qui se passe entre une adresse tapée et votre programme",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-images-docker",
+      "deck": "/cours/devops-cloud/c02-images-docker.html",
+      "slides": 22,
+      "part": "Les fondations",
+      "title": "Des images Docker petites et sûres",
+      "summary": "Couches, cache, étapes, utilisateur, signaux et analyse",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-compose-et-environnements",
+      "deck": "/cours/devops-cloud/c03-compose-et-environnements.html",
+      "slides": 22,
+      "part": "Les fondations",
+      "title": "Compose : tout l’environnement en une commande",
+      "summary": "Réseaux, volumes, santé, secrets, et un petit serveur de production",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-integration-et-livraison-continues",
+      "deck": "/cours/devops-cloud/c04-integration-et-livraison-continues.html",
+      "slides": 25,
+      "part": "Livrer",
+      "title": "Livrer dix fois par jour, sans peur",
+      "summary": "GitHub Actions, environnements, livraison progressive et retour en arrière",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-cloud-et-terraform",
+      "deck": "/cours/devops-cloud/c05-cloud-et-terraform.html",
+      "slides": 24,
+      "part": "Livrer",
+      "title": "Le cloud, décrit par du code",
+      "summary": "Choisir un modèle, maîtriser le coût et écrire son infrastructure avec Terraform",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-kubernetes",
+      "deck": "/cours/devops-cloud/c06-kubernetes.html",
+      "slides": 24,
+      "part": "Livrer",
+      "title": "Kubernetes sans se perdre",
+      "summary": "Pods, déploiements, services, sondes et ressources, et savoir s’en passer",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-observabilite",
+      "deck": "/cours/devops-cloud/c07-observabilite.html",
+      "slides": 23,
+      "part": "Exploiter",
+      "title": "Observer : journaux, mesures, traces",
+      "summary": "Savoir avant les clients, comprendre vite, et ne réveiller que pour une bonne raison",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-securite-et-reprise",
+      "deck": "/cours/devops-cloud/c08-securite-et-reprise.html",
+      "slides": 26,
+      "part": "Exploiter",
+      "title": "Sécurité et reprise après incident",
+      "summary": "OWASP, dépendances, secrets, sauvegardes et exercice de reprise",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

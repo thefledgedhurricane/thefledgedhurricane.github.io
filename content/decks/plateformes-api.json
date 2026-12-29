@@ -1,0 +1,117 @@
+{
+  "id": "plateformes-api",
+  "title": "Plateformes et API",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "HTTP et la conception d’une API REST",
+    "Node.js ou un autre langage serveur"
+  ],
+  "description": "Concevoir, documenter, consommer et exploiter des API : OpenAPI, clients robustes, OAuth, webhooks, paiement et messages, GraphQL, tRPC et gRPC, puis clés, quotas et passerelle.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-contrat-openapi",
+      "deck": "/cours/plateformes-api/c01-contrat-openapi.html",
+      "slides": 24,
+      "part": "Concevoir et explorer",
+      "title": "Le contrat d’abord : OpenAPI",
+      "summary": "Décrire une API une fois, puis en tirer documentation, types, tests et faux serveur",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-explorer-et-tester",
+      "deck": "/cours/plateformes-api/c02-explorer-et-tester.html",
+      "slides": 23,
+      "part": "Concevoir et explorer",
+      "title": "Explorer et tester une API",
+      "summary": "curl, Postman et Bruno : collections, environnements, tests et exécution dans la CI",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-consommer-une-api",
+      "deck": "/cours/plateformes-api/c03-consommer-une-api.html",
+      "slides": 26,
+      "part": "Relier des services",
+      "title": "Consommer une API sans tomber avec elle",
+      "summary": "Délais, reprises, limites, idempotence et disjoncteur",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-oauth-et-openid-connect",
+      "deck": "/cours/plateformes-api/c04-oauth-et-openid-connect.html",
+      "slides": 24,
+      "part": "Relier des services",
+      "title": "OAuth et OpenID Connect",
+      "summary": "« Se connecter avec Google », PKCE, jetons, permissions et comptes de service",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-webhooks",
+      "deck": "/cours/plateformes-api/c05-webhooks.html",
+      "slides": 22,
+      "part": "Relier des services",
+      "title": "Webhooks : être prévenu",
+      "summary": "Recevoir, vérifier, traiter une seule fois, et envoyer les siens",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-paiement-et-messages",
+      "deck": "/cours/plateformes-api/c06-paiement-et-messages.html",
+      "slides": 26,
+      "part": "Relier des services",
+      "title": "Paiement, emails et SMS",
+      "summary": "Encaisser avec Stripe ou une passerelle marocaine, et envoyer des messages qui arrivent",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-graphql-trpc-grpc",
+      "deck": "/cours/plateformes-api/c07-graphql-trpc-grpc.html",
+      "slides": 25,
+      "part": "Aller plus loin",
+      "title": "GraphQL, tRPC et gRPC",
+      "summary": "Trois autres façons de parler à un serveur, et quand les choisir",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-publier-une-plateforme",
+      "deck": "/cours/plateformes-api/c08-publier-une-plateforme.html",
+      "slides": 27,
+      "part": "Aller plus loin",
+      "title": "Publier une API comme un produit",
+      "summary": "Clés, quotas, passerelle, versions, portail et mesures",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

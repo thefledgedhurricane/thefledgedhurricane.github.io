@@ -1,0 +1,4 @@
+Angular          75
+React + Next.js  69
+Vue + Nuxt       55
+Svelte           42

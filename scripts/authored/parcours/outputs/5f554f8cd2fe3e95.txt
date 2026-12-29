@@ -1,0 +1,6 @@
+subject=CN=souqly.example
+X509v3 Subject Alternative Name: 
+    DNS:souqly.example, DNS:www.souqly.example
+Certificate will not expire
+encore plus de 30 jours
+self-signed certificate

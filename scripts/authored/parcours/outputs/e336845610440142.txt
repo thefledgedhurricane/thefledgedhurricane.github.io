@@ -1,0 +1,4 @@
+essai 1 : 503, on attend un peu plus
+essai 2 : 429, on attend 1000 ms
+fin : 200
+404 : 404 sans réessayer

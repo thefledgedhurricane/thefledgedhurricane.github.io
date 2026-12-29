@@ -1,0 +1,7 @@
+POST /api/commandes  →  201
+  {"id":1,"total":1380.00}
+POST /api/commandes  (même clé)  →  201
+  {"id":1,"total":1380.00}
+POST /api/commandes  (stock vide)  →  409
+  {"detail":"Stock épuisé : produit 5","status":409,"title":"Conflict"}
+POST /api/commandes  (sans connexion)  →  401

@@ -1,5 +1,5 @@
 """
-Construit les cours écrits pour les parcours (IA : maths, ml, dl ; web : bdd, back, react) :
+Construit les cours écrits pour les parcours (IA : maths, ml, dl ; web : bdd, back, react, spring…) :
   - content/decks/<cours>.json et content/decks/<cours>/<chapitre>.json  (pages de lecture)
   - public/cours/<cours>/<chapitre>.html                                 (mode présentation)
   - content/quizzes/<cours>.json                                         (quiz de fin de chapitre)
@@ -118,9 +118,92 @@ COURSES = {
             "serveur, formulaires accessibles, tests d’interface, vitesse et publication."
         ),
     },
+    "spring": {
+        "id": "java-spring-boot",
+        "title": "Java et Spring Boot",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": [
+            "La programmation orientée objet : classes, interfaces, exceptions",
+            "HTTP et la conception d’une API REST",
+            "SQL : jointures, contraintes et transactions",
+        ],
+        "description": (
+            "Une API professionnelle en Java 25 avec Spring Boot 4 : records, injection de dépendances, routes et validation, JPA et "
+            "transactions, Spring Security, tests, événements et cache, puis mise en production. Les exemples Java sont exécutés."
+        ),
+    },
+    "css": {
+        "id": "css-systemes-de-design",
+        "title": "CSS et systèmes de design",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": ["HTML et les bases du CSS, vus dans Développement web : les bases"],
+        "description": "Le CSS d’aujourd’hui, des fondations au système de design : cascade, Flexbox et Grid, pages adaptables, animations, Tailwind et composants accessibles. Chaque rendu montré vient d’un vrai navigateur.",
+    },
+    "next": {
+        "id": "nextjs-vercel",
+        "title": "Next.js et Vercel",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": ["React : composants, état, effets", "TypeScript : types d’objets et de fonctions", "Savoir ce qu’est une API HTTP"],
+        "description": "Une application Next.js 16 complète : App Router, composants serveur, cache, actions serveur, connexion, base de données, images et référencement, puis mise en ligne et suivi sur Vercel. Les exemples sont construits et visités pour de vrai.",
+    },
+    "front": {
+        "id": "front-end-avance",
+        "title": "Front-end avancé",
+        "level": "avance",
+        "hoursPerSession": 3,
+        "prerequisites": ["React et TypeScript", "CSS : Flexbox, Grid, pages adaptables", "Next.js, pour quelques exemples"],
+        "description": "Ce qui sépare une page d’un produit : état d’une grande application, outils de construction, tests, vitesse, travail hors ligne, langues et arabe, sécurité du navigateur, puis Vue, Svelte, Angular et mobile.",
+    },
+    "supa": {
+        "id": "supabase",
+        "title": "Supabase",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": ["SQL : jointures, contraintes et transactions", "JavaScript et TypeScript"],
+        "description": "Un back-end complet sur PostgreSQL avec Supabase : tables et API automatique, comptes, règles de sécurité par ligne, fichiers, temps réel, fonctions, puis production. Les règles sont essayées sur une vraie base.",
+    },
+    "api": {
+        "id": "plateformes-api",
+        "title": "Plateformes et API",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": ["HTTP et la conception d’une API REST", "Node.js ou un autre langage serveur"],
+        "description": "Concevoir, documenter, consommer et exploiter des API : OpenAPI, clients robustes, OAuth, webhooks, paiement et messages, GraphQL, tRPC et gRPC, puis clés, quotas et passerelle.",
+    },
+    "scale": {
+        "id": "back-end-grande-echelle",
+        "title": "Back-end à grande échelle",
+        "level": "avance",
+        "hoursPerSession": 3,
+        "prerequisites": ["Une première API avec sa base de données", "SQL et transactions"],
+        "description": "Quand un serveur ne suffit plus : NestJS et FastAPI, MongoDB et Redis, files de travaux, événements, temps réel, recherche, microservices et conception de grands systèmes.",
+    },
+    "ops": {
+        "id": "devops-cloud",
+        "title": "DevOps et cloud",
+        "level": "intermediaire",
+        "hoursPerSession": 3,
+        "prerequisites": ["Savoir lancer une application en local", "Git et la ligne de commande"],
+        "description": "Mettre en ligne et garder en bonne santé : Linux et réseau, Docker, intégration et livraison continues, cloud, infrastructure décrite par du code, Kubernetes, observabilité, sécurité et coûts.",
+    },
+    "projet": {
+        "id": "projet-full-stack",
+        "title": "Projet full-stack",
+        "level": "avance",
+        "hoursPerSession": 3,
+        "prerequisites": ["Le parcours front-end ou le parcours back-end", "Git et une première mise en ligne"],
+        "description": "Un produit réel, de l’entretien avec un artisan à la soutenance : la même boutique construite avec Next.js et Supabase, puis avec Spring Boot, enrichie par l’IA, livrée, surveillée et défendue.",
+    },
 }
 # Mentions de la couverture du mode présentation : (parcours, outil).
-COVER = {"bdd": ("Parcours web", "PostgreSQL"), "back": ("Parcours web", "Node.js"), "react": ("Parcours web", "TypeScript")}
+COVER = {"bdd": ("Parcours web", "PostgreSQL"), "back": ("Parcours web", "Node.js"), "react": ("Parcours web", "TypeScript"),
+         "spring": ("Parcours back-end", "Spring Boot"),
+         "css": ("Parcours front-end", "CSS"), "next": ("Parcours front-end", "Next.js"), "front": ("Parcours front-end", "Front-end"),
+         "supa": ("Parcours back-end", "Supabase"), "api": ("Parcours back-end", "API"), "scale": ("Parcours back-end", "Architecture"),
+         "ops": ("Parcours back-end", "DevOps"), "projet": ("Parcours full-stack", "Projet")}
 
 
 def quiz(slug, items):

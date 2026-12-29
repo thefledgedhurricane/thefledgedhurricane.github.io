@@ -1,0 +1,6 @@
+:root {
+  --couleur-marque: light-dark(#1a4f8b, #8fc0f5);
+  --couleur-texte: light-dark(#16233a, #e8eff8);
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+}

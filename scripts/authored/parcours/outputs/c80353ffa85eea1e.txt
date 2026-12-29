@@ -1,0 +1,11 @@
+         QUERY PLAN         
+----------------------------
+ Seq Scan on produits
+   Filter: (artisan_id = 2)
+(2 rows)
+
+                      QUERY PLAN                      
+------------------------------------------------------
+ Index Scan using produits_artisan_id_idx on produits
+   Index Cond: (artisan_id = 2)
+(2 rows)

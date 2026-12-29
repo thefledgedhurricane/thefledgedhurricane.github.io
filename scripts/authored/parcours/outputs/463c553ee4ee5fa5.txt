@@ -1,0 +1,3 @@
+arrêt demandé : plus de nouveaux clients
+client : fini
+requêtes finies, au revoir

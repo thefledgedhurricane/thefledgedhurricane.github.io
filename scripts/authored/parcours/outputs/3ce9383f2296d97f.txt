@@ -1,0 +1,3 @@
+jour 10 : reste 85 % → livrer normalement
+jour 12 : reste 25 % → ralentir, soigner
+jour 13 : reste -5 % → arrêter les nouveautés, réparer

@@ -6,7 +6,7 @@ import { courses, levelLabel } from '@/lib/courses';
 import { parcours, stepCount, totalHours } from '@/lib/parcours';
 import { deckCourses, deckLevelLabel, sectionCount } from '@/lib/decks';
 
-export const metadata = share('cours', 'Cours en ligne', 'Deux grands parcours, en IA et en développement web, douze cours complets et six parcours guidés avec quiz, en accès libre.');
+export const metadata = share('cours', 'Cours en ligne', 'Quatre grands parcours, en IA et en développement web, vingt et un cours complets et six parcours guidés avec quiz, en accès libre.');
 
 export default function TeachingPage() {
   return (

@@ -1,0 +1,2 @@
+équipe : true | client : false
+après coupure : false

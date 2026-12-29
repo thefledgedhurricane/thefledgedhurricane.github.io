@@ -1,0 +1,3 @@
+linear    25  50  75
+ease-out  38  68  91
+ease-in   9  32  62

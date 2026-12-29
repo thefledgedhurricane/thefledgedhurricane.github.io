@@ -1,0 +1,3 @@
+bouton : "✕"
+bouton : "Retirer le vase bleu"
+par étiquette « Ville » : 1 | « Code promo » : 0

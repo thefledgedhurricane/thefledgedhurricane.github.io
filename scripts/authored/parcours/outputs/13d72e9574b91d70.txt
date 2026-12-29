@@ -1,0 +1,4 @@
+{ statut: 201, paiement: 'p1', montant: 90 }
+{ statut: 201, paiement: 'p1', montant: 90, rejoue: true }
+{ statut: 422, erreur: 'clé réutilisée pour autre chose' }
+débits : 1

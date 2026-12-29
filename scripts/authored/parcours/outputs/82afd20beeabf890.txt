@@ -1,0 +1,3 @@
+GET /  →  200
+  Sara · Commandes de Sara
+  [serveur] SQL : client 7

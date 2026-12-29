@@ -1,0 +1,5 @@
+✔ total "0" → frais "40"
+✔ total "499" → frais "40"
+✔ total "500" → frais "0"
+✔ total "501" → frais "0"
+bilan : 4 réussis, 0 en échec

@@ -1,0 +1,4 @@
+GET /compte/commandes  →  307
+  vers /connexion?suite=%2Fcompte%2Fcommandes
+GET /compte/commandes  (faux cookie)  →  200
+  Toutes les commandes !

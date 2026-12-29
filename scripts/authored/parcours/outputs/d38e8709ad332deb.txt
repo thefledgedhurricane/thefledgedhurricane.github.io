@@ -1,0 +1,3 @@
+permis
+refusé : produit:modifier
+refusé : produit:oublié

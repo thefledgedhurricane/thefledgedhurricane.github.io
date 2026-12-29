@@ -1,0 +1,6 @@
+GET /admin/clients  →  401
+  {"message":"Unauthorized","statusCode":401}
+GET /admin/clients  (client)  →  403
+  {"message":"Forbidden resource","error":"Forbidden","statusCode":403}
+GET /admin/clients  (admin)  →  200
+  ["Sara","Youssef"]

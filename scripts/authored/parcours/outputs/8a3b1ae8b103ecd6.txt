@@ -1,0 +1,7 @@
+✘ quantité illisible : 400
+  → [HTTP status code] expected: 400 but was: 403
+✘ stock insuffisant : 409
+  → [HTTP status code] expected: 409 but was: 403
+✘ vente réussie : 200 et le stock restant
+  → [HTTP status code] expected: 200 but was: 403
+bilan : 0 réussis, 3 en échec

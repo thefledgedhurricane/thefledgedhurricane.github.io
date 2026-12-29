@@ -1,0 +1,7 @@
+avec 4 booléens : 16 combinaisons, dont « en cours et annulé »
+repos + PAYER → envoi
+envoi + PAYER → envoi
+envoi + REFUSE → refuse
+refuse + PAYER → envoi
+envoi + ACCEPTE → paye
+paye + PAYER → paye

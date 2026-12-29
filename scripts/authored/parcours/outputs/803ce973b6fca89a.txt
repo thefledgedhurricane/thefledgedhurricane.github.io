@@ -1,0 +1,2 @@
+chacun découvre le suivant : 1832 ms | annoncés ensemble : 1532 ms
+170 ko de moins            : 662 ms

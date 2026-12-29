@@ -1,0 +1,6 @@
+GET /?ville=F%C3%A8s  →  200
+  {"ville":"Fès","frais":20}
+GET /?ville=Oujda  →  200
+  {"ville":"Oujda","frais":40}
+GET /  →  422
+  {"erreur":"ville manquante"}

@@ -1,0 +1,4 @@
+Tapis à Rabat : 1200
+Bol à Fès : 210
+Vase à Fès : 180
+{Agadir=90, Fès=390, Rabat=1200}

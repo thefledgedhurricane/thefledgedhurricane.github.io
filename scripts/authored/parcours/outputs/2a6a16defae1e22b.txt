@@ -1,0 +1,3 @@
+POST /commandes/12/confirmation  →  200
+  confirmée
+  [serveur] à sara@example.com : Commande 12 confirmée

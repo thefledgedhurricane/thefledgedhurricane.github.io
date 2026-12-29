@@ -1,0 +1,2 @@
+14 req/s en moyenne, 69 en pointe
+en cours à 100 ms : 6.9 | à 2 s : 139

@@ -1,0 +1,6 @@
+GET /api/produits/4  →  200
+  {"id":4,"nom":"Vase bleu","prix":90.00,"disponible":true}
+GET /api/produits/99  →  404
+POST /api/produits  →  201
+  Location: http://localhost:8080/api/produits/5
+  {"id":5,"nom":"Bol","prix":35,"disponible":true}

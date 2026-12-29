@@ -1,0 +1,6 @@
+GET /recherche?q=bol  →  200
+  Chercher · 3 résultat(s) · Bol, 35 MAD · Bol émaillé, 60 MAD · Suite
+GET /recherche?q=bol&page=2  →  200
+  Chercher · 3 résultat(s) · Bol bleu, 45 MAD
+GET /recherche?q=bol&page=abc  →  200
+  Chercher · 3 résultat(s) · Bol, 35 MAD · Bol émaillé, 60 MAD · Suite

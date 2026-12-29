@@ -1,0 +1,1170 @@
+{
+ "c01-gestion-de-l-etat": [
+  {
+   "id": "c01-gestion-de-l-etat-q1",
+   "question": "Où ranger une liste venue de l’API ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans Redux, toujours"
+    },
+    {
+     "id": "B",
+     "text": "Dans une variable globale"
+    },
+    {
+     "id": "C",
+     "text": "Dans localStorage"
+    },
+    {
+     "id": "D",
+     "text": "Dans un cache de requêtes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle a une durée de vie et doit pouvoir se rafraîchir."
+  },
+  {
+   "id": "c01-gestion-de-l-etat-q2",
+   "question": "À quoi sert un sélecteur Zustand ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À valider un champ"
+    },
+    {
+     "id": "B",
+     "text": "À empêcher un composant de changer la valeur"
+    },
+    {
+     "id": "C",
+     "text": "À choisir un thème"
+    },
+    {
+     "id": "D",
+     "text": "À ne redessiner que si la valeur lue change"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Chaque composant lit son petit morceau."
+  },
+  {
+   "id": "c01-gestion-de-l-etat-q3",
+   "question": "Que permet Immer dans Redux Toolkit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De supprimer les actions"
+    },
+    {
+     "id": "B",
+     "text": "D’aller plus vite que React"
+    },
+    {
+     "id": "C",
+     "text": "D’écrire une modification directe, sans toucher l’ancien état"
+    },
+    {
+     "id": "D",
+     "text": "De modifier directement l’ancien état, pour éviter les copies"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il produit une copie avec les changements."
+  },
+  {
+   "id": "c01-gestion-de-l-etat-q4",
+   "question": "Faut-il ranger le total du panier ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, pour aller plus vite"
+    },
+    {
+     "id": "B",
+     "text": "Non, il se calcule à partir des lignes"
+    },
+    {
+     "id": "C",
+     "text": "Oui, dans deux magasins"
+    },
+    {
+     "id": "D",
+     "text": "Oui, sinon il change à chaque affichage"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Deux sources finissent par se contredire."
+  },
+  {
+   "id": "c01-gestion-de-l-etat-q5",
+   "question": "Que gagne-t-on avec une machine à états ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Moins de tests"
+    },
+    {
+     "id": "B",
+     "text": "Les états se créent seuls selon les données"
+    },
+    {
+     "id": "C",
+     "text": "Les combinaisons absurdes n’existent plus"
+    },
+    {
+     "id": "D",
+     "text": "Un écran plus joli"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque événement n’agit que là où il est prévu."
+  },
+  {
+   "id": "c01-gestion-de-l-etat-q6",
+   "question": "Pourquoi versionner un état persistant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour le référencement"
+    },
+    {
+     "id": "B",
+     "text": "Parce que des visiteurs gardent l’ancien format"
+    },
+    {
+     "id": "C",
+     "text": "Parce que le navigateur efface les anciens formats"
+    },
+    {
+     "id": "D",
+     "text": "Pour le compresser"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une migration le met à jour à leur retour."
+  }
+ ],
+ "c02-outillage-et-monorepo": [
+  {
+   "id": "c02-outillage-et-monorepo-q1",
+   "question": "Pourquoi une empreinte dans le nom des fichiers ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour les compresser"
+    },
+    {
+     "id": "B",
+     "text": "Pour vérifier qu’aucun attaquant n’a modifié le fichier pendant l’envoi"
+    },
+    {
+     "id": "C",
+     "text": "Pour les cacher"
+    },
+    {
+     "id": "D",
+     "text": "Pour les garder longtemps en cache sans servir un ancien contenu"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Tout changement donne un nouveau nom."
+  },
+  {
+   "id": "c02-outillage-et-monorepo-q2",
+   "question": "Que fait import(\"./carte.js\") ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il supprime le code inutile"
+    },
+    {
+     "id": "B",
+     "text": "Il copie le fichier"
+    },
+    {
+     "id": "C",
+     "text": "Il charge le module avant tous les autres"
+    },
+    {
+     "id": "D",
+     "text": "Il crée un morceau chargé à la demande"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La carte ne pèse rien pour ceux qui ne l’ouvrent pas."
+  },
+  {
+   "id": "c02-outillage-et-monorepo-q3",
+   "question": "Pourquoi React est-il une peerDependency d’un paquet d’interface ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour n’avoir qu’un seul React dans l’application"
+    },
+    {
+     "id": "B",
+     "text": "Pour l’installer deux fois, une par paquet"
+    },
+    {
+     "id": "C",
+     "text": "Il est trop lourd"
+    },
+    {
+     "id": "D",
+     "text": "Pour changer sa version chaque jour"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Deux copies de React font échouer les hooks."
+  },
+  {
+   "id": "c02-outillage-et-monorepo-q4",
+   "question": "Renommer une propriété publique demande quelle version ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Majeure"
+    },
+    {
+     "id": "B",
+     "text": "Corrective"
+    },
+    {
+     "id": "C",
+     "text": "Mineure"
+    },
+    {
+     "id": "D",
+     "text": "Aucune"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le code des utilisateurs cesse de fonctionner."
+  },
+  {
+   "id": "c02-outillage-et-monorepo-q5",
+   "question": "Que faire d’un avertissement de lint toujours ignoré ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le traduire"
+    },
+    {
+     "id": "B",
+     "text": "En faire une erreur, ou le retirer"
+    },
+    {
+     "id": "C",
+     "text": "Écrire un commentaire qui le désactive"
+    },
+    {
+     "id": "D",
+     "text": "Le cacher dans la CI"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le bruit fait manquer les vrais signaux."
+  },
+  {
+   "id": "c02-outillage-et-monorepo-q6",
+   "question": "Quand passer à un monorepo ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quand plusieurs applications partagent du code"
+    },
+    {
+     "id": "B",
+     "text": "Quand une application dépasse deux développeurs"
+    },
+    {
+     "id": "C",
+     "text": "Dès le premier jour"
+    },
+    {
+     "id": "D",
+     "text": "Au-delà de cent fichiers"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Avant cela, il ajoute surtout des outils."
+  }
+ ],
+ "c03-tester-l-interface": [
+  {
+   "id": "c03-tester-l-interface-q1",
+   "question": "Où MSW intervient-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Au niveau du réseau"
+    },
+    {
+     "id": "B",
+     "text": "Dans le CSS"
+    },
+    {
+     "id": "C",
+     "text": "Dans la base"
+    },
+    {
+     "id": "D",
+     "text": "Dans vos composants"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Tout votre code d’appel s’exécute vraiment."
+  },
+  {
+   "id": "c03-tester-l-interface-q2",
+   "question": "Quel remède à un test qui clignote ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le relancer trois fois"
+    },
+    {
+     "id": "B",
+     "text": "Une assertion qui réessaie jusqu’à une limite"
+    },
+    {
+     "id": "C",
+     "text": "Une pause plus longue"
+    },
+    {
+     "id": "D",
+     "text": "Une assertion moins précise sur le texte affiché"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On attend l’état voulu, pas une durée."
+  },
+  {
+   "id": "c03-tester-l-interface-q3",
+   "question": "Que vérifier dans un test de composant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ce que voit et peut faire l’utilisateur"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre de rendus"
+    },
+    {
+     "id": "C",
+     "text": "L’état interne et les fonctions appelées"
+    },
+    {
+     "id": "D",
+     "text": "Le nom des variables"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le test résiste alors aux réécritures."
+  },
+  {
+   "id": "c03-tester-l-interface-q4",
+   "question": "Pourquoi créer des données dans chaque test ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour remplir la base"
+    },
+    {
+     "id": "B",
+     "text": "Pour que chaque test profite des données du précédent"
+    },
+    {
+     "id": "C",
+     "text": "Pour que l’ordre des tests n’ait pas d’importance"
+    },
+    {
+     "id": "D",
+     "text": "Pour aller plus lentement"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Des tests indépendants peuvent aussi tourner en parallèle."
+  },
+  {
+   "id": "c03-tester-l-interface-q5",
+   "question": "À quoi sert une histoire Storybook « liste vide » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À mesurer combien de clients voient une liste vide"
+    },
+    {
+     "id": "B",
+     "text": "À voir et vérifier un état rare sans le provoquer"
+    },
+    {
+     "id": "C",
+     "text": "À remplacer l’API"
+    },
+    {
+     "id": "D",
+     "text": "À publier le site"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les états rares sont souvent oubliés."
+  },
+  {
+   "id": "c03-tester-l-interface-q6",
+   "question": "Que prouve une couverture de 100 % ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que les clients sont contents"
+    },
+    {
+     "id": "B",
+     "text": "Seulement que chaque ligne a été exécutée"
+    },
+    {
+     "id": "C",
+     "text": "Que le code est rapide"
+    },
+    {
+     "id": "D",
+     "text": "Que toutes les valeurs possibles sont testées"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une ligne exécutée n’est pas une ligne vérifiée."
+  }
+ ],
+ "c04-performance": [
+  {
+   "id": "c04-performance-q1",
+   "question": "Quelle durée maximale vise-t-on pour répondre à un geste ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "16 ms"
+    },
+    {
+     "id": "B",
+     "text": "1 seconde"
+    },
+    {
+     "id": "C",
+     "text": "2,5 secondes"
+    },
+    {
+     "id": "D",
+     "text": "200 ms"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est la limite d’un bon INP."
+  },
+  {
+   "id": "c04-performance-q2",
+   "question": "Pourquoi grouper les lectures de taille ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour que le navigateur garde les tailles en mémoire"
+    },
+    {
+     "id": "B",
+     "text": "Pour l’accessibilité"
+    },
+    {
+     "id": "C",
+     "text": "Pour la lisibilité"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter de recalculer la page à chaque tour"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une lecture après une écriture force le calcul."
+  },
+  {
+   "id": "c04-performance-q3",
+   "question": "Que ne peut pas faire un Web Worker ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lire un tableau"
+    },
+    {
+     "id": "B",
+     "text": "Un calcul long"
+    },
+    {
+     "id": "C",
+     "text": "Recevoir un message"
+    },
+    {
+     "id": "D",
+     "text": "Modifier la page"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il n’a pas accès au document."
+  },
+  {
+   "id": "c04-performance-q4",
+   "question": "Que fait une liste virtuelle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle ne dessine que les lignes visibles"
+    },
+    {
+     "id": "B",
+     "text": "Elle compresse les données"
+    },
+    {
+     "id": "C",
+     "text": "Elle charge depuis un serveur virtuel"
+    },
+    {
+     "id": "D",
+     "text": "Elle trie plus vite"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Dix mille lignes, une vingtaine d’éléments."
+  },
+  {
+   "id": "c04-performance-q5",
+   "question": "Que mesure Lighthouse sur votre ordinateur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le trafic"
+    },
+    {
+     "id": "B",
+     "text": "L’expérience de tous vos clients"
+    },
+    {
+     "id": "C",
+     "text": "La moyenne des visites réelles du dernier mois"
+    },
+    {
+     "id": "D",
+     "text": "Une visite simulée, utile pour chercher les causes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les mesures réelles complètent le tableau."
+  },
+  {
+   "id": "c04-performance-q6",
+   "question": "À quoi sert startTransition ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À lancer un calcul dans un autre processus"
+    },
+    {
+     "id": "B",
+     "text": "À changer de route"
+    },
+    {
+     "id": "C",
+     "text": "À marquer un rendu comme interrompable"
+    },
+    {
+     "id": "D",
+     "text": "À charger une image"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La saisie reste prioritaire."
+  }
+ ],
+ "c05-applications-hors-ligne": [
+  {
+   "id": "c05-applications-hors-ligne-q1",
+   "question": "Que fait un service worker ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il accélère le processeur"
+    },
+    {
+     "id": "B",
+     "text": "Il remplace le serveur"
+    },
+    {
+     "id": "C",
+     "text": "Il garde une page ouverte en arrière-plan"
+    },
+    {
+     "id": "D",
+     "text": "Il se place entre la page et le réseau"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il peut répondre avec une copie quand le réseau manque."
+  },
+  {
+   "id": "c05-applications-hors-ligne-q2",
+   "question": "Quelle stratégie pour un paiement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cache puis mise à jour"
+    },
+    {
+     "id": "B",
+     "text": "Cache d’abord"
+    },
+    {
+     "id": "C",
+     "text": "Page de secours"
+    },
+    {
+     "id": "D",
+     "text": "Réseau seulement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une réponse ancienne serait dangereuse."
+  },
+  {
+   "id": "c05-applications-hors-ligne-q3",
+   "question": "Comment éviter qu’une fiche soit créée deux fois ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Bloquer le bouton après le premier clic"
+    },
+    {
+     "id": "B",
+     "text": "Attendre une minute"
+    },
+    {
+     "id": "C",
+     "text": "Désactiver le réseau"
+    },
+    {
+     "id": "D",
+     "text": "Créer l’identifiant sur l’appareil"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le serveur reconnaît un envoi répété."
+  },
+  {
+   "id": "c05-applications-hors-ligne-q4",
+   "question": "Que dit navigator.onLine ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que la 5G est active"
+    },
+    {
+     "id": "B",
+     "text": "Que le cache est plein"
+    },
+    {
+     "id": "C",
+     "text": "Que votre serveur répond"
+    },
+    {
+     "id": "D",
+     "text": "Qu’un réseau existe, sans plus"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Seule une vraie demande prouve la connexion."
+  },
+  {
+   "id": "c05-applications-hors-ligne-q5",
+   "question": "Pourquoi une version dans le nom du cache ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour jeter l’ancien contenu à la mise à jour"
+    },
+    {
+     "id": "B",
+     "text": "Pour gagner de la place tout de suite"
+    },
+    {
+     "id": "C",
+     "text": "Pour le partager"
+    },
+    {
+     "id": "D",
+     "text": "Pour le chiffrer"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sinon, l’ancien site continue d’être servi."
+  },
+  {
+   "id": "c05-applications-hors-ligne-q6",
+   "question": "Quand demander l’accord pour les notifications ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Après une action qui lui donne un sens"
+    },
+    {
+     "id": "B",
+     "text": "À chaque page"
+    },
+    {
+     "id": "C",
+     "text": "Au premier affichage"
+    },
+    {
+     "id": "D",
+     "text": "Dès l’installation, avant toute utilisation"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un refus est difficile à défaire."
+  }
+ ],
+ "c06-langues-et-sens-d-ecriture": [
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q1",
+   "question": "Pourquoi ne pas écrire n > 1 pour le pluriel ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les nombres décimaux ne se comparent pas ainsi"
+    },
+    {
+     "id": "B",
+     "text": "TypeScript le refuse"
+    },
+    {
+     "id": "C",
+     "text": "0 n’existe pas"
+    },
+    {
+     "id": "D",
+     "text": "Les règles changent d’une langue à l’autre"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’arabe a six formes, l’anglais met zéro au pluriel."
+  },
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q2",
+   "question": "Par quoi remplacer margin-left ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "margin-right"
+    },
+    {
+     "id": "B",
+     "text": "padding-left"
+    },
+    {
+     "id": "C",
+     "text": "margin-inline-start"
+    },
+    {
+     "id": "D",
+     "text": "margin-top"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Elle suit le sens d’écriture."
+  },
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q3",
+   "question": "À quoi sert <bdi> ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À mettre en gras"
+    },
+    {
+     "id": "B",
+     "text": "À cacher un nom"
+    },
+    {
+     "id": "C",
+     "text": "À isoler un texte dont on ignore le sens d’écriture"
+    },
+    {
+     "id": "D",
+     "text": "À indiquer aux moteurs dans quelle langue est la page"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un nom latin dans une phrase arabe reste lisible."
+  },
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q4",
+   "question": "Quelle icône ne se retourne pas en arabe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Flèche Retour"
+    },
+    {
+     "id": "B",
+     "text": "Lecture ▶"
+    },
+    {
+     "id": "C",
+     "text": "Fil d’Ariane"
+    },
+    {
+     "id": "D",
+     "text": "Flèche Suivant"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Elle évoque un appareil, pas un sens de lecture."
+  },
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q5",
+   "question": "Comment garder un montant en base ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En euros, toujours"
+    },
+    {
+     "id": "B",
+     "text": "En centimes, avec la devise"
+    },
+    {
+     "id": "C",
+     "text": "En texte arabe"
+    },
+    {
+     "id": "D",
+     "text": "« 1 234,50 DH »"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le format dépend du lecteur, pas de la donnée."
+  },
+  {
+   "id": "c06-langues-et-sens-d-ecriture-q6",
+   "question": "Pourquoi une adresse par langue ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour partager et référencer chaque version"
+    },
+    {
+     "id": "B",
+     "text": "Pour que chaque langue ait sa propre base"
+    },
+    {
+     "id": "C",
+     "text": "Pour ralentir les robots"
+    },
+    {
+     "id": "D",
+     "text": "Pour éviter les traductions"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un cookie seul cacherait les autres langues aux moteurs."
+  }
+ ],
+ "c07-securite-du-navigateur": [
+  {
+   "id": "c07-securite-du-navigateur-q1",
+   "question": "Que fait React avec {avis} ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il exécute le HTML"
+    },
+    {
+     "id": "B",
+     "text": "Il le supprime"
+    },
+    {
+     "id": "C",
+     "text": "Il le traduit"
+    },
+    {
+     "id": "D",
+     "text": "Il l’affiche comme du texte"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les balises deviennent de simples caractères."
+  },
+  {
+   "id": "c07-securite-du-navigateur-q2",
+   "question": "Que protège CORS ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’envoi d’une demande depuis n’importe quel programme"
+    },
+    {
+     "id": "B",
+     "text": "Les mots de passe en base"
+    },
+    {
+     "id": "C",
+     "text": "La lecture d’une réponse par une autre origine"
+    },
+    {
+     "id": "D",
+     "text": "Le serveur contre toute demande"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le serveur doit garder ses propres contrôles."
+  },
+  {
+   "id": "c07-securite-du-navigateur-q3",
+   "question": "Comment nettoyer un contenu riche ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En retirant toutes les balises script du texte"
+    },
+    {
+     "id": "B",
+     "text": "En retirant le mot script"
+    },
+    {
+     "id": "C",
+     "text": "En le mettant en majuscules"
+    },
+    {
+     "id": "D",
+     "text": "En ne gardant que des balises permises"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une liste d’interdits est toujours incomplète."
+  },
+  {
+   "id": "c07-securite-du-navigateur-q4",
+   "question": "Pourquoi éviter localStorage pour un jeton ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il est trop petit"
+    },
+    {
+     "id": "B",
+     "text": "Il s’efface la nuit"
+    },
+    {
+     "id": "C",
+     "text": "Il est envoyé avec chaque demande au serveur"
+    },
+    {
+     "id": "D",
+     "text": "Tout script de la page peut le lire"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un cookie HttpOnly reste hors de portée."
+  },
+  {
+   "id": "c07-securite-du-navigateur-q5",
+   "question": "À quoi sert l’attribut integrity ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À chiffrer un fichier pendant le trajet"
+    },
+    {
+     "id": "B",
+     "text": "À refuser un fichier qui a changé"
+    },
+    {
+     "id": "C",
+     "text": "À accélérer le script"
+    },
+    {
+     "id": "D",
+     "text": "À le charger plus tard"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’empreinte doit correspondre."
+  },
+  {
+   "id": "c07-securite-du-navigateur-q6",
+   "question": "Que vérifier en recevant un message d’un cadre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que le cadre est visible à l’écran du visiteur"
+    },
+    {
+     "id": "B",
+     "text": "Sa couleur"
+    },
+    {
+     "id": "C",
+     "text": "Son origine exacte, puis son contenu"
+    },
+    {
+     "id": "D",
+     "text": "Sa longueur"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "N’importe quelle page peut envoyer un message."
+  }
+ ],
+ "c08-panorama-des-interfaces": [
+  {
+   "id": "c08-panorama-des-interfaces-q1",
+   "question": "Quel est l’équivalent de useState en Vue ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "provide"
+    },
+    {
+     "id": "B",
+     "text": "watchEffect"
+    },
+    {
+     "id": "C",
+     "text": "ref"
+    },
+    {
+     "id": "D",
+     "text": "slot"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La valeur est observée et prévient ce qui la lit."
+  },
+  {
+   "id": "c08-panorama-des-interfaces-q2",
+   "question": "Quelle est l’idée d’Astro ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une base de données"
+    },
+    {
+     "id": "B",
+     "text": "Une application complète rendue dans le navigateur"
+    },
+    {
+     "id": "C",
+     "text": "Du HTML, avec quelques îlots interactifs"
+    },
+    {
+     "id": "D",
+     "text": "Des applications mobiles"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le reste de la page n’envoie aucun script."
+  },
+  {
+   "id": "c08-panorama-des-interfaces-q3",
+   "question": "Que partage-t-on entre un site React et React Native ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les pages entières"
+    },
+    {
+     "id": "B",
+     "text": "Types, validation, appels d’API et règles"
+    },
+    {
+     "id": "C",
+     "text": "Toute la feuille CSS"
+    },
+    {
+     "id": "D",
+     "text": "Composants visuels, animations et feuilles de style"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’affichage se réécrit."
+  },
+  {
+   "id": "c08-panorama-des-interfaces-q4",
+   "question": "Où Svelte fait-il l’essentiel de son travail ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sur le CDN"
+    },
+    {
+     "id": "B",
+     "text": "À la compilation"
+    },
+    {
+     "id": "C",
+     "text": "Dans la base"
+    },
+    {
+     "id": "D",
+     "text": "Dans le navigateur, avec un DOM virtuel"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il produit un code qui modifie directement la page."
+  },
+  {
+   "id": "c08-panorama-des-interfaces-q5",
+   "question": "Pourquoi Angular plaît-il aux grandes équipes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il n’a pas de mises à jour"
+    },
+    {
+     "id": "B",
+     "text": "Il n’utilise pas TypeScript"
+    },
+    {
+     "id": "C",
+     "text": "Il laisse chaque équipe choisir sa propre structure"
+    },
+    {
+     "id": "D",
+     "text": "Il fournit tout, avec une seule façon de faire"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les projets se ressemblent d’une équipe à l’autre."
+  },
+  {
+   "id": "c08-panorama-des-interfaces-q6",
+   "question": "Première question avant une réécriture ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Combien d’étoiles sur GitHub ?"
+    },
+    {
+     "id": "B",
+     "text": "Quelle couleur choisir ?"
+    },
+    {
+     "id": "C",
+     "text": "Quel problème cela règle-t-il ?"
+    },
+    {
+     "id": "D",
+     "text": "Quel outil est à la mode ?"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans réponse claire, on améliore l’existant."
+  }
+ ]
+}

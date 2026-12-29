@@ -1,0 +1,7 @@
+v1     acheter, paiement à la livraison   2.0
+v1     publier un produit                 1.8
+v1     avis des clients                   1.7
+v1     thème sombre                       1.0
+après  conseils par IA                    0.8
+après  paiement par carte                 0.8
+après  discussion en direct               0.5

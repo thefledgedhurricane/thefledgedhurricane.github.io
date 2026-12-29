@@ -1,0 +1,7 @@
+CREATE
+INSERT : 2 lignes
+CREATE
+nom            | matiere
+---------------+--------
+Tajine émaillé | laine
+(1 ligne)

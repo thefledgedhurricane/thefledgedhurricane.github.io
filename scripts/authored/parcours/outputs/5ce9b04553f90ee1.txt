@@ -1,0 +1,4 @@
+Produit[id=4, nom=Vase bleu, prix=90.00, stock=3]
+false
+true
+refusé : prix positif attendu

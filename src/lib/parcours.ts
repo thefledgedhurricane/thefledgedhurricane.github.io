@@ -1,4 +1,6 @@
 import iaMachineLearning from '../../content/parcours/ia-machine-learning.json';
+import frontEnd from '../../content/parcours/developpement-front-end.json';
+import backEnd from '../../content/parcours/developpement-back-end.json';
 import webFullStack from '../../content/parcours/developpement-web-full-stack.json';
 import { getCourse, levelLabel } from './courses';
 import { deckLevelLabel, getDeckCourse } from './decks';
@@ -65,7 +67,7 @@ function resolve(s: RawStage): Stage {
   };
 }
 
-export const parcours: Parcours[] = [iaMachineLearning, webFullStack].map((p: RawParcours) => ({ ...p, stages: p.stages.map(resolve) }));
+export const parcours: Parcours[] = [iaMachineLearning, frontEnd, backEnd, webFullStack].map((p: RawParcours) => ({ ...p, stages: p.stages.map(resolve) }));
 
 export const getParcours = (id: string) => parcours.find((p) => p.id === id);
 export const stepCount = (p: Parcours) => p.stages.reduce((n, s) => n + s.steps.length, 0);

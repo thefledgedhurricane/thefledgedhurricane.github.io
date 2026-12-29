@@ -1,0 +1,2 @@
+SQL select artisans.nom, artisans_produits.data as produits from artisans artisans left join lateral (select coalesce(json_agg(json_build_array(artisans_produits.nom)), '[]'::json) as data from (select * from produits artisans_produits where artisans_produits.artisan_id = artisans.id limit $1) artisans_produits) artisans_produits on true limit $2 [1,2]
+[{"nom":"Amina","produits":[{"nom":"Tajine émaillé"}]},{"nom":"Youssef","produits":[{"nom":"Sac en cuir"}]}]

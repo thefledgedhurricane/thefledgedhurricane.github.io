@@ -1,0 +1,3 @@
+trafic          : 401 Gio
+appels, tout dynamique : 1200000 | avec 10 % : 120000
+heures de calcul       : 67 | avec 10 % : 7

@@ -1,0 +1,4 @@
+<p>Fait <b>main</b></p>
+<a>lien</a>
+<a href="https://safi.example">atelier</a>
+<i>ok</i>

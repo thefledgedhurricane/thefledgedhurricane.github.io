@@ -1,0 +1,2 @@
+GET /plus-chers  →  200
+  [{"nom":"Tapis berbère","prix":1200.00},{"nom":"Lampe en cuivre","prix":450.00}]

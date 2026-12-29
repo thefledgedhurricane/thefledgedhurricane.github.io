@@ -1,0 +1,5 @@
+POST /  (signé)  →  200
+  ok
+  [serveur] paiement A12 reçu
+POST /  (imité)  →  401
+  signature refusée

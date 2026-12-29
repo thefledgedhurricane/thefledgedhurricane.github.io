@@ -1,0 +1,7 @@
+GET /api/produits?max=100  →  200
+  [{"nom":"Vase","prix":"90.00","atelier":"Driss"},{"nom":"Bol","prix":"35.00","atelier":"Driss"}]
+POST /api/produits  →  201
+  {"id":4}
+POST /api/produits  →  422
+  {"erreurs":["corps : invalid_type"]}
+DELETE /api/produits  →  405

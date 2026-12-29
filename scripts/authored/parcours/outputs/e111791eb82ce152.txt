@@ -1,0 +1,4 @@
+[Object: null prototype] {
+  Safi: [ { ville: 'Safi', nom: 'Vase' }, { ville: 'Safi', nom: 'Plat' } ],
+  'Fès': [ { ville: 'Fès', nom: 'Bol' } ]
+}

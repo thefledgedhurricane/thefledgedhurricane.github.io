@@ -1,0 +1,4 @@
+[
+  { nom: 'Bol zellige', prix: 35, ville: 'Safi' },
+  { nom: 'Vase bleu', prix: 90, ville: 'Safi' }
+]

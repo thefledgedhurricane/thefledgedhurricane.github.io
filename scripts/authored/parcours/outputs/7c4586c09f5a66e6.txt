@@ -1,0 +1,6 @@
+bleu → [ '1', '2', '4' ]
+[
+  'Tapis berbère en laine bleue (0.97)',
+  'Grand tapis de prière bleu (0.97)',
+  'Vase bleu de Safi (0.49)'
+]

@@ -1,0 +1,2 @@
+SQL select produits.nom, produits.prix, artisans.ville from produits inner join artisans on artisans.id = produits.artisan_id where (produits.stock > $1 and produits.prix < $2) order by produits.prix limit $3 [0,"100",3]
+[ { nom: 'Bol bleu de Fès', prix: '60.00', ville: 'Fès' } ]

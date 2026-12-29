@@ -1,0 +1,4 @@
+PATCH /api/produits/4/prix  →  200
+  {"prix":110,"id":4}
+PATCH /api/produits/4/prix  →  422
+  {"detail":"Changement supérieur à 50 %","status":422,"title":"Unprocessable Content"}

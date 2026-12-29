@@ -1,0 +1,2 @@
+lectures en base : 1 | durée restante > 0 : true
+lectures en base : 2

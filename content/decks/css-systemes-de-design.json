@@ -1,0 +1,90 @@
+{
+  "id": "css-systemes-de-design",
+  "title": "CSS et systèmes de design",
+  "level": "intermediaire",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "HTML et les bases du CSS, vus dans Développement web : les bases"
+  ],
+  "description": "Le CSS d’aujourd’hui, des fondations au système de design : cascade, Flexbox et Grid, pages adaptables, animations, Tailwind et composants accessibles. Chaque rendu montré vient d’un vrai navigateur.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-cascade-et-mise-en-page",
+      "deck": "/cours/css-systemes-de-design/c01-cascade-et-mise-en-page.html",
+      "slides": 25,
+      "part": "Le CSS moderne",
+      "title": "La cascade, Flexbox et Grid",
+      "summary": "Savoir pourquoi une règle gagne, et placer n’importe quoi sans tâtonner",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-mise-en-page-adaptative",
+      "deck": "/cours/css-systemes-de-design/c02-mise-en-page-adaptative.html",
+      "slides": 24,
+      "part": "Le CSS moderne",
+      "title": "Du téléphone au grand écran",
+      "summary": "Mobile d’abord, tailles fluides, container queries et images",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-tailwind",
+      "deck": "/cours/css-systemes-de-design/c03-tailwind.html",
+      "slides": 25,
+      "part": "Le CSS moderne",
+      "title": "Tailwind CSS : styler dans le balisage",
+      "summary": "Utilitaires, thème, variantes, composants, et les limites de la méthode",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-systeme-de-design",
+      "deck": "/cours/css-systemes-de-design/c04-systeme-de-design.html",
+      "slides": 23,
+      "part": "Le design en équipe",
+      "title": "Construire un système de design",
+      "summary": "Jetons, thème sombre, composants accessibles avec Radix et shadcn/ui",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-accessibilite",
+      "deck": "/cours/css-systemes-de-design/c05-accessibilite.html",
+      "slides": 25,
+      "part": "Le design en équipe",
+      "title": "L’accessibilité, dès le premier jour",
+      "summary": "Clavier, lecteurs d’écran, noms, focus, annonces et vérification",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-animation-et-maquettes",
+      "deck": "/cours/css-systemes-de-design/c06-animation-et-maquettes.html",
+      "slides": 22,
+      "part": "Le design en équipe",
+      "title": "Mouvement, et de la maquette au code",
+      "summary": "Transitions, animations fluides, View Transitions et travail avec Figma",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

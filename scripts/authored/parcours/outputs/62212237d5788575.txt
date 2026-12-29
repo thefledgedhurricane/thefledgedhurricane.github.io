@@ -1,0 +1,11 @@
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /produits/[id]
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+GET /produits/4  →  200
+  Produit 4
+  [serveur] rendu 4
+GET /oups  →  404
+  404 · This page could not be found.

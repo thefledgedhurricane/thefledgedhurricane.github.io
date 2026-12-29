@@ -1,0 +1,2 @@
+GET /stocks  →  200
+  [{"nom":"Driss","pieces":52},{"nom":"Hassan","pieces":5},{"nom":"Amina","pieces":3}]

@@ -1,0 +1,2 @@
+à envoyer : Vase, Bol
+conservation garantie : boolean

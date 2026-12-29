@@ -1,0 +1,2 @@
+{ erreur: 'Échec de la commande' }
+redirigé vers /merci

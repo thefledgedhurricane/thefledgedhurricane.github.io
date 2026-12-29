@@ -1,0 +1,4 @@
+--- collé dans la commande
+Titre : Corrige MACHINE-PRISE
+--- passé par une variable
+Titre : Corrige $(echo MACHINE-PRISE)

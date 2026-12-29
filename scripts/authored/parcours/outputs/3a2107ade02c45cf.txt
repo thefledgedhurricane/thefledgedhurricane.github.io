@@ -1,0 +1,7 @@
+Vous avez 0 article
+  0 | Vous avez 0 article | You have 0 items | سلتك فارغة
+  1 | Vous avez 1 article | You have 1 item | لديك منتج واحد
+  2 | Vous avez 2 articles | You have 2 items | لديك منتجان
+  5 | Vous avez 5 articles | You have 5 items | لديك 5 منتجات
+ 11 | Vous avez 11 articles | You have 11 items | لديك 11 منتجًا
+100 | Vous avez 100 articles | You have 100 items | لديك 100 منتج

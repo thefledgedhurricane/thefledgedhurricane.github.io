@@ -1,0 +1,4 @@
+GET /livraison  →  200
+  24 heures
+GET /livraisons  →  200
+  ["24 heures","5 jours"]

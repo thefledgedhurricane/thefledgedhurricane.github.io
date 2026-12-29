@@ -1,0 +1,3 @@
+✔ chaque test est annulé : la base reste à cinq produits
+✔ un stock négatif est refusé par la base
+bilan : 2 réussis, 0 en échec

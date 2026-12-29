@@ -1,0 +1,4 @@
+99.00 % → 432 min d'échec permises par mois
+99.90 % → 43 min d'échec permises par mois
+99.99 % → 4 min d'échec permises par mois
+1,5 % d'erreurs avec un objectif de 99,9 % : marge brûlée 15 fois trop vite

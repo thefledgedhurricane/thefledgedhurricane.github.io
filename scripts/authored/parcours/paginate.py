@@ -36,6 +36,9 @@ class _Top(HTMLParser):
         self.depth, self.start, self.spans = 0, 0, []
         self.feed(s)
         assert self.depth == 0, s[:200]
+        bords = [0, *(x for a_b in self.spans for x in a_b), len(s)]
+        perdu = "".join(s[a:b] for a, b in zip(bords[::2], bords[1::2])).strip()
+        assert not perdu, f"hors de tout bloc, donc absent des diapositives : {perdu[:200]}"
 
     def pos(self):
         ln, col = self.getpos()
@@ -43,6 +46,8 @@ class _Top(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag in self.VOID:
+            if self.depth == 0:  # une image seule est un bloc
+                self.spans.append((self.pos(), self.pos() + len(self.get_starttag_text())))
             return
         if self.depth == 0:
             self.start = self.pos()

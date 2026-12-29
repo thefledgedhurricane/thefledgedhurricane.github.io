@@ -1,0 +1,3 @@
+avec réseau : Vase : 12
+caches      : atelier-v2
+copie gardée : true

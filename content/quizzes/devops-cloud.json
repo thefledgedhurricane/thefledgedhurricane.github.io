@@ -1,0 +1,1170 @@
+{
+ "c01-linux-et-reseau": [
+  {
+   "id": "c01-linux-et-reseau-q1",
+   "question": "Que signifie « Connection refused » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un pare-feu a ignoré la demande sans répondre"
+    },
+    {
+     "id": "B",
+     "text": "Le mot de passe est faux"
+    },
+    {
+     "id": "C",
+     "text": "Aucun programme n’écoute sur ce port"
+    },
+    {
+     "id": "D",
+     "text": "Le certificat a expiré"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La machine a répondu, mais personne n’est à cette porte."
+  },
+  {
+   "id": "c01-linux-et-reseau-q2",
+   "question": "Que fait le TTL d’un enregistrement DNS ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il choisit le serveur le plus proche"
+    },
+    {
+     "id": "B",
+     "text": "Il dit combien de temps garder la réponse"
+    },
+    {
+     "id": "C",
+     "text": "Il chiffre le nom"
+    },
+    {
+     "id": "D",
+     "text": "Il limite le nombre de visiteurs"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On le baisse avant un changement."
+  },
+  {
+   "id": "c01-linux-et-reseau-q3",
+   "question": "Que montre un 502 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur dans le navigateur"
+    },
+    {
+     "id": "B",
+     "text": "Le proxy ne joint pas le programme"
+    },
+    {
+     "id": "C",
+     "text": "Un DNS absent"
+    },
+    {
+     "id": "D",
+     "text": "Une page inexistante"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le proxy, lui, fonctionne."
+  },
+  {
+   "id": "c01-linux-et-reseau-q4",
+   "question": "Pourquoi éviter chmod 777 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il ne marche pas sous Linux"
+    },
+    {
+     "id": "B",
+     "text": "Il ralentit le disque"
+    },
+    {
+     "id": "C",
+     "text": "Il supprime le fichier"
+    },
+    {
+     "id": "D",
+     "text": "Il donne tous les droits à tous"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il faut donner le bon droit au bon utilisateur."
+  },
+  {
+   "id": "c01-linux-et-reseau-q5",
+   "question": "Que faire du port de la base de données ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’ouvrir la nuit"
+    },
+    {
+     "id": "B",
+     "text": "L’ouvrir à tous avec un long mot de passe"
+    },
+    {
+     "id": "C",
+     "text": "Le garder sur le réseau privé"
+    },
+    {
+     "id": "D",
+     "text": "Le changer pour 5433"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un attaquant ne peut pas essayer ce qu’il ne peut pas joindre."
+  },
+  {
+   "id": "c01-linux-et-reseau-q6",
+   "question": "Que prouve un certificat signé par une autorité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que la base est sauvegardée"
+    },
+    {
+     "id": "B",
+     "text": "Que le site est rapide"
+    },
+    {
+     "id": "C",
+     "text": "Que la clé appartient à ce nom"
+    },
+    {
+     "id": "D",
+     "text": "Que le site est honnête"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un site malhonnête peut aussi avoir un certificat valide."
+  }
+ ],
+ "c02-images-docker": [
+  {
+   "id": "c02-images-docker-q1",
+   "question": "Pourquoi copier package.json avant le reste ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour le cacher"
+    },
+    {
+     "id": "B",
+     "text": "Il est plus petit"
+    },
+    {
+     "id": "C",
+     "text": "Pour garder l’installation en cache quand le code change"
+    },
+    {
+     "id": "D",
+     "text": "Pour que les paquets soient mis à jour à chaque construction"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La couche d’installation ne dépend plus du code."
+  },
+  {
+   "id": "c02-images-docker-q2",
+   "question": "Un secret supprimé dans une couche suivante est-il effacé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, après un jour"
+    },
+    {
+     "id": "B",
+     "text": "Seulement avec Alpine"
+    },
+    {
+     "id": "C",
+     "text": "Non, il reste dans la couche précédente"
+    },
+    {
+     "id": "D",
+     "text": "Oui, la dernière couche remplace les autres"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque couche reste dans l’image."
+  },
+  {
+   "id": "c02-images-docker-q3",
+   "question": "Que signifie le code de sortie 137 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une erreur de syntaxe"
+    },
+    {
+     "id": "B",
+     "text": "Un arrêt normal, demandé par le programme"
+    },
+    {
+     "id": "C",
+     "text": "Un arrêt forcé, souvent par manque de mémoire"
+    },
+    {
+     "id": "D",
+     "text": "Un port occupé"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "128 + 9, le numéro de SIGKILL."
+  },
+  {
+   "id": "c02-images-docker-q4",
+   "question": "Quelle forme de CMD reçoit bien les signaux ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CMD node serveur.js"
+    },
+    {
+     "id": "B",
+     "text": "CMD [\"node\", \"serveur.js\"]"
+    },
+    {
+     "id": "C",
+     "text": "Aucune"
+    },
+    {
+     "id": "D",
+     "text": "CMD npm start"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le programme est alors le processus numéro 1."
+  },
+  {
+   "id": "c02-images-docker-q5",
+   "question": "À quoi sert une SBOM ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À accélérer le démarrage"
+    },
+    {
+     "id": "B",
+     "text": "À choisir le port"
+    },
+    {
+     "id": "C",
+     "text": "À chiffrer les couches"
+    },
+    {
+     "id": "D",
+     "text": "À savoir ce que contient l’image"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle permet de réagir vite à une faille."
+  },
+  {
+   "id": "c02-images-docker-q6",
+   "question": "Quelle étiquette relie une image à un commit ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "sha-3f9c2a1"
+    },
+    {
+     "id": "B",
+     "text": "stable"
+    },
+    {
+     "id": "C",
+     "text": "latest"
+    },
+    {
+     "id": "D",
+     "text": "prod"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On retrouve le code exact."
+  }
+ ],
+ "c03-compose-et-environnements": [
+  {
+   "id": "c03-compose-et-environnements-q1",
+   "question": "Quelle adresse utiliser pour joindre la base depuis l’API ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom de l’image"
+    },
+    {
+     "id": "B",
+     "text": "localhost"
+    },
+    {
+     "id": "C",
+     "text": "L’adresse IP publique"
+    },
+    {
+     "id": "D",
+     "text": "Le nom du service"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Compose fournit un DNS interne."
+  },
+  {
+   "id": "c03-compose-et-environnements-q2",
+   "question": "Que garantit service_healthy ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que le service redémarre seul après chaque erreur"
+    },
+    {
+     "id": "B",
+     "text": "Que le service ne tombera jamais"
+    },
+    {
+     "id": "C",
+     "text": "Que son contrôle de santé a réussi avant la suite"
+    },
+    {
+     "id": "D",
+     "text": "Qu’il a une sauvegarde"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le départ attend, mais la suite reste à gérer."
+  },
+  {
+   "id": "c03-compose-et-environnements-q3",
+   "question": "Que fait docker compose down -v ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il supprime aussi les volumes"
+    },
+    {
+     "id": "B",
+     "text": "Il affiche la version"
+    },
+    {
+     "id": "C",
+     "text": "Il redémarre tout"
+    },
+    {
+     "id": "D",
+     "text": "Il sauvegarde les données"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Les données de la base partent avec."
+  },
+  {
+   "id": "c03-compose-et-environnements-q4",
+   "question": "Pourquoi écrire 127.0.0.1:8080:8080 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour économiser la mémoire"
+    },
+    {
+     "id": "B",
+     "text": "Pour n’ouvrir le port que sur cette machine"
+    },
+    {
+     "id": "C",
+     "text": "Pour ouvrir le port à tout le réseau local"
+    },
+    {
+     "id": "D",
+     "text": "Pour aller plus vite"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sans adresse, le port est ouvert sur toutes les interfaces."
+  },
+  {
+   "id": "c03-compose-et-environnements-q5",
+   "question": "Que demande la règle 3-2-1 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Trois sauvegardes par jour"
+    },
+    {
+     "id": "B",
+     "text": "Trois copies, deux par jour, une par mois"
+    },
+    {
+     "id": "C",
+     "text": "Deux mots de passe"
+    },
+    {
+     "id": "D",
+     "text": "Trois copies, deux supports, une ailleurs"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un incendie ne doit pas tout emporter."
+  },
+  {
+   "id": "c03-compose-et-environnements-q6",
+   "question": "Comment changer de version majeure de PostgreSQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Changer l’étiquette, rien d’autre"
+    },
+    {
+     "id": "B",
+     "text": "Attendre une mise à jour automatique"
+    },
+    {
+     "id": "C",
+     "text": "Exporter, puis restaurer dans un nouveau volume"
+    },
+    {
+     "id": "D",
+     "text": "Effacer le volume"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les fichiers ne sont pas compatibles entre versions majeures."
+  }
+ ],
+ "c04-integration-et-livraison-continues": [
+  {
+   "id": "c04-integration-et-livraison-continues-q1",
+   "question": "Pourquoi construire l’image une seule fois ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter les étiquettes"
+    },
+    {
+     "id": "B",
+     "text": "Pour que chaque environnement ait ses propres réglages dedans"
+    },
+    {
+     "id": "C",
+     "text": "Pour économiser le disque"
+    },
+    {
+     "id": "D",
+     "text": "Pour livrer exactement ce qui a été testé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une reconstruction peut contenir d’autres versions de paquets."
+  },
+  {
+   "id": "c04-integration-et-livraison-continues-q2",
+   "question": "Qu’est-ce qu’une livraison canari ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un test sur un ordinateur"
+    },
+    {
+     "id": "B",
+     "text": "Une livraison de nuit"
+    },
+    {
+     "id": "C",
+     "text": "Tous les clients reçoivent la nouvelle version, puis on mesure les erreurs"
+    },
+    {
+     "id": "D",
+     "text": "Une petite part des clients reçoit d’abord la nouvelle version"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Un défaut touche alors peu de monde."
+  },
+  {
+   "id": "c04-integration-et-livraison-continues-q3",
+   "question": "Que faire en premier quand une livraison casse le site ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Revenir à la version précédente"
+    },
+    {
+     "id": "B",
+     "text": "Corriger directement en production"
+    },
+    {
+     "id": "C",
+     "text": "Attendre le lundi"
+    },
+    {
+     "id": "D",
+     "text": "Chercher qui l’a écrite"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On rétablit le service, puis on cherche la cause."
+  },
+  {
+   "id": "c04-integration-et-livraison-continues-q4",
+   "question": "À quoi sert OIDC dans un flux ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À accélérer les tests"
+    },
+    {
+     "id": "B",
+     "text": "À garder la clé du cloud chiffrée dans les réglages du dépôt"
+    },
+    {
+     "id": "C",
+     "text": "À obtenir un accès court au cloud, sans clé enregistrée"
+    },
+    {
+     "id": "D",
+     "text": "À choisir la machine"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Rien à voler ni à renouveler à la main."
+  },
+  {
+   "id": "c04-integration-et-livraison-continues-q5",
+   "question": "Comment supprimer une colonne sans panne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans une livraison suivante, une fois le code débarrassé d’elle"
+    },
+    {
+     "id": "B",
+     "text": "En même temps que le code"
+    },
+    {
+     "id": "C",
+     "text": "Dans la même livraison, en plaçant la migration avant le nouveau code"
+    },
+    {
+     "id": "D",
+     "text": "En production, à la main"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’ancienne et la nouvelle version cohabitent."
+  },
+  {
+   "id": "c04-integration-et-livraison-continues-q6",
+   "question": "Que permet un drapeau de fonctionnalité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "De traduire le site"
+    },
+    {
+     "id": "B",
+     "text": "De revenir à l’ancienne base sans migration"
+    },
+    {
+     "id": "C",
+     "text": "De livrer du code sans l’activer"
+    },
+    {
+     "id": "D",
+     "text": "De changer de base"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "On peut l’ouvrir à quelques comptes, puis le couper aussitôt."
+  }
+ ],
+ "c05-cloud-et-terraform": [
+  {
+   "id": "c05-cloud-et-terraform-q1",
+   "question": "Que signifie « must be replaced » dans un plan ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le plan est périmé"
+    },
+    {
+     "id": "B",
+     "text": "Une simple mise à jour"
+    },
+    {
+     "id": "C",
+     "text": "Un fichier est mal nommé"
+    },
+    {
+     "id": "D",
+     "text": "L’objet sera détruit puis recréé"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sur une base, les données seraient perdues."
+  },
+  {
+   "id": "c05-cloud-et-terraform-q2",
+   "question": "Pourquoi ne pas mettre l’état Terraform dans Git ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il contient des secrets et doit être verrouillé"
+    },
+    {
+     "id": "B",
+     "text": "Git refuse ce format"
+    },
+    {
+     "id": "C",
+     "text": "Il change à chaque commit et bloque les fusions"
+    },
+    {
+     "id": "D",
+     "text": "Il change de langue"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On utilise un stockage distant chiffré."
+  },
+  {
+   "id": "c05-cloud-et-terraform-q3",
+   "question": "Quel choix pour vingt petits travaux par jour ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une grande machine allumée"
+    },
+    {
+     "id": "B",
+     "text": "Un second bureau"
+    },
+    {
+     "id": "C",
+     "text": "Un groupe Kubernetes"
+    },
+    {
+     "id": "D",
+     "text": "Une fonction"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On paie l’usage, presque rien au repos."
+  },
+  {
+   "id": "c05-cloud-et-terraform-q4",
+   "question": "Que fait une alerte de budget ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle prévient quand un montant est atteint"
+    },
+    {
+     "id": "B",
+     "text": "Elle coupe toujours les services"
+    },
+    {
+     "id": "C",
+     "text": "Elle baisse les prix"
+    },
+    {
+     "id": "D",
+     "text": "Elle rembourse les erreurs"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Couper demande souvent un réglage de plus."
+  },
+  {
+   "id": "c05-cloud-et-terraform-q5",
+   "question": "À quoi servent deux zones ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À garder deux versions de l’application"
+    },
+    {
+     "id": "B",
+     "text": "À survivre à la panne d’un site"
+    },
+    {
+     "id": "C",
+     "text": "À parler deux langues"
+    },
+    {
+     "id": "D",
+     "text": "À doubler la vitesse"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Elles ont une alimentation et un réseau séparés."
+  },
+  {
+   "id": "c05-cloud-et-terraform-q6",
+   "question": "Pourquoi préférer un rôle à une clé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il donne un accès permanent, plus simple à surveiller"
+    },
+    {
+     "id": "B",
+     "text": "Il est plus facile à écrire"
+    },
+    {
+     "id": "C",
+     "text": "Il donne plus de droits"
+    },
+    {
+     "id": "D",
+     "text": "Il donne un accès temporaire, sans secret à garder"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Rien de durable ne peut être volé."
+  }
+ ],
+ "c06-kubernetes": [
+  {
+   "id": "c06-kubernetes-q1",
+   "question": "Que fait un Deployment quand un pod tombe ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il arrête tout"
+    },
+    {
+     "id": "B",
+     "text": "Il en crée un autre"
+    },
+    {
+     "id": "C",
+     "text": "Il attend une commande"
+    },
+    {
+     "id": "D",
+     "text": "Il prévient par email"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il ramène le nombre réel au nombre voulu."
+  },
+  {
+   "id": "c06-kubernetes-q2",
+   "question": "Comment un Service trouve-t-il ses pods ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par le nom de l’image"
+    },
+    {
+     "id": "B",
+     "text": "Par leurs étiquettes"
+    },
+    {
+     "id": "C",
+     "text": "Par leur date"
+    },
+    {
+     "id": "D",
+     "text": "Par leur adresse IP"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les adresses changent sans cesse, pas les étiquettes."
+  },
+  {
+   "id": "c06-kubernetes-q3",
+   "question": "Que se passe-t-il quand readiness échoue ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le pod ne reçoit plus de clients"
+    },
+    {
+     "id": "B",
+     "text": "L’image est téléchargée à nouveau"
+    },
+    {
+     "id": "C",
+     "text": "Le nœud redémarre"
+    },
+    {
+     "id": "D",
+     "text": "Le pod est supprimé"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il peut redevenir prêt plus tard."
+  },
+  {
+   "id": "c06-kubernetes-q4",
+   "question": "Où lire la cause d’un CrashLoopBackOff ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le Dockerfile"
+    },
+    {
+     "id": "B",
+     "text": "kubectl logs --previous"
+    },
+    {
+     "id": "C",
+     "text": "Dans le DNS"
+    },
+    {
+     "id": "D",
+     "text": "Dans le navigateur"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le journal actuel peut être vide : l’exemplaire tombé a parlé."
+  },
+  {
+   "id": "c06-kubernetes-q5",
+   "question": "Que regarde l’ordonnanceur pour placer un pod ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Son usage d’hier"
+    },
+    {
+     "id": "B",
+     "text": "Ses réservations (requests)"
+    },
+    {
+     "id": "C",
+     "text": "Son âge"
+    },
+    {
+     "id": "D",
+     "text": "La taille de l’image"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est la place promise qui compte."
+  },
+  {
+   "id": "c06-kubernetes-q6",
+   "question": "Un Secret Kubernetes est-il chiffré par défaut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, avec une clé propre à chaque espace de noms"
+    },
+    {
+     "id": "B",
+     "text": "Non, il est seulement encodé en base64"
+    },
+    {
+     "id": "C",
+     "text": "Il n’est pas enregistré"
+    },
+    {
+     "id": "D",
+     "text": "Oui, avec votre mot de passe"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le chiffrement au repos est à activer."
+  }
+ ],
+ "c07-observabilite": [
+  {
+   "id": "c07-observabilite-q1",
+   "question": "Que dit un p99 de 2 secondes ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une panne de 2 secondes"
+    },
+    {
+     "id": "B",
+     "text": "99 % des requêtes durent 2 secondes"
+    },
+    {
+     "id": "C",
+     "text": "99 requêtes par seconde"
+    },
+    {
+     "id": "D",
+     "text": "Une requête sur cent dépasse 2 secondes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les plus lentes, souvent celles des meilleurs clients."
+  },
+  {
+   "id": "c07-observabilite-q2",
+   "question": "Quel signal montre où est passé le temps ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La trace"
+    },
+    {
+     "id": "B",
+     "text": "Le journal du système"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre de visiteurs"
+    },
+    {
+     "id": "D",
+     "text": "La sauvegarde"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Elle découpe la requête en étapes mesurées."
+  },
+  {
+   "id": "c07-observabilite-q3",
+   "question": "À quoi sert l’identifiant de requête ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À compter les demandes de chaque client"
+    },
+    {
+     "id": "B",
+     "text": "À réunir toutes les lignes d’une même demande"
+    },
+    {
+     "id": "C",
+     "text": "À chiffrer le journal"
+    },
+    {
+     "id": "D",
+     "text": "À reconnaître le client"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Même à travers plusieurs services."
+  },
+  {
+   "id": "c07-observabilite-q4",
+   "question": "99,9 % sur 30 jours : combien de temps d’échec permis ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Environ 43 minutes"
+    },
+    {
+     "id": "B",
+     "text": "7 heures"
+    },
+    {
+     "id": "C",
+     "text": "Aucun"
+    },
+    {
+     "id": "D",
+     "text": "4 minutes"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "0,1 % de 43 200 minutes."
+  },
+  {
+   "id": "c07-observabilite-q5",
+   "question": "Que faire d’une alerte qui ne demande aucune action ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La supprimer ou la passer en simple information"
+    },
+    {
+     "id": "B",
+     "text": "La garder par sécurité"
+    },
+    {
+     "id": "C",
+     "text": "Augmenter son niveau pour qu’elle soit enfin remarquée"
+    },
+    {
+     "id": "D",
+     "text": "L’envoyer à toute l’équipe"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le bruit cache les vraies pannes."
+  },
+  {
+   "id": "c07-observabilite-q6",
+   "question": "Que cherche un bon compte rendu de panne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La dernière personne qui a modifié le code"
+    },
+    {
+     "id": "B",
+     "text": "Ce qui, dans le système, a permis l’erreur"
+    },
+    {
+     "id": "C",
+     "text": "Une excuse pour les clients"
+    },
+    {
+     "id": "D",
+     "text": "Un fournisseur à changer"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "On obtient ainsi des faits et des corrections utiles."
+  }
+ ],
+ "c08-securite-et-reprise": [
+  {
+   "id": "c08-securite-et-reprise-q1",
+   "question": "Qu’est-ce qu’une attaque SSRF ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un excès de visiteurs"
+    },
+    {
+     "id": "B",
+     "text": "Faire exécuter un script dans le navigateur d’un client"
+    },
+    {
+     "id": "C",
+     "text": "Faire appeler une adresse interne par votre serveur"
+    },
+    {
+     "id": "D",
+     "text": "Un vol de mot de passe par email"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le serveur a accès à des endroits que l’attaquant ne peut pas joindre."
+  },
+  {
+   "id": "c08-securite-et-reprise-q2",
+   "question": "Que mesure le RPO ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le temps que l’on accepte pour remettre en marche"
+    },
+    {
+     "id": "B",
+     "text": "Le prix de la reprise"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre d’attaques"
+    },
+    {
+     "id": "D",
+     "text": "La quantité de données que l’on accepte de perdre"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il fixe la fréquence des sauvegardes."
+  },
+  {
+   "id": "c08-securite-et-reprise-q3",
+   "question": "Pourquoi attendre avant d’installer une version toute neuve ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour économiser le réseau"
+    },
+    {
+     "id": "B",
+     "text": "Elle est toujours plus lente"
+    },
+    {
+     "id": "C",
+     "text": "Une version piégée est souvent retirée en peu de temps"
+    },
+    {
+     "id": "D",
+     "text": "Une version récente n’a pas encore de numéro définitif"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un correctif de sécurité urgent reste une exception."
+  },
+  {
+   "id": "c08-securite-et-reprise-q4",
+   "question": "Quelle sauvegarde résiste à un rançongiciel ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Celle que le serveur ne peut ni modifier ni effacer"
+    },
+    {
+     "id": "B",
+     "text": "Celle du même disque"
+    },
+    {
+     "id": "C",
+     "text": "Celle que le serveur remplace chaque nuit par une plus récente"
+    },
+    {
+     "id": "D",
+     "text": "Celle dont le nom est caché"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L’attaquant a les droits de votre serveur."
+  },
+  {
+   "id": "c08-securite-et-reprise-q5",
+   "question": "Que fait HttpOnly sur un cookie ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il impose HTTPS"
+    },
+    {
+     "id": "B",
+     "text": "Il le limite à une heure"
+    },
+    {
+     "id": "C",
+     "text": "Il le cache aux scripts de la page"
+    },
+    {
+     "id": "D",
+     "text": "Il interdit son envoi vers un autre site"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un script injecté ne peut plus voler la session."
+  },
+  {
+   "id": "c08-securite-et-reprise-q6",
+   "question": "Des numéros de facture impossibles à deviner suffisent-ils ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, personne ne peut trouver ceux des autres"
+    },
+    {
+     "id": "B",
+     "text": "Oui, si personne ne le sait"
+    },
+    {
+     "id": "C",
+     "text": "Non, il faut vérifier le propriétaire"
+    },
+    {
+     "id": "D",
+     "text": "Oui, s’ils sont longs"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une adresse se partage et se copie."
+  }
+ ]
+}

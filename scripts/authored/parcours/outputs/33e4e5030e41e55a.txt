@@ -1,0 +1,6 @@
+→ stock réservé
+→ 90 MAD débités
+✘ transporteur : zone non desservie
+↩ 90 MAD remboursés
+↩ stock libéré
+commande annulée

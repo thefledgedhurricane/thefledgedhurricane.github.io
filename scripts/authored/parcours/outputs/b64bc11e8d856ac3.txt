@@ -1,0 +1,5 @@
+SQL update produits set stock = produits.stock - $1 where (produits.id = $2 and produits.stock >= $3) returning stock [1,1,1]
+vendu
+SQL update produits set stock = produits.stock - $1 where (produits.id = $2 and produits.stock >= $3) returning stock [1,1,1]
+SQL update produits set stock = produits.stock - $1 where (produits.id = $2 and produits.stock >= $3) returning stock [9999,2,9999]
+stock insuffisant pour 2

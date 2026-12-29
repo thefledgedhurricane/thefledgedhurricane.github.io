@@ -1,0 +1,4 @@
+✔ santé
+✔ bonne version
+✘ catalogue
+→ retour à la version précédente

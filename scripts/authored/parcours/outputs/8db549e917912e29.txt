@@ -1,0 +1,3 @@
+ui        → à refaire : ui, site, admin
+contrats  → à refaire : contrats, site, admin, api
+admin     → à refaire : admin

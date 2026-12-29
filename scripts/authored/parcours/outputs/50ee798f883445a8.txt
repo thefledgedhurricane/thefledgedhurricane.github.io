@@ -1,0 +1,3 @@
+facturation  : [ 'c13:créée', 'c12:créée', 'c12:payée', 'c12:expédiée' ]
+facturation  : []
+statistiques : [ 'c13:créée', 'c12:créée', 'c12:payée', 'c12:expédiée' ]

@@ -1,0 +1,4 @@
+POST /api/vues  →  202
+  {"recu":2}
+  [serveur] réponse envoyée
+  [serveur] statistiques enregistrées pour 2

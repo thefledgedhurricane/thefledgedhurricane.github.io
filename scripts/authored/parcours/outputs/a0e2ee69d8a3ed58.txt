@@ -1,0 +1,7 @@
+bon-12 essai 1 : transporteur indisponible
+bon-12 essai 2 : transporteur indisponible
+bon-12 bon créé
+bon-13 essai 1 : ville refusée
+bon-13 essai 2 : ville refusée
+bon-13 essai 3 : ville refusée
+mis de côté : [ 'bon-13' ]

@@ -1,0 +1,1 @@
+{ produits: [ 'Tapis berbère', 'Vase bleu' ], pages: 3 } { produits: [ 'Plateau gravé' ], pages: 3 }

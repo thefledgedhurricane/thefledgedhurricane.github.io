@@ -1,0 +1,2 @@
+GET /produits  →  200
+  Catalogue · Tapis berbère · Vase bleu · Bol en zellige

@@ -1,0 +1,6 @@
+GET /produits/2  →  200
+  <title>Vase bleu de Safi | Souqly</title>
+  <meta name="description" content="Tourné et peint à la main à Safi. Hauteur 30 cm."/>
+  <link rel="canonical" href="https://souqly.example/produits/2"/>
+  <meta property="og:title" content="Vase bleu de Safi"/>
+  <meta property="og:image" content="https://souqly.example/produits/2/apercu.png"/>

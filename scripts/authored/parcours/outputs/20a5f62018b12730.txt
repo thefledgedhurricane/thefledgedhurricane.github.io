@@ -1,0 +1,4 @@
+POST /commandes        ████████████████████████████████ 820 ms
+  lire le panier       █ 25 ms
+  SQL × 24 produits     ████████████████ 410 ms
+  banque                                 ██████████████ 350 ms

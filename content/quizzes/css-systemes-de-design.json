@@ -1,0 +1,878 @@
+{
+ "c01-cascade-et-mise-en-page": [
+  {
+   "id": "c01-cascade-et-mise-en-page-q1",
+   "question": "Que regarde la cascade avant le poids du sélecteur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom de la classe"
+    },
+    {
+     "id": "B",
+     "text": "La couleur"
+    },
+    {
+     "id": "C",
+     "text": "La longueur du fichier"
+    },
+    {
+     "id": "D",
+     "text": "La couche de la règle"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une règle simple d’une couche haute bat une règle précise d’une couche basse."
+  },
+  {
+   "id": "c01-cascade-et-mise-en-page-q2",
+   "question": "Que change box-sizing: border-box ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La largeur comprend aussi la marge extérieure"
+    },
+    {
+     "id": "B",
+     "text": "La marge extérieure disparaît"
+    },
+    {
+     "id": "C",
+     "text": "La largeur comprend bordure et marge intérieure"
+    },
+    {
+     "id": "D",
+     "text": "La boîte devient flexible"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La taille écrite est la taille vue."
+  },
+  {
+   "id": "c01-cascade-et-mise-en-page-q3",
+   "question": "Quel outil pour aligner lignes et colonnes ensemble ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "z-index"
+    },
+    {
+     "id": "B",
+     "text": "Flexbox"
+    },
+    {
+     "id": "C",
+     "text": "Grid"
+    },
+    {
+     "id": "D",
+     "text": "float"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Grid travaille dans deux directions."
+  },
+  {
+   "id": "c01-cascade-et-mise-en-page-q4",
+   "question": "Pourquoi écrire min-width: 0 sur un élément flex ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour lui permettre d’être plus étroit que son contenu"
+    },
+    {
+     "id": "B",
+     "text": "Pour le centrer"
+    },
+    {
+     "id": "C",
+     "text": "Pour lui interdire de rétrécir quand la place manque"
+    },
+    {
+     "id": "D",
+     "text": "Pour imposer sa taille"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sinon un mot long élargit toute la ligne."
+  },
+  {
+   "id": "c01-cascade-et-mise-en-page-q5",
+   "question": "Un z-index de 9999 reste derrière. Pourquoi ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les nombres au-dessus de 999 sont ignorés"
+    },
+    {
+     "id": "B",
+     "text": "Le nombre est trop grand"
+    },
+    {
+     "id": "C",
+     "text": "Il manque un point-virgule"
+    },
+    {
+     "id": "D",
+     "text": "Un parent forme son propre empilement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le nombre ne compte qu’à l’intérieur de ce parent."
+  },
+  {
+   "id": "c01-cascade-et-mise-en-page-q6",
+   "question": "Que fait repeat(auto-fill, minmax(150px, 1fr)) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quinze colonnes fixes"
+    },
+    {
+     "id": "B",
+     "text": "Autant de lignes que la hauteur le permet"
+    },
+    {
+     "id": "C",
+     "text": "Autant de colonnes que la largeur le permet"
+    },
+    {
+     "id": "D",
+     "text": "Des lignes égales"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La grille s’adapte sans media query."
+  }
+ ],
+ "c02-mise-en-page-adaptative": [
+  {
+   "id": "c02-mise-en-page-adaptative-q1",
+   "question": "À quoi réagit une container query ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À la taille de l’écran"
+    },
+    {
+     "id": "B",
+     "text": "À la largeur de la fenêtre du navigateur"
+    },
+    {
+     "id": "C",
+     "text": "À la taille d’un parent déclaré conteneur"
+    },
+    {
+     "id": "D",
+     "text": "À la taille du texte seulement"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le même composant peut donc avoir deux formes sur un même écran."
+  },
+  {
+   "id": "c02-mise-en-page-adaptative-q2",
+   "question": "Pourquoi écrire un seuil en rem ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il suit la taille de texte choisie par le lecteur"
+    },
+    {
+     "id": "B",
+     "text": "Il reste identique quel que soit le réglage du lecteur"
+    },
+    {
+     "id": "C",
+     "text": "Pour les vieux navigateurs"
+    },
+    {
+     "id": "D",
+     "text": "Les pixels sont interdits"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un texte agrandi a besoin de plus de place."
+  },
+  {
+   "id": "c02-mise-en-page-adaptative-q3",
+   "question": "Que fait clamp(a, b, c) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il choisit au hasard"
+    },
+    {
+     "id": "B",
+     "text": "Il garde b entre a et c"
+    },
+    {
+     "id": "C",
+     "text": "Il additionne trois tailles"
+    },
+    {
+     "id": "D",
+     "text": "Il anime de a vers c"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une valeur fluide avec deux bornes."
+  },
+  {
+   "id": "c02-mise-en-page-adaptative-q4",
+   "question": "À quoi servent width et height sur une image ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À réserver sa place avant le chargement"
+    },
+    {
+     "id": "B",
+     "text": "À télécharger une version plus petite du fichier"
+    },
+    {
+     "id": "C",
+     "text": "À choisir son format"
+    },
+    {
+     "id": "D",
+     "text": "À la compresser"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La page ne saute plus."
+  },
+  {
+   "id": "c02-mise-en-page-adaptative-q5",
+   "question": "Que choisit .champ:has(input:focus) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le premier champ"
+    },
+    {
+     "id": "B",
+     "text": "Le champ placé juste après la saisie"
+    },
+    {
+     "id": "C",
+     "text": "Le champ de saisie"
+    },
+    {
+     "id": "D",
+     "text": "Le parent dont la saisie est active"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le sélecteur porte sur le parent."
+  },
+  {
+   "id": "c02-mise-en-page-adaptative-q6",
+   "question": "Faut-il mettre loading=\"lazy\" sur la grande image du haut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Non, elle doit arriver au plus vite"
+    },
+    {
+     "id": "B",
+     "text": "Oui, elle est la plus lourde de la page"
+    },
+    {
+     "id": "C",
+     "text": "Seulement en AVIF"
+    },
+    {
+     "id": "D",
+     "text": "Seulement sur ordinateur"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La retarder ralentit l’affichage principal."
+  }
+ ],
+ "c03-tailwind": [
+  {
+   "id": "c03-tailwind-q1",
+   "question": "Pourquoi `bg-${c}-500` ne fonctionne-t-il pas ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tailwind cherche des noms complets dans les fichiers"
+    },
+    {
+     "id": "B",
+     "text": "La couleur est trop claire"
+    },
+    {
+     "id": "C",
+     "text": "Les accents graves sont interdits"
+    },
+    {
+     "id": "D",
+     "text": "Tailwind n’accepte pas les nombres au-delà de 400"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il ne lance pas votre programme : il lit du texte."
+  },
+  {
+   "id": "c03-tailwind-q2",
+   "question": "Que vaut p-4 par défaut ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "4 pixels"
+    },
+    {
+     "id": "B",
+     "text": "40 %"
+    },
+    {
+     "id": "C",
+     "text": "4 rem"
+    },
+    {
+     "id": "D",
+     "text": "1 rem"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Quatre fois 0,25 rem."
+  },
+  {
+   "id": "c03-tailwind-q3",
+   "question": "Où se définit le thème en version 4 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le HTML"
+    },
+    {
+     "id": "B",
+     "text": "Dans package.json"
+    },
+    {
+     "id": "C",
+     "text": "Dans le CSS, avec @theme"
+    },
+    {
+     "id": "D",
+     "text": "Sur le site de Tailwind"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Chaque variable crée ses classes."
+  },
+  {
+   "id": "c03-tailwind-q4",
+   "question": "À quoi sert group-hover: ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À animer une liste"
+    },
+    {
+     "id": "B",
+     "text": "À cacher un menu"
+    },
+    {
+     "id": "C",
+     "text": "À grouper des fichiers"
+    },
+    {
+     "id": "D",
+     "text": "À réagir au survol d’un parent"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le parent porte la classe group."
+  },
+  {
+   "id": "c03-tailwind-q5",
+   "question": "Dans class=\"p-2 p-4\", qui gagne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toujours la dernière écrite"
+    },
+    {
+     "id": "B",
+     "text": "Celle écrite en dernier dans l’attribut class"
+    },
+    {
+     "id": "C",
+     "text": "Celle placée le plus loin dans la feuille produite"
+    },
+    {
+     "id": "D",
+     "text": "La plus petite"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "L’ordre dans l’attribut ne compte pas."
+  },
+  {
+   "id": "c03-tailwind-q6",
+   "question": "Comment éviter de répéter vingt classes sur chaque bouton ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Supprimer le style"
+    },
+    {
+     "id": "B",
+     "text": "Créer un composant Bouton"
+    },
+    {
+     "id": "C",
+     "text": "Utiliser un identifiant"
+    },
+    {
+     "id": "D",
+     "text": "Les copier avec soin"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le composant est l’unité de réutilisation."
+  }
+ ],
+ "c04-systeme-de-design": [
+  {
+   "id": "c04-systeme-de-design-q1",
+   "question": "Quel est le meilleur nom de jeton ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "couleur-7"
+    },
+    {
+     "id": "B",
+     "text": "surface-elevee"
+    },
+    {
+     "id": "C",
+     "text": "bleu"
+    },
+    {
+     "id": "D",
+     "text": "nouveau-gris"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il décrit le rôle, valable dans tous les thèmes."
+  },
+  {
+   "id": "c04-systeme-de-design-q2",
+   "question": "Que fait light-dark(a, b) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il choisit selon l’heure affichée par l’ordinateur"
+    },
+    {
+     "id": "B",
+     "text": "Il choisit selon le color-scheme en cours"
+    },
+    {
+     "id": "C",
+     "text": "Il mélange deux couleurs"
+    },
+    {
+     "id": "D",
+     "text": "Il calcule un contraste"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Une seule variable suffit pour deux thèmes."
+  },
+  {
+   "id": "c04-systeme-de-design-q3",
+   "question": "Que reçoit-on avec shadcn/ui ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un thème WordPress"
+    },
+    {
+     "id": "B",
+     "text": "Une dépendance fermée"
+    },
+    {
+     "id": "C",
+     "text": "Un accès à des composants hébergés en ligne"
+    },
+    {
+     "id": "D",
+     "text": "Le code des composants dans son projet"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On peut tout modifier, et on doit tout entretenir."
+  },
+  {
+   "id": "c04-systeme-de-design-q4",
+   "question": "Pourquoi écrire type=\"button\" ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "C’est obligatoire en React"
+    },
+    {
+     "id": "B",
+     "text": "Pour que la touche Tab puisse l’atteindre"
+    },
+    {
+     "id": "C",
+     "text": "Pour ne pas envoyer le formulaire par erreur"
+    },
+    {
+     "id": "D",
+     "text": "Pour l’animation"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Dans un formulaire, un bouton envoie par défaut."
+  },
+  {
+   "id": "c04-systeme-de-design-q5",
+   "question": "Quel contraste minimal pour un texte courant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "4,5"
+    },
+    {
+     "id": "C",
+     "text": "10"
+    },
+    {
+     "id": "D",
+     "text": "21"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est le niveau AA des règles WCAG."
+  },
+  {
+   "id": "c04-systeme-de-design-q6",
+   "question": "Où placer le script qui lit le thème choisi ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sur le serveur de base"
+    },
+    {
+     "id": "B",
+     "text": "Dans head, avant le premier affichage"
+    },
+    {
+     "id": "C",
+     "text": "À la fin de la page"
+    },
+    {
+     "id": "D",
+     "text": "En bas de page, après tous les autres scripts"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Sinon la page apparaît d’abord dans le mauvais thème."
+  }
+ ],
+ "c05-accessibilite": [
+  {
+   "id": "c05-accessibilite-q1",
+   "question": "Quelle est la première règle d’ARIA ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le réserver aux images"
+    },
+    {
+     "id": "B",
+     "text": "Ne pas l’utiliser si une balise HTML suffit"
+    },
+    {
+     "id": "C",
+     "text": "Ajouter un rôle à chaque balise de la page"
+    },
+    {
+     "id": "D",
+     "text": "Mettre un rôle partout"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La balise apporte aussi le comportement."
+  },
+  {
+   "id": "c05-accessibilite-q2",
+   "question": "Quel alt pour une image décorative ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nom du fichier"
+    },
+    {
+     "id": "B",
+     "text": "Aucun attribut"
+    },
+    {
+     "id": "C",
+     "text": "Vide : alt=\"\""
+    },
+    {
+     "id": "D",
+     "text": "« image »"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans attribut, certains lecteurs disent le nom du fichier."
+  },
+  {
+   "id": "c05-accessibilite-q3",
+   "question": "Que faut-il à un bouton qui ne montre qu’une icône ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une ombre"
+    },
+    {
+     "id": "B",
+     "text": "Un nom accessible"
+    },
+    {
+     "id": "C",
+     "text": "Un son"
+    },
+    {
+     "id": "D",
+     "text": "Un double clic"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Avec aria-label, ou un texte caché visuellement."
+  },
+  {
+   "id": "c05-accessibilite-q4",
+   "question": "Quand le style :focus-visible apparaît-il surtout ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Lors de la navigation au clavier"
+    },
+    {
+     "id": "B",
+     "text": "À chaque clic de souris sur un bouton"
+    },
+    {
+     "id": "C",
+     "text": "Au chargement"
+    },
+    {
+     "id": "D",
+     "text": "À l’impression"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "La souris ne le déclenche pas sur un bouton."
+  },
+  {
+   "id": "c05-accessibilite-q5",
+   "question": "Un test automatique sans erreur prouve-t-il l’accessibilité ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oui, avec un score de 100"
+    },
+    {
+     "id": "B",
+     "text": "Non, il ne trouve qu’une partie des défauts"
+    },
+    {
+     "id": "C",
+     "text": "Oui, si toutes les pages du site sont testées"
+    },
+    {
+     "id": "D",
+     "text": "Seulement en français"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il ne juge ni l’ordre, ni le sens, ni la facilité."
+  },
+  {
+   "id": "c05-accessibilite-q6",
+   "question": "Comment annoncer « Produit ajouté » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En rechargeant la page"
+    },
+    {
+     "id": "B",
+     "text": "Dans une zone role=\"status\" déjà présente"
+    },
+    {
+     "id": "C",
+     "text": "Par une couleur"
+    },
+    {
+     "id": "D",
+     "text": "En déplaçant le focus en haut de la page"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le lecteur d’écran la lit sans déplacer le focus."
+  }
+ ],
+ "c06-animation-et-maquettes": [
+  {
+   "id": "c06-animation-et-maquettes-q1",
+   "question": "Quelles propriétés s’animent à moindre coût ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "margin et top"
+    },
+    {
+     "id": "B",
+     "text": "width et height"
+    },
+    {
+     "id": "C",
+     "text": "font-size et padding"
+    },
+    {
+     "id": "D",
+     "text": "transform et opacity"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le navigateur n’a pas à recalculer la page."
+  },
+  {
+   "id": "c06-animation-et-maquettes-q2",
+   "question": "Que fait prefers-reduced-motion ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il ralentit la page"
+    },
+    {
+     "id": "B",
+     "text": "Il accélère les animations"
+    },
+    {
+     "id": "C",
+     "text": "Il indique que l’appareil est trop lent pour animer"
+    },
+    {
+     "id": "D",
+     "text": "Il indique que la personne veut moins de mouvement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "On retire les déplacements, pas l’information."
+  },
+  {
+   "id": "c06-animation-et-maquettes-q3",
+   "question": "Quelle durée pour un retour de bouton ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 secondes"
+    },
+    {
+     "id": "B",
+     "text": "1 seconde"
+    },
+    {
+     "id": "C",
+     "text": "600 ms"
+    },
+    {
+     "id": "D",
+     "text": "Environ 120 ms"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Plus long, l’interface paraît molle."
+  },
+  {
+   "id": "c06-animation-et-maquettes-q4",
+   "question": "Pourquoi ease-out pour une entrée ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le mouvement commence doucement et finit vite"
+    },
+    {
+     "id": "B",
+     "text": "Le mouvement commence vite et finit doucement"
+    },
+    {
+     "id": "C",
+     "text": "Il est plus joli à l’arrêt"
+    },
+    {
+     "id": "D",
+     "text": "Il est obligatoire"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La réponse au clic paraît immédiate."
+  },
+  {
+   "id": "c06-animation-et-maquettes-q5",
+   "question": "Que demander quand la maquette ne montre qu’un écran parfait ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les états vide, chargement et erreur"
+    },
+    {
+     "id": "B",
+     "text": "Un plus grand logo"
+    },
+    {
+     "id": "C",
+     "text": "Une autre couleur"
+    },
+    {
+     "id": "D",
+     "text": "La version imprimée de ce même écran"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Ce sont ceux que les clients rencontreront aussi."
+  },
+  {
+   "id": "c06-animation-et-maquettes-q6",
+   "question": "À quoi correspond l’auto layout de Figma ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À une image"
+    },
+    {
+     "id": "B",
+     "text": "À une animation"
+    },
+    {
+     "id": "C",
+     "text": "À z-index"
+    },
+    {
+     "id": "D",
+     "text": "À Flexbox"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Direction, espacement et alignement ont leurs équivalents."
+  }
+ ]
+}

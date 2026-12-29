@@ -1,0 +1,6 @@
+POST /api/webhooks/banque  (faux)  →  401
+  signature refusée
+POST /api/webhooks/banque  (signé)  →  200
+  {"traite":"paye"}
+POST /api/webhooks/banque  (renvoyé)  →  200
+  {"deja":true}

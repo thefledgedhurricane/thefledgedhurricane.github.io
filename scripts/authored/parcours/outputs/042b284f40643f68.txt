@@ -1,0 +1,6 @@
+GET /produits?ville=Safi  →  200
+  [{"id":3,"nom":"Bol zellige","prix":35.00,"artisan":"Driss"},{"id":2,"nom":"Vase bleu","prix":90.00,"artisan":"Driss"}]
+  [serveur] SQL select p1_0.id,p1_0.nom,p1_0.prix,a1_0.nom from produits p1_0 join artisans a1_0 on a1_0.id=p1_0.artisan_id where a1_0.ville=? order by p1_0.nom
+GET /resume  →  200
+  [{"ville":"Fès","produits":1,"valeur":3600.00},{"ville":"Marrakech","produits":2,"valeur":2250.00},{"ville":"Safi","produits":2,"valeur":2480.00}]
+  [serveur] SQL select a1_0.ville,count(p1_0.id),sum((p1_0.prix*p1_0.stock)) from produits p1_0 join artisans a1_0 on a1_0.id=p1_0.artisan_id group by a1_0.ville order by a1_0.ville

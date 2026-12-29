@@ -1,0 +1,5 @@
+GET /commandes/12  →  500
+  [serveur] ⨯ Error: connexion refusée par la base
+  [serveur]   digest: '724083533'
+  [serveur] }
+  [serveur] {"message":"connexion refusée par la base","digest":true,"adresse":"/commandes/12","route":"/commandes/[id]","type":"render"}

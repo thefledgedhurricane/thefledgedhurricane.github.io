@@ -1,0 +1,1170 @@
+{
+ "c01-contrat-openapi": [
+  {
+   "id": "c01-contrat-openapi-q1",
+   "question": "Que décrit un fichier OpenAPI ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le style des pages web"
+    },
+    {
+     "id": "B",
+     "text": "Les routes, entrées et réponses d’une API"
+    },
+    {
+     "id": "C",
+     "text": "Les règles du pare-feu"
+    },
+    {
+     "id": "D",
+     "text": "Les commandes qui installent une API"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est le contrat entre l’API et ses clients."
+  },
+  {
+   "id": "c01-contrat-openapi-q2",
+   "question": "Quel changement casse un client ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Corriger une description"
+    },
+    {
+     "id": "B",
+     "text": "Rendre un champ d’entrée obligatoire"
+    },
+    {
+     "id": "C",
+     "text": "Rendre un champ d’entrée facultatif"
+    },
+    {
+     "id": "D",
+     "text": "Ajouter un champ en sortie"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les anciennes requêtes, sans ce champ, sont maintenant refusées."
+  },
+  {
+   "id": "c01-contrat-openapi-q3",
+   "question": "À quoi sert un faux serveur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À tromper les attaquants"
+    },
+    {
+     "id": "B",
+     "text": "À remplacer la vraie API en cas de panne"
+    },
+    {
+     "id": "C",
+     "text": "À développer le client avant la vraie API"
+    },
+    {
+     "id": "D",
+     "text": "À sauvegarder les réponses"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il répond selon le contrat."
+  },
+  {
+   "id": "c01-contrat-openapi-q4",
+   "question": "Pourquoi donner un montant en texte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour garder ses décimales exactes"
+    },
+    {
+     "id": "B",
+     "text": "Pour cacher le prix"
+    },
+    {
+     "id": "C",
+     "text": "Parce que JSON interdit les nombres"
+    },
+    {
+     "id": "D",
+     "text": "Pour le traduire"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un nombre à virgule flottante peut perdre en précision."
+  },
+  {
+   "id": "c01-contrat-openapi-q5",
+   "question": "Quel style convient au flux mot par mot d’un assistant ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un webhook"
+    },
+    {
+     "id": "B",
+     "text": "SOAP"
+    },
+    {
+     "id": "C",
+     "text": "Un fichier CSV"
+    },
+    {
+     "id": "D",
+     "text": "SSE"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Server-Sent Events envoie un flux du serveur vers le client."
+  },
+  {
+   "id": "c01-contrat-openapi-q6",
+   "question": "Que fait un bon client devant un champ inconnu ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il l’ignore"
+    },
+    {
+     "id": "B",
+     "text": "Il efface sa mémoire"
+    },
+    {
+     "id": "C",
+     "text": "Il s’arrête avec une erreur"
+    },
+    {
+     "id": "D",
+     "text": "Il le renvoie au serveur"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "C’est ce qui laisse l’API grandir."
+  }
+ ],
+ "c02-explorer-et-tester": [
+  {
+   "id": "c02-explorer-et-tester-q1",
+   "question": "Pourquoi une erreur CORS n’apparaît-elle pas dans Postman ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Postman utilise un autre protocole"
+    },
+    {
+     "id": "B",
+     "text": "Postman désactive la sécurité du serveur"
+    },
+    {
+     "id": "C",
+     "text": "Cette règle est appliquée par le navigateur"
+    },
+    {
+     "id": "D",
+     "text": "CORS ne concerne que curl"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Hors d’un navigateur, aucun site ne peut abuser de vos cookies."
+  },
+  {
+   "id": "c02-explorer-et-tester-q2",
+   "question": "Que fait curl -i ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il affiche le statut et les en-têtes"
+    },
+    {
+     "id": "B",
+     "text": "Il affiche seulement le corps de la réponse"
+    },
+    {
+     "id": "C",
+     "text": "Il ignore les erreurs"
+    },
+    {
+     "id": "D",
+     "text": "Il installe un certificat"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le corps seul ne suffit pas pour comprendre une réponse."
+  },
+  {
+   "id": "c02-explorer-et-tester-q3",
+   "question": "À quoi sert un environnement dans une collection ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À isoler les tests dans une machine créée pour chaque requête"
+    },
+    {
+     "id": "B",
+     "text": "À changer la langue des réponses"
+    },
+    {
+     "id": "C",
+     "text": "À stocker les réponses en base"
+    },
+    {
+     "id": "D",
+     "text": "À changer d’adresse et de compte sans modifier les requêtes"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les mêmes requêtes servent en local et en production."
+  },
+  {
+   "id": "c02-explorer-et-tester-q4",
+   "question": "Où garder un jeton dans Bruno ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans le fichier .bru, avec la requête"
+    },
+    {
+     "id": "B",
+     "text": "Dans le README"
+    },
+    {
+     "id": "C",
+     "text": "Dans le nom de la collection"
+    },
+    {
+     "id": "D",
+     "text": "Dans un fichier de secrets exclu de Git"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Les fichiers de la collection sont versionnés."
+  },
+  {
+   "id": "c02-explorer-et-tester-q5",
+   "question": "Que signifie 415 ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le format du corps n’est pas accepté"
+    },
+    {
+     "id": "B",
+     "text": "La ressource a disparu"
+    },
+    {
+     "id": "C",
+     "text": "Trop de requêtes"
+    },
+    {
+     "id": "D",
+     "text": "Le serveur est en maintenance"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le plus souvent, l’en-tête Content-Type manque."
+  },
+  {
+   "id": "c02-explorer-et-tester-q6",
+   "question": "Pourquoi supprimer ce que le parcours a créé ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour cacher les erreurs"
+    },
+    {
+     "id": "B",
+     "text": "Pour pouvoir le relancer sans échec"
+    },
+    {
+     "id": "C",
+     "text": "Parce que Postman l’exige"
+    },
+    {
+     "id": "D",
+     "text": "Pour que la base ne dépasse pas sa taille"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Des restes provoquent des conflits à l’exécution suivante."
+  }
+ ],
+ "c03-consommer-une-api": [
+  {
+   "id": "c03-consommer-une-api-q1",
+   "question": "Quelle réponse mérite une reprise ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "503"
+    },
+    {
+     "id": "B",
+     "text": "400"
+    },
+    {
+     "id": "C",
+     "text": "401"
+    },
+    {
+     "id": "D",
+     "text": "404"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "503 annonce une indisponibilité passagère."
+  },
+  {
+   "id": "c03-consommer-une-api-q2",
+   "question": "Pourquoi ajouter du hasard à l’attente ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour éviter que tous les clients reviennent ensemble"
+    },
+    {
+     "id": "B",
+     "text": "Pour que chaque client attende plus longtemps que le précédent"
+    },
+    {
+     "id": "C",
+     "text": "Parce que l’API l’exige"
+    },
+    {
+     "id": "D",
+     "text": "Pour raccourcir l’attente"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un retour groupé ferait retomber le service."
+  },
+  {
+   "id": "c03-consommer-une-api-q3",
+   "question": "Quand crée-t-on la clé d’idempotence ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Après un échec, pour marquer la reprise"
+    },
+    {
+     "id": "B",
+     "text": "Une fois par jour"
+    },
+    {
+     "id": "C",
+     "text": "Après la réponse"
+    },
+    {
+     "id": "D",
+     "text": "Avant le premier envoi, puis on la garde"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle désigne l’intention ; les reprises portent la même clé."
+  },
+  {
+   "id": "c03-consommer-une-api-q4",
+   "question": "Que fait un disjoncteur ouvert ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il augmente le délai"
+    },
+    {
+     "id": "B",
+     "text": "Il double les appels"
+    },
+    {
+     "id": "C",
+     "text": "Il laisse passer une demande sur deux"
+    },
+    {
+     "id": "D",
+     "text": "Il refuse tout de suite, sans appeler"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le service en panne peut respirer, et vous répondez vite."
+  },
+  {
+   "id": "c03-consommer-une-api-q5",
+   "question": "Que contient Retry-After ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’adresse d’un autre serveur"
+    },
+    {
+     "id": "B",
+     "text": "Le motif de l’erreur"
+    },
+    {
+     "id": "C",
+     "text": "Quand revenir"
+    },
+    {
+     "id": "D",
+     "text": "Le nombre d’essais restants"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une durée en secondes ou une date."
+  },
+  {
+   "id": "c03-consommer-une-api-q6",
+   "question": "Pourquoi réessayer à un seul étage ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que le premier étage ne voit jamais l’erreur"
+    },
+    {
+     "id": "B",
+     "text": "Parce que les reprises se multiplient entre elles"
+    },
+    {
+     "id": "C",
+     "text": "Pour simplifier les journaux"
+    },
+    {
+     "id": "D",
+     "text": "Parce que HTTP limite les reprises"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Trois étages de trois essais font 27 appels."
+  }
+ ],
+ "c04-oauth-et-openid-connect": [
+  {
+   "id": "c04-oauth-et-openid-connect-q1",
+   "question": "Que prouve OpenID Connect en plus d’OAuth ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La version de l’API"
+    },
+    {
+     "id": "B",
+     "text": "La vitesse du serveur"
+    },
+    {
+     "id": "C",
+     "text": "L’âge du compte bancaire"
+    },
+    {
+     "id": "D",
+     "text": "L’identité de la personne"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le jeton d’identité dit qui s’est connecté."
+  },
+  {
+   "id": "c04-oauth-et-openid-connect-q2",
+   "question": "Contre quoi PKCE protège-t-il ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une panne de Google"
+    },
+    {
+     "id": "B",
+     "text": "Un mot de passe trop court"
+    },
+    {
+     "id": "C",
+     "text": "Un code d’autorisation intercepté"
+    },
+    {
+     "id": "D",
+     "text": "Une base trop lente"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans le secret d’origine, le code est inutilisable."
+  },
+  {
+   "id": "c04-oauth-et-openid-connect-q3",
+   "question": "Que faut-il vérifier dans aud ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que le jeton est récent"
+    },
+    {
+     "id": "B",
+     "text": "Que la personne a accepté de donner son email"
+    },
+    {
+     "id": "C",
+     "text": "Que le jeton est destiné à votre application"
+    },
+    {
+     "id": "D",
+     "text": "Que la personne est majeure"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Un jeton fait pour un autre site doit être refusé."
+  },
+  {
+   "id": "c04-oauth-et-openid-connect-q4",
+   "question": "Quel mode entre deux serveurs, sans personne ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le mode implicite"
+    },
+    {
+     "id": "B",
+     "text": "Le device flow"
+    },
+    {
+     "id": "C",
+     "text": "Le code d’autorisation"
+    },
+    {
+     "id": "D",
+     "text": "Client credentials"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le service s’identifie lui-même."
+  },
+  {
+   "id": "c04-oauth-et-openid-connect-q5",
+   "question": "Pourquoi ne pas identifier un compte par l’email ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Google le cache toujours"
+    },
+    {
+     "id": "B",
+     "text": "Les emails sont trop longs"
+    },
+    {
+     "id": "C",
+     "text": "SQL ne sait pas les comparer"
+    },
+    {
+     "id": "D",
+     "text": "L’adresse peut changer de main"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "sub ne change pas."
+  },
+  {
+   "id": "c04-oauth-et-openid-connect-q6",
+   "question": "Où garder un jeton de renouvellement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dans un journal"
+    },
+    {
+     "id": "B",
+     "text": "Dans localStorage, pour aller vite"
+    },
+    {
+     "id": "C",
+     "text": "Côté serveur, protégé comme un mot de passe"
+    },
+    {
+     "id": "D",
+     "text": "Dans l’adresse de la page"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il permet d’obtenir de nouveaux accès pendant longtemps."
+  }
+ ],
+ "c05-webhooks": [
+  {
+   "id": "c05-webhooks-q1",
+   "question": "Que prouve une signature HMAC valide ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Que l’expéditeur est connecté et que le message arrive en premier"
+    },
+    {
+     "id": "B",
+     "text": "Que le message est chiffré"
+    },
+    {
+     "id": "C",
+     "text": "Que l’expéditeur connaît le secret et que le texte est intact"
+    },
+    {
+     "id": "D",
+     "text": "Que le message est récent"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La fraîcheur se vérifie à part, avec la date."
+  },
+  {
+   "id": "c05-webhooks-q2",
+   "question": "Pourquoi répondre 200 avant le traitement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que HTTP l’impose"
+    },
+    {
+     "id": "B",
+     "text": "Pour éviter que l’expéditeur croie à un échec"
+    },
+    {
+     "id": "C",
+     "text": "Pour que l’expéditeur envoie plus vite le suivant"
+    },
+    {
+     "id": "D",
+     "text": "Pour cacher les erreurs"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "L’événement est déjà rangé ; il ne peut plus se perdre."
+  },
+  {
+   "id": "c05-webhooks-q3",
+   "question": "Comment ignorer un doublon ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "En refusant les adresses IP connues"
+    },
+    {
+     "id": "B",
+     "text": "En attendant une heure"
+    },
+    {
+     "id": "C",
+     "text": "Avec une clé unique sur l’identifiant de l’événement"
+    },
+    {
+     "id": "D",
+     "text": "Avec une mémoire des messages reçus dans la dernière minute"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La base refuse la seconde insertion."
+  },
+  {
+   "id": "c05-webhooks-q4",
+   "question": "« parti » arrive après « livré ». Que faire ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Garder livré"
+    },
+    {
+     "id": "B",
+     "text": "Revenir à l’état parti"
+    },
+    {
+     "id": "C",
+     "text": "Renvoyer une erreur 500"
+    },
+    {
+     "id": "D",
+     "text": "Effacer le colis"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On ne recule pas dans l’ordre des états."
+  },
+  {
+   "id": "c05-webhooks-q5",
+   "question": "À quoi sert timingSafeEqual ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À refuser une signature envoyée après un temps trop long"
+    },
+    {
+     "id": "B",
+     "text": "À accélérer le calcul"
+    },
+    {
+     "id": "C",
+     "text": "À mesurer la durée d’une requête"
+    },
+    {
+     "id": "D",
+     "text": "À ne pas révéler la signature par le temps de réponse"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une comparaison ordinaire s’arrête à la première différence."
+  },
+  {
+   "id": "c05-webhooks-q6",
+   "question": "Quel danger présente une adresse de webhook donnée par un client ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle peut être trop longue"
+    },
+    {
+     "id": "B",
+     "text": "Elle peut changer de couleur"
+    },
+    {
+     "id": "C",
+     "text": "Elle peut être en français"
+    },
+    {
+     "id": "D",
+     "text": "Elle peut viser votre réseau interne"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "C’est une attaque SSRF."
+  }
+ ],
+ "c06-paiement-et-messages": [
+  {
+   "id": "c06-paiement-et-messages-q1",
+   "question": "Où calculer le total à payer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sur le serveur, à partir de la base"
+    },
+    {
+     "id": "B",
+     "text": "Dans l’adresse de retour"
+    },
+    {
+     "id": "C",
+     "text": "Dans le navigateur, pour aller vite"
+    },
+    {
+     "id": "D",
+     "text": "Dans l’email de confirmation"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Tout ce qui vient du navigateur est modifiable."
+  },
+  {
+   "id": "c06-paiement-et-messages-q2",
+   "question": "Que prouve la page « Merci » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rien de sûr"
+    },
+    {
+     "id": "B",
+     "text": "Que la carte est valide"
+    },
+    {
+     "id": "C",
+     "text": "Que le colis est parti"
+    },
+    {
+     "id": "D",
+     "text": "Que le paiement est encaissé"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "On peut l’ouvrir sans payer."
+  },
+  {
+   "id": "c06-paiement-et-messages-q3",
+   "question": "Pourquoi compter en centimes entiers ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour cacher les prix"
+    },
+    {
+     "id": "B",
+     "text": "Les prestataires n’aiment pas les virgules"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter les erreurs d’arrondi"
+    },
+    {
+     "id": "D",
+     "text": "Pour convertir en euros"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "0,1 + 0,2 ne fait pas exactement 0,3 en virgule flottante."
+  },
+  {
+   "id": "c06-paiement-et-messages-q4",
+   "question": "Qui doit voir le numéro de carte ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Votre base, pour la prochaine fois"
+    },
+    {
+     "id": "B",
+     "text": "L’équipe de support"
+    },
+    {
+     "id": "C",
+     "text": "Votre serveur, chiffré"
+    },
+    {
+     "id": "D",
+     "text": "Le prestataire de paiement seulement"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Vous ne gardez qu’une référence."
+  },
+  {
+   "id": "c06-paiement-et-messages-q5",
+   "question": "Que fait DKIM ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il signe l’email au nom de votre domaine"
+    },
+    {
+     "id": "B",
+     "text": "Il traduit l’email"
+    },
+    {
+     "id": "C",
+     "text": "Il compte les ouvertures"
+    },
+    {
+     "id": "D",
+     "text": "Il chiffre le contenu de l’email"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Le destinataire vérifie la signature avec votre DNS."
+  },
+  {
+   "id": "c06-paiement-et-messages-q6",
+   "question": "Un SMS de 100 caractères contient un « ê ». Combien de parties ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Aucune, il est refusé"
+    },
+    {
+     "id": "B",
+     "text": "Deux"
+    },
+    {
+     "id": "C",
+     "text": "Trois"
+    },
+    {
+     "id": "D",
+     "text": "Une"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "En Unicode, une partie contient 70 caractères au plus, 67 quand il y en a plusieurs."
+  }
+ ],
+ "c07-graphql-trpc-grpc": [
+  {
+   "id": "c07-graphql-trpc-grpc-q1",
+   "question": "Qui choisit les champs rendus par GraphQL ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le navigateur, selon l’écran"
+    },
+    {
+     "id": "B",
+     "text": "Le client, dans les limites du schéma"
+    },
+    {
+     "id": "C",
+     "text": "Le serveur seul"
+    },
+    {
+     "id": "D",
+     "text": "La base"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est l’idée centrale de GraphQL."
+  },
+  {
+   "id": "c07-graphql-trpc-grpc-q2",
+   "question": "À quoi sert DataLoader ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À dessiner le schéma"
+    },
+    {
+     "id": "B",
+     "text": "À garder les réponses entre deux requêtes"
+    },
+    {
+     "id": "C",
+     "text": "À regrouper des lectures d’une même requête"
+    },
+    {
+     "id": "D",
+     "text": "À chiffrer les réponses"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Cinq lectures deviennent une seule."
+  },
+  {
+   "id": "c07-graphql-trpc-grpc-q3",
+   "question": "Pourquoi limiter la profondeur ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour refuser une question qui épuise le serveur"
+    },
+    {
+     "id": "B",
+     "text": "Pour simplifier la documentation"
+    },
+    {
+     "id": "C",
+     "text": "Parce que JSON a une limite"
+    },
+    {
+     "id": "D",
+     "text": "Pour que toutes les réponses aient la même taille"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un graphe peut tourner en rond."
+  },
+  {
+   "id": "c07-graphql-trpc-grpc-q4",
+   "question": "Quelle est la condition pour utiliser tRPC ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un schéma GraphQL partagé en ligne"
+    },
+    {
+     "id": "B",
+     "text": "TypeScript côté client et serveur"
+    },
+    {
+     "id": "C",
+     "text": "Un serveur en Java"
+    },
+    {
+     "id": "D",
+     "text": "Une base PostgreSQL"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le client importe le type du serveur."
+  },
+  {
+   "id": "c07-graphql-trpc-grpc-q5",
+   "question": "Que ne faut-il jamais faire dans un fichier .proto ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Réutiliser le numéro d’un ancien champ"
+    },
+    {
+     "id": "B",
+     "text": "Donner un nouveau numéro à un nouveau champ"
+    },
+    {
+     "id": "C",
+     "text": "Écrire un commentaire"
+    },
+    {
+     "id": "D",
+     "text": "Ajouter un service"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un ancien message serait lu de travers."
+  },
+  {
+   "id": "c07-graphql-trpc-grpc-q6",
+   "question": "Un serveur GraphQL répond 200. L’opération a-t-elle réussi ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seulement avec une mutation"
+    },
+    {
+     "id": "B",
+     "text": "Oui, toujours"
+    },
+    {
+     "id": "C",
+     "text": "Pas forcément : il faut lire errors"
+    },
+    {
+     "id": "D",
+     "text": "Non, jamais"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Des erreurs peuvent accompagner des données partielles."
+  }
+ ],
+ "c08-publier-une-plateforme": [
+  {
+   "id": "c08-publier-une-plateforme-q1",
+   "question": "Que garder en base pour une clé d’API ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La clé complète, en clair"
+    },
+    {
+     "id": "B",
+     "text": "La clé chiffrée en base64"
+    },
+    {
+     "id": "C",
+     "text": "Seulement le nom du partenaire"
+    },
+    {
+     "id": "D",
+     "text": "Son empreinte et ses droits"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Une fuite de la base ne donne alors aucune clé."
+  },
+  {
+   "id": "c08-publier-une-plateforme-q2",
+   "question": "À quoi sert un préfixe comme sq_live_ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À choisir le serveur"
+    },
+    {
+     "id": "B",
+     "text": "À rendre la clé plus solide"
+    },
+    {
+     "id": "C",
+     "text": "À la raccourcir"
+    },
+    {
+     "id": "D",
+     "text": "À la reconnaître si elle est publiée"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Des outils automatiques surveillent ces motifs."
+  },
+  {
+   "id": "c08-publier-une-plateforme-q3",
+   "question": "Que permet un seau de jetons ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un rythme fixe, sans aucune rafale possible"
+    },
+    {
+     "id": "B",
+     "text": "Un nombre d’appels illimité"
+    },
+    {
+     "id": "C",
+     "text": "Un chiffrement des requêtes"
+    },
+    {
+     "id": "D",
+     "text": "Une rafale limitée, puis un rythme régulier"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La réserve absorbe un pic, le remplissage fixe le rythme."
+  },
+  {
+   "id": "c08-publier-une-plateforme-q4",
+   "question": "Quel contrôle doit rester dans le service ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "« Ce partenaire a-t-il dépassé son nombre d’appels ? »"
+    },
+    {
+     "id": "B",
+     "text": "« Cette commande appartient-elle à ce partenaire ? »"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre d’appels par minute"
+    },
+    {
+     "id": "D",
+     "text": "La présence d’une clé"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La passerelle ne connaît pas vos données."
+  },
+  {
+   "id": "c08-publier-une-plateforme-q5",
+   "question": "Que dit l’en-tête Sunset ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "L’heure du serveur"
+    },
+    {
+     "id": "B",
+     "text": "La date d’arrêt prévue"
+    },
+    {
+     "id": "C",
+     "text": "La version du navigateur"
+    },
+    {
+     "id": "D",
+     "text": "La durée du cache"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les outils du client peuvent l’afficher à l’avance."
+  },
+  {
+   "id": "c08-publier-une-plateforme-q6",
+   "question": "Pourquoi partager le compteur dans Redis ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Plusieurs serveurs doivent compter ensemble"
+    },
+    {
+     "id": "B",
+     "text": "Pour garder les clés en clair"
+    },
+    {
+     "id": "C",
+     "text": "Pour éviter les erreurs 500"
+    },
+    {
+     "id": "D",
+     "text": "Redis refuse lui-même les appels en trop"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sinon, chaque serveur applique sa propre limite."
+  }
+ ]
+}

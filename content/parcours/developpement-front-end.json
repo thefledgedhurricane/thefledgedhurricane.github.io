@@ -1,0 +1,61 @@
+{
+  "id": "developpement-front-end",
+  "title": "Développement front-end",
+  "subtitle": "De la première page à une application rapide, accessible et traduite",
+  "description": "Tout ce que l’utilisateur voit et touche : HTML, CSS et systèmes de design, JavaScript et TypeScript, React, Next.js et Vercel, tests, vitesse, hors ligne, langues et sécurité, avec un regard sur Vue, Svelte, Angular et le mobile.",
+  "level": "Débutant à avancé",
+  "outcomes": [
+    "Construire un système de design accessible, au téléphone comme au bureau",
+    "Créer une application avec React, TypeScript et Next.js",
+    "Publier sur Vercel, mesurer la vitesse et la corriger",
+    "Tester une interface, du composant au parcours complet",
+    "Traiter le hors ligne, l’arabe et la sécurité du navigateur"
+  ],
+  "before": "Savoir se servir d’un ordinateur suffit. Si vous connaissez déjà HTML, CSS et JavaScript, commencez par le système de design.",
+  "build": [
+    {
+      "title": "Le système de design de Souqly",
+      "text": "Souqly, une boutique en ligne d’artisans marocains : couleurs, textes, boutons, fiches et formulaires."
+    },
+    {
+      "title": "Son site",
+      "text": "Catalogue, panier et espace artisan avec Next.js, en ligne sur Vercel."
+    },
+    {
+      "title": "Son application d’atelier",
+      "text": "Installable, utilisable sans réseau, en français et en arabe."
+    }
+  ],
+  "stages": [
+    {
+      "title": "Apprendre à programmer",
+      "goal": "Penser un problème en étapes, puis l’écrire avec des variables, des boucles et des fonctions.",
+      "course": "algorithmique-programmation"
+    },
+    {
+      "title": "Les bases du web",
+      "goal": "Construire des pages avec HTML, CSS et JavaScript, puis faire ses premiers pas avec React.",
+      "course": "developpement-web-101"
+    },
+    {
+      "title": "Le style et le système de design",
+      "goal": "Maîtriser Flexbox, Grid, Tailwind et créer des composants cohérents et accessibles.",
+      "course": "css-systemes-de-design"
+    },
+    {
+      "title": "React et TypeScript",
+      "goal": "Construire une interface typée : composants, état, données du serveur, formulaires et tests.",
+      "course": "react-typescript"
+    },
+    {
+      "title": "Next.js et Vercel",
+      "goal": "Rendre les pages au serveur, gérer le cache et les formulaires, puis publier sur Vercel.",
+      "course": "nextjs-vercel"
+    },
+    {
+      "title": "Le front-end avancé",
+      "goal": "Tester, accélérer, traduire et protéger une grande interface, et connaître Vue, Svelte et Angular.",
+      "course": "front-end-avance"
+    }
+  ]
+}

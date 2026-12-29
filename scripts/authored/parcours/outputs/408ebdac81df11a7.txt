@@ -1,0 +1,10 @@
+GET /compte  →  307
+  vers /connexion
+POST /connexion  (mauvais mot de passe)  →  200
+  Connexion · Email ou mot de passe incorrect · Entrer
+POST /connexion  (bon)  →  303
+  vers /compte
+GET /compte  (avec le cookie)  →  200
+  Espace du client 7
+GET /compte  (cookie modifié)  →  307
+  vers /connexion

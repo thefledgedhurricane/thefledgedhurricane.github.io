@@ -1,29 +1,29 @@
 {
   "id": "developpement-web-full-stack",
   "title": "Développement web full-stack",
-  "subtitle": "De la première fonction à une application en ligne",
-  "description": "Un chemin complet pour concevoir, programmer et publier une application web : algorithmique, HTML, CSS et JavaScript, programmation objet, bases de données, API, interface en React et TypeScript, puis les méthodes d’une équipe professionnelle. Chaque étape est un cours que l’on peut aussi suivre seul.",
+  "subtitle": "Le front-end, le back-end, et un produit complet",
+  "description": "Le chemin entier, en deux voies qui se rejoignent. Les bases communes, puis le back-end (Node.js, Spring Boot, Supabase, API, cloud), le front-end (design, React, Next.js, Vercel), le travail en équipe, et un projet final construit de deux façons. Chaque cours se suit aussi seul.",
   "level": "Débutant à avancé",
   "outcomes": [
-    "Concevoir une base de données et l’interroger en SQL",
-    "Construire une API sûre et testée avec Node.js et PostgreSQL",
-    "Créer une interface claire et accessible avec React et TypeScript",
-    "Tester, publier et surveiller une application",
-    "Travailler en équipe avec Git, des revues et l’intégration continue"
+    "Concevoir et construire un produit, du besoin à l’exploitation",
+    "Choisir entre Supabase et Spring Boot, avec des mesures",
+    "Relier interface, API, base et services extérieurs",
+    "Livrer, surveiller et réparer une application",
+    "Ajouter une fonction d’IA utile, limitée et mesurée"
   ],
-  "before": "Savoir se servir d’un ordinateur suffit : le parcours commence par les bases de la programmation. Si vous savez déjà programmer, commencez par la deuxième étape.",
+  "before": "Savoir se servir d’un ordinateur suffit. Pour un but plus précis ou moins de temps, suivez d’abord le parcours front-end ou le parcours back-end : les cours suivis comptent aussi ici.",
   "build": [
     {
-      "title": "La base de Souqly",
-      "text": "Une boutique en ligne d’artisans marocains : son schéma, ses règles et ses statistiques en SQL."
+      "title": "Souqly, première version",
+      "text": "Souqly, une boutique en ligne d’artisans marocains, avec Next.js et Supabase."
     },
     {
-      "title": "Son API",
-      "text": "Catalogue, comptes, commandes et stock, avec les droits de chacun et des tests."
+      "title": "Souqly, deuxième version",
+      "text": "Le même site devant une API Spring Boot, pour comparer."
     },
     {
-      "title": "Son site",
-      "text": "Catalogue, panier, connexion et espace artisan, en ligne et utilisable au téléphone."
+      "title": "Souqly, en service",
+      "text": "Aide par IA, livraison progressive, mesures, incident et soutenance."
     }
   ],
   "stages": [
@@ -53,14 +53,59 @@
       "course": "developpement-back-end-api"
     },
     {
-      "title": "L’interface",
-      "goal": "Créer une application rapide et accessible avec React et TypeScript, reliée à l’API.",
+      "title": "Le style et le système de design",
+      "goal": "Maîtriser Flexbox, Grid, Tailwind et créer des composants cohérents et accessibles.",
+      "course": "css-systemes-de-design"
+    },
+    {
+      "title": "React et TypeScript",
+      "goal": "Construire une interface typée : composants, état, données du serveur, formulaires et tests.",
       "course": "react-typescript"
+    },
+    {
+      "title": "Next.js et Vercel",
+      "goal": "Rendre les pages au serveur, gérer le cache et les formulaires, puis publier sur Vercel.",
+      "course": "nextjs-vercel"
+    },
+    {
+      "title": "Le front-end avancé",
+      "goal": "Tester, accélérer, traduire et protéger une grande interface, et connaître Vue, Svelte et Angular.",
+      "course": "front-end-avance"
+    },
+    {
+      "title": "Java et Spring Boot",
+      "goal": "Construire une API d’entreprise : JPA, Spring Security, tests et mise en production.",
+      "course": "java-spring-boot"
+    },
+    {
+      "title": "Supabase",
+      "goal": "Obtenir une API, des comptes, des fichiers et du temps réel au-dessus de PostgreSQL, avec des droits sûrs.",
+      "course": "supabase"
+    },
+    {
+      "title": "Les plateformes et les API",
+      "goal": "Documenter, relier et exploiter des API : OAuth, webhooks, paiement, GraphQL, gRPC, quotas.",
+      "course": "plateformes-api"
+    },
+    {
+      "title": "Le back-end à grande échelle",
+      "goal": "Ajouter Redis, des files, des événements et des services, quand la charge le demande.",
+      "course": "back-end-grande-echelle"
+    },
+    {
+      "title": "DevOps et cloud",
+      "goal": "Livrer avec Docker et la CI, exploiter dans le cloud, surveiller et maîtriser les coûts.",
+      "course": "devops-cloud"
     },
     {
       "title": "Le métier",
       "goal": "Travailler en équipe : qualité, tests, livraison continue et conduite de projet.",
       "course": "developpement-logiciel-professionnel"
+    },
+    {
+      "title": "Le projet full-stack",
+      "goal": "Construire la même boutique de deux façons, lui ajouter de l’IA, l’exploiter et la défendre.",
+      "course": "projet-full-stack"
     }
   ]
 }

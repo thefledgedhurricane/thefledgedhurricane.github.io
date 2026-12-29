@@ -1,0 +1,4 @@
+[
+  { _id: 'Amina', produits: 1, prixMoyen: 1200, note: 4.5 },
+  { _id: 'Driss', produits: 2, prixMoyen: 62.5, note: 5 }
+]

@@ -1,0 +1,5 @@
+interdit : en attente → expédiée
+ok : payée
+interdit : payée → payée
+ok : expédiée
+ok : livrée

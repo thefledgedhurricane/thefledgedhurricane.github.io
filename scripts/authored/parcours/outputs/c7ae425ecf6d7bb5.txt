@@ -1,0 +1,6 @@
+evt_1 rangé, à traiter
+POST /webhooks/livraison  →  200
+  OK
+evt_1 déjà reçu
+POST /webhooks/livraison  (renvoyé)  →  200
+  OK

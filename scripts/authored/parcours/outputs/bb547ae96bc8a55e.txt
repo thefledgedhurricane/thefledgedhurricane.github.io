@@ -1,0 +1,8 @@
+GET /actuator/health  →  200
+  {"components":{"db":{"details":{"database":"H2","validationQuery":"isValid()"},"status":"UP"},"entrepot":{"details":{"retard":"0 commande"},"status":"UP"},"livenessState":{"status":"UP"},"ping":{"status":"UP"},"readinessState":{"status":"UP"}},"groups":["liveness","readiness"],"status":"UP"}
+GET /actuator/health/liveness  →  200
+  {"status":"UP"}
+GET /actuator/health/readiness  →  200
+  {"status":"UP"}
+GET /actuator/env  (non exposé)  →  404
+  {"timestamp":"2026-12-29T19:16:43.103Z","status":404,"error":"Not Found","path":"/actuator/env"}

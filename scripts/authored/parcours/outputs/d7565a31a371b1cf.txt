@@ -1,0 +1,7 @@
+POST /commandes/12  →  200
+  ok
+  [serveur] commande 12 enregistrée
+  [serveur] email à sara@example.com pour la commande 12
+POST /commandes/13?echec=true  →  200
+  paiement refusé
+  [serveur] commande 13 enregistrée

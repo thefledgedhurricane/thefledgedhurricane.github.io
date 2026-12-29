@@ -1,0 +1,118 @@
+{
+  "id": "front-end-avance",
+  "title": "Front-end avancé",
+  "level": "avance",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "React et TypeScript",
+    "CSS : Flexbox, Grid, pages adaptables",
+    "Next.js, pour quelques exemples"
+  ],
+  "description": "Ce qui sépare une page d’un produit : état d’une grande application, outils de construction, tests, vitesse, travail hors ligne, langues et arabe, sécurité du navigateur, puis Vue, Svelte, Angular et mobile.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-gestion-de-l-etat",
+      "deck": "/cours/front-end-avance/c01-gestion-de-l-etat.html",
+      "slides": 22,
+      "part": "Structurer",
+      "title": "Où ranger l’état ?",
+      "summary": "Zustand, Redux Toolkit, machines à états, et tout ce qui n’a pas besoin d’eux",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-outillage-et-monorepo",
+      "deck": "/cours/front-end-avance/c02-outillage-et-monorepo.html",
+      "slides": 23,
+      "part": "Structurer",
+      "title": "L’outillage : construire, vérifier, partager",
+      "summary": "Vite, modules, lint, formatage, monorepo et publication d’un paquet",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-tester-l-interface",
+      "deck": "/cours/front-end-avance/c03-tester-l-interface.html",
+      "slides": 23,
+      "part": "Structurer",
+      "title": "Tester l’interface, à tous les étages",
+      "summary": "Fausse API avec MSW, parcours Playwright, Storybook et régression visuelle",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-performance",
+      "deck": "/cours/front-end-avance/c04-performance.html",
+      "slides": 24,
+      "part": "Aller plus loin",
+      "title": "Une interface qui répond",
+      "summary": "Le fil principal, les longues tâches, les listes géantes, les workers et la mesure",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-applications-hors-ligne",
+      "deck": "/cours/front-end-avance/c05-applications-hors-ligne.html",
+      "slides": 24,
+      "part": "Aller plus loin",
+      "title": "Marcher sans réseau : les PWA",
+      "summary": "Manifeste, service worker, IndexedDB, synchronisation et notifications",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-langues-et-sens-d-ecriture",
+      "deck": "/cours/front-end-avance/c06-langues-et-sens-d-ecriture.html",
+      "slides": 24,
+      "part": "Aller plus loin",
+      "title": "Français, arabe, anglais : une seule application",
+      "summary": "Traductions, pluriels, nombres, dates et mise en page de droite à gauche",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-securite-du-navigateur",
+      "deck": "/cours/front-end-avance/c07-securite-du-navigateur.html",
+      "slides": 24,
+      "part": "Aller plus loin",
+      "title": "La sécurité côté navigateur",
+      "summary": "XSS, contenu riche, CORS, cookies, cadres et scripts des autres",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-panorama-des-interfaces",
+      "deck": "/cours/front-end-avance/c08-panorama-des-interfaces.html",
+      "slides": 24,
+      "part": "Voir plus large",
+      "title": "Panorama : Vue, Angular, Svelte, mobile et bureau",
+      "summary": "Le même compteur partout, puis React Native, Astro, htmx et les bons critères",
+      "sections": 18,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

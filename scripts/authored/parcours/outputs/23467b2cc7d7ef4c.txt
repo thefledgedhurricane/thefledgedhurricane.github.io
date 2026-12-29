@@ -1,0 +1,9 @@
+SQL 
+  SELECT a.ville, sum(l.quantite * l.prix_unitaire) AS total,
+         rank() OVER (ORDER BY sum(l.quantite * l.prix_unitaire) DESC) AS rang
+  FROM lignes_commande l JOIN produits p ON p.id = l.produit_id JOIN artisans a ON a.id = p.artisan_id
+  GROUP BY a.ville LIMIT $1 [2]
+[
+  { ville: 'Taroudant', total: '2840.00', rang: 1 },
+  { ville: 'Fès', total: '1120.00', rang: 2 }
+]

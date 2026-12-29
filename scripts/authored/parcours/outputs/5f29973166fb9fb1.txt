@@ -1,0 +1,2 @@
+GET /vase  →  200
+  Vase bleu · 1 × 90 MAD

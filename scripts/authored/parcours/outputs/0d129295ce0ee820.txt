@@ -1,0 +1,3 @@
+GET /salam  →  200
+  Salam
+  [serveur] GET /salam rapide

@@ -1,0 +1,4 @@
+GET /compte/commandes  →  200
+  Souqly · Commandes · Adresses · Mes commandes
+GET /compte/adresses  →  200
+  Souqly · Commandes · Adresses · Mes adresses

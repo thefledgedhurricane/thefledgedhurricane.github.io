@@ -1,0 +1,2 @@
+textContent → code exécuté : false | éléments : 0
+innerHTML   → code exécuté : true | éléments : 2

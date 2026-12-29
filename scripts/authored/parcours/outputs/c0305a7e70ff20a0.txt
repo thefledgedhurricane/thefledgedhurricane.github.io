@@ -1,0 +1,5 @@
+    source    |                             texte                             | score  
+--------------+---------------------------------------------------------------+--------
+ retours.md   | Un article se rend sous sept jours, sauf commande sur mesure. | 0.0164
+ livraison.md | La livraison prend deux à cinq jours au Maroc.                | 0.0161
+(2 rows)

@@ -1,0 +1,5 @@
+ tablename | rowsecurity 
+-----------+-------------
+ artisans  | t
+ produits  | t
+(2 rows)

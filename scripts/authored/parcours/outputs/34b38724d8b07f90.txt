@@ -1,0 +1,3 @@
+99 % → 432 minutes
+99.5 % → 216 minutes
+99.9 % → 43 minutes

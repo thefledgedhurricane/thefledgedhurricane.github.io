@@ -1,0 +1,117 @@
+{
+  "id": "back-end-grande-echelle",
+  "title": "Back-end à grande échelle",
+  "level": "avance",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Une première API avec sa base de données",
+    "SQL et transactions"
+  ],
+  "description": "Quand un serveur ne suffit plus : NestJS et FastAPI, MongoDB et Redis, files de travaux, événements, temps réel, recherche, microservices et conception de grands systèmes.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-orm-prisma-drizzle",
+      "deck": "/cours/back-end-grande-echelle/c01-orm-prisma-drizzle.html",
+      "slides": 24,
+      "part": "Mieux outiller",
+      "title": "ORM en TypeScript : Drizzle et Prisma",
+      "summary": "Des requêtes typées, des migrations, et le SQL toujours visible",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-nestjs",
+      "deck": "/cours/back-end-grande-echelle/c02-nestjs.html",
+      "slides": 25,
+      "part": "Mieux outiller",
+      "title": "Structurer avec NestJS",
+      "summary": "Modules, injection, gardes et validation : un cadre pour les équipes Node.js",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-nosql-et-mongodb",
+      "deck": "/cours/back-end-grande-echelle/c03-nosql-et-mongodb.html",
+      "slides": 23,
+      "part": "Choisir où ranger",
+      "title": "NoSQL et MongoDB",
+      "summary": "Documents, clés, graphes : quand quitter les tables, et à quel prix",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-redis-et-cache",
+      "deck": "/cours/back-end-grande-echelle/c04-redis-et-cache.html",
+      "slides": 22,
+      "part": "Choisir où ranger",
+      "title": "Redis et l’art du cache",
+      "summary": "Aller vite sans mentir : durées, oubli, verrous, classements et limites",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-files-et-evenements",
+      "deck": "/cours/back-end-grande-echelle/c05-files-et-evenements.html",
+      "slides": 24,
+      "part": "Travailler à plusieurs",
+      "title": "Files de travaux et événements",
+      "summary": "BullMQ, RabbitMQ et Kafka : faire plus tard, ailleurs, et sans rien perdre",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-temps-reel-et-recherche",
+      "deck": "/cours/back-end-grande-echelle/c06-temps-reel-et-recherche.html",
+      "slides": 23,
+      "part": "Travailler à plusieurs",
+      "title": "Temps réel et recherche",
+      "summary": "SSE, WebSocket, index inversé, pertinence et moteurs de recherche",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-architecture-et-resilience",
+      "deck": "/cours/back-end-grande-echelle/c07-architecture-et-resilience.html",
+      "slides": 24,
+      "part": "Voir plus large",
+      "title": "Monolithe, services et résilience",
+      "summary": "Découper au bon moment, tenir la charge et survivre aux pannes",
+      "sections": 17,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-panorama-des-back-ends",
+      "deck": "/cours/back-end-grande-echelle/c08-panorama-des-back-ends.html",
+      "slides": 24,
+      "part": "Voir plus large",
+      "title": "Panorama : Python, Go, PHP, C#, Rust",
+      "summary": "La même route dans cinq écosystèmes, pour choisir et apprendre vite",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 3,
+      "minutes": 180
+    }
+  ]
+}

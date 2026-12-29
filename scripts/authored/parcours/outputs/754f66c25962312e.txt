@@ -1,0 +1,8 @@
+[ { _id: 3, nom: 'Bol zellige' } ]
+[
+  {
+    nom: 'Tapis berbère',
+    attributs: { matiere: 'laine', largeur: 120 }
+  }
+]
+1 [ { note: 5 }, { note: 4 } ]

@@ -1,0 +1,10 @@
+   article   | total 
+-------------+-------
+ Vase bleu   | 90.00
+ Bol zellige | 70.00
+(2 rows)
+
+    article    |  total  
+---------------+---------
+ Tapis berbère | 1200.00
+(1 row)

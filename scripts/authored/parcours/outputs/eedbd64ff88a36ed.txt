@@ -1,0 +1,6 @@
+t=0 200 reste 2
+t=0 200 reste 1
+t=0 200 reste 0
+t=0 429 revenir dans 2 s
+t=2 200 reste 0
+t=2 429 revenir dans 2 s

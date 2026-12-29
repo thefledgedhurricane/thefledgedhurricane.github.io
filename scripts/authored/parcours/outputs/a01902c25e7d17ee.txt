@@ -1,0 +1,3 @@
+carte-xxxxxxxx.js  0 mention(s) du code inutile
+index-xxxxxxxx.js  0 mention(s) du code inutile
+extrait : document.querySelector(`#app`).textContent=90 .toFixed(2)+` MAD`

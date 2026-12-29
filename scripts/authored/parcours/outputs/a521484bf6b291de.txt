@@ -1,0 +1,2 @@
+ERREUR : extension "pg_trgm" is not available
+ERREUR : function similarity(text, unknown) does not exist
