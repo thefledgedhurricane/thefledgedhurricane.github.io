@@ -1,0 +1,2 @@
+bruit de départ : rayon 1.29 ± 0.67
+points générés  : rayon 2.01 ± 0.11   (cible : 2,00 ± 0,05)

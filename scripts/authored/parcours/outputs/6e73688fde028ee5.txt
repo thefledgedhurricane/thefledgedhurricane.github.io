@@ -1,0 +1,4 @@
+pièce équilibrée : 1.0 bit
+pièce truquée    : 0.469 bit
+KL(P||Q) = 0.184   KL(Q||P) = 0.192
+entropie croisée : 1.844   perplexité : 6.32

@@ -1,0 +1,2 @@
+sans régularisation         entraînement 1.000   test 0.939
+dropout 0,5 + décroissance  entraînement 1.000   test 0.944

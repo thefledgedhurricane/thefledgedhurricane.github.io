@@ -1,0 +1,2 @@
+AUC : 0.779 ± 0.016
+risque d'un nouveau client : 0.75

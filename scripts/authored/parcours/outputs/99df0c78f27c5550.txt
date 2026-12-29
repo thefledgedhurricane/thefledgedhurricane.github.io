@@ -1,0 +1,4 @@
+P(positif)          : 0.0583
+P(malade | positif) : 0.154
+valeur de Bayes     : 0.154
+dé : moyenne 3.5  variance 2.91

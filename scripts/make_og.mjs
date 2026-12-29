@@ -87,3 +87,8 @@ for (const id of readdirSync('public/cours')) {
     writeFileSync(path, html.replace('</title>', () => `</title>\n${tags}`));
   }
 }
+
+for (const f of readdirSync('content/parcours').filter((f) => f.endsWith('.json'))) {
+  const p = read(`content/parcours/${f}`);
+  await card(`parcours-${p.id}`, 'Parcours', p.title, p.stages.map((s) => s.title));
+}

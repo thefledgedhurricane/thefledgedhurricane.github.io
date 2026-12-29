@@ -1,0 +1,734 @@
+{
+ "c01-poser-le-probleme": [
+  {
+   "id": "c01-poser-le-probleme-q1",
+   "question": "Quelle est la première chose à définir dans un projet de machine learning ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le langage de programmation"
+    },
+    {
+     "id": "B",
+     "text": "La décision que la prédiction doit aider à prendre"
+    },
+    {
+     "id": "C",
+     "text": "Le nombre de couches"
+    },
+    {
+     "id": "D",
+     "text": "L’algorithme"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La cible, la mesure et la référence découlent de cette décision."
+  },
+  {
+   "id": "c01-poser-le-probleme-q2",
+   "question": "2 % des transactions sont frauduleuses. Quelle exactitude obtient un modèle qui répond toujours « normale » ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 %"
+    },
+    {
+     "id": "B",
+     "text": "100 %"
+    },
+    {
+     "id": "C",
+     "text": "98 %"
+    },
+    {
+     "id": "D",
+     "text": "50 %"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il a raison sur 98 % des cas sans détecter une seule fraude."
+  },
+  {
+   "id": "c01-poser-le-probleme-q3",
+   "question": "L’équipe ne peut contrôler que 200 dossiers par semaine. Quelle mesure choisir ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de variables"
+    },
+    {
+     "id": "B",
+     "text": "La précision parmi les 200 dossiers les mieux classés"
+    },
+    {
+     "id": "C",
+     "text": "La RMSE"
+    },
+    {
+     "id": "D",
+     "text": "L’exactitude globale"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Seuls ces 200 dossiers seront vus : c’est là que le classement doit être bon."
+  },
+  {
+   "id": "c01-poser-le-probleme-q4",
+   "question": "Un modèle a 30 vrais positifs, 10 faux positifs et 20 faux négatifs. Quel est son rappel ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,50"
+    },
+    {
+     "id": "B",
+     "text": "0,30"
+    },
+    {
+     "id": "C",
+     "text": "0,60"
+    },
+    {
+     "id": "D",
+     "text": "0,75"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "30 / (30 + 20) = 0,60. La précision vaut 30 / 40 = 0,75."
+  },
+  {
+   "id": "c01-poser-le-probleme-q5",
+   "question": "À quoi sert un modèle de référence ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À savoir si un modèle plus complexe apporte vraiment quelque chose"
+    },
+    {
+     "id": "B",
+     "text": "À augmenter les données"
+    },
+    {
+     "id": "C",
+     "text": "À calculer le gradient"
+    },
+    {
+     "id": "D",
+     "text": "À remplacer le jeu de test"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Un score se juge par comparaison avec une solution simple."
+  }
+ ],
+ "c02-preparer-les-donnees": [
+  {
+   "id": "c02-preparer-les-donnees-q1",
+   "question": "Comment encoder la variable « ville » pour une régression logistique ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La longueur du nom"
+    },
+    {
+     "id": "B",
+     "text": "One-hot"
+    },
+    {
+     "id": "C",
+     "text": "On la supprime toujours"
+    },
+    {
+     "id": "D",
+     "text": "1, 2, 3 selon l’ordre alphabétique"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il n’y a pas d’ordre entre les villes : une colonne par valeur évite d’en inventer un."
+  },
+  {
+   "id": "c02-preparer-les-donnees-q2",
+   "question": "Quel algorithme n’a pas besoin de mise à l’échelle ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "k-means"
+    },
+    {
+     "id": "B",
+     "text": "Forêt aléatoire"
+    },
+    {
+     "id": "C",
+     "text": "SVM à noyau"
+    },
+    {
+     "id": "D",
+     "text": "k plus proches voisins"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Un arbre compare une variable à un seuil : l’unité ne change pas l’ordre des valeurs."
+  },
+  {
+   "id": "c02-preparer-les-donnees-q3",
+   "question": "Pourquoi placer l’imputation dans le pipeline ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Parce que la médiane dépend de la cible"
+    },
+    {
+     "id": "B",
+     "text": "Pour éviter d’utiliser pandas"
+    },
+    {
+     "id": "C",
+     "text": "Pour aller plus vite"
+    },
+    {
+     "id": "D",
+     "text": "Pour que la médiane soit apprise seulement sur les données d’entraînement de chaque pli"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Calculée sur toutes les données, elle ferait passer de l’information du test vers l’entraînement."
+  },
+  {
+   "id": "c02-preparer-les-donnees-q4",
+   "question": "Un modèle obtient 0,99 d’AUC sur un problème réputé difficile. Que faire d’abord ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ajouter des variables"
+    },
+    {
+     "id": "B",
+     "text": "Le mettre en service"
+    },
+    {
+     "id": "C",
+     "text": "Chercher une fuite de données"
+    },
+    {
+     "id": "D",
+     "text": "Augmenter la taille du modèle"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une variable du futur ou un doublon entre les jeux est l’explication la plus fréquente."
+  },
+  {
+   "id": "c02-preparer-les-donnees-q5",
+   "question": "Les revenus élevés sont plus souvent non déclarés. Quel traitement garde cette information ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Remplacer par 0"
+    },
+    {
+     "id": "B",
+     "text": "Ignorer le problème"
+    },
+    {
+     "id": "C",
+     "text": "Supprimer les lignes concernées"
+    },
+    {
+     "id": "D",
+     "text": "Médiane et colonne « valeur manquante »"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "L’indicateur permet au modèle d’utiliser le fait que la valeur manque."
+  }
+ ],
+ "c03-valider-un-modele": [
+  {
+   "id": "c03-valider-un-modele-q1",
+   "question": "Vous avez 20 photos par animal et voulez reconnaître la maladie de nouveaux animaux. Comment séparer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Par animal : toutes ses photos d’un seul côté"
+    },
+    {
+     "id": "B",
+     "text": "Sans séparer"
+    },
+    {
+     "id": "C",
+     "text": "Par taille de fichier"
+    },
+    {
+     "id": "D",
+     "text": "Au hasard, photo par photo"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Sinon le modèle peut reconnaître l’animal au lieu de la maladie."
+  },
+  {
+   "id": "c03-valider-un-modele-q2",
+   "question": "Entraînement 0,72 et validation 0,71, alors que l’on vise 0,90. Quel est le diagnostic ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tout va bien"
+    },
+    {
+     "id": "B",
+     "text": "Fuite de données"
+    },
+    {
+     "id": "C",
+     "text": "Sous-apprentissage"
+    },
+    {
+     "id": "D",
+     "text": "Sur-apprentissage"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Les deux scores sont faibles et proches : le modèle ou les variables sont trop pauvres."
+  },
+  {
+   "id": "c03-valider-un-modele-q3",
+   "question": "À quoi sert le jeu de test ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "À choisir les variables"
+    },
+    {
+     "id": "B",
+     "text": "À régler les hyperparamètres"
+    },
+    {
+     "id": "C",
+     "text": "À augmenter l’entraînement"
+    },
+    {
+     "id": "D",
+     "text": "À estimer une seule fois le score du modèle final"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Toute décision prise avec lui rend son estimation optimiste."
+  },
+  {
+   "id": "c03-valider-un-modele-q4",
+   "question": "Pourquoi stratifier une séparation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour avoir plus d’exemples"
+    },
+    {
+     "id": "B",
+     "text": "Pour garder la même proportion de chaque classe dans les deux jeux"
+    },
+    {
+     "id": "C",
+     "text": "Pour trier les données par date"
+    },
+    {
+     "id": "D",
+     "text": "Pour supprimer les valeurs extrêmes"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "C’est important surtout quand une classe est rare."
+  },
+  {
+   "id": "c03-valider-un-modele-q5",
+   "question": "On garde le meilleur de 200 modèles d’après la validation. Son score de validation est…",
+   "options": [
+    {
+     "id": "A",
+     "text": "égal au score de test"
+    },
+    {
+     "id": "B",
+     "text": "toujours trop faible"
+    },
+    {
+     "id": "C",
+     "text": "en moyenne trop optimiste"
+    },
+    {
+     "id": "D",
+     "text": "une estimation juste"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le maximum profite du hasard : c’est l’effet de la sélection."
+  }
+ ],
+ "c04-modeles-et-reglage": [
+  {
+   "id": "c04-modeles-et-reglage-q1",
+   "question": "Lequel est un hyperparamètre ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La moyenne d’une feuille"
+    },
+    {
+     "id": "B",
+     "text": "Le poids d’une variable"
+    },
+    {
+     "id": "C",
+     "text": "Le seuil appris par un arbre"
+    },
+    {
+     "id": "D",
+     "text": "La profondeur maximale d’un arbre"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle est fixée avant l’entraînement ; les autres sont appris."
+  },
+  {
+   "id": "c04-modeles-et-reglage-q2",
+   "question": "Que prédit chaque nouvel arbre d’un gradient boosting (erreur quadratique) ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Les résidus du modèle actuel"
+    },
+    {
+     "id": "B",
+     "text": "La cible d’origine"
+    },
+    {
+     "id": "C",
+     "text": "Le numéro de la classe"
+    },
+    {
+     "id": "D",
+     "text": "Le poids des exemples précédents"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il apprend ce que la somme des arbres précédents n’a pas encore expliqué."
+  },
+  {
+   "id": "c04-modeles-et-reglage-q3",
+   "question": "Pourquoi la recherche aléatoire est-elle souvent plus efficace qu’une grille ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Elle essaie davantage de valeurs différentes des hyperparamètres importants"
+    },
+    {
+     "id": "B",
+     "text": "Elle n’a pas besoin de validation"
+    },
+    {
+     "id": "C",
+     "text": "Elle n’entraîne qu’un modèle"
+    },
+    {
+     "id": "D",
+     "text": "Elle garantit l’optimum"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Une grille répète les mêmes valeurs quand un hyperparamètre sans effet varie."
+  },
+  {
+   "id": "c04-modeles-et-reglage-q4",
+   "question": "On divise le taux d’apprentissage d’un boosting par 10. Que faut-il en général changer ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Réduire le nombre d’arbres"
+    },
+    {
+     "id": "B",
+     "text": "Augmenter le nombre d’arbres"
+    },
+    {
+     "id": "C",
+     "text": "Supprimer la validation"
+    },
+    {
+     "id": "D",
+     "text": "Mettre les variables à l’échelle"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Chaque arbre corrige moins : il en faut davantage."
+  },
+  {
+   "id": "c04-modeles-et-reglage-q5",
+   "question": "Quel modèle extrapole mal au-delà des valeurs vues à l’entraînement ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "La régression linéaire"
+    },
+    {
+     "id": "B",
+     "text": "Une droite ajustée"
+    },
+    {
+     "id": "C",
+     "text": "La forêt aléatoire"
+    },
+    {
+     "id": "D",
+     "text": "La régression Ridge"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Une forêt prédit des moyennes de cibles déjà vues ; elle ne dépasse pas leur maximum."
+  }
+ ],
+ "c05-interpreter-et-decider": [
+  {
+   "id": "c05-interpreter-et-decider-q1",
+   "question": "Un modèle calibré annonce 30 % de risque pour 1 000 clients. Combien partiront environ ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "30"
+    },
+    {
+     "id": "B",
+     "text": "300"
+    },
+    {
+     "id": "C",
+     "text": "700"
+    },
+    {
+     "id": "D",
+     "text": "1 000"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La calibration signifie que la fréquence observée est proche de la probabilité annoncée."
+  },
+  {
+   "id": "c05-interpreter-et-decider-q2",
+   "question": "Une intervention coûte 50 DH et rapporte 400 DH quand elle est utile. Quel seuil choisir ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0,125"
+    },
+    {
+     "id": "B",
+     "text": "0,80"
+    },
+    {
+     "id": "C",
+     "text": "0,05"
+    },
+    {
+     "id": "D",
+     "text": "0,50"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "50 / 400 = 0,125."
+  },
+  {
+   "id": "c05-interpreter-et-decider-q3",
+   "question": "Que mesure l’importance par permutation ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Le nombre de valeurs manquantes"
+    },
+    {
+     "id": "B",
+     "text": "L’effet causal d’une variable"
+    },
+    {
+     "id": "C",
+     "text": "La corrélation avec la cible"
+    },
+    {
+     "id": "D",
+     "text": "La baisse du score quand on mélange la variable"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Elle dit à quel point ce modèle dépend de la variable pour prédire."
+  },
+  {
+   "id": "c05-interpreter-et-decider-q4",
+   "question": "Deux modèles ont la même AUC. Peuvent-ils avoir des probabilités de qualité différente ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seulement en régression"
+    },
+    {
+     "id": "B",
+     "text": "Seulement avec des arbres"
+    },
+    {
+     "id": "C",
+     "text": "Oui, l’AUC ne dépend que de l’ordre"
+    },
+    {
+     "id": "D",
+     "text": "Non, c’est impossible"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Élever toutes les probabilités au carré garde l’ordre et l’AUC, mais change la calibration."
+  },
+  {
+   "id": "c05-interpreter-et-decider-q5",
+   "question": "On retire la variable « sexe » du modèle. Est-il équitable ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seulement si le modèle est linéaire"
+    },
+    {
+     "id": "B",
+     "text": "Oui, automatiquement"
+    },
+    {
+     "id": "C",
+     "text": "Pas forcément : d’autres variables peuvent la révéler"
+    },
+    {
+     "id": "D",
+     "text": "Oui, si l’AUC reste la même"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Il faut comparer les taux d’erreur entre les groupes."
+  }
+ ],
+ "c06-mise-en-service": [
+  {
+   "id": "c06-mise-en-service-q1",
+   "question": "Pourquoi enregistrer le pipeline entier plutôt que le modèle seul ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour cacher les données"
+    },
+    {
+     "id": "B",
+     "text": "Pour réduire la taille du fichier"
+    },
+    {
+     "id": "C",
+     "text": "Parce que joblib l’impose"
+    },
+    {
+     "id": "D",
+     "text": "Pour appliquer en service exactement les mêmes transformations"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Recoder la préparation à part crée des écarts entre entraînement et service."
+  },
+  {
+   "id": "c06-mise-en-service-q2",
+   "question": "La liste des clients à appeler est établie une fois par mois. Quel mode choisir ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Un modèle dans le navigateur"
+    },
+    {
+     "id": "B",
+     "text": "Un réentraînement à chaque clic"
+    },
+    {
+     "id": "C",
+     "text": "Une prédiction par lot planifiée"
+    },
+    {
+     "id": "D",
+     "text": "Une API en temps réel"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La décision est mensuelle : un script planifié suffit."
+  },
+  {
+   "id": "c06-mise-en-service-q3",
+   "question": "Les entrées n’ont pas changé, mais le score baisse. Quelle dérive soupçonner ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Une panne du serveur"
+    },
+    {
+     "id": "B",
+     "text": "Une dérive de la relation entre X et y"
+    },
+    {
+     "id": "C",
+     "text": "Une dérive des données"
+    },
+    {
+     "id": "D",
+     "text": "Une fuite de données"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Les mêmes profils ne mènent plus au même résultat."
+  },
+  {
+   "id": "c06-mise-en-service-q4",
+   "question": "Pourquoi garder un groupe témoin sans intervention ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pour réduire les coûts"
+    },
+    {
+     "id": "B",
+     "text": "Pour accélérer l’API"
+    },
+    {
+     "id": "C",
+     "text": "Pour mesurer l’effet réel de l’action et garder des étiquettes non influencées"
+    },
+    {
+     "id": "D",
+     "text": "Pour équilibrer les classes"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sans lui, on ne sait pas ce qui se serait passé sans l’intervention."
+  },
+  {
+   "id": "c06-mise-en-service-q5",
+   "question": "Quel est le risque d’ouvrir un fichier pickle inconnu ?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Il perd ses décimales"
+    },
+    {
+     "id": "B",
+     "text": "Il peut être lent"
+    },
+    {
+     "id": "C",
+     "text": "Il peut exécuter du code malveillant"
+    },
+    {
+     "id": "D",
+     "text": "Aucun"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Le format permet d’exécuter du code au chargement."
+  }
+ ]
+}

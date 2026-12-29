@@ -1,0 +1,3 @@
+trop petite  écart-type après 20 couches : 8.46e-20
+He           écart-type après 20 couches : 7.17e-01
+trop grande  écart-type après 20 couches : 7.94e+06

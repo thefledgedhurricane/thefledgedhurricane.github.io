@@ -1,0 +1,131 @@
+{
+  "id": "deep-learning",
+  "title": "Deep learning : des neurones aux transformers",
+  "level": "avance",
+  "hoursPerSession": 3,
+  "prerequisites": [
+    "Produit matriciel, gradient et règle de la chaîne",
+    "Régression logistique, softmax et entropie croisée",
+    "Python avec NumPy ; PyTorch est présenté dans le cours"
+  ],
+  "description": "Les réseaux de neurones construits pas à pas : perceptron, rétropropagation calculée à la main, entraînement, PyTorch, convolutions, réseaux récurrents, attention et transformers, modèles génératifs et adaptation de modèles préentraînés.",
+  "sessions": [
+    {
+      "n": 1,
+      "slug": "c01-du-neurone-au-reseau",
+      "deck": "/cours/deep-learning/c01-du-neurone-au-reseau.html",
+      "slides": 20,
+      "part": "Les bases",
+      "title": "Du neurone au réseau",
+      "summary": "Le neurone artificiel, ses limites sur le XOR, les fonctions d’activation et le perceptron multicouche",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 2,
+      "slug": "c02-retropropagation",
+      "deck": "/cours/deep-learning/c02-retropropagation.html",
+      "slides": 21,
+      "part": "Les bases",
+      "title": "La rétropropagation",
+      "summary": "Le graphe de calcul, le passage avant et le passage arrière, d’abord à la main puis en NumPy",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 3,
+      "slug": "c03-entrainer-un-reseau",
+      "deck": "/cours/deep-learning/c03-entrainer-un-reseau.html",
+      "slides": 23,
+      "part": "Les bases",
+      "title": "Bien entraîner un réseau",
+      "summary": "Initialisation, optimiseurs, normalisation et régularisation, avec une méthode pour diagnostiquer un entraînement",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 4,
+      "slug": "c04-pytorch",
+      "deck": "/cours/deep-learning/c04-pytorch.html",
+      "slides": 22,
+      "part": "Les bases",
+      "title": "PyTorch en pratique",
+      "summary": "Tenseurs, dérivation automatique, modules, chargement des données et une boucle d’entraînement réutilisable",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 5,
+      "slug": "c05-reseaux-de-convolution",
+      "deck": "/cours/deep-learning/c05-reseaux-de-convolution.html",
+      "slides": 23,
+      "part": "Les architectures",
+      "title": "Réseaux de convolution",
+      "summary": "Filtres, cartes de caractéristiques, pooling, calcul des tailles et apprentissage par transfert pour les images",
+      "sections": 13,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 6,
+      "slug": "c06-sequences-plongements-lstm",
+      "deck": "/cours/deep-learning/c06-sequences-plongements-lstm.html",
+      "slides": 26,
+      "part": "Les architectures",
+      "title": "Séquences : plongements, RNN et LSTM",
+      "summary": "Représenter des mots, lire une suite pas à pas, et comprendre pourquoi la mémoire des réseaux récurrents s’efface",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 7,
+      "slug": "c07-attention-transformers",
+      "deck": "/cours/deep-learning/c07-attention-transformers.html",
+      "slides": 25,
+      "part": "Les architectures",
+      "title": "Attention et transformers",
+      "summary": "Requêtes, clés et valeurs, attention calculée à la main, bloc transformer et modèles de langage",
+      "sections": 16,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 8,
+      "slug": "c08-modeles-generatifs",
+      "deck": "/cours/deep-learning/c08-modeles-generatifs.html",
+      "slides": 23,
+      "part": "Les modèles modernes",
+      "title": "Modèles génératifs",
+      "summary": "Auto-encodeurs, VAE, GAN et diffusion : apprendre à produire de nouvelles données, et savoir les évaluer",
+      "sections": 14,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    },
+    {
+      "n": 9,
+      "slug": "c09-adapter-modeles-preentraines",
+      "deck": "/cours/deep-learning/c09-adapter-modeles-preentraines.html",
+      "slides": 28,
+      "part": "Les modèles modernes",
+      "title": "Adapter un modèle préentraîné",
+      "summary": "Consignes, recherche documentaire (RAG), fine-tuning et LoRA : choisir la bonne méthode et évaluer le résultat",
+      "sections": 15,
+      "questions": 1,
+      "corrections": 2,
+      "minutes": 180
+    }
+  ]
+}

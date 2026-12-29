@@ -1,0 +1,3 @@
+époque  1  coût 1.169  exactitude test 0.502
+époque  5  coût 0.176  exactitude test 0.949
+époque 30  coût 0.041  exactitude test 0.971

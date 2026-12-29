@@ -112,6 +112,27 @@ Chaque séance se termine par un quiz de cinq questions (70 % pour la valider), 
 python scripts/quizzes/build.py
 ```
 
+## Grands parcours
+
+Un parcours réunit plusieurs cours dans l’ordre, sans les copier : chaque cours garde sa page et sa progression.
+La liste des étapes est dans `content/parcours/<parcours>.json` (`from` et `to` limitent une étape à certains
+chapitres d’un cours) ; la page est `/enseignement/parcours/<parcours>/`. Pour ajouter un parcours, créer son
+fichier et l’importer dans `src/lib/parcours.ts`.
+
+Les cours écrits pour le parcours d’IA (mathématiques, machine learning en pratique, deep learning) sont dans
+`scripts/authored/parcours/<maths|ml|dl>/`, un fichier par chapitre avec son quiz :
+
+```
+python scripts/build_parcours.py            # pages, diapositives et quiz (ou : maths, ml, dl)
+python scripts/make_pdfs_chrome.py deep-learning/c05     # PDF d’un cours ou d’un chapitre
+node scripts/make_og.mjs                    # images de partage
+```
+
+Les sorties affichées sous les programmes sont celles d’une vraie exécution, gardées dans `outputs/`. Après la
+modification d’un exemple, définir `PARCOURS_PY` (un Python avec numpy, pandas, scipy, scikit-learn et torch) avant
+la construction. Les longues sections sont réparties sur plusieurs diapositives d’après la hauteur réelle des blocs,
+mesurée par Chrome et gardée dans `heights.json`.
+
 ## TP corrigés et certificats
 
 Les TP de Python et de C du cours d’algorithmique sont sur `/enseignement/algorithmique-programmation/tp/`.

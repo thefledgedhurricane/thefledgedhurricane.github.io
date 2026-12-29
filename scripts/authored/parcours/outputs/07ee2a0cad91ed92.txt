@@ -1,0 +1,2 @@
+constante   exactitude 0.896   précision moyenne 0.104   départs dans les 100 premiers 6
+logistique  exactitude 0.894   précision moyenne 0.382   départs dans les 100 premiers 44

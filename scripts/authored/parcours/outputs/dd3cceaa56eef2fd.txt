@@ -1,0 +1,5 @@
+norme L2 de A : 2.236
+norme L1 de A : 3
+distance A-B  : 2.236
+cos(A, B)     : 1.0
+cos(A, C)     : 0.651

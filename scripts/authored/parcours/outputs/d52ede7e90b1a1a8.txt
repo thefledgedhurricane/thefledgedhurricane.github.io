@@ -1,0 +1,4 @@
+longueur 10  RNN   exactitude 1.00  1.00  1.00
+longueur 10  LSTM  exactitude 1.00  1.00  1.00
+longueur 60  RNN   exactitude 0.50  0.50  0.50
+longueur 60  LSTM  exactitude 1.00  1.00  1.00

@@ -1,0 +1,5 @@
+theta du maximum : 0.7
+produit direct   : 0.0
+somme des logs   : -1386.3
+division par n   : 3.19
+division par n-1 : 3.99

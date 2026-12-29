@@ -1,0 +1,4 @@
+déterminant : 5.0
+solution    : [10.  5.]
+rang        : 2
+rang avec une colonne redondante : 1
