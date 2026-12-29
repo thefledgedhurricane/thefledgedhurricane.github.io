@@ -20,7 +20,7 @@ S.section("Clé primaire et clé étrangère",
     + cols(co("def", "Clé primaire", "Identifie une ligne. Elle est unique, jamais vide et ne change pas."), co("def", "Clé étrangère", "Contient la clé d’une ligne d’une autre table. <code>artisan_id = 2</code> veut dire « fait par Youssef »."))
     + co("tip", "Où placer la clé étrangère ?", "Du côté « plusieurs ». Un artisan fait plusieurs produits, donc le produit porte <code>artisan_id</code>."))
 S.section("Le schéma de Souqly",
-    boxes([("artisans", "qui fabrique"), ("produits", "ce qui est vendu"), ("lignes_commande", "quoi, combien"), ("commandes", "quand, statut"), ("clients", "qui achète")], label="Les cinq tables principales de Souqly")
+    boxes([("artisans", "qui fabrique"), ("produits", "ce qui est vendu"), ("lignes", "quoi, combien"), ("commandes", "quand, statut"), ("clients", "qui achète")], label="Les cinq tables principales de Souqly")
     + tbl(["Table", "Clés étrangères", "Se lit"], [["produits", "artisan_id, categorie_id", "un produit a un artisan, et parfois une catégorie"], ["commandes", "client_id", "une commande appartient à un client"], ["lignes_commande", "commande_id, produit_id", "une ligne relie une commande et un produit"]])
     + caption("Cette base sert dans tout le cours. Les résultats affichés viennent d’une vraie base PostgreSQL."), tag="Animé")
 

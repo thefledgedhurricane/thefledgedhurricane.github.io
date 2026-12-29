@@ -22,7 +22,7 @@ GROUP BY a.id, a.nom
 ORDER BY valeur_du_stock DESC;
 """, "par_artisan.sql") + cols(co("key", "La règle", "Chaque colonne du SELECT est soit dans GROUP BY, soit dans un agrégat."), co("tip", "Grouper par la clé", "Deux artisans peuvent porter le même nom. On groupe par <code>a.id</code>, puis par le nom affiché.")))
 S.section("WHERE filtre les lignes, HAVING les groupes",
-    boxes([("FROM", "les tables"), ("WHERE", "les lignes"), ("GROUP BY", "les groupes"), ("HAVING", "les groupes gardés"), ("SELECT", "les calculs"), ("ORDER BY", "le tri")], label="Ordre logique avec GROUP BY")
+    boxes([("FROM", "les tables"), ("WHERE", "les lignes"), ("GROUP BY", "les groupes"), ("HAVING", "filtre"), ("SELECT", "les calculs"), ("ORDER BY", "le tri")], label="Ordre logique avec GROUP BY")
     + sql("""
 SELECT cl.nom, count(*) AS commandes
 FROM commandes c JOIN clients cl ON cl.id = c.client_id

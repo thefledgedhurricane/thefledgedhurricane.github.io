@@ -62,7 +62,7 @@ console.log("mauvais           :", await verifier("tajine-bleu-43", a));
 S.section("Ce qui ne convient pas", tbl(["Méthode", "Problème"], [["en clair", "une fuite donne tout, y compris l’accès à d’autres sites"], ["chiffré", "la clé est sur le même serveur"], ["SHA-256 seul", "trop rapide : des milliards d’essais par seconde"], ["Argon2id, scrypt, bcrypt", "conçus pour cela : <b>à utiliser</b>"]]) + co("tip", "Règles pour l’utilisateur", "Une longueur minimale de 12 caractères, et le refus des mots de passe déjà volés, valent mieux qu’une majuscule et un symbole obligatoires. Autorisez le collage : il aide les gestionnaires de mots de passe."))
 
 S.chapter("Rester connecté", "HTTP n’a pas de mémoire, le cookie en donne une")
-S.section("Le trajet d’une session", boxes([("Connexion", "email, mot de passe"), ("Serveur", "crée la session"), ("Cookie", "identifiant au hasard", AMBER), ("Requête", "renvoie le cookie"), ("Serveur", "retrouve le client", GREEN)], label="Trajet d’une session")
+S.section("Le trajet d’une session", boxes([("Connexion", "email, mot de passe"), ("Serveur", "crée la session"), ("Cookie", "code au hasard", AMBER), ("Requête", "renvoie le cookie"), ("Serveur", "retrouve le client", GREEN)], label="Trajet d’une session")
     + tbl(["Réglage du cookie", "Protège de"], [["<code>HttpOnly</code>", "un script injecté (XSS) ne peut pas le lire"], ["<code>Secure</code>", "il ne part qu’en HTTPS"], ["<code>SameSite=Lax</code>", "un autre site ne l’envoie pas avec ses formulaires (CSRF)"], ["<code>Max-Age</code>", "une session oubliée sur un ordinateur partagé"]]), tag="Animé")
 S.section("Connexion, profil, déconnexion", js("""
 import express from "express";
